@@ -1,0 +1,32 @@
+{
+  "id": "/",
+  "name": "CyberNexus — Cybersecurity Knowledge Platform",
+  "short_name": "CyberNexus",
+  "description": "Modular cybersecurity and technology knowledge platform with selective offline reading and browser-local security utilities.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#090d16",
+  "theme_color": "#0f172a",
+  "categories": ["education", "security", "utilities"],
+  "icons": [
+    {
+      "src": "/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/icons/cybernexus.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

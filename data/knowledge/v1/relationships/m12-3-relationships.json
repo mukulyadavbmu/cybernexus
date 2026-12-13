@@ -1,0 +1,1271 @@
+{
+  "relationships": [
+    {
+      "sourceSlug": "instruction-set-architectures-cisc-vs-risc",
+      "targetSlug": "boolean-logic-and-bitwise-operations",
+      "relationshipType": "prerequisite",
+      "description": "Decoding machine instructions and ALU opcode execution builds directly on Boolean logic and bitwise arithmetic.",
+      "wave": "m12.3"
+    },
+    {
+      "sourceSlug": "cpu-pipelining-superscalar-and-out-of-order-execution",
+      "targetSlug": "instruction-set-architectures-cisc-vs-risc",
+      "relationshipType": "prerequisite",
+      "description": "Speculative out-of-order execution pipelines accelerate architectural ISA instruction streams underneath memory-ordering hazards.",
+      "wave": "m12.3"
+    },
+    {
+      "sourceSlug": "cpu-cache-hierarchy-set-associativity-and-coherency",
+      "targetSlug": "cpu-pipelining-superscalar-and-out-of-order-execution",
+      "relationshipType": "related_to",
+      "description": "Transient execution attacks combine out-of-order CPU speculation with microarchitectural cache-line side channels.",
+      "wave": "m12.3"
+    },
+    {
+      "sourceSlug": "cpu-scheduling-and-hardware-side-channels",
+      "targetSlug": "cpu-cache-hierarchy-set-associativity-and-coherency",
+      "relationshipType": "prerequisite",
+      "description": "Spectre, Meltdown, and Prime+Probe timing attacks exploit set-associative cache contention and CPU speculation.",
+      "wave": "m12.3"
+    },
+    {
+      "sourceSlug": "os-virtual-address-spaces-and-mmapped-files",
+      "targetSlug": "mmu-multi-level-page-tables-and-tlb-shootdowns",
+      "relationshipType": "depends_on",
+      "description": "Operating-system virtual memory isolation enforces process page permissions directly through multi-level MMU page tables and TLB entries.",
+      "wave": "m12.3"
+    },
+    {
+      "sourceSlug": "hardware-virtualization-kvm-and-hypervisors",
+      "targetSlug": "hardware-virtualization-vt-x-amd-v-and-slat-ept",
+      "relationshipType": "depends_on",
+      "description": "Type-1/KVM hypervisors rely on Intel VT-x/EPT or AMD-V/NPT second-level address translation hardware.",
+      "wave": "m12.3"
+    },
+    {
+      "sourceSlug": "hardware-pcie-fpga-dma-implants-pcileech-and-tpm-sniffers",
+      "targetSlug": "pcie-fabrics-mmio-bars-and-apic-msi-x-interrupts",
+      "relationshipType": "prerequisite",
+      "description": "Understanding PCIe Bus Mastering, BAR mappings, and IOMMU DMA remapping is mandatory before defending against hardware DMA implants.",
+      "wave": "m12.3"
+    },
+    {
+      "sourceSlug": "mlops-pipeline-and-gpu-cluster-security-kubernetes-training-data",
+      "targetSlug": "gpu-shader-pipelines-vram-isolation-and-npu-accelerators",
+      "relationshipType": "depends_on",
+      "description": "Multi-tenant GPU clusters must prevent cross-job VRAM residual leakage and MIG/partitioning bypasses across accelerator hardware.",
+      "wave": "m12.3"
+    },
+    {
+      "sourceSlug": "silicon-root-of-trust-and-hsm-design-principles",
+      "targetSlug": "silicon-mask-rom-efuses-and-hardware-boot-guard",
+      "relationshipType": "depends_on",
+      "description": "Hardware Roots of Trust anchor verified boot inside immutable Mask ROM and one-time programmable eFuse hashes.",
+      "wave": "m12.3"
+    },
+    {
+      "sourceSlug": "architectural-endianness-alignment-and-binary-ab-layouts",
+      "targetSlug": "memory-representation-and-addressing",
+      "relationshipType": "extends",
+      "description": "Binary ABI calling conventions, struct alignment padding, and endianness specialize low-level memory addressing across architectures.",
+      "wave": "m12.3"
+    },
+    {
+      "sourceSlug": "exploit-debugging-workflows-pwndbg-pwntools-and-rr",
+      "targetSlug": "cpu-hardware-debug-and-trace-architectures-coresight-pt",
+      "relationshipType": "related_to",
+      "description": "Software debuggers and hardware trace units (CoreSight/Intel PT) provide complementary execution visibility during exploit triage.",
+      "wave": "m12.3"
+    },
+    {
+      "sourceSlug": "memory-corruption-to-control-flow-exploitation-primitives",
+      "targetSlug": "binary-bug-classes-integers-uaf-and-type-confusion",
+      "relationshipType": "prerequisite",
+      "description": "Converting vulnerabilities into deterministic control-flow hijacks requires mastery of memory-safety bug classes.",
+      "wave": "m12.3"
+    },
+    {
+      "sourceSlug": "stack-buffer-overflows-saved-rip-and-canary-mechanics",
+      "targetSlug": "architectural-endianness-alignment-and-binary-ab-layouts",
+      "relationshipType": "prerequisite",
+      "description": "Analyzing stack frame layouts, saved return pointers, and stack canary placement depends on target ABI calling conventions.",
+      "wave": "m12.3"
+    },
+    {
+      "sourceSlug": "return-oriented-programming-rop-and-ret2libc-chains",
+      "targetSlug": "stack-buffer-overflows-saved-rip-and-canary-mechanics",
+      "relationshipType": "prerequisite",
+      "description": "Control-flow mitigation bypasses with ROP build directly on stack frame pivots and NX/W^X execution enforcement mechanics.",
+      "wave": "m12.3"
+    },
+    {
+      "sourceSlug": "glibc-ptmalloc-heap-internals-chunks-bins-and-tcache",
+      "targetSlug": "spatial-and-temporal-memory-safety",
+      "relationshipType": "prerequisite",
+      "description": "Understanding dynamic allocator security hinges on core spatial overflow and temporal use-after-free invariants.",
+      "wave": "m12.3"
+    },
+    {
+      "sourceSlug": "linux-kernel-slub-exploitation-and-cross-cache-sprays",
+      "targetSlug": "os-kernel-architecture-and-privilege-boundaries",
+      "relationshipType": "prerequisite",
+      "description": "Kernel SLUB allocator internals and cross-cache hardening build directly on OS kernel privilege boundaries.",
+      "wave": "m12.3"
+    },
+    {
+      "sourceSlug": "linux-kernel-slub-exploitation-and-cross-cache-sprays",
+      "targetSlug": "glibc-ptmalloc-heap-internals-chunks-bins-and-tcache",
+      "relationshipType": "related_to",
+      "description": "Kernel slab cache management mirrors user-space heap freelist hardening challenges at higher privilege rings.",
+      "wave": "m12.3"
+    },
+    {
+      "sourceSlug": "browser-jit-exploitation-v8-pointer-compression-and-wasm",
+      "targetSlug": "browser-security-model",
+      "relationshipType": "prerequisite",
+      "description": "Modern browser V8/JIT sandbox boundaries reinforce multi-process Site Isolation and renderer confinement.",
+      "wave": "m12.3"
+    },
+    {
+      "sourceSlug": "position-independent-shellcode-peb-walking-and-encoders",
+      "targetSlug": "disassembly-and-decompilation-ghidra-x86-x64",
+      "relationshipType": "prerequisite",
+      "description": "Inspecting position-independent stubs and dynamic PEB/EAT API resolution relies on x86/x64 disassembly competence.",
+      "wave": "m12.3"
+    },
+    {
+      "sourceSlug": "integer-overflow-sign-extension-to-heap-corruption",
+      "targetSlug": "number-representation-in-computing",
+      "relationshipType": "prerequisite",
+      "description": "Safe bounds checks require understanding two's-complement wrap-around, signed/unsigned promotion, and truncation widths.",
+      "wave": "m12.3"
+    },
+    {
+      "sourceSlug": "exploiting-race-conditions-userfaultfd-and-fuse-windows",
+      "targetSlug": "concurrency-synchronization-primitives",
+      "relationshipType": "prerequisite",
+      "description": "TOCTOU kernel/userspace race mitigation builds directly on atomic mutexes, locks, and memory-visibility guarantees.",
+      "wave": "m12.3"
+    },
+    {
+      "sourceSlug": "memory-corruption-in-modern-runtimes-unsafe-rust-and-go-cgo",
+      "targetSlug": "rust-ownership-borrow-checker-and-systems-safety",
+      "relationshipType": "prerequisite",
+      "description": "Auditing unsafe Rust and CGO FFI boundaries requires understanding Rust lifetime and ownership safety invariants.",
+      "wave": "m12.3"
+    },
+    {
+      "sourceSlug": "firmware-extraction-binwalk-squashfs-and-uboot-analysis",
+      "targetSlug": "embedded-firmware-extraction-binwalk-and-ghidra",
+      "relationshipType": "extends",
+      "description": "Deep embedded device security expands binary triage into flash partitioning, U-Boot environments, and JFFS2/SquashFS verification.",
+      "wave": "m12.3"
+    },
+    {
+      "sourceSlug": "iot-secure-boot-mcuboot-signed-ota-and-ab-rollback",
+      "targetSlug": "measured-boot-tpm-and-full-disk-encryption",
+      "relationshipType": "related_to",
+      "description": "Embedded MCUboot A/B rollback protection parallels desktop UEFI Secure Boot and TPM measured-boot attestation.",
+      "wave": "m12.3"
+    },
+    {
+      "sourceSlug": "rtos-security-freertos-zephyr-mpu-isolation-and-trustzone-m",
+      "targetSlug": "iot-embedded-system-architecture-and-mitre-emb3d-threat-model",
+      "relationshipType": "prerequisite",
+      "description": "Partitioning FreeRTOS and Zephyr tasks with TrustZone-M rests on embedded MCU memory maps and EMB3D threat modeling.",
+      "wave": "m12.3"
+    },
+    {
+      "sourceSlug": "iot-messaging-protocols-mqtt-coap-matter-and-lwip-risks",
+      "targetSlug": "transport-layer-security-tls",
+      "relationshipType": "depends_on",
+      "description": "Matter, MQTT-TLS, and DTLS CoAP profiles secure lightweight constrained IoT links atop modern TLS/DTLS primitives.",
+      "wave": "m12.3"
+    },
+    {
+      "sourceSlug": "device-identity-provisioning-ieee-802-1ar-x509-and-dice",
+      "targetSlug": "pki-x509-certificates-ct-logs-and-revocation",
+      "relationshipType": "prerequisite",
+      "description": "Automated IoT IEEE 802.1AR IDevID/LDevID factory provisioning relies on X.509 certificate chains and SCEP/EST enrollment.",
+      "wave": "m12.3"
+    },
+    {
+      "sourceSlug": "embedded-linux-hardening-yocto-buildroot-and-readonly-rootfs",
+      "targetSlug": "linux-vfs-bind-mounts-and-capabilities",
+      "relationshipType": "prerequisite",
+      "description": "Hardening Yocto/Buildroot appliances with read-only dm-verity root filesystems depends on Linux VFS and capability controls.",
+      "wave": "m12.3"
+    },
+    {
+      "sourceSlug": "iot-security-regulations-etsi-en-303-645-eu-cra-nistir-8259",
+      "targetSlug": "security-frameworks-nist-csf-2-0-and-iso-27001",
+      "relationshipType": "related_to",
+      "description": "Consumer and industrial IoT mandates (ETSI EN 303 645, EU CRA, NISTIR 8259) translate baseline cyber governance to connected hardware.",
+      "wave": "m12.3"
+    },
+    {
+      "sourceSlug": "robotics-and-autonomous-edge-security-ros2-sros2-and-dds",
+      "targetSlug": "iot-messaging-protocols-mqtt-coap-matter-and-lwip-risks",
+      "relationshipType": "related_to",
+      "description": "SROS2 DDS Security applies mutual authentication and enclave access control to distributed robotic publish-subscribe buses.",
+      "wave": "m12.3"
+    },
+    {
+      "sourceSlug": "usb-gadget-emulation-mass-storage-and-dma-device-risks",
+      "targetSlug": "usb-power-delivery-usb-c-cc-negotiation-and-power-fault-hazards",
+      "relationshipType": "related_to",
+      "description": "Physical USB-C ports combine protocol-layer HID/RNDIS gadget surfaces with USB-PD electrical power-negotiation state machines.",
+      "wave": "m12.3"
+    },
+    {
+      "sourceSlug": "power-analysis-side-channels-spa-dpa-and-cpa",
+      "targetSlug": "cryptographic-constant-time-and-timing-side-channels",
+      "relationshipType": "extends",
+      "description": "Physical SPA/DPA/CPA current-trace cryptanalysis extends timing side-channel concepts into analog electromagnetic leakage.",
+      "wave": "m12.3"
+    },
+    {
+      "sourceSlug": "hardware-fault-injection-voltage-clock-emfi-and-laser",
+      "targetSlug": "power-delivery-networks-ldos-buck-regulators-and-shunt-measurements",
+      "relationshipType": "depends_on",
+      "description": "Understanding PCB power-delivery decoupling rails and crowbar MOSFET transients explains voltage-glitch countermeasures.",
+      "wave": "m12.3"
+    },
+    {
+      "sourceSlug": "chip-decapsulation-microprobing-and-fib-circuit-edits",
+      "targetSlug": "semiconductors-diodes-mosfets-cmos-gates-and-latchup",
+      "relationshipType": "prerequisite",
+      "description": "Evaluating invasive microprobing, optical photon emission, and anti-tamper meshes relies on CMOS silicon fabrication fundamentals.",
+      "wave": "m12.3"
+    },
+    {
+      "sourceSlug": "silicon-supply-chain-security-and-hardware-trojans",
+      "targetSlug": "rtl-security-verification-formal-sva-and-silicon-fuzzing",
+      "relationshipType": "related_to",
+      "description": "Pre-silicon formal SVA assertions and RTL taint-tracking detect undocumented logic paths and Trojan triggers before tape-out.",
+      "wave": "m12.3"
+    },
+    {
+      "sourceSlug": "fpga-bitstream-security-encryption-and-anti-cloning",
+      "targetSlug": "programmable-logic-fpgas-luts-clocks-and-hardware-tooling",
+      "relationshipType": "prerequisite",
+      "description": "Securing encrypted/authenticated FPGA bitstreams builds directly on LUT fabric configuration and PUF key provisioning.",
+      "wave": "m12.3"
+    },
+    {
+      "sourceSlug": "smartcards-java-card-iso-7816-and-fips-140-3-levels",
+      "targetSlug": "device-identity-provisioning-ieee-802-1ar-x509-and-dice",
+      "relationshipType": "related_to",
+      "description": "Hardware secure elements (`ISO 7816`, `FIPS 140-3`) underpin enterprise client identity tokens and hardware roots of trust.",
+      "wave": "m12.3"
+    },
+    {
+      "sourceSlug": "hardware-self-encrypting-drives-sed-opal-and-wear-gaps",
+      "targetSlug": "measured-boot-tpm-and-full-disk-encryption",
+      "relationshipType": "alternative_to",
+      "description": "TCG Opal hardware self-encrypting drives compare against host OS BitLocker/LUKS full-disk encryption with independent trade-offs.",
+      "wave": "m12.3"
+    },
+    {
+      "sourceSlug": "rf-spectrum-modulation-and-software-defined-radio-fundamentals",
+      "targetSlug": "rf-frontends-transmission-lines-vswr-s-parameters-and-lna-mixers",
+      "relationshipType": "depends_on",
+      "description": "IQ quadrature SDR sampling relies directly on RF front-end filtering, LNA noise figure, mixers, and antenna impedance matching.",
+      "wave": "m12.3"
+    },
+    {
+      "sourceSlug": "wi-fi-ieee-802-11-security-wpa2-pmkid-wpa3-sae-and-8021x",
+      "targetSlug": "link-layer-and-local-area-networking",
+      "relationshipType": "prerequisite",
+      "description": "Enterprise IEEE 802.11i/WPA3-SAE/802.1X EAP security builds on Layer-2 frame switching, MAC addressing, and EAPOL exchanges.",
+      "wave": "m12.3"
+    },
+    {
+      "sourceSlug": "bluetooth-and-ble-security-le-secure-connections-pairing-and-gatt",
+      "targetSlug": "asymmetric-cryptography-ecc-x25519-and-ed25519",
+      "relationshipType": "depends_on",
+      "description": "BLE LE Secure Connections eliminate passive eavesdropping via NIST P-256 ECDH key agreement and Numeric Comparison.",
+      "wave": "m12.3"
+    },
+    {
+      "sourceSlug": "cellular-network-security-4g-lte-imsi-catchers-and-5g-suci",
+      "targetSlug": "wi-fi-ieee-802-11-security-wpa2-pmkid-wpa3-sae-and-8021x",
+      "relationshipType": "related_to",
+      "description": "5G SUCI public-key subscriber encryption closes pre-auth IMSI-catching gaps analogous to Wi-Fi randomized MAC privacy.",
+      "wave": "m12.3"
+    },
+    {
+      "sourceSlug": "sub-1ghz-rke-fixed-vs-rolling-codes-keeloq-and-rolljam",
+      "targetSlug": "rf-spectrum-modulation-and-software-defined-radio-fundamentals",
+      "relationshipType": "prerequisite",
+      "description": "Capturing and evaluating OOK/FSK remote keyless entry signals uses core SDR demodulation principles.",
+      "wave": "m12.3"
+    },
+    {
+      "sourceSlug": "rfid-and-nfc-security-em4100-mifare-classic-desfire-and-relay",
+      "targetSlug": "symmetric-ciphers-modes-and-aead-primitives",
+      "relationshipType": "related_to",
+      "description": "MIFARE DESFire EV2/EV3 mitigates proprietary CRYPTO1 breaks through open AES mutual authentication and CMAC integrity.",
+      "wave": "m12.3"
+    },
+    {
+      "sourceSlug": "gnss-gps-galileo-spoofing-jamming-and-osnma-authentication",
+      "targetSlug": "quantum-magnetometers-optical-clocks-and-gps-denied-pnt",
+      "relationshipType": "related_to",
+      "description": "Galileo OSNMA authenticated navigation signals complement passive quantum MagNav inertial PNT under RF jamming.",
+      "wave": "m12.3"
+    },
+    {
+      "sourceSlug": "lpwan-and-mesh-radio-security-lorawan-zigbee-and-uwb",
+      "targetSlug": "spread-spectrum-resilience-fhss-dsss-and-rf-jamming-detection",
+      "relationshipType": "depends_on",
+      "description": "LoRa CSS chirp modulation, Zigbee DSSS, and HRP UWB secure physical ranging derive noise tolerance from spread-spectrum designs.",
+      "wave": "m12.3"
+    },
+    {
+      "sourceSlug": "mobile-os-security-architecture-android-vs-ios-sandboxing",
+      "targetSlug": "mandatory-access-control-selinux-and-apparmor",
+      "relationshipType": "depends_on",
+      "description": "Android enforces strict per-app UID and process sandboxing via kernel SELinux MAC policies and seccomp filters.",
+      "wave": "m12.3"
+    },
+    {
+      "sourceSlug": "android-component-security-activities-services-providers-and-intents",
+      "targetSlug": "mobile-os-security-architecture-android-vs-ios-sandboxing",
+      "relationshipType": "prerequisite",
+      "description": "Auditing exported IPC Intents and ContentProviders requires understanding Android sandbox app boundaries.",
+      "wave": "m12.3"
+    },
+    {
+      "sourceSlug": "ios-architecture-ipa-analysis-keychain-and-url-schemes",
+      "targetSlug": "mobile-os-security-architecture-android-vs-ios-sandboxing",
+      "relationshipType": "prerequisite",
+      "description": "Inspecting iOS entitlements, App Sandbox containers, and Keychain attributes rests on mobile OS isolation architecture.",
+      "wave": "m12.3"
+    },
+    {
+      "sourceSlug": "mobile-secure-storage-android-keystore-and-ios-secure-enclave",
+      "targetSlug": "silicon-root-of-trust-and-hsm-design-principles",
+      "relationshipType": "implements",
+      "description": "Mobile Secure Enclave and StrongBox Keystore implement isolated hardware key generation and biometric binding in consumer silicon.",
+      "wave": "m12.3"
+    },
+    {
+      "sourceSlug": "mobile-network-security-ats-network-security-config-and-pinning",
+      "targetSlug": "transport-layer-security-tls",
+      "relationshipType": "prerequisite",
+      "description": "Configuring iOS App Transport Security and Android Network Security Config depends on TLS trust chains and certificate validation.",
+      "wave": "m12.3"
+    },
+    {
+      "sourceSlug": "mobile-webview-jsbridge-attacks-and-appauth-pkce-flows",
+      "targetSlug": "token-based-auth-and-federation",
+      "relationshipType": "implements",
+      "description": "Native mobile AppAuth implements OAuth 2.0 Authorization Code + PKCE in ASWebAuthenticationSession and Chrome Custom Tabs.",
+      "wave": "m12.3"
+    },
+    {
+      "sourceSlug": "mobile-dynamic-instrumentation-frida-objection-and-root-jailbreak",
+      "targetSlug": "mobile-os-security-architecture-android-vs-ios-sandboxing",
+      "relationshipType": "prerequisite",
+      "description": "Evaluating runtime hooking resilience (`Frida`, app attestation vs server verification) starts from OS sandboxing principles.",
+      "wave": "m12.3"
+    },
+    {
+      "sourceSlug": "mobile-devsecops-ci-pipelines-signing-keys-and-mobsf-automation",
+      "targetSlug": "secure-sdlc-and-verification-standards",
+      "relationshipType": "implements",
+      "description": "OWASP MASVS and MASTG CI verification pipelines adapt SSDF and ASVS principles to mobile build targets.",
+      "wave": "m12.3"
+    },
+    {
+      "sourceSlug": "can-bus-can-fd-arbitration-and-lack-of-native-auth",
+      "targetSlug": "electrical-bus-signaling-uart-spi-i2c-rs485-and-can-differential",
+      "relationshipType": "prerequisite",
+      "description": "CAN dominant-wins arbitration and differential voltage noise margins originate directly from physical differential bus electronics.",
+      "wave": "m12.3"
+    },
+    {
+      "sourceSlug": "modern-vehicle-ee-architecture-ecus-gateways-and-zonal",
+      "targetSlug": "can-bus-can-fd-arbitration-and-lack-of-native-auth",
+      "relationshipType": "prerequisite",
+      "description": "Zonal vehicle gateways isolate safety-critical CAN buses away from infotainment and OBD diagnostic domains.",
+      "wave": "m12.3"
+    },
+    {
+      "sourceSlug": "uds-iso-14229-obd-ii-diagnostics-and-securityaccess-bypass",
+      "targetSlug": "modern-vehicle-ee-architecture-ecus-gateways-and-zonal",
+      "relationshipType": "prerequisite",
+      "description": "ISO 14229 UDS diagnostic routines route through central automotive security gateways before reaching ECU flash bootloaders.",
+      "wave": "m12.3"
+    },
+    {
+      "sourceSlug": "automotive-regulation-iso-sae-21434-unece-r155-and-r156",
+      "targetSlug": "cybersecurity-risk-management-fair-and-nist-rmf",
+      "relationshipType": "related_to",
+      "description": "ISO/SAE 21434 TARA risk engineering specializes system-level cyber threat assessment to automotive lifecycles.",
+      "wave": "m12.3"
+    },
+    {
+      "sourceSlug": "vehicle-entry-security-pkes-relay-headlight-can-injection-and-uwb",
+      "targetSlug": "lpwan-and-mesh-radio-security-lorawan-zigbee-and-uwb",
+      "relationshipType": "depends_on",
+      "description": "IEEE 802.15.4z scrambled-timestamp Ultra-Wideband (UWB) physical ranging secures vehicle digital keys against RF relay attacks.",
+      "wave": "m12.3"
+    },
+    {
+      "sourceSlug": "automotive-telematics-ivi-modems-connected-apps-and-ota-uptane",
+      "targetSlug": "iot-secure-boot-mcuboot-signed-ota-and-ab-rollback",
+      "relationshipType": "extends",
+      "description": "Uptane multi-repository compromise-resilient automotive OTA updates extend single-device signed firmware patterns to multi-ECU vehicles.",
+      "wave": "m12.3"
+    },
+    {
+      "sourceSlug": "ev-charging-security-ocpp-iso-15118-plug-and-charge-and-slac",
+      "targetSlug": "smart-grid-ami-smart-meters-and-distributed-energy-der-ieee-1547",
+      "relationshipType": "related_to",
+      "description": "Vehicle-to-grid (ISO 15118-20) charging bridges automotive PKI credentials directly into utility smart-grid load dispatch.",
+      "wave": "m12.3"
+    },
+    {
+      "sourceSlug": "automotive-mixed-criticality-hypervisors-and-evita-hsm",
+      "targetSlug": "hardware-virtualization-kvm-and-hypervisors",
+      "relationshipType": "extends",
+      "description": "Automotive Type-1 safety hypervisors adapt virtualization hardware to isolate ASIL real-time clusters from infotainment VMs.",
+      "wave": "m12.3"
+    },
+    {
+      "sourceSlug": "ot-ics-purdue-model-zones-conduits-and-iec-62443",
+      "targetSlug": "network-perimeter-and-filtering",
+      "relationshipType": "prerequisite",
+      "description": "IEC 62443 Zones and Conduits organize industrial segmentation atop strict stateful firewalls, DMZ proxies, and unidirectional gateways.",
+      "wave": "m12.3"
+    },
+    {
+      "sourceSlug": "plc-rtu-ied-hmi-scada-historian-and-safety-sis-architecture",
+      "targetSlug": "ot-ics-purdue-model-zones-conduits-and-iec-62443",
+      "relationshipType": "prerequisite",
+      "description": "Placing PLCs, Safety Instrumented Systems (SIS), HMIs, and plant historians follows Purdue Level 0-3 architecture.",
+      "wave": "m12.3"
+    },
+    {
+      "sourceSlug": "modbus-rtu-and-modbus-tcp-unauthenticated-coil-control",
+      "targetSlug": "plc-rtu-ied-hmi-scada-historian-and-safety-sis-architecture",
+      "relationshipType": "prerequisite",
+      "description": "Understanding Modbus coil/register addressing requires grounding in PLC scan cycles and industrial I/O architecture.",
+      "wave": "m12.3"
+    },
+    {
+      "sourceSlug": "substation-scada-protocols-dnp3-secure-auth-and-iec-61850",
+      "targetSlug": "modbus-rtu-and-modbus-tcp-unauthenticated-coil-control",
+      "relationshipType": "related_to",
+      "description": "DNP3 SAv5/SAv6 and IEC 62351 address authentication gaps originally left open in legacy serial/TCP fieldbus standards like Modbus.",
+      "wave": "m12.3"
+    },
+    {
+      "sourceSlug": "opc-ua-security-profiles-and-proprietary-fieldbus-s7comm-ethernet-ip",
+      "targetSlug": "transport-layer-security-tls",
+      "relationshipType": "related_to",
+      "description": "OPC UA Basic256Sha256 binary/HTTPS channels bring PKI mutual authentication principles directly into factory telemetry.",
+      "wave": "m12.3"
+    },
+    {
+      "sourceSlug": "historic-ics-cyberattacks-stuxnet-triton-industroyer-and-pipedream",
+      "targetSlug": "plc-rtu-ied-hmi-scada-historian-and-safety-sis-architecture",
+      "relationshipType": "prerequisite",
+      "description": "Analyzing TRITON SIS targeting and Industroyer IEC-104/61850 abuse requires familiarity with OT PLC and safety-system architecture.",
+      "wave": "m12.3"
+    },
+    {
+      "sourceSlug": "passive-ot-asset-inventory-span-taps-and-zero-disruption-monitoring",
+      "targetSlug": "network-packet-capture-and-analysis",
+      "relationshipType": "implements",
+      "description": "Passive OT monitoring leverages non-intrusive optical TAP/SPAN packet capture so fragile legacy PLCs remain uninterrupted.",
+      "wave": "m12.3"
+    },
+    {
+      "sourceSlug": "ot-incident-response-and-cyber-informed-engineering-cie",
+      "targetSlug": "cyber-resilience-exercises-manual-fallback-and-black-start-recovery",
+      "relationshipType": "related_to",
+      "description": "OT Cyber-Informed Engineering aligns operational manual fallbacks across water, manufacturing, and national power grids.",
+      "wave": "m12.3"
+    },
+    {
+      "sourceSlug": "direct-vs-indirect-prompt-injection-in-llm-systems",
+      "targetSlug": "ai-security-threat-landscape-mitre-atlas-and-nist-ai-100-2",
+      "relationshipType": "prerequisite",
+      "description": "Defending LLM agent tool boundaries builds on MITRE ATLAS and NIST AI 100-2 adversarial threat taxonomies.",
+      "wave": "m12.3"
+    },
+    {
+      "sourceSlug": "direct-vs-indirect-prompt-injection-in-llm-systems",
+      "targetSlug": "injection-vulnerabilities",
+      "relationshipType": "related_to",
+      "description": "LLM prompt injection mirrors SQL/XSS injection structurally wherever systems concatenate untrusted data inside control contexts.",
+      "wave": "m12.3"
+    },
+    {
+      "sourceSlug": "ai-model-supply-chain-pickle-rce-safetensors-and-huggingface",
+      "targetSlug": "file-upload-and-deserialization-security",
+      "relationshipType": "extends",
+      "description": "Securing ML model weights via Safetensors directly extends classic untrusted Pickle deserialization mitigation.",
+      "wave": "m12.3"
+    },
+    {
+      "sourceSlug": "training-data-poisoning-label-flipping-and-neural-backdoors",
+      "targetSlug": "software-supply-chain-and-sca-security",
+      "relationshipType": "related_to",
+      "description": "Data lineage signing and SLSA dataset attestation apply software supply-chain integrity directly to ML training corpora.",
+      "wave": "m12.3"
+    },
+    {
+      "sourceSlug": "adversarial-examples-evasion-fgsm-pgd-and-certified-robustness",
+      "targetSlug": "calculus-gradients-convex-optimization-and-differential-privacy-math",
+      "relationshipType": "depends_on",
+      "description": "FGSM/PGD evasion sensitivity and randomized-smoothing robustness bounds rely on multivariable gradients and Lipschitz math.",
+      "wave": "m12.3"
+    },
+    {
+      "sourceSlug": "ai-privacy-attacks-membership-inference-inversion-and-differential-privacy",
+      "targetSlug": "privacy-engineering",
+      "relationshipType": "implements",
+      "description": "DP-SGD training and canary leakage auditing operationalize mathematical privacy guarantees inside AI development pipelines.",
+      "wave": "m12.3"
+    },
+    {
+      "sourceSlug": "federated-learning-gradient-leakage-and-confidential-ai-tees",
+      "targetSlug": "advanced-privacy-enhancing-technologies-pets-fhe-pir-and-psi",
+      "relationshipType": "depends_on",
+      "description": "Preventing gradient inversion in federated training depends on secure aggregation MPC and confidential GPU attestation.",
+      "wave": "m12.3"
+    },
+    {
+      "sourceSlug": "ai-in-cybersecurity-operations-hallucination-slopsquatting-and-triage",
+      "targetSlug": "software-supply-chain-and-sca-security",
+      "relationshipType": "related_to",
+      "description": "AI slopsquatting attacks exploit hallucinated package names inside developer dependency ecosystems.",
+      "wave": "m12.3"
+    },
+    {
+      "sourceSlug": "ai-guardrail-pipelines-neoguard-llamaguard-and-deterministic-validators",
+      "targetSlug": "broken-access-control",
+      "relationshipType": "depends_on",
+      "description": "Deterministic policy and RBAC enforcement outside probabilistic guardrails guarantees tool-calling agents cannot bypass authorization.",
+      "wave": "m12.3"
+    },
+    {
+      "sourceSlug": "smart-contract-reentrancy-checks-effects-interactions",
+      "targetSlug": "blockchain-execution-vs-consensus-layer-architecture",
+      "relationshipType": "prerequisite",
+      "description": "Preventing cross-function and read-only reentrancy requires understanding EVM CALL frames, gas forwarding, and state commits.",
+      "wave": "m12.3"
+    },
+    {
+      "sourceSlug": "smart-contract-access-control-tx-origin-and-signature-replay",
+      "targetSlug": "broken-access-control",
+      "relationshipType": "related_to",
+      "description": "Solidity modifier bugs (`tx.origin`, missing EIP-712 chain/nonce domains) parallel web/API broken object-level authorization.",
+      "wave": "m12.3"
+    },
+    {
+      "sourceSlug": "solidity-rounding-errors-erc4626-inflation-and-overflow-risks",
+      "targetSlug": "modular-arithmetic-euclid-gcd-fermat-euler-and-crt",
+      "relationshipType": "related_to",
+      "description": "Deterministic fixed-point integer rounding exploits in EVM vaults highlight discrete arithmetic sensitivity without floating point.",
+      "wave": "m12.3"
+    },
+    {
+      "sourceSlug": "flash-loan-price-oracle-manipulation-and-twap-chainlink",
+      "targetSlug": "cryptoeconomic-game-theory-nash-equilibria-and-incentive-compatibility",
+      "relationshipType": "depends_on",
+      "description": "Spot-AMM vs TWAP oracle robustness relies on modeling single-block zero-collateral economic equilibrium boundaries.",
+      "wave": "m12.3"
+    },
+    {
+      "sourceSlug": "upgradeable-proxies-delegatecall-storage-collisions-and-uups",
+      "targetSlug": "memory-representation-and-addressing",
+      "relationshipType": "related_to",
+      "description": "EVM delegatecall slot collisions mirror raw pointer memory layout mismatches cleanly at the contract storage-slot boundary.",
+      "wave": "m12.3"
+    },
+    {
+      "sourceSlug": "web3-key-management-hardware-wallets-mpc-tss-and-clear-signing",
+      "targetSlug": "zero-knowledge-proofs-mpc-and-threshold-signatures",
+      "relationshipType": "implements",
+      "description": "Institutional digital-asset MPC custody applies threshold ECDSA/EdDSA signing (`t-of-n`) alongside hardware clear-signing.",
+      "wave": "m12.3"
+    },
+    {
+      "sourceSlug": "web3-security-tooling-foundry-fuzzing-invariant-echidna-halmos",
+      "targetSlug": "coverage-guided-greybox-fuzzing-aflpp-libfuzzer",
+      "relationshipType": "related_to",
+      "description": "Stateful Foundry/Echidna invariant fuzzing and Halmos symbolic execution adapt property testing and fuzzing to EVM protocols.",
+      "wave": "m12.3"
+    },
+    {
+      "sourceSlug": "zero-knowledge-zk-snark-circuit-underconstrained-and-soundness-bugs",
+      "targetSlug": "zero-knowledge-proofs-mpc-and-threshold-signatures",
+      "relationshipType": "prerequisite",
+      "description": "Finding under-constrained witness bugs in Circom/Halo2 requires understanding soundness/completeness in zero-knowledge proofs.",
+      "wave": "m12.3"
+    },
+    {
+      "sourceSlug": "on-chain-governance-dao-flash-loan-quorum-and-timelock-attacks",
+      "targetSlug": "flash-loan-price-oracle-manipulation-and-twap-chainlink",
+      "relationshipType": "related_to",
+      "description": "Snapshot block-delay voting checkpoints prevent single-transaction flash-loan governance capture just as TWAP resists spot oracle swings.",
+      "wave": "m12.3"
+    },
+    {
+      "sourceSlug": "web3-dapp-frontend-compromise-dns-bg-drainers-and-ipns",
+      "targetSlug": "domain-name-system-dns",
+      "relationshipType": "depends_on",
+      "description": "BGP/DNS hijacking and registrar takeovers can redirect Web3 dApp interfaces to malicious transaction payloads despite secure contracts.",
+      "wave": "m12.3"
+    },
+    {
+      "sourceSlug": "digital-logic-combinational-flip-flops-timing-setup-hold-and-fsms",
+      "targetSlug": "dc-ac-circuit-analysis-ohms-law-kvl-kcl-and-impedance",
+      "relationshipType": "prerequisite",
+      "description": "CMOS logic switching margins, propagation delay, and setup/hold timing windows depend on fundamental RC electrical impedance.",
+      "wave": "m12.3"
+    },
+    {
+      "sourceSlug": "semiconductors-diodes-mosfets-cmos-gates-and-latchup",
+      "targetSlug": "dc-ac-circuit-analysis-ohms-law-kvl-kcl-and-impedance",
+      "relationshipType": "prerequisite",
+      "description": "Understanding diode clamps, MOSFET switching, and CMOS latchup builds directly on voltage, current, and node analysis.",
+      "wave": "m12.3"
+    },
+    {
+      "sourceSlug": "pcb-engineering-stackups-traces-impedance-and-emi-integrity",
+      "targetSlug": "dc-ac-circuit-analysis-ohms-law-kvl-kcl-and-impedance",
+      "relationshipType": "prerequisite",
+      "description": "Controlled-impedance traces, ground return planes, and board decoupling extend basic circuit theory to high-speed PCBs.",
+      "wave": "m12.3"
+    },
+    {
+      "sourceSlug": "analog-to-digital-conversion-nyquist-aliasing-and-oscilloscopes",
+      "targetSlug": "hardware-bench-tooling-multimeters-rework-microscopes-and-psus",
+      "relationshipType": "related_to",
+      "description": "Oscilloscope sample rate, anti-aliasing filters, and active differential probes pair directly with bench hardware inspection workflows.",
+      "wave": "m12.3"
+    },
+    {
+      "sourceSlug": "electromagnetic-compatibility-emc-shielding-ferrites-and-tempest-enclosures",
+      "targetSlug": "rf-frontends-transmission-lines-vswr-s-parameters-and-lna-mixers",
+      "relationshipType": "related_to",
+      "description": "TEMPEST shielding attenuates unintended RF emissions that would otherwise be captured via sensitive directional SDR front-ends.",
+      "wave": "m12.3"
+    },
+    {
+      "sourceSlug": "sensors-mems-accelerometers-and-analog-spoofing-attacks",
+      "targetSlug": "analog-to-digital-conversion-nyquist-aliasing-and-oscilloscopes",
+      "relationshipType": "depends_on",
+      "description": "Resonant ultrasonic/EMI sensor-spoofing aliases directly through insufficiently low-pass filtered ADC sampling stages.",
+      "wave": "m12.3"
+    },
+    {
+      "sourceSlug": "finite-fields-cyclic-groups-and-discrete-logarithm-hardness",
+      "targetSlug": "modular-arithmetic-euclid-gcd-fermat-euler-and-crt",
+      "relationshipType": "prerequisite",
+      "description": "Galois field GF(2^n) polynomial rings and prime multiplicative groups generalize elementary modular arithmetic.",
+      "wave": "m12.3"
+    },
+    {
+      "sourceSlug": "elliptic-curve-group-law-scalar-multiplication-and-pairings",
+      "targetSlug": "finite-fields-cyclic-groups-and-discrete-logarithm-hardness",
+      "relationshipType": "prerequisite",
+      "description": "Elliptic-curve point groups and bilinear pairings rely directly on finite-field arithmetic and cyclic subgroup order.",
+      "wave": "m12.3"
+    },
+    {
+      "sourceSlug": "asymmetric-cryptography-ecc-x25519-and-ed25519",
+      "targetSlug": "elliptic-curve-group-law-scalar-multiplication-and-pairings",
+      "relationshipType": "depends_on",
+      "description": "Modern Montgomery X25519 and Edwards Ed25519 schemes specialize finite-field elliptic-curve arithmetic cleanly.",
+      "wave": "m12.3"
+    },
+    {
+      "sourceSlug": "linear-algebra-eigenvalues-and-euclidean-lattices-lll-svp-cvp",
+      "targetSlug": "modular-arithmetic-euclid-gcd-fermat-euler-and-crt",
+      "relationshipType": "related_to",
+      "description": "Gram-Schmidt integer lattice reduction generalizes Euclidean GCD to higher-dimensional basis vectors.",
+      "wave": "m12.3"
+    },
+    {
+      "sourceSlug": "probability-shannon-entropy-birthday-bounds-and-bayes-detection",
+      "targetSlug": "cryptographic-hashes-hmac-hkdf-and-password-kdfs",
+      "relationshipType": "related_to",
+      "description": "Birthday-paradox collision probabilities (2^(n/2)) calibrate required cryptographic hash digest lengths.",
+      "wave": "m12.3"
+    },
+    {
+      "sourceSlug": "discrete-math-boolean-logic-sat-smt-and-attack-graphs",
+      "targetSlug": "discrete-logic-and-state-machines",
+      "relationshipType": "extends",
+      "description": "Automated Z3/SMT constraint solving and directed attack-graph reachability build atop propositional Boolean logic.",
+      "wave": "m12.3"
+    },
+    {
+      "sourceSlug": "formal-cryptographic-reductions-ind-cca2-euf-cma-and-models",
+      "targetSlug": "probability-shannon-entropy-birthday-bounds-and-bayes-detection",
+      "relationshipType": "prerequisite",
+      "description": "Provable security reductions bound an adversary's distinguishing advantage probabilistically via game hopping.",
+      "wave": "m12.3"
+    },
+    {
+      "sourceSlug": "error-correcting-codes-hamming-rs-bch-and-cryptanalysis-tie-ins",
+      "targetSlug": "finite-fields-cyclic-groups-and-discrete-logarithm-hardness",
+      "relationshipType": "depends_on",
+      "description": "BCH, Reed-Solomon, and Goppa error-correcting codes evaluate polynomials directly over GF(2^m) extension fields.",
+      "wave": "m12.3"
+    },
+    {
+      "sourceSlug": "statistical-hypothesis-testing-pearson-t-test-and-nist-sp-800-22",
+      "targetSlug": "probability-shannon-entropy-birthday-bounds-and-bayes-detection",
+      "relationshipType": "prerequisite",
+      "description": "TVLA Welch t-test leakage detection and SP 800-22 RNG sanity checks rely on null-hypothesis significance bounds.",
+      "wave": "m12.3"
+    },
+    {
+      "sourceSlug": "symmetric-cryptanalysis-differential-linear-and-algebraic-bounds",
+      "targetSlug": "symmetric-ciphers-modes-and-aead-primitives",
+      "relationshipType": "related_to",
+      "description": "Wide-trail AES S-box design specifically counters differential and linear approximation probabilities across rounds.",
+      "wave": "m12.3"
+    },
+    {
+      "sourceSlug": "threshold-math-shamir-lagrange-and-homomorphic-algebra",
+      "targetSlug": "finite-fields-cyclic-groups-and-discrete-logarithm-hardness",
+      "relationshipType": "prerequisite",
+      "description": "Shamir Secret Sharing reconstructs degree-(t-1) secrets cleanly via Lagrange interpolation over prime fields.",
+      "wave": "m12.3"
+    },
+    {
+      "sourceSlug": "shors-algorithm-integer-factorization-and-ecc-breaking",
+      "targetSlug": "quantum-computing-fundamentals-qubits-superposition-and-entanglement",
+      "relationshipType": "prerequisite",
+      "description": "Shor's QFT period finding assumes working knowledge of qubit superposition, unitary circuits, and measurement.",
+      "wave": "m12.3"
+    },
+    {
+      "sourceSlug": "shors-algorithm-integer-factorization-and-ecc-breaking",
+      "targetSlug": "elliptic-curve-group-law-scalar-multiplication-and-pairings",
+      "relationshipType": "related_to",
+      "description": "Quantum period-finding breaks finite-group ECC discrete logarithms cleanly once fault-tolerant logical qubits scale.",
+      "wave": "m12.3"
+    },
+    {
+      "sourceSlug": "grovers-search-algorithm-and-symmetric-cipher-hash-resilience",
+      "targetSlug": "quantum-computing-fundamentals-qubits-superposition-and-entanglement",
+      "relationshipType": "prerequisite",
+      "description": "Grover amplitude amplification builds on quantum interference circuits and coherent reflection operators.",
+      "wave": "m12.3"
+    },
+    {
+      "sourceSlug": "harvest-now-decrypt-later-sndl-threat-modeling-and-timelines",
+      "targetSlug": "shors-algorithm-integer-factorization-and-ecc-breaking",
+      "relationshipType": "depends_on",
+      "description": "Store-Now-Decrypt-Later confidentiality threat timelines originate from future CRQCs running Shor against classical key exchanges.",
+      "wave": "m12.3"
+    },
+    {
+      "sourceSlug": "quantum-error-correction-surface-codes-and-fault-tolerant-thresholds",
+      "targetSlug": "quantum-computing-fundamentals-qubits-superposition-and-entanglement",
+      "relationshipType": "prerequisite",
+      "description": "Stabilizer parity checks and surface-code thresholds extend two-qubit Bell entanglement to logical error suppression.",
+      "wave": "m12.3"
+    },
+    {
+      "sourceSlug": "nist-pqc-standards-ml-kem-ml-dsa-slh-dsa-and-hqc-architectures",
+      "targetSlug": "linear-algebra-eigenvalues-and-euclidean-lattices-lll-svp-cvp",
+      "relationshipType": "depends_on",
+      "description": "ML-KEM (`FIPS 203`), ML-DSA (`FIPS 204`), and FN-DSA ground their security in structured Euclidean lattice hardness.",
+      "wave": "m12.3"
+    },
+    {
+      "sourceSlug": "code-based-hqc-and-classic-mceliece-kem-diversity",
+      "targetSlug": "error-correcting-codes-hamming-rs-bch-and-cryptanalysis-tie-ins",
+      "relationshipType": "depends_on",
+      "description": "HQC and Classic McEliece derive post-quantum KEM hardness from syndrome decoding in Reed-Muller, RS, and Goppa error-correcting codes.",
+      "wave": "m12.3"
+    },
+    {
+      "sourceSlug": "lattice-cryptanalysis-lll-bkz-and-core-svp-parameter-security",
+      "targetSlug": "linear-algebra-eigenvalues-and-euclidean-lattices-lll-svp-cvp",
+      "relationshipType": "prerequisite",
+      "description": "Estimating BKZ-beta Core-SVP bit security extends fundamental LLL lattice reduction and Kannan embedding.",
+      "wave": "m12.3"
+    },
+    {
+      "sourceSlug": "post-quantum-hybrid-key-exchange-x25519-mlkem768-and-tls-mtu",
+      "targetSlug": "post-quantum-cryptography-ml-kem-and-ml-dsa",
+      "relationshipType": "extends",
+      "description": "Deploying X25519MLKEM768 safely inside TLS 1.3 combines classical and PQC KEM secrets via transcript-bound combiners.",
+      "wave": "m12.3"
+    },
+    {
+      "sourceSlug": "post-quantum-hybrid-key-exchange-x25519-mlkem768-and-tls-mtu",
+      "targetSlug": "transport-layer-security-tls",
+      "relationshipType": "depends_on",
+      "description": "Hybrid PQC key shares integrate directly into TLS 1.3 ClientHello/ServerHello handshake negotiation and congestion budgets.",
+      "wave": "m12.3"
+    },
+    {
+      "sourceSlug": "cnsa-2-0-nsm-10-and-pqc-migration-timelines-for-pki-ssh-ipsec",
+      "targetSlug": "nist-pqc-standards-ml-kem-ml-dsa-slh-dsa-and-hqc-architectures",
+      "relationshipType": "depends_on",
+      "description": "CNSA 2.0 and NSM-10 national migration deadlines rely on finalized FIPS 203/204/205 and SP 800-208 suites.",
+      "wave": "m12.3"
+    },
+    {
+      "sourceSlug": "cryptographic-agility-cbom-discovery-and-enterprise-pqc-migration",
+      "targetSlug": "harvest-now-decrypt-later-sndl-threat-modeling-and-timelines",
+      "relationshipType": "related_to",
+      "description": "CBOM discovery and provider decoupling operationalize enterprise defense timelines against Harvest-Now-Decrypt-Later threats.",
+      "wave": "m12.3"
+    },
+    {
+      "sourceSlug": "quantum-key-distribution-qkd-bb84-protocols-and-real-world-attacks",
+      "targetSlug": "nist-pqc-standards-ml-kem-ml-dsa-slh-dsa-and-hqc-architectures",
+      "relationshipType": "alternative_to",
+      "description": "Physical fiber QKD channels stand in contrast to software-deployable NIST PQC algorithms (`preferred by NSA/NCSC for scalability`).",
+      "wave": "m12.3"
+    },
+    {
+      "sourceSlug": "quantum-safe-zero-knowledge-starks-vs-broken-groth16-pairings",
+      "targetSlug": "zero-knowledge-zk-snark-circuit-underconstrained-and-soundness-bugs",
+      "relationshipType": "related_to",
+      "description": "ZK-STARK hash-FRI proofs replace pairing-based Groth16 circuits where post-quantum soundness and zero-knowledge are required.",
+      "wave": "m12.3"
+    },
+    {
+      "sourceSlug": "space-and-aerospace-cybersecurity-cubesats-avionic-buses-and-ccsds",
+      "targetSlug": "satellite-and-non-terrestrial-ntn-link-security-telecommand-auth",
+      "relationshipType": "related_to",
+      "description": "Spacecraft onboard FSW/bus hardening complements CCSDS RF uplink and ground-station security controls.",
+      "wave": "m12.3"
+    },
+    {
+      "sourceSlug": "medical-device-security-hl7-fhir-dicom-ble-implants-and-fda-rules",
+      "targetSlug": "bluetooth-and-ble-security-le-secure-connections-pairing-and-gatt",
+      "relationshipType": "depends_on",
+      "description": "Wireless patient monitors and medical wearables require hardened BLE LE Secure Connections and GATT authorization.",
+      "wave": "m12.3"
+    },
+    {
+      "sourceSlug": "fda-section-524b-premarket-sbom-and-spdf-compliance",
+      "targetSlug": "software-supply-chain-and-sca-security",
+      "relationshipType": "implements",
+      "description": "FDA Section 524B enforces concrete SBOM (SPDX/CycloneDX) delivery and premarket SPDF governance for clinical devices.",
+      "wave": "m12.3"
+    },
+    {
+      "sourceSlug": "biosecurity-and-cyberbiosecurity-dna-synthesis-screening-and-lims",
+      "targetSlug": "ot-ics-purdue-model-zones-conduits-and-iec-62443",
+      "relationshipType": "related_to",
+      "description": "Securing wet-lab sequencers, LIMS software, and automated bioreactors applies ICS/OT VLAN isolation principles.",
+      "wave": "m12.3"
+    },
+    {
+      "sourceSlug": "spatial-computing-xr-ar-vr-and-brain-computer-interface-security",
+      "targetSlug": "privacy-engineering",
+      "relationshipType": "depends_on",
+      "description": "Minimizing continuous XR kinematic, eye-gaze, and EEG neural streams requires rigorous OS-level privacy engineering boundaries.",
+      "wave": "m12.3"
+    },
+    {
+      "sourceSlug": "unmanned-aerial-systems-uav-mavlink-telemetry-and-remote-id",
+      "targetSlug": "robotics-and-autonomous-edge-security-ros2-sros2-and-dds",
+      "relationshipType": "related_to",
+      "description": "Autonomous drone companion SBCs mirror edge robotics security (`MAVLink signing` alongside `SROS2/DDS`).",
+      "wave": "m12.3"
+    },
+    {
+      "sourceSlug": "financial-systems-security-pci-dss-4-0-swift-and-payment-rails",
+      "targetSlug": "security-frameworks-nist-csf-2-0-and-iso-27001",
+      "relationshipType": "related_to",
+      "description": "PCI DSS 4.0 and SWIFT CSCF translate high-assurance segmentation, HSM custody, and reconciliation into payment governance.",
+      "wave": "m12.3"
+    },
+    {
+      "sourceSlug": "pci-dss-4-0-e-commerce-client-side-script-integrity-req-6-4-3",
+      "targetSlug": "cross-site-scripting-xss",
+      "relationshipType": "related_to",
+      "description": "PCI 6.4.3 and 11.6.1 enforce CSP, SRI, and script inventories specifically to defeat client-side e-skimming DOM injection.",
+      "wave": "m12.3"
+    },
+    {
+      "sourceSlug": "smart-grid-ami-smart-meters-and-distributed-energy-der-ieee-1547",
+      "targetSlug": "substation-scada-protocols-dnp3-secure-auth-and-iec-61850",
+      "relationshipType": "extends",
+      "description": "Modern smart grids extend substation DNP3/IEC 61850 automation across AMI RF meshes and millions of IEEE 2030.5 solar inverters.",
+      "wave": "m12.3"
+    },
+    {
+      "sourceSlug": "railway-and-aviation-cyber-cbtc-etcs-and-arinc-avionics",
+      "targetSlug": "automotive-mixed-criticality-hypervisors-and-evita-hsm",
+      "relationshipType": "related_to",
+      "description": "ARINC 653 avionics time/space partitioning parallels safety-critical mixed-criticality automotive hypervisor boundaries.",
+      "wave": "m12.3"
+    },
+    {
+      "sourceSlug": "advanced-privacy-enhancing-technologies-pets-fhe-pir-and-psi",
+      "targetSlug": "threshold-math-shamir-lagrange-and-homomorphic-algebra",
+      "relationshipType": "depends_on",
+      "description": "FHE, PIR, and multiparty private computation build directly upon ring/lattice homomorphic and secret-sharing algebra.",
+      "wave": "m12.3"
+    },
+    {
+      "sourceSlug": "digital-public-infrastructure-wallets-vc-mdoc-and-selective-disclosure",
+      "targetSlug": "token-based-auth-and-federation",
+      "relationshipType": "extends",
+      "description": "SD-JWT, ISO 18013-5 mDoc, and OpenID4VP extend OAuth/OIDC federation into holder-controlled selective-disclosure credentials.",
+      "wave": "m12.3"
+    },
+    {
+      "sourceSlug": "sd-jwt-and-bbs-plus-unlinkable-selective-disclosure-presentations",
+      "targetSlug": "zero-knowledge-proofs-mpc-and-threshold-signatures",
+      "relationshipType": "depends_on",
+      "description": "Unlinkable BBS+ credential presentations use pairing-based zero-knowledge proofs of knowledge of signatures.",
+      "wave": "m12.3"
+    },
+    {
+      "sourceSlug": "cyber-enabled-information-operations-attribution-and-platform-defense",
+      "targetSlug": "stix-2-1-taxii-tlp-and-misp-intelligence-sharing",
+      "relationshipType": "related_to",
+      "description": "Tracking coordinated technical campaign infrastructure via DISARM and STIX pairs cleanly with structured threat intelligence.",
+      "wave": "m12.3"
+    },
+    {
+      "sourceSlug": "distributed-attestation-verifiers-rats-ietf-architecture",
+      "targetSlug": "measured-boot-tpm-and-full-disk-encryption",
+      "relationshipType": "extends",
+      "description": "IETF RFC 9334 RATS formalizes remote verification of TPM quotes, TCG DICE layers, and confidential TEE evidence.",
+      "wave": "m12.3"
+    },
+    {
+      "sourceSlug": "confidential-computing-relying-party-policy-engines-and-tcb-recovery",
+      "targetSlug": "hardware-virtualization-vt-x-amd-v-and-slat-ept",
+      "relationshipType": "depends_on",
+      "description": "Confidential VMs (AMD SEV-SNP, Intel TDX, ARM CCA) extend hardware virtualization with encrypted memory and silicon attestation.",
+      "wave": "m12.3"
+    },
+    {
+      "sourceSlug": "subsea-cable-landing-telemetry-routing-resilience-and-bgp-rpki",
+      "targetSlug": "internet-protocol-addressing-and-routing",
+      "relationshipType": "depends_on",
+      "description": "Resilient failover routing across international subsea chokepoints relies directly on BGP routing and RPKI origin validation.",
+      "wave": "m12.3"
+    },
+    {
+      "sourceSlug": "critical-national-infrastructure-resilience-and-cross-sector-risks",
+      "targetSlug": "business-continuity-disaster-recovery-rto-and-rpo",
+      "relationshipType": "extends",
+      "description": "National critical-infrastructure resilience generalizes enterprise RTO/RPO recovery to coupled power, water, and telecom systems.",
+      "wave": "m12.3"
+    },
+    {
+      "sourceSlug": "cross-border-cni-governance-nis2-cer-directive-and-eu-cra-alignment",
+      "targetSlug": "iot-security-regulations-etsi-en-303-645-eu-cra-nistir-8259",
+      "relationshipType": "related_to",
+      "description": "Operator obligations under NIS2/CER interlock directly with vendor product security rules under the EU Cyber Resilience Act.",
+      "wave": "m12.3"
+    },
+    {
+      "sourceSlug": "lattice-cryptanalysis-lll-bkz-and-core-svp-parameter-security",
+      "targetSlug": "formal-cryptographic-reductions-ind-cca2-euf-cma-and-models",
+      "relationshipType": "related_to",
+      "description": "Calibrating post-quantum security bounds bridges worst-case Module-LWE reductions alongside concrete BKZ sieving cost models.",
+      "wave": "m12.3"
+    },
+    {
+      "sourceSlug": "quantum-safe-code-signing-tpm-roots-and-hardware-trust",
+      "targetSlug": "device-identity-provisioning-ieee-802-1ar-x509-and-dice",
+      "relationshipType": "related_to",
+      "description": "Long-lived hardware roots (`TPM`/`DICE`/`IDevID`) require post-quantum verification schemes (`LMS`/`ML-DSA`/`SLH-DSA`) before field longevity gaps.",
+      "wave": "m12.3"
+    },
+    {
+      "sourceSlug": "c2pa-content-credentials-cryptographic-provenance-manifests",
+      "targetSlug": "pki-x509-certificates-ct-logs-and-revocation",
+      "relationshipType": "depends_on",
+      "description": "C2PA media provenance manifests anchor camera and generative-model authenticity to trusted X.509 signing chains.",
+      "wave": "m12.3"
+    },
+    {
+      "sourceSlug": "private-information-retrieval-pir-and-oblivious-ram-oram-guarantees",
+      "targetSlug": "nist-pqc-standards-ml-kem-ml-dsa-slh-dsa-and-hqc-architectures",
+      "relationshipType": "related_to",
+      "description": "Single-server lattice PIR schemes share Ring-LWE polynomial NTT acceleration primitives alongside post-quantum cryptography.",
+      "wave": "m12.3"
+    },
+    {
+      "sourceSlug": "private-set-intersection-psi-for-breach-checks-and-attribution",
+      "targetSlug": "web-authentication-foundations",
+      "relationshipType": "related_to",
+      "description": "Browser credential breach warnings rely on OPRF/k-anonymity PSI protocols without exposing user passwords.",
+      "wave": "m12.3"
+    },
+    {
+      "sourceSlug": "iso-18013-5-mdoc-mobile-driver-license-cose-device-binding",
+      "targetSlug": "mobile-secure-storage-android-keystore-and-ios-secure-enclave",
+      "relationshipType": "depends_on",
+      "description": "Offline ISO 18013-5 mobile driver's licenses store non-exportable `DeviceKey` private keys inside phone Secure Enclave/StrongBox chips.",
+      "wave": "m12.3"
+    },
+    {
+      "sourceSlug": "eidas-2-0-wallet-trust-lists-and-hardware-backed-key-attestation",
+      "targetSlug": "distributed-attestation-verifiers-rats-ietf-architecture",
+      "relationshipType": "related_to",
+      "description": "EUDI Wallet Instance Attestation applies hardware remote attestation verification before issuing citizen digital credentials.",
+      "wave": "m12.3"
+    },
+    {
+      "sourceSlug": "ieee-2030-5-sep-2-0-pki-for-distributed-energy-inverters",
+      "targetSlug": "pki-x509-certificates-ct-logs-and-revocation",
+      "relationshipType": "depends_on",
+      "description": "Solar DER inverters under IEEE 2030.5 derive LFDI identities directly from hardware-bound ECDSA X.509 device certificates.",
+      "wave": "m12.3"
+    },
+    {
+      "sourceSlug": "iec-61850-goose-sv-substation-authentication-and-goose-replay-defense",
+      "targetSlug": "link-layer-and-local-area-networking",
+      "relationshipType": "depends_on",
+      "description": "Substation GOOSE Layer-2 multicast protection relies on VLAN isolation, PRP/HSR switching, and strict MAC port controls.",
+      "wave": "m12.3"
+    },
+    {
+      "sourceSlug": "solana-sealevel-security-missing-signer-pda-and-anchor-checks",
+      "targetSlug": "smart-contract-access-control-tx-origin-and-signature-replay",
+      "relationshipType": "related_to",
+      "description": "Missing Solana AccountInfo `is_signer` or owner checks constitute the Sealevel counterpart to Solidity access-control flaws.",
+      "wave": "m12.3"
+    },
+    {
+      "sourceSlug": "layer2-rollup-security-optimistic-vs-zk-sequencers-and-escape-hatches",
+      "targetSlug": "zero-knowledge-zk-snark-circuit-underconstrained-and-soundness-bugs",
+      "relationshipType": "depends_on",
+      "description": "ZK-Rollup validity security relies directly on sound, fully constrained arithmetic verification circuits.",
+      "wave": "m12.3"
+    },
+    {
+      "sourceSlug": "mev-frontrunning-sandwich-attacks-and-private-orderflow",
+      "targetSlug": "blockchain-execution-vs-consensus-layer-architecture",
+      "relationshipType": "prerequisite",
+      "description": "Mitigating public mempool transaction ordering exploits requires grasping validator PBS block-building mechanics.",
+      "wave": "m12.3"
+    },
+    {
+      "sourceSlug": "cross-chain-bridge-security-validator-quorums-and-proof-verification",
+      "targetSlug": "layer2-rollup-security-optimistic-vs-zk-sequencers-and-escape-hatches",
+      "relationshipType": "related_to",
+      "description": "Comparing native L1-enforced rollup bridges against external multisig bridges illustrates light-client verification guarantees.",
+      "wave": "m12.3"
+    },
+    {
+      "sourceSlug": "model-stealing-api-extraction-weight-confidentiality-and-watermarking",
+      "targetSlug": "api-security-architecture-and-hardening",
+      "relationshipType": "depends_on",
+      "description": "Slowing systematic query extraction against hosted inference models combines rate limits, auth quotas, and logit truncation.",
+      "wave": "m12.3"
+    },
+    {
+      "sourceSlug": "building-automation-bacnet-and-maritime-oil-water-sector-ot",
+      "targetSlug": "industrial-network-redundancy-prp-hsr-mrp-and-ring-topology-security",
+      "relationshipType": "related_to",
+      "description": "Maritime bridge networks and water facilities enforce redundant zero-recovery rings alongside strict Purdue gateway filtering.",
+      "wave": "m12.3"
+    },
+    {
+      "sourceSlug": "securing-engineering-workstations-hmi-kiosks-and-remote-ot-access",
+      "targetSlug": "windows-access-tokens-and-lsass",
+      "relationshipType": "related_to",
+      "description": "Protecting Windows-based engineering workstations and HMI hosts blocks credential harvesting across OT DMZ jump nodes.",
+      "wave": "m12.3"
+    },
+    {
+      "sourceSlug": "automotive-pentesting-bench-setups-can-fuzzing-and-ecu-dumping",
+      "targetSlug": "hardware-bench-tooling-multimeters-rework-microscopes-and-psus",
+      "relationshipType": "depends_on",
+      "description": "Safe ECU tabletop bench harnesses require controlled DC current limiting, CAN termination, and multimeter/scope probing.",
+      "wave": "m12.3"
+    },
+    {
+      "sourceSlug": "automotive-digital-forensics-edr-infotainment-carving-and-privacy",
+      "targetSlug": "safe-malware-analysis-lab-and-containment",
+      "relationshipType": "related_to",
+      "description": "Automotive forensics applies write-blocked image preservation and offline chip-off acquisition cleanly to vehicle infotainment units.",
+      "wave": "m12.3"
+    },
+    {
+      "sourceSlug": "mobile-spyware-zero-click-imessage-blastdoor-and-sysdiagnose-dfir",
+      "targetSlug": "browser-jit-exploitation-v8-pointer-compression-and-wasm",
+      "relationshipType": "related_to",
+      "description": "Modern hardened parsers (`BlastDoor`, lockdown modes, JITless profiles) mirror browser renderer isolation against zero-click payloads.",
+      "wave": "m12.3"
+    },
+    {
+      "sourceSlug": "mobile-biometric-architecture-android-cryptoobject-and-ios-lacontext",
+      "targetSlug": "mobile-secure-storage-android-keystore-and-ios-secure-enclave",
+      "relationshipType": "depends_on",
+      "description": "CryptoObject and Secure Enclave AccessControl cryptographically gate hardware key release instead of relying on bypassable boolean callbacks.",
+      "wave": "m12.3"
+    },
+    {
+      "sourceSlug": "v2x-communication-ieee-1609-2-and-adas-sensor-spoofing",
+      "targetSlug": "sensors-mems-accelerometers-and-analog-spoofing-attacks",
+      "relationshipType": "related_to",
+      "description": "Multi-sensor vehicle fusion defends ADAS LiDAR/radar perception alongside analog transducer spoofing checks.",
+      "wave": "m12.3"
+    },
+    {
+      "sourceSlug": "fips-203-ml-kem-crystals-kyber-fujisaki-okamoto-internals",
+      "targetSlug": "statistical-hypothesis-testing-pearson-t-test-and-nist-sp-800-22",
+      "relationshipType": "related_to",
+      "description": "Validating constant-time embedded ML-KEM hardware implementations leverages Welch TVLA t-tests.",
+      "wave": "m12.3"
+    },
+    {
+      "sourceSlug": "fips-205-slh-dsa-sphincs-stateless-hash-signatures",
+      "targetSlug": "cryptographic-hashes-hmac-hkdf-and-password-kdfs",
+      "relationshipType": "depends_on",
+      "description": "SLH-DSA reduces post-quantum EUF-CMA signature unforgeability solely to standard SHA-2 and SHAKE hash security properties.",
+      "wave": "m12.3"
+    },
+    {
+      "sourceSlug": "algebraic-side-channel-and-masked-pqc-hardware-implementations",
+      "targetSlug": "power-analysis-side-channels-spa-dpa-and-cpa",
+      "relationshipType": "prerequisite",
+      "description": "Designing masked NTT arithmetic and A2B gadgets counters differential and template power side channels.",
+      "wave": "m12.3"
+    },
+    {
+      "sourceSlug": "pqc-ssh-and-ikev2-ipsec-hybrid-key-establishment",
+      "targetSlug": "virtual-private-networks-and-tunneling",
+      "relationshipType": "extends",
+      "description": "RFC 9370 multiple key exchanges and RFC 8784 PPK extend IPsec/WireGuard VPNs toward post-quantum confidentiality.",
+      "wave": "m12.3"
+    },
+    {
+      "sourceSlug": "automated-biomanufacturing-plc-integrity-and-cold-chain-telemetry",
+      "targetSlug": "plc-rtu-ied-hmi-scada-historian-and-safety-sis-architecture",
+      "relationshipType": "related_to",
+      "description": "Pharmaceutical bioreactors apply PLC/historian defense-in-depth alongside FDA 21 CFR Part 11 ALCOA+ audit logs.",
+      "wave": "m12.3"
+    },
+    {
+      "sourceSlug": "hardware-pcie-fpga-dma-implants-pcileech-and-tpm-sniffers",
+      "targetSlug": "fpga-bitstream-security-encryption-and-anti-cloning",
+      "relationshipType": "related_to",
+      "description": "Programmable FPGA devboards illustrate both legitimate hardware prototyping and custom PCIe DMA interface security auditing.",
+      "wave": "m12.3"
+    },
+    {
+      "sourceSlug": "wireless-intrusion-detection-wids-rf-fingerprinting-and-enterprise-wlan",
+      "targetSlug": "intrusion-detection-and-prevention-ids-ips",
+      "relationshipType": "extends",
+      "description": "WIDS complements wired network IDS by monitoring 802.11 management frames, rogue APs, and RF anomalies.",
+      "wave": "m12.3"
+    },
+    {
+      "sourceSlug": "unencrypted-telemetry-rf-ads-b-ais-acars-and-lora-mesh",
+      "targetSlug": "aircraft-acars-ads-b-authentication-and-efb-passenger-isolation",
+      "relationshipType": "related_to",
+      "description": "Open civil aeronautical ADS-B/ACARS feeds motivate cross-corroborating telemetry with radar and MLAT kinematics.",
+      "wave": "m12.3"
+    },
+    {
+      "sourceSlug": "mobile-enterprise-security-mdm-mam-work-profiles-and-byod",
+      "targetSlug": "conditional-access-caep-and-continuous-evaluation",
+      "relationshipType": "related_to",
+      "description": "MDM/MAM work-profile separation integrates mobile device compliance postures directly into zero-trust identity policies.",
+      "wave": "m12.3"
+    },
+    {
+      "sourceSlug": "eurobalise-etcs-euroradio-mac-authentication-and-wayside-safety",
+      "targetSlug": "ot-ics-purdue-model-zones-conduits-and-iec-62443",
+      "relationshipType": "implements",
+      "description": "Railway standard CLC/TS 50701 adapts IEC 62443 zones and conduits specifically to wayside signaling and rolling stock.",
+      "wave": "m12.3"
+    },
+    {
+      "sourceSlug": "threshold-mpc-and-verifiable-federated-analytics-differential-privacy",
+      "targetSlug": "ai-privacy-attacks-membership-inference-inversion-and-differential-privacy",
+      "relationshipType": "related_to",
+      "description": "Verifiable Prio/DAP telemetry aggregation pairs two-server secret sharing cleanly with calibrated differential privacy budgets.",
+      "wave": "m12.3"
+    },
+    {
+      "sourceSlug": "quantum-sensing-inertial-navigation-and-entangled-networking-security",
+      "targetSlug": "quantum-computing-fundamentals-qubits-superposition-and-entanglement",
+      "relationshipType": "prerequisite",
+      "description": "Quantum magnetometers and entanglement-swapping repeaters draw directly on coherence, superposition, and Bell-state physics.",
+      "wave": "m12.3"
+    },
+    {
+      "sourceSlug": "pqc-x509-certificate-chains-cms-ocsp-and-handshakesize-budgets",
+      "targetSlug": "pki-x509-certificates-ct-logs-and-revocation",
+      "relationshipType": "extends",
+      "description": "Deploying ML-DSA and Merkle Tree Certificates preserves X.509 trust chains while bounding kilobyte-scale TLS handshake bloat.",
+      "wave": "m12.3"
+    },
+    {
+      "sourceSlug": "commercial-trucking-and-agricultural-protocols-sae-j1939-isobus",
+      "targetSlug": "can-bus-can-fd-arbitration-and-lack-of-native-auth",
+      "relationshipType": "extends",
+      "description": "SAE J1939 and agricultural ISOBUS run multi-frame transport layers directly atop classic 29-bit CAN arbitration frames.",
+      "wave": "m12.3"
+    },
+    {
+      "sourceSlug": "automotive-supply-chain-sbom-and-tier1-interface-agreements",
+      "targetSlug": "automotive-regulation-iso-sae-21434-unece-r155-and-r156",
+      "relationshipType": "part_of",
+      "description": "Supplier Cybersecurity Interface Agreements (CIA) distribute ISO/SAE 21434 TARA and SBOM maintenance across OEM and Tier-1 vendors.",
+      "wave": "m12.3"
+    },
+    {
+      "sourceSlug": "silicon-root-of-trust-and-hsm-design-principles",
+      "targetSlug": "smartcards-java-card-iso-7816-and-fips-140-3-levels",
+      "relationshipType": "related_to",
+      "description": "Enterprise FIPS 140-3 HSM modules and smartcard secure elements represent different points along tamper-resistance design.",
+      "wave": "m12.3"
+    },
+    {
+      "sourceSlug": "linux-ebpf-lkm-and-windows-kernel-rootkits",
+      "targetSlug": "os-security-auditing-auditd-ebpf-etw",
+      "relationshipType": "related_to",
+      "description": "Kernel tracing subsystems (eBPF, ETW) must monitor kernel hooks carefully because unguarded instrumentation primitives work defensively or abusively.",
+      "wave": "m12.3"
+    },
+    {
+      "sourceSlug": "compiler-and-runtime-execution-models",
+      "targetSlug": "architectural-endianness-alignment-and-binary-ab-layouts",
+      "relationshipType": "related_to",
+      "description": "Compiler ABI lowering connects source-level functions directly to register calling conventions and stack frame layouts.",
+      "wave": "m12.3"
+    },
+    {
+      "sourceSlug": "defensive-error-handling-exceptions-and-resilience",
+      "targetSlug": "integer-overflow-sign-extension-to-heap-corruption",
+      "relationshipType": "related_to",
+      "description": "Checked integer arithmetic and fail-closed allocation checks prevent silent integer truncation and overflow bugs cleanly.",
+      "wave": "m12.3"
+    },
+    {
+      "sourceSlug": "hl7-fhir-smart-apis-and-dicom-medical-imaging-boundaries",
+      "targetSlug": "oauth-2-1-and-oidc-enterprise-hardening",
+      "relationshipType": "implements",
+      "description": "Clinical SMART on FHIR portals apply scoped OAuth 2.1 and OIDC enterprise authorization flows to medical APIs.",
+      "wave": "m12.3"
+    },
+    {
+      "sourceSlug": "ami-smart-meter-headend-key-management-and-mesh-security",
+      "targetSlug": "lpwan-and-mesh-radio-security-lorawan-zigbee-and-uwb",
+      "relationshipType": "related_to",
+      "description": "Utility AMI Wi-SUN RF meshes share mesh key-management and RF resilience requirements with constrained LPWAN deployments.",
+      "wave": "m12.3"
+    }
+  ]
+}

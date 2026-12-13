@@ -1,0 +1,699 @@
+{
+  "domainSlug": "programming-and-software-engineering",
+  "wave": "m12.2",
+  "concepts": [
+    {
+      "canonicalId": "CNX:SWE:SECURE-ARCH-PRINCIPLES",
+      "slug": "secure-software-design-principles-saltzer-schroeder",
+      "name": "Foundational Secure Design Principles (Saltzer & Schroeder)",
+      "parentSlug": null,
+      "shortDescription": "Economy of Mechanism, Fail-Safe Defaults, Complete Mediation, Least Privilege, Separation of Privilege, Least Common Mechanism, and Psychological Acceptability cleanly in modern codebases.",
+      "secondaryDomainSlugs": ["application-security-engineering", "computer-science-fundamentals"],
+      "difficulty": "beginner",
+      "estimatedMinutes": 40,
+      "aliases": [{ "alias": "Secure Design Principles", "aliasType": "common_term" }],
+      "revision": {
+        "title": "Foundational Secure Design Principles (Saltzer & Schroeder)",
+        "summary": "Saltzer and Schroeder's 1975 principles remain foundational engineering guides—especially Fail-Safe Defaults, Complete Mediation, and Psychological Acceptability (usable paved roads!).",
+        "bodyMarkdown": "Decades of engineering incidents verify Saltzer & Schroeder's enduring axioms: **Fail-Safe Defaults** (`deny` on auth/config errors cleanly rather than silent bypass!), **Complete Mediation** (re-check authorization directly cleanly at every access, not just stale caches!), **Economy of Mechanism** (smaller simpler parsers hold fewer bugs cleanly), and **Psychological Acceptability** (making secure patterns ergonomic beats fighting developers!).",
+        "learningObjectives": [
+          "Apply Fail-Safe Defaults (`fail-closed` authz, CORS deny, schema rejection) cleanly on every exception path.",
+          "Eliminate security-bypass friction cleanly through secure-by-default ergonomic libraries (`Psychological Acceptability`)."
+        ],
+        "sections": [
+          {
+            "id": "fail-closed",
+            "heading": "Fail Closed on Unexpected Errors",
+            "bodyMarkdown": "If Redis rate-limit stores, RBAC services, or JWT JWKS fetches throw uncaught exceptions during authentication/authorization paths, fail `403`/`503` explicitly cleanly rather than defaulting `isAdmin = false || fallback` carelessly!",
+            "order": 0
+          },
+          {
+            "id": "complete-mediation",
+            "heading": "Complete Mediation Across Caches & Replicas",
+            "bodyMarkdown": "Validate fresh authorization privileges consistently across direct endpoints, batch loaders, GraphQL sub-resolvers, and background downloads cleanly.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:SWE:SECURE-BY-DESIGN-LIBS",
+      "slug": "secure-by-design-paved-roads-and-type-safety",
+      "name": "Secure-by-Design APIs, Branded Types, & Paved Roads",
+      "parentSlug": "secure-software-design-principles-saltzer-schroeder",
+      "shortDescription": "Designing ergonomic default-safe library wrappers (`TrustedHTML`, Zod boundary parsers, parameterized query builders) making vulnerability bugs unrepresentable at compile time cleanly.",
+      "secondaryDomainSlugs": ["application-security-engineering"],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 35,
+      "aliases": [{ "alias": "Secure by Default", "aliasType": "common_term" }],
+      "revision": {
+        "title": "Secure-by-Design APIs, Branded Types, & Paved Roads",
+        "summary": "Making unsafe patterns hard to express in static types (`Parse, don't validate` / SafeHTML branded objects / SQL Tagged Templates) prevents bugs globally across engineering teams cleanly.",
+        "bodyMarkdown": "Training 500 engineers never to call unsafe escape APIs fails eventually cleanly under deadline stress! **Google Secure-by-Default / Safe Coding** wraps security invariants inside **static type systems** (`TrustedHtml` brands, SQL tagged templates `sql\\`...\\`` returning AST nodes rather than concatenated strings, TypeScript `zod` schemas parsing `unknown` strictly at edges!).",
+        "learningObjectives": [
+          "Eliminate raw string SQL/HTML sinks completely cleanly via branded nominal types and safe tagged templates.",
+          "Design internal framework abstractions that default to secure CSRF, CORS, headers, and RLS contexts automatically cleanly."
+        ],
+        "sections": [
+          {
+            "id": "parse-boundary",
+            "heading": "Parse Into Invariant Types at Boundaries",
+            "bodyMarkdown": "Convert untrusted JSON (`unknown`) cleanly once at transport ingress using Zod/Pydantic into strongly validated domain objects.",
+            "order": 0
+          },
+          {
+            "id": "unsafe-quarantine",
+            "heading": "Quarantining Unavoidable Escape Hatches",
+            "bodyMarkdown": "Name low-level dangerous primitives unmistakably (`dangerouslyRenderRawHtml`) cleanly flagged automatically by `OWNERS` security PR reviews + Semgrep!",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:SWE:MEMORY-SAFE-SYSTEMS",
+      "slug": "rust-ownership-borrow-checker-and-systems-safety",
+      "name": "Systems Programming Safety: Rust Ownership, Go, & Modern C++",
+      "parentSlug": null,
+      "shortDescription": "Comparing compile-time affine ownership (`Rust` lifetimes banning UAF & data races cleanly) vs garbage-collected runtimes (`Go`) vs hardened `C++20`/`std::span`/smart-pointers cleanly.",
+      "secondaryDomainSlugs": ["application-security-engineering", "operating-systems-internals"],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 45,
+      "aliases": [{ "alias": "Memory-Safe Programming", "aliasType": "common_term" }],
+      "revision": {
+        "title": "Systems Programming Safety: Rust Ownership, Go, & Modern C++",
+        "summary": "Memory-safe languages turn historically catastrophic spatial/temporal pointer bugs cleanly into compile errors (Rust) or runtime bounds panics (Go/Java/C#) without arbitrary code execution.",
+        "bodyMarkdown": "CISA, NSA, and major browser vendors strongly advise migrating new native projects off raw C/C++ onto memory-safe languages (**Rust**, **Go**, **Swift**). When maintaining existing C++, adopt `-D_GLIBCXX_ASSERTIONS`, `std::span` / `std::string_view` bounds-safe abstractions, RAII smart pointers (`unique_ptr` over raw `new/delete`), and continuous ASan/fuzzing cleanly.",
+        "learningObjectives": [
+          "Explain how Rust's exclusive mutable borrow rule (`&mut`) prevents iterator invalidation, Use-After-Free, and data races statically.",
+          "Eliminate naked pointer arithmetic and raw `malloc`/`strcpy` inside modern C++ codebases."
+        ],
+        "sections": [
+          {
+            "id": "rust-vs-gc",
+            "heading": "Zero-Cost Static Lifetimes vs Garbage Collection",
+            "bodyMarkdown": "Rust embeds deterministic resource deallocation cleanly at compile time—enabling kernel drivers, OS tools, and crypto libraries cleanly without GC pauses!",
+            "order": 0
+          },
+          {
+            "id": "safe-cpp-flags",
+            "heading": "Essential Hardened C/C++ Compiler Baselines",
+            "bodyMarkdown": "Enable `-fstack-protector-strong`, `-D_FORTIFY_SOURCE=3`, `-fPIE -pie`, `-Wl,-z,relro,-z,now`, `-ftrivial-auto-var-init=zero`, and `-Wall -Wextra -Werror=format-security` cleanly!",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:SWE:API-ERROR-DESIGN",
+      "slug": "defensive-error-handling-exceptions-and-resilience",
+      "name": "Defensive Error Handling, Stack Hygiene, and Resilience",
+      "parentSlug": null,
+      "shortDescription": "Never silently swallow exceptions or return raw SQL/internal stack traces to HTTP callers; log rich correlation IDs privately cleanly while keeping external errors uniform and atomic.",
+      "secondaryDomainSlugs": ["application-security-engineering", "web-and-api-security"],
+      "difficulty": "beginner",
+      "estimatedMinutes": 35,
+      "aliases": [{ "alias": "Safe Error Handling", "aliasType": "common_term" }],
+      "revision": {
+        "title": "Defensive Error Handling, Stack Hygiene, and Resilience",
+        "summary": "Poor exception cleanup leaks DB file descriptors, skips lock releases, exposes internal schema paths publicly, or fails open cleanly bypassing access checks!",
+        "bodyMarkdown": "Every `try/catch` boundary affects security: catching broad errors cleanly without logging or returning `200 OK` hides broken invariants cleanly, while returning unhandled ORM/Postgres errors reveals exact table names, query syntax, and library versions! Return safe generic messages keyed cleanly to request `traceId` logs while leaving transactional DB state safely rolled back.",
+        "learningObjectives": [
+          "Ensure partial error failures roll back transactions and release files/locks cleanly via RAII / `try...finally`.",
+          "Decouple rich internal operational diagnostics cleanly via structured log correlation IDs from external HTTP error contracts."
+        ],
+        "sections": [
+          {
+            "id": "no-silent-catch",
+            "heading": "Never Catch-and-Ignore Critical Security Checks",
+            "bodyMarkdown": "Avoid broad `catch (_) {}` blocks swallowing signature failures, DB constraint violations, or permissions checks cleanly!",
+            "order": 0
+          },
+          {
+            "id": "uniform-timing",
+            "heading": "Preventing User Enumeration via Differential Error Text",
+            "bodyMarkdown": "Auth endpoints (`login`, `forgot-password`) return uniform non-enumerating errors regardless of whether an email exists cleanly.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:SWE:CONCURRENCY-CORRECT",
+      "slug": "concurrency-patterns-immutability-and-deadlock-freedom",
+      "name": "Concurrent Software Correctness & Immutability Patterns",
+      "parentSlug": null,
+      "shortDescription": "Eliminating shared mutable race bugs cleanly using immutable data models, message-passing actors/channels, atomic DB transactions, strict lock ordering, and TSan verification.",
+      "secondaryDomainSlugs": ["computer-science-fundamentals", "application-security-engineering"],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 40,
+      "aliases": [{ "alias": "Concurrency Correctness", "aliasType": "common_term" }],
+      "revision": {
+        "title": "Concurrent Software Correctness & Immutability Patterns",
+        "summary": "Shared mutable state across request handlers or threads introduces subtle TOCTOU security bypasses; favor immutable snapshots, channels, and database ACID transactions.",
+        "bodyMarkdown": "Shared global singletons (`currentUser`, shared non-thread-safe HTTP client configs, non-atomic balance reads) fail unpredictably under production load, crossing tenant requests silently (`cross-tenant state bleed`) or deadlocking service availability cleanly! Isolate request-scoped context (`AsyncLocalStorage` / Go `context.Context`), freeze shared state immutably cleanly, and enforce DB serializable locks for shared financial/quota counters.",
+        "learningObjectives": [
+          "Prevent cross-request context contamination inside Node/Python/Go async server frameworks cleanly.",
+          "Eliminate multi-lock deadlocks cleanly via global canonical lock acquisition ordering or channel message-passing."
+        ],
+        "sections": [
+          {
+            "id": "request-bleed",
+            "heading": "Stopping Module-Global Tenant State Bleed",
+            "bodyMarkdown": "Never attach `req.user` or tenant DB credentials onto module-level shared variables inside async concurrent servers!",
+            "order": 0
+          },
+          {
+            "id": "acid-tx",
+            "heading": "ACID Isolation Levels for Security Invariants",
+            "bodyMarkdown": "Understand why default `READ COMMITTED` permits concurrent double-spending reads unless guarded cleanly by `SELECT FOR UPDATE`, `SERIALIZABLE`, or atomic conditional SQL.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:SWE:DYNAMIC-JS-PY-RISKS",
+      "slug": "prototype-pollution-eval-and-dynamic-runtime-hazards",
+      "name": "Dynamic Language Hazards: Prototype Pollution & Code Eval",
+      "parentSlug": null,
+      "shortDescription": "Mitigating JavaScript `__proto__`/`constructor.prototype` deep-merge pollution cleanly alongside eliminating `eval`/`new Function`, unsafe `pickle`/`yaml.load`, and `vm` sandbox myths.",
+      "secondaryDomainSlugs": ["application-security-engineering", "web-and-api-security"],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 40,
+      "aliases": [
+        { "alias": "Prototype Pollution", "aliasType": "common_term" },
+        { "alias": "Dynamic Runtime Safety", "aliasType": "common_term" }
+      ],
+      "revision": {
+        "title": "Dynamic Language Hazards: Prototype Pollution & Code Eval",
+        "summary": "JavaScript object deep merges pollute `Object.prototype` unless keys block `__proto__`/`constructor` or use `Map`/`Object.create(null)`, while `node:vm` is NOT a security sandbox!",
+        "bodyMarkdown": "Merging untrusted JSON `{ \"__proto__\": { \"isAdmin\": true } }` into plain objects mutates `Object.prototype` across an entire Node.js runtime (`Prototype Pollution`), turning innocent `if (user.isAdmin)` checks and template compilers cleanly into RCE/privilege bypass! Use **`Map`** or **`structuredClone` + strict Zod schemas**, reject `__proto__`/`constructor`/`prototype` keys cleanly, and NEVER treat `node:vm` cleanly as untrusted sandbox (`use isolated V8/Wasm processes`) or call `pickle.loads` / Python `yaml.load` (`use yaml.safe_load`)!",
+        "learningObjectives": [
+          "Neutralize JavaScript Prototype Pollution cleanly using `Object.hasOwn`, `Map`, Zod schemas, and `__proto__` guards.",
+          "Eliminate dangerous dynamic execution sinks (`eval`, `new Function`, `yaml.load`, `pickle.loads`, `node:vm` misuses)."
+        ],
+        "sections": [
+          {
+            "id": "proto-defense",
+            "heading": "Structural Prototype Pollution Prevention",
+            "bodyMarkdown": "Validate object keys cleanly (`key !== '__proto__' && key !== 'constructor' && key !== 'prototype'`), check `Object.hasOwn(obj, key)` cleanly, and store dynamic dictionaries strictly in ES `Map` instances.",
+            "order": 0
+          },
+          {
+            "id": "node-vm-myth",
+            "heading": "Why `node:vm` Is Not a Security Boundary",
+            "bodyMarkdown": "Scripts inside `node:vm` escape trivially via `this.constructor.constructor('return process')()`; isolate untrusted code inside separate OS containers/microVMs or Wasm sandboxes.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:SWE:CLEAN-CODE-SECURITY",
+      "slug": "modular-boundaries-dependency-hygiene-and-code-review",
+      "name": "Modular Architecture, Feature Boundaries, & Security Code Review",
+      "parentSlug": null,
+      "shortDescription": "Structuring cohesive single-responsibility modules avoiding giant spaghetti controllers, separating auth/validation gates into explicit boundaries, and peer-review checklists cleanly.",
+      "secondaryDomainSlugs": ["application-security-engineering"],
+      "difficulty": "beginner",
+      "estimatedMinutes": 35,
+      "aliases": [{ "alias": "Security Code Review", "aliasType": "common_term" }],
+      "revision": {
+        "title": "Modular Architecture, Feature Boundaries, & Security Code Review",
+        "summary": "Duplicated authorization logic and giant 1,000-line handlers breed forgotten edge checks; clean module boundaries enforce invariants once reliably cleanly.",
+        "bodyMarkdown": "When five endpoints copy-paste custom tenant validation `if` branches manually, the sixth endpoint inevitably forgets one check (`BOLA`)! Centralizing authentication, Zod input validation, service-layer authorization, and structured logging into shared boundaries eliminates whole duplication bugs while making security peer reviews crisp and repeatable cleanly.",
+        "learningObjectives": [
+          "Refactor duplicated authorization and sanitization logic cleanly into shared single-source middleware/helpers.",
+          "Execute disciplined PR security reviews verifying input validation, boundary access control, secrets hygiene, and negative test cases cleanly."
+        ],
+        "sections": [
+          {
+            "id": "dry-authz",
+            "heading": "Centralize Security Invariants Once",
+            "bodyMarkdown": "Don't trust manual per-route checks across 80 controllers—enforce default-deny authentication/authorization at router guards + DB RLS.",
+            "order": 0
+          },
+          {
+            "id": "negative-tests",
+            "heading": "Mandate Negative Security Regression Tests",
+            "bodyMarkdown": "Every PR adding a role check, URL validator, or parser fix includes explicit automated tests asserting unauthorized inputs *fail cleanly*.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:SWE:STATIC-TYPE-DESIGN",
+      "slug": "domain-driven-type-modeling-zod-and-typescript-strict",
+      "name": "Strict Type Systems (`TypeScript strict`) & Runtime Zod Schemas",
+      "parentSlug": "secure-software-design-principles-saltzer-schroeder",
+      "shortDescription": "Combining compile-time `strict: true` / discriminated unions (`never` exhaustiveness) cleanly with runtime `Zod` external boundary validation so `any` blind spots vanish.",
+      "secondaryDomainSlugs": ["application-security-engineering"],
+      "difficulty": "beginner",
+      "estimatedMinutes": 30,
+      "aliases": [{ "alias": "Runtime Type Safety", "aliasType": "common_term" }],
+      "revision": {
+        "title": "Strict Type Systems (`TypeScript strict`) & Runtime Zod Schemas",
+        "summary": "TypeScript types disappear at runtime! Pair strict compiler guarantees (`noImplicitAny`, `strictNullChecks`) cleanly with runtime Zod validation on every API, file, and env input.",
+        "bodyMarkdown": "Casting `req.body as CreateUserDto` grants **zero** runtime safety—external attackers send numbers, arrays, `null`, or malicious extra keys cleanly! Enable `\"strict\": true` (banning arbitrary `any`) AND pass ALL untrusted external inputs (`env`, HTTP responses, JSON/CSV uploads, URL query params) cleanly through **Zod `.parse()`** before letting downstream typed code touch values.",
+        "learningObjectives": [
+          "Eliminate unsafe TypeScript `as Foo` casts over untrusted JSON payloads via runtime Zod validation cleanly.",
+          "Handle exhaustive discriminated union switching cleanly using `never` assertions so new enum cases fail loudly at compile time."
+        ],
+        "sections": [
+          {
+            "id": "compile-vs-runtime",
+            "heading": "Compile Erasure Reality Check",
+            "bodyMarkdown": "Never assume TypeScript interfaces validate external HTTP payloads—runtime schemas bridge untrusted wires directly into guaranteed domain types.",
+            "order": 0
+          },
+          {
+            "id": "strict-env",
+            "heading": "Validating Public Env Vars at Startup",
+            "bodyMarkdown": "Parse `import.meta.env` / `process.env` through strict Zod schemas on startup so missing configs fail gracefully cleanly.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:SWE:TESTING-SECURITY-QUALITY",
+      "slug": "security-unit-integration-and-e2e-test-engineering",
+      "name": "Engineering Security Tests: Unit, Integration, & E2E",
+      "parentSlug": "modular-boundaries-dependency-hygiene-and-code-review",
+      "shortDescription": "Designing reliable fast test pyramids verifying positive + negative access boundaries, empty/loading/error UI states, SQL/RLS policies (`pgTAP`), and real browser checks (`Playwright`).",
+      "secondaryDomainSlugs": ["application-security-engineering"],
+      "difficulty": "beginner",
+      "estimatedMinutes": 35,
+      "aliases": [{ "alias": "Security Test Automation", "aliasType": "common_term" }],
+      "revision": {
+        "title": "Engineering Security Tests: Unit, Integration, & E2E",
+        "summary": "Strong engineering combines fast deterministic Vitest unit/component tests, real PostgreSQL pgTAP RLS isolation proofs, and Playwright end-to-end permission journeys cleanly.",
+        "bodyMarkdown": "Over-mocking everything hides real integration bugs cleanly! Pair fast **unit tests** (URL SSRF rules, token expiry math, parser bounds) + **RTL UI tests** (rendering error/unauthorized/sanitized Markdown cleanly without XSS) with **real database `pgTAP` RLS assertions** verifying low-privilege roles truly fail 42501 on admin/cross-tenant tables, and real **Playwright** route-protection checks cleanly.",
+        "learningObjectives": [
+          "Write balanced positive AND negative permission tests across UI, API, and database layers cleanly.",
+          "Ensure real browser E2E tests verify actual auth persistence, XSS DOM escaping, and unauthorized redirect barriers cleanly."
+        ],
+        "sections": [
+          {
+            "id": "mocking-limits",
+            "heading": "Knowing Where Mocks Lie",
+            "bodyMarkdown": "Mocking Supabase client calls verifies frontend React rendering cleanly—yet ONLY real PostgreSQL tests prove triggers, CHECK constraints, and RLS policies actually enforce security!",
+            "order": 0
+          },
+          {
+            "id": "flaky-free",
+            "heading": "Deterministic Isolated Test Fixtures",
+            "bodyMarkdown": "Run database tests cleanly inside rolled-back transactions (`ROLLBACK;`) and isolate browser E2E cookies cleanly per test context.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:SWE:CPP-FORTIFY-FLAGS",
+      "slug": "native-compiler-security-flags-and-abi-hardening",
+      "name": "Hardened Compiler Flags (`FORTIFY`, `CFI`, `Stack Clash`) & Binary Checks",
+      "parentSlug": "rust-ownership-borrow-checker-and-systems-safety",
+      "shortDescription": "Auditing native production artifacts with `checksec` cleanly for `-fstack-protector-strong`, `-D_FORTIFY_SOURCE=3`, `-fstack-clash-protection`, Intel CET / ARM PAC/BTI, and Clang CFI.",
+      "secondaryDomainSlugs": ["operating-systems-internals", "exploit-development"],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 35,
+      "aliases": [{ "alias": "Hardening Flags", "aliasType": "common_term" }],
+      "revision": {
+        "title": "Hardened Compiler Flags (`FORTIFY`, `CFI`, `Stack Clash`) & Binary Checks",
+        "summary": "Modern compilers automatically eliminate trivial stack overflows, uninitialized pointer bugs, and GOT overwrites—if production build flags actually enable them consistently!",
+        "bodyMarkdown": "Even memory-safe Rust projects link C compression/TLS libraries (`libz`, `openssl`, `sqlite`)—so verify final artifacts automatically cleanly using `checksec`! Mandate `-fstack-protector-strong`, `-fstack-clash-protection`, `-D_FORTIFY_SOURCE=3` (compile/runtime bounds checks on `memcpy`), `-ftrivial-auto-var-init=zero`, Full RELRO + PIE + NX + Forward/Backward CFI (`-fcf-protection=full` / ARM PAC+BTI).",
+        "learningObjectives": [
+          "Explain exact protections provided by Stack Canaries, `FORTIFY_SOURCE=3`, Full RELRO, NX, PIE, and Intel CET / ARM BTI.",
+          "Automate binary hardening regression checks inside release CI builds cleanly."
+        ],
+        "sections": [
+          {
+            "id": "auto-var-init",
+            "heading": "Zero-Initializing Stack Locals Automatically",
+            "bodyMarkdown": "Clang/GCC `-ftrivial-auto-var-init=zero` eliminates whole swaths of uninitialized stack info-leak and stale pointer dereference CVEs cleanly at negligible cost!",
+            "order": 0
+          },
+          {
+            "id": "cfi-clang",
+            "heading": "Control Flow Integrity (`-fsanitize=cfi` & Hardware CET/PAC)",
+            "bodyMarkdown": "Verifies indirect virtual function calls and return addresses (`Shadow Stack` / `PAC`) target strictly valid signatures before branching.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:SWE:PARSING-SAFE-LANGSEC",
+      "slug": "langsec-parser-safety-and-shotgun-parsers",
+      "name": "LangSec & Eliminating Shotgun Parsers cleanly",
+      "parentSlug": "secure-software-design-principles-saltzer-schroeder",
+      "shortDescription": "Separating formal input grammar validation (`Chomsky hierarchy`, strict non-backtracking parser combinators/protobuf) strictly cleanly ahead of business processing—never scattering ad-hoc validation cleanly across business handlers.",
+      "secondaryDomainSlugs": ["application-security-engineering", "computer-science-fundamentals"],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 35,
+      "aliases": [{ "alias": "LangSec", "aliasType": "common_term" }],
+      "revision": {
+        "title": "LangSec & Eliminating Shotgun Parsers cleanly",
+        "summary": "Language-Theoretic Security (`LangSec`) proves ad-hoc mixed parsing + processing (`shotgun parsers`) guarantees parser differential bugs; validate fully via deterministic grammars before acting!",
+        "bodyMarkdown": "Whenever code checks `if (str.includes('../'))` half-heartedly in middleware, mutates a header midway cleanly, and parses filenames piecemeal inside five functions later (**Shotgun Parser**), edge bypasses flourish! Under **LangSec**, isolate ONE strict total-parse validator (`deterministic grammar / Zod / Protobuf`) returning clean verified AST objects cleanly before business logic runs cleanly.",
+        "learningObjectives": [
+          "Refactor scattered piecemeal input validation checks cleanly into isolated deterministic parser boundaries.",
+          "Eliminate half-parsed state-mutation hazards (`verify full payload syntax & auth before modifying any state!`)."
+        ],
+        "sections": [
+          {
+            "id": "recognize-before-act",
+            "heading": "Full Recognition Before Execution",
+            "bodyMarkdown": "Never act incrementally cleanly on partial malformed streams (`read chunk 1 -> write file -> reject bad signature at byte 500`); parse and authenticate completely cleanly before side effects!",
+            "order": 0
+          },
+          {
+            "id": "canonical-wire",
+            "heading": "Reject Ambiguous Redundant Representations",
+            "bodyMarkdown": "Forbid duplicate JSON keys cleanly, overlong UTF-8 forms, and mixed encodings cleanly at grammar parse stage.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:SWE:SQL-TX-LOCKING",
+      "slug": "database-transactions-isolation-levels-and-race-safety",
+      "name": "Database Isolation Levels, Locks, & Idempotent Writes",
+      "parentSlug": "concurrency-patterns-immutability-and-deadlock-freedom",
+      "shortDescription": "Why default PostgreSQL/MySQL `READ COMMITTED` leaks TOCTOU check-then-act races (`lost updates`), `SELECT ... FOR UPDATE`, `SERIALIZABLE` retries, and `ON CONFLICT DO NOTHING` idempotency.",
+      "secondaryDomainSlugs": ["application-security-engineering"],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 35,
+      "aliases": [{ "alias": "DB Transaction Isolation", "aliasType": "common_term" }],
+      "revision": {
+        "title": "Database Isolation Levels, Locks, & Idempotent Writes",
+        "summary": "Enforcing quota caps, wallet withdrawals, and single-use coupons securely requires database-level row locks (`FOR UPDATE`), conditional atomic predicates, or unique constraints cleanly.",
+        "bodyMarkdown": "Reading user balance in JS, waiting 2ms cleanly, checking `balance >= 100`, and issuing `UPDATE accounts SET balance = ...` fails immediately cleanly under two parallel requests! Protect scarce resources natively inside Postgres via **`UPDATE accounts SET balance = balance - $1 WHERE id = $2 AND balance >= $1 RETURNING balance`** + database `CHECK (balance >= 0)` + unique idempotency keys!",
+        "learningObjectives": [
+          "Contrast Read Committed, Repeatable Read (MVCC snapshot), and Serializable SQL isolation anomalies cleanly.",
+          "Replace vulnerable app-side read-check-write code cleanly with atomic conditional SQL updates and database `CHECK` / `UNIQUE` invariants."
+        ],
+        "sections": [
+          {
+            "id": "write-skew",
+            "heading": "Preventing MVCC Snapshot Write Skew",
+            "bodyMarkdown": "Even `REPEATABLE READ` permits two overlapping reads modifying disjoint rows cleanly to break aggregate invariants (`on-call doctor count == 0`!) unless guarded via `SERIALIZABLE` or `FOR UPDATE` locking!",
+            "order": 0
+          },
+          {
+            "id": "upserts-safe",
+            "heading": "Atomic Claiming With Unique Keys",
+            "bodyMarkdown": "`INSERT INTO claims(token_hash) VALUES ($1) ON CONFLICT DO NOTHING RETURNING id` prevents duplicate redemption deterministically without manual locks cleanly!",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:SWE:TIME-HANDLING-PITFALLS",
+      "slug": "monotonic-clocks-timezones-and-duration-math",
+      "name": "Monotonic Clocks, UTC Normalization, & Timing Bugs",
+      "parentSlug": "concurrency-patterns-immutability-and-deadlock-freedom",
+      "shortDescription": "Why wall-clock `Date.now()` jumps backward on NTP skew (`breaking rate limiters & lock leases!`), monotonic `performance.now()`/`CLOCK_MONOTONIC` elapsed timers, and IANA timezone serialization.",
+      "secondaryDomainSlugs": [
+        "computer-science-fundamentals",
+        "digital-forensics-and-incident-response"
+      ],
+      "difficulty": "beginner",
+      "estimatedMinutes": 25,
+      "aliases": [{ "alias": "Monotonic vs Wall Clock", "aliasType": "common_term" }],
+      "revision": {
+        "title": "Monotonic Clocks, UTC Normalization, & Timing Bugs",
+        "summary": "Store and compare all server timestamps strictly in UTC (`timestamptz` / ISO `Z`), localize strictly at edge UI via IANA zones, and measure elapsed durations exclusively with monotonic clocks cleanly.",
+        "bodyMarkdown": "NTP adjustments and leap seconds step system wall clocks (`Date.now()` / `time.time()`) backward silently—turning subtraction `end - start` unexpectedly negative or hanging cache/lease timeouts! Measure elapsed spans using **monotonic clocks** (`process.hrtime` / `time.monotonic()`) while recording calendar instants consistently in UTC (`timestamptz`) cleanly.",
+        "learningObjectives": [
+          "Separate UTC instant storage (`timestamptz`) cleanly from IANA display-timezones (`America/New_York`) and monotonic timers.",
+          "Eliminate DST offset ambiguity and negative elapsed duration panics cleanly across schedulers cleanly."
+        ],
+        "sections": [
+          {
+            "id": "dst-bugs",
+            "heading": "Daylight Saving Gaps & Duplicates",
+            "bodyMarkdown": "Scheduling recurring local jobs (`2:30 AM` local!) fails silently once a year cleanly and double-fires cleanly during fall-back unless computed unambiguously in UTC/IANA TZ rules.",
+            "order": 0
+          },
+          {
+            "id": "jwt-leeway",
+            "heading": "Bounded Distributed Clock Skew (`<= 30s`)",
+            "bodyMarkdown": "Allow minimal clock leeway strictly (`<= 30s`) on JWT/TOTP checks cleanly while rejecting multi-hour expired replay attempts cleanly.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:SWE:PROTOTYPE-DESERIAL-FIX",
+      "slug": "safe-serialization-json-schema-and-python-yaml-hygiene",
+      "name": "Safe Data Serialization: Eliminating Pickle, Unsafe YAML, & Custom Gadgets",
+      "parentSlug": "prototype-pollution-eval-and-dynamic-runtime-hazards",
+      "shortDescription": "Why arbitrary-object serializers (`Python pickle`, `PyYAML Loader`, `Java ObjectInputStream`, `PHP unserialize`) equate directly cleanly to Remote Code Execution—and choosing strict data-only JSON/Protobuf.",
+      "secondaryDomainSlugs": ["web-and-api-security", "application-security-engineering"],
+      "difficulty": "beginner",
+      "estimatedMinutes": 30,
+      "aliases": [{ "alias": "Safe Deserialization", "aliasType": "common_term" }],
+      "revision": {
+        "title": "Safe Data Serialization: Eliminating Pickle, Unsafe YAML, & Custom Gadgets",
+        "summary": "Never execute object-graph deserialization (`pickle`, `yaml.unsafe_load`, `ObjectInputStream`) across trust boundaries—transmit inert scalar/structured formats like JSON, Protobuf, or `safetensors` cleanly!",
+        "bodyMarkdown": "In ML pipelines (`PyTorch .pt` models backed natively by Python `pickle`!), cache stores, and Java microservices, deserializing arbitrary classes lets bytes trigger `__reduce__()` or `readObject()` gadget execution *during parse time before signature/validation checks even run cleanly*! Always prefer pure data schemas (`JSON + Zod`, `Protobuf`, ML `safetensors`, `yaml.safe_load`)!",
+        "learningObjectives": [
+          "Replace `pickle`/`torch.load(weights_only=False)`/`yaml.load` consistently cleanly with inert `safetensors`/`JSON`/`yaml.safe_load`.",
+          "Mitigate unavoidable legacy binary formats via HMAC verification prior to deserialize + strict allowlist class filters cleanly."
+        ],
+        "sections": [
+          {
+            "id": "ml-pickle",
+            "heading": "Securing ML Checkpoints (`safetensors`)",
+            "bodyMarkdown": "HuggingFace `safetensors` stores raw float tensors safely in flat header+byte layouts completely immune to `.pt`/`.pkl` Python RCE gadgets cleanly!",
+            "order": 0
+          },
+          {
+            "id": "verify-before-parse",
+            "heading": "Verify Cryptographic Integrity BEFORE Deserializing",
+            "bodyMarkdown": "Never check object signatures *inside* a deserialized Java/PHP payload wrapper cleanly—authenticate raw byte envelopes FIRST!",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:SWE:LINTS-DEVEX-SAST",
+      "slug": "automated-linters-formatting-and-static-checks-in-ci",
+      "name": "Developer Ergonomics: ESLint Security Rules, Strict Toolchains, & Pre-Commit",
+      "parentSlug": "modular-boundaries-dependency-hygiene-and-code-review",
+      "shortDescription": "Catching `no-implied-eval`, unsafe regexes, dangling floating promises (`@typescript-eslint/no-floating-promises`), deprecated Zod/Node calls, and formatting drift automatically pre-merge cleanly.",
+      "secondaryDomainSlugs": ["application-security-engineering"],
+      "difficulty": "beginner",
+      "estimatedMinutes": 25,
+      "aliases": [{ "alias": "ESLint & Toolchain Gates", "aliasType": "common_term" }],
+      "revision": {
+        "title": "Developer Ergonomics: ESLint Security Rules, Strict Toolchains, & Pre-Commit",
+        "summary": "Strict type-checked ESLint (`no-floating-promises`, `strict-boolean-expressions`) catches silently skipped async permission checks cleanly before human review even starts.",
+        "bodyMarkdown": "Imagine writing `await verifyAdmin();` without `await` (`floating promise`!) in an async Node middleware: the function returns cleanly synchronously while rejected Promise errors happen asynchronously after access was already granted! Enabling `@typescript-eslint/no-floating-promises` + `strict: true` blocks whole classes of fatal async security bugs automatically in IDEs cleanly.",
+        "learningObjectives": [
+          "Catch forgotten `await` authorization checks automatically cleanly via `@typescript-eslint/no-floating-promises`.",
+          "Keep lint, typecheck, format check, unit tests, and production build clean as mandatory zero-warning PR checks cleanly."
+        ],
+        "sections": [
+          {
+            "id": "floating-auth",
+            "heading": "Deadly Un-Awaited Async Auth Bugs",
+            "bodyMarkdown": "Forgetting `await checkOwnership(req)` evaluates a Promise object (`truthy` cleanly!) and silently grants access unconditionally cleanly unless compiler/linter blocks floating promises!",
+            "order": 0
+          },
+          {
+            "id": "zero-suppress",
+            "heading": "Audit Every `eslint-disable` & `@ts-ignore`",
+            "bodyMarkdown": "Require inline justification reasons on rare rule suppressions cleanly so engineers never silence genuine type/safety defects blindly cleanly.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:SWE:CLEAN-LOGGING-PII",
+      "slug": "observability-correlation-ids-and-redaction-hygiene",
+      "name": "Safe Observability: Trace Correlation, Structured Telemetry, & Redaction",
+      "parentSlug": "defensive-error-handling-exceptions-and-resilience",
+      "shortDescription": "Propagating end-to-end W3C `traceparent` IDs cleanly across HTTP/queue hops cleanly while redacting PII/tokens/secrets deterministically at logger serialization boundaries.",
+      "secondaryDomainSlugs": [
+        "governance-risk-and-compliance",
+        "defensive-security-and-blue-teaming"
+      ],
+      "difficulty": "beginner",
+      "estimatedMinutes": 30,
+      "aliases": [{ "alias": "Observability & Redaction", "aliasType": "common_term" }],
+      "revision": {
+        "title": "Safe Observability: Trace Correlation, Structured Telemetry, & Redaction",
+        "summary": "Safe observability prints unique `requestId`/`traceId` spans to diagnose incidents rapidly while forbidding `console.log(req.headers)` raw dumps storing JWTs/cookies inside log buckets cleanly.",
+        "bodyMarkdown": "Logging entire HTTP request objects or unhandled Axios error dumps routinely drops raw `Authorization: Bearer ...` headers and Stripe secrets straight into developer Slack alerts and S3 debug buckets! Build centralized redaction serializers stripping known secret fields (`password`, `token`, `authorization`, `cookie`, `secret`, `key`) automatically everywhere cleanly.",
+        "learningObjectives": [
+          "Implement fail-safe allowlist/redaction serializers preventing error loggers from leaking Axios/fetch request secrets.",
+          "Bind external HTTP error responses safely (`{ error: 'Forbidden', requestId }`) cleanly to rich private operational traces."
+        ],
+        "sections": [
+          {
+            "id": "error-serialization",
+            "heading": "Scrubbing HTTP Client Configs From Thrown Errors",
+            "bodyMarkdown": "Libraries like Axios attach raw outbound request headers directly onto thrown Error instances—sanitize error objects before logging centrally!",
+            "order": 0
+          },
+          {
+            "id": "allowlist-log-fields",
+            "heading": "Log Allowlisted Safe Metadata Fields",
+            "bodyMarkdown": "Prefer picking exact known safe fields (`{ userId, route, status, durationMs }`) cleanly rather than dumping raw arbitrary request dictionaries.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:SWE:CLEAN-SQL-ORM-DATA",
+      "slug": "data-access-patterns-prepared-stmts-and-pagination",
+      "name": "Safe Data Access Patterns: Parameterization, Batching, & Keyset Pagination",
+      "parentSlug": "secure-by-design-paved-roads-and-type-safety",
+      "shortDescription": "Combining parameterized prepared drivers cleanly with batched `.in(...)` chunking, capped max-rows pagination (`<= 100`), keyset cursors protecting large DB scans, and strict identifier allowlists cleanly.",
+      "secondaryDomainSlugs": ["web-and-api-security", "application-security-engineering"],
+      "difficulty": "beginner",
+      "estimatedMinutes": 30,
+      "aliases": [{ "alias": "Safe Data Access", "aliasType": "common_term" }],
+      "revision": {
+        "title": "Safe Data Access Patterns: Parameterization, Batching, & Keyset Pagination",
+        "summary": "Unbounded `SELECT *` queries cleanly crash memory and leak huge URL `IN (...)` limits (`HTTP 414`); combine bounded pagination, `IN` chunking, and strict sorting allowlists cleanly.",
+        "bodyMarkdown": "Resilient data layers prevent both SQL injection AND unintentional self-DoS cleanly! Always enforce upper bounds (`limit <= 100`), prefer cursor/keyset pagination cleanly over deep `OFFSET 100000`, chunk large ID arrays cleanly (`<= 100` items per HTTP PostgREST `IN` batch!), and map dynamic `ORDER BY` sort columns strictly cleanly via constant dictionaries rather than interpolated column strings.",
+        "learningObjectives": [
+          "Eliminate unbounded table reads cleanly via server-enforced pagination caps (`limit <= 100`) and head-only `count` queries.",
+          "Chunk large `WHERE id IN (...)` fetches cleanly into 100-item batches preventing HTTP URI length limits."
+        ],
+        "sections": [
+          {
+            "id": "keyset-cursor",
+            "heading": "Keyset Cursor vs Deep `OFFSET` Scans",
+            "bodyMarkdown": "`OFFSET 500000` still scans and discards half a million rows linearly inside Postgres; keyset predicates (`WHERE created_at < $cursor`) jump cleanly in constant index time!",
+            "order": 0
+          },
+          {
+            "id": "order-by-map",
+            "heading": "Strict Dictionary Sorting Allowlists",
+            "bodyMarkdown": "Map `?sort=newest` through `const SORT_COLUMNS = { newest: 'created_at', title: 'title' } as const` never passing raw client column names directly into queries.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:SWE:CRYPTO-JS-NODE-STDLIB",
+      "slug": "choosing-standard-crypto-libraries-over-custom-implementations",
+      "name": "Standard Cryptographic APIs (`WebCrypto` / `node:crypto` / `libsodium`)",
+      "parentSlug": "secure-by-design-paved-roads-and-type-safety",
+      "shortDescription": "Why developers must NEVER implement RSA/AES/PBKDF cleanly by hand; choosing high-level misuse-resistant libraries (`libsodium`/`WebCrypto`/`Tink`) with built-in AEAD and safe random primitives.",
+      "secondaryDomainSlugs": ["cryptography-and-post-quantum-cryptography"],
+      "difficulty": "beginner",
+      "estimatedMinutes": 25,
+      "aliases": [{ "alias": "Crypto Library Hygiene", "aliasType": "common_term" }],
+      "revision": {
+        "title": "Standard Cryptographic APIs (`WebCrypto` / `node:crypto` / `libsodium`)",
+        "summary": "Adopt high-level opinionated libraries (`libsodium` `crypto_secretbox`, `Google Tink`, `WebCrypto`) over low-level raw cipher APIs (`OpenSSL EVP`), avoiding legacy deprecated `crypto-js` ECB/MD5 traps.",
+        "bodyMarkdown": "Do not roll custom block modes, ad-hoc AES padding, or legacy synchronous JS libraries (`crypto-js` defaults cleanly to weak EVP key-derivation + CBC without HMAC!). Modern standard runtimes ship constant-time audited **`WebCrypto` (`crypto.subtle`)**, **Node `node:crypto`**, or **`libsodium`/`Google Tink`**, defaulting safely cleanly to AEAD encryption, HKDF, Ed25519, and `timingSafeEqual`.",
+        "learningObjectives": [
+          "Audit JavaScript/Python dependencies cleanly replacing unauthenticated/legacy `crypto-js`/`PyCrypto` with `WebCrypto`/`cryptography`/`libsodium`.",
+          "Explain why `libsodium` / `Google Tink` prevent parameter misuse (`nonce sizes`, `padding`, `algorithm confusion`) structurally cleanly."
+        ],
+        "sections": [
+          {
+            "id": "tink-sodium",
+            "heading": "Opinionated High-Level Envelopes (`Google Tink` / `Sodium`)",
+            "bodyMarkdown": "Tink stores explicit key IDs and cipher metadata inside versioned envelopes enabling effortless rotation cleanly without manual IV juggling.",
+            "order": 0
+          },
+          {
+            "id": "deprecation-watch",
+            "heading": "Eliminating Weak `crypto.createCipher` & MD5/SHA1",
+            "bodyMarkdown": "Lint and reject deprecated Node `createCipher` (`uses MD5 static key/IV!`), weak PRNG seeds, and unauthenticated modes consistently.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:SWE:DEPENDENCY-ARCH-HYGIENE",
+      "slug": "minimal-dependencies-lockfiles-and-reproducible-builds",
+      "name": "Dependency Minimalism, Lockfiles, & Deterministic Reproducible Builds",
+      "parentSlug": "modular-boundaries-dependency-hygiene-and-code-review",
+      "shortDescription": "Reducing supply-chain bloat by preferring standard libraries for tiny helpers (`no 50-dep left-pad trees!`), committing single verified lockfiles, and testing reproducible artifacts cleanly.",
+      "secondaryDomainSlugs": ["application-security-engineering"],
+      "difficulty": "beginner",
+      "estimatedMinutes": 25,
+      "aliases": [{ "alias": "Dependency Minimalism", "aliasType": "common_term" }],
+      "revision": {
+        "title": "Dependency Minimalism, Lockfiles, & Deterministic Reproducible Builds",
+        "summary": "Every third-party npm/PyPI/Cargo dependency transfers ongoing maintenance and arbitrary CI/runtime code execution trust onto unknown maintainers—audit ruthlessly and lock commits strictly!",
+        "bodyMarkdown": "Do you truly need a 20-package transitive npm tree cleanly to pad strings or check empty objects cleanly? Prefer standard runtime primitives (`node:crypto`, `URL`, native Web APIs), enforce a **single deterministic committed lockfile (`package-lock.json`)**, pin build toolchain versions cleanly, and review dependency diff sizes explicitly in every PR!",
+        "learningObjectives": [
+          "Evaluate direct AND transitive dependency blast radius before adding any new package to `package.json`/`Cargo.toml`.",
+          "Enforce reproducible clean CI installs (`npm ci`) and deterministic build outputs cleanly."
+        ],
+        "sections": [
+          {
+            "id": "single-lockfile",
+            "heading": "One Canonical Package Manager & Lockfile",
+            "bodyMarkdown": "Mixing `npm`, `yarn`, and `pnpm` lockfiles silently inside one repository causes subtle phantom version drift cleanly across developers and CI.",
+            "order": 0
+          },
+          {
+            "id": "renovate-hygiene",
+            "heading": "Controlled Grouped Patch Updates",
+            "bodyMarkdown": "Automate regular minor/patch lockfile updates gated by strong CI test suites cleanly rather than falling 3 years behind onto emergency upgrade cliffs cleanly.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    }
+  ]
+}

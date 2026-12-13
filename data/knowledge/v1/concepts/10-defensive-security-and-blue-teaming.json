@@ -1,0 +1,1270 @@
+{
+  "domainSlug": "defensive-security-and-blue-teaming",
+  "wave": "m12.2",
+  "concepts": [
+    {
+      "canonicalId": "CNX:DEF:SOC-DETECTION-ENG",
+      "slug": "security-operations-center-and-detection-engineering",
+      "name": "SOC Architecture and Detection Engineering",
+      "parentSlug": null,
+      "shortDescription": "Building repeatable Threat-Informed Detection pipelines (Sigma/YARA/KQL), telemetry collection baselines, and high-signal alert triage.",
+      "secondaryDomainSlugs": [
+        "digital-forensics-and-incident-response",
+        "threat-intelligence-and-osint"
+      ],
+      "difficulty": "beginner",
+      "estimatedMinutes": 45,
+      "aliases": [{ "alias": "Detection Engineering", "aliasType": "common_term" }],
+      "revision": {
+        "title": "SOC Architecture and Detection Engineering",
+        "summary": "Detection Engineering treats SIEM/EDR queries like tested software code—aligning telemetry cleanly to attacker behaviors across MITRE ATT&CK with CI unit validation.",
+        "bodyMarkdown": "Modern Blue Teams avoid drowning analysts inside noisy generic threshold rules. Instead, Detection-as-Code teams target immutable adversary behaviors at high **Pyramid of Pain** layers (TTPs, process-parent trees, LSASS access masks, cloud IAM escalation graphs) backed by version-controlled Sigma rules and false-positive baselining.",
+        "learningObjectives": [
+          "Explain the SOC triage pipeline across SIEM correlation, SOAR enrichment, and EDR host containment.",
+          "Write high-precision behavioral detections resistant to trivial hash/IP mutation."
+        ],
+        "sections": [
+          {
+            "id": "detection-as-code",
+            "heading": "Detection-as-Code Lifecycle",
+            "bodyMarkdown": "Store analytics in git, validate syntax and test against anonymized benign + malicious replay logs cleanly prior to prod deployment.",
+            "order": 0
+          },
+          {
+            "id": "alert-fatigue",
+            "heading": "Measuring True-Positive Alert Ratios",
+            "bodyMarkdown": "Track analyst disposition rates cleanly per rule and prune/tune noisy low-signal analytics systematically.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:DEF:SIGMA-RULES",
+      "slug": "sigma-generic-detection-signatures",
+      "name": "Sigma Portable SIEM Signatures",
+      "parentSlug": "security-operations-center-and-detection-engineering",
+      "shortDescription": "Writing vendor-neutral YAML detection logic translating cleanly onto Splunk SPL, Elastic KQL, Microsoft Sentinel, and Loki pipelines.",
+      "secondaryDomainSlugs": ["threat-intelligence-and-osint"],
+      "difficulty": "beginner",
+      "estimatedMinutes": 30,
+      "aliases": [{ "alias": "Sigma Rules", "aliasType": "common_term" }],
+      "revision": {
+        "title": "Sigma Portable SIEM Signatures",
+        "summary": "Sigma standardizes log-based detection sharing cleanly across SIEM ecosystems much like YARA standardizes binary pattern matching.",
+        "bodyMarkdown": "Sharing Splunk queries breaks on Elastic stacks; **Sigma** encodes canonical log-source field filters (`process_creation`, `dns_query`, `cloudtrail`) compiled cleanly down into native target SIEM queries.",
+        "learningObjectives": [
+          "Interpret Sigma `logsource`, `detection` conditions, `falsepositives`, and ATT&CK tags cleanly.",
+          "Convert Sigma detections accurately onto local SIEM query languages without dropping case/regex modifiers."
+        ],
+        "sections": [
+          {
+            "id": "field-mapping",
+            "heading": "Log Pipeline Normalization Gaps",
+            "bodyMarkdown": "Ensure field names match your normalized pipeline (`CommandLine` vs `process.command_line`) consistently cleanly via Sigma pipeline transforms.",
+            "order": 0
+          },
+          {
+            "id": "behavioral-filters",
+            "heading": "Parent-Child Anomaly Scoping",
+            "bodyMarkdown": "Flagging `winword.exe -> powershell.exe` or `httpd -> whoami` defeats brittle binary renaming effortlessly.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:DEF:THREAT-HUNTING",
+      "slug": "hypothesis-driven-threat-hunting",
+      "name": "Hypothesis-Driven Threat Hunting",
+      "parentSlug": "security-operations-center-and-detection-engineering",
+      "shortDescription": "Proactively searching SIEM/EDR telemetry cleanly for undetected post-exploitation signs (`long connections`, LOLBins, rogue scheduled tasks) prior to alert rules firing.",
+      "secondaryDomainSlugs": [
+        "threat-intelligence-and-osint",
+        "digital-forensics-and-incident-response"
+      ],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 35,
+      "aliases": [{ "alias": "Threat Hunting", "aliasType": "common_term" }],
+      "revision": {
+        "title": "Hypothesis-Driven Threat Hunting",
+        "summary": "Threat Hunting turns proactive hypotheses about undetected attacker tactics into repeatable hunts—promoting confirmed findings permanently into automated SIEM detections.",
+        "bodyMarkdown": "Rather than fishing aimlessly in petabytes of logs, effective hunters form testable TTP hypotheses cleanly (\"Could an adversary persist via WMI Event Consumers across accounting workstations?\"), inspect rarity stacking (`top rare unsigned paths`), and automate proven queries into continuous alerts.",
+        "learningObjectives": [
+          "Use least-frequency stacking (`rare parent -> child processes`, `rare unsigned DLLs`) cleanly across enterprise fleets.",
+          "Graduate successful threat-hunt discoveries permanently into automated detection rules."
+        ],
+        "sections": [
+          {
+            "id": "stack-counting",
+            "heading": "Stack Counting & Outlier Analysis",
+            "bodyMarkdown": "Grouping command lines cleanly across 5,000 endpoints reveals singular attacker invocations sticking out below benign fleet baselines.",
+            "order": 0
+          },
+          {
+            "id": "hypothesis-loop",
+            "heading": "Closed-Loop Hunt Reporting",
+            "bodyMarkdown": "Every hunt outputs either verified visibility gaps (missing audit policy) or permanent detection/hardening wins.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:DEF:EDR-XDR",
+      "slug": "edr-telemetry-containment-and-asr-policies",
+      "name": "Endpoint Detection & Response (EDR) & Host Containment",
+      "parentSlug": null,
+      "shortDescription": "Real-time behavioral endpoint monitoring, memory/process blocking, network host isolation switches, and Attack Surface Reduction (`ASR`).",
+      "secondaryDomainSlugs": [
+        "operating-systems-internals",
+        "digital-forensics-and-incident-response"
+      ],
+      "difficulty": "beginner",
+      "estimatedMinutes": 40,
+      "aliases": [{ "alias": "EDR and XDR", "aliasType": "acronym" }],
+      "revision": {
+        "title": "Endpoint Detection & Response (EDR) & Host Containment",
+        "summary": "Unlike signature antivirus, EDR continuously logs process trees, script payloads, network sockets, and kernel injection telemetry while supporting instant remote host quarantine.",
+        "bodyMarkdown": "Legacy static AV misses obfuscated PowerShell, LOLBins (`certutil`, `rundll32`, `mshta`), and stolen credentials completely. Modern **EDR** links kernel ELAM drivers, ETW-TI callbacks, AMSI inspection, behavioral kill switches, and instant remote **Network Containment** cleanly severing compromised laptops off internal subnets immediately except the EDR management tunnel.",
+        "learningObjectives": [
+          "Distinguish signature EPP malware blocking cleanly from continuous EDR telemetry recording and isolation.",
+          "Configure Windows Attack Surface Reduction (`ASR`) policies blocking risky Office/JS child spawns."
+        ],
+        "sections": [
+          {
+            "id": "lolbins-det",
+            "heading": "Living-off-the-Land (LOLBin) Defenses",
+            "bodyMarkdown": "Block unsigned binaries cleanly with AppLocker/WDAC allowlisting and tune alerts onto unexpected LOLBin network/process parameters.",
+            "order": 0
+          },
+          {
+            "id": "tamper-protection",
+            "heading": "Agent Tamper Protection",
+            "bodyMarkdown": "Enforce password/policy-locked EDR Tamper Protection so local admins cannot silently `sc stop` sensors.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:DEF:ALLOWLISTING-WDAC",
+      "slug": "application-allowlisting-wdac-and-applocker",
+      "name": "Application Control: WDAC, AppLocker, & Binary Allowlisting",
+      "parentSlug": "edr-telemetry-containment-and-asr-policies",
+      "shortDescription": "Blocking arbitrary unapproved executables, scripts, DLLs, and BYOVD drivers via cryptographic publisher/path allowlists instead of chasing infinite blocklists cleanly.",
+      "secondaryDomainSlugs": ["operating-systems-internals"],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 35,
+      "aliases": [{ "alias": "Application Allowlisting", "aliasType": "common_term" }],
+      "revision": {
+        "title": "Application Control: WDAC, AppLocker, & Binary Allowlisting",
+        "summary": "Enforcing signed/publisher application allowlists stops ransomware droppers cleanly before execution—eliminating dependency on prior malware sample discovery.",
+        "bodyMarkdown": "Modern ransomware relies heavily on custom compiled payloads dropped into user `%TEMP%` or `C:\\Users\\Public`. Windows Defender Application Control (**WDAC** / App Control for Business) and Linux **fapolicyd** enforce cryptographic Trust/Publisher constraints blocking unsigned code execution even across administrator sessions.",
+        "learningObjectives": [
+          "Roll out audit-only application allowlisting safely before flipping to enforce mode without breaking dev tools.",
+          "Block writable AppData/TEMP directories and common LOLBin/driver abuse patterns systematically."
+        ],
+        "sections": [
+          {
+            "id": "managed-installer",
+            "heading": "Managed Installer & Publisher Rules",
+            "bodyMarkdown": "Trust binaries signed by verified corporate certs or deployed via MDM rather than trusting static hash lists cleanly across rapid browser updates.",
+            "order": 0
+          },
+          {
+            "id": "user-writable-block",
+            "heading": "Blocking Execution From User-Writable Paths",
+            "bodyMarkdown": "Prevent users running arbitrary PE binaries dropped cleanly inside Downloads, Temp, or AppData subfolders.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:DEF:ZERO-TRUST-ARCH",
+      "slug": "zero-trust-architecture-nist-800-207",
+      "name": "Zero Trust Architecture (NIST SP 800-207)",
+      "parentSlug": null,
+      "shortDescription": "Eliminating implicit trust derived solely from LAN location: continuous verification across Policy Enforcement Points (`PEP`), Policy Engines (`PE`), and micro-segments.",
+      "secondaryDomainSlugs": [
+        "networking-and-network-security",
+        "identity-and-access-security",
+        "cloud-and-container-security"
+      ],
+      "difficulty": "beginner",
+      "estimatedMinutes": 40,
+      "aliases": [
+        { "alias": "Zero Trust", "aliasType": "common_term" },
+        { "alias": "ZTNA", "aliasType": "acronym" }
+      ],
+      "revision": {
+        "title": "Zero Trust Architecture (NIST SP 800-207)",
+        "summary": "Zero Trust assumes breach continuously—authorizing every access session dynamically based on verified identity, device health, and explicit least-privilege context.",
+        "bodyMarkdown": "Classic castle-and-moat VPN architectures grant authenticated remote users flat reachability across wide internal subnets cleanly! Under **NIST SP 800-207**, **Zero Trust Network Access (ZTNA)** evaluates user authentication + MDM device trust + sensitivity policy dynamically per application/session via decoupled Policy Decision and Policy Enforcement Points.",
+        "learningObjectives": [
+          "Design ZTNA application-level gateways replacing flat legacy split-tunnel corporate VPN access.",
+          "Connect Continuous Diagnostics & Mitigation telemetry cleanly into Policy Decision Engines."
+        ],
+        "sections": [
+          {
+            "id": "never-trust-ip",
+            "heading": "Deprecating Implicit LAN IP Trust",
+            "bodyMarkdown": "Internal network source IP (`10.x.x.x`) grants zero authorization without mutual TLS workload identity or verified session tokens cleanly.",
+            "order": 0
+          },
+          {
+            "id": "micro-zoning",
+            "heading": "East-West Host & Workload Microsegmentation",
+            "bodyMarkdown": "Prevent compromised Tier-2 endpoints cleanly from scanning databases or peer workstations regardless of corporate network presence.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:DEF:MICROSEG-ZTNA",
+      "slug": "east-west-microsegmentation-and-ztna-proxies",
+      "name": "East-West Microsegmentation & Identity-Aware ZTNA Gateways",
+      "parentSlug": "zero-trust-architecture-nist-800-207",
+      "shortDescription": "Using identity-aware proxies (`BeyondCorp`/`IAP`) alongside host-based agent firewalls (`Illumio`/`Windows Firewall`/`Cilium`) to kill lateral movement cleanly.",
+      "secondaryDomainSlugs": ["networking-and-network-security"],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 35,
+      "aliases": [{ "alias": "Microsegmentation", "aliasType": "common_term" }],
+      "revision": {
+        "title": "East-West Microsegmentation & Identity-Aware ZTNA Gateways",
+        "summary": "North-south perimeter firewalls miss horizontal compromise; host-enforced microsegmentation restricts east-west flows strictly by workload identity.",
+        "bodyMarkdown": "Once attackers breach one host inside a flat `/16` VLAN, perimeter firewalls observe nothing as attackers scan SMB/RDP peers sideways! Microsegmentation programs host firewalls (`iptables`/`nftables`/Windows Firewall) dynamically per workload label so frontend nodes reach *only* authorized API backends.",
+        "learningObjectives": [
+          "Implement application dependency mapping cleanly prior to switching host east-west firewalls to strict allowlist enforcement.",
+          "Compare network VLAN segmentation cleanly against zero-trust Identity-Aware ZTNA proxies."
+        ],
+        "sections": [
+          {
+            "id": "workstation-isolation",
+            "heading": "Default-Deny Client-to-Client Isolation",
+            "bodyMarkdown": "Isolate corporate laptops cleanly onto AP/host policies blocking all inbound unsolicited peer connections.",
+            "order": 0
+          },
+          {
+            "id": "bastion-iap",
+            "heading": "Zero-Public-Port Admin Bastions",
+            "bodyMarkdown": "Eliminate internet-open TCP `22`/`3389` management ports cleanly behind authenticated ZTNA / Session Manager gateways.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:DEF:SIEM-LOGGING",
+      "slug": "siem-log-architecture-and-telemetry-engineering",
+      "name": "SIEM Architecture, Log Normalization, and Retention Design",
+      "parentSlug": null,
+      "shortDescription": "Structured multi-source ingestion (ECS/OCSF schemas), cold vs hot storage tiering, NTP synchronization, and audit log integrity safeguards.",
+      "secondaryDomainSlugs": [
+        "digital-forensics-and-incident-response",
+        "networking-and-network-security"
+      ],
+      "difficulty": "beginner",
+      "estimatedMinutes": 40,
+      "aliases": [{ "alias": "SIEM Engineering", "aliasType": "common_term" }],
+      "revision": {
+        "title": "SIEM Architecture, Log Normalization, and Retention Design",
+        "summary": "Effective SIEM pipelines ingest normalized high-value telemetry (Auth/IdP, DNS, Firewall, EDR, CloudTrail) onto immutable centralized storage with synchronized UTC clocks.",
+        "bodyMarkdown": "Avoid blindly shipping trillions of verbose debug bytes while missing critical authentication logs! Adopt normalized schemas (**OCSF / Elastic Common Schema**), enforce **UTC NTP time-sync**, filter redundant firewall drops selectively while keeping 100% of DNS, auth, privilege elevation, and cloud control-plane trails cleanly for 365+ days.",
+        "learningObjectives": [
+          "Prioritize Tier-1 forensic log sources (`IdP/SSO`, `DNS`, `EDR/Process`, `Cloud Control Plane`, `Proxy/FW`) cleanly within ingestion budgets.",
+          "Explain why normalized schemas (OCSF/ECS) power portable cross-vendor detection analytics."
+        ],
+        "sections": [
+          {
+            "id": "log-immutability",
+            "heading": "Write-Once Centralized Log Shipping",
+            "bodyMarkdown": "Ship logs asynchronously off hosts onto separated append-only security accounts so local root attackers cannot erase trails silently cleanly.",
+            "order": 0
+          },
+          {
+            "id": "clock-sync",
+            "heading": "Enforcing Stratum UTC Synchronization",
+            "bodyMarkdown": "Clock skew cleanly breaks multi-host forensic correlation; log everywhere cleanly in ISO 8601 UTC (`Z`).",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:DEF:NSM-ZEEK",
+      "slug": "network-security-monitoring-nsm-zeek-and-suricata",
+      "name": "Network Security Monitoring (NSM): Zeek and Suricata",
+      "parentSlug": null,
+      "shortDescription": "Pairing stateful protocol transaction metadata logs (`Zeek` `conn.log`, `dns.log`, `ssl.log`, `x509.log`) cleanly with signature IDS inspection (`Suricata` EVE JSON).",
+      "secondaryDomainSlugs": [
+        "networking-and-network-security",
+        "digital-forensics-and-incident-response"
+      ],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 40,
+      "aliases": [{ "alias": "NSM (Zeek/Suricata)", "aliasType": "common_term" }],
+      "revision": {
+        "title": "Network Security Monitoring (NSM): Zeek and Suricata",
+        "summary": "Whereas Suricata evaluates real-time packet alerts cleanly, Zeek distills rich high-compression metadata logs (`conn.log`, `http.log`, `dns.log`) enabling long-term retroactive hunting.",
+        "bodyMarkdown": "Full PCAP rolling buffers expire within hours or days on high-throughput links! Combining **Zeek** (compact structured L4–L7 metadata logs retained for months!) with **Suricata** IDS signatures and selective ring-buffer PCAP triggers gives Blue Teams end-to-end network visibility cleanly even when endpoints lack EDR agents (IoT, printers, appliances).",
+        "learningObjectives": [
+          "Contrast Zeek connection/protocol transaction logs cleanly against Suricata signature IDS alerts.",
+          "Pivot seamlessly across Community ID (`community_id`) flow hashes linking Zeek, Suricata, and EDR logs."
+        ],
+        "sections": [
+          {
+            "id": "zeek-logs",
+            "heading": "High-Value Zeek Investigation Logs",
+            "bodyMarkdown": "`conn.log` (`conn_state`, bytes ratios), `dns.log`, `ssl.log` (JA3/JA4/SNI), and `files.log` detect beacons and exfiltration cleanly even over encrypted TLS!",
+            "order": 0
+          },
+          {
+            "id": "community-id",
+            "heading": "Unified Community ID Flow Hashing",
+            "bodyMarkdown": "Shared deterministic `Community ID` 5-tuple hashes link packet alerts directly to firewall and Zeek records instantly.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:DEF:VULN-MGM-KEV",
+      "slug": "risk-based-vulnerability-management-cvss-epss-kev",
+      "name": "Risk-Based Vulnerability Management (CVSS, EPSS, & CISA KEV)",
+      "parentSlug": null,
+      "shortDescription": "Prioritizing remediation cleanly using CISA Known Exploited Vulnerabilities (`KEV`), EPSS exploitation probability, SSVC decision trees, and actual asset exposure instead of raw CVSS alone.",
+      "secondaryDomainSlugs": ["governance-risk-and-compliance", "vulnerability-research"],
+      "difficulty": "beginner",
+      "estimatedMinutes": 35,
+      "aliases": [{ "alias": "Risk-Based VM", "aliasType": "common_term" }],
+      "revision": {
+        "title": "Risk-Based Vulnerability Management (CVSS, EPSS, & CISA KEV)",
+        "summary": "Over 90% of published CVEs never see active exploitation cleanly—prioritize patching by combining CISA KEV, EPSS probability scores, and external reachability!",
+        "bodyMarkdown": "Blindly chasing `CVSS >= 7.0` SLAs leaves engineering teams buried in thousands of unreachable theoretical vulnerabilities while missing actively exploited VPN edge bugs! Effective **Stakeholder-Specific Vulnerability Categorization (`SSVC`)** treats internet-facing **CISA KEV** + high **EPSS** bugs cleanly as emergency 24–72 hour priorities cleanly.",
+        "learningObjectives": [
+          "Combine CVSS technical severity, EPSS exploitation likelihood, CISA KEV active proof, and business asset reachability.",
+          "Avoid blindly relying on OS package backport version strings cleanly without inspecting distro changelog security backports."
+        ],
+        "sections": [
+          {
+            "id": "epss-kev",
+            "heading": "EPSS Probability & CISA KEV Signals",
+            "bodyMarkdown": "EPSS forecasts exploit usage likelihood cleanly within 30 days using live darknet telemetry, while KEV confirms active real-world campaigns.",
+            "order": 0
+          },
+          {
+            "id": "compensating",
+            "heading": "Virtual Patching & Temporary Exposure Isolation",
+            "bodyMarkdown": "When a complex library requires multi-day validation before deployment cleanly, apply WAF/SG/disable-feature mitigations cleanly while documenting explicit temporary risk SLAs.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:DEF:BACKUP-RANSOMWARE",
+      "slug": "ransomware-resilience-immutable-backups-3-2-1-1-0",
+      "name": "Ransomware Defense and Immutable Backup Architecture (`3-2-1-1-0`)",
+      "parentSlug": null,
+      "shortDescription": "Air-gapped/WORM immutable backup design cleanly decoupled from Active Directory (`3 copies, 2 media, 1 offsite, 1 immutable/offline, 0 restore errors`).",
+      "secondaryDomainSlugs": [
+        "digital-forensics-and-incident-response",
+        "cloud-and-container-security"
+      ],
+      "difficulty": "beginner",
+      "estimatedMinutes": 35,
+      "aliases": [{ "alias": "Immutable Backups", "aliasType": "common_term" }],
+      "revision": {
+        "title": "Ransomware Defense and Immutable Backup Architecture (`3-2-1-1-0`)",
+        "summary": "Ransomware operators target domain-joined backup servers (`vssadmin delete shadows`, AD-trusted Veeam consoles) *before* encrypting endpoints; isolate backup auth and enforce WORM immutability.",
+        "bodyMarkdown": "Joining your enterprise backup management servers onto the primary corporate Active Directory forest guarantees Domain Admin ransomware instantly wipes backups cleanly! Enforce **non-domain-joined standalone MFA hardware consoles**, **WORM immutable storage (`Object Lock` / hardened Linux repo)**, and quarterly verified full-system restore drills (`0 errors`).",
+        "learningObjectives": [
+          "Architect separate non-AD-joined identity planes guarding backup orchestration cleanly.",
+          "Validate full bare-metal / database restores continuously rather than assuming backup jobs are healthy cleanly."
+        ],
+        "sections": [
+          {
+            "id": "backup-isolation",
+            "heading": "Separate Credential Plane for Backups",
+            "bodyMarkdown": "Backup administrators authenticate with dedicated hardware MFA credentials never tied cleanly to daily AD corporate admin domains.",
+            "order": 0
+          },
+          {
+            "id": "shadow-copies",
+            "heading": "Shadow Copy Deletion Canary Alerts",
+            "bodyMarkdown": "Monitor `vssadmin`, `wmic shadowcopy delete`, and `wbadmin delete catalog` execution immediately cleanly as Page-1 pre-encryption alerts.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:DEF:EMAIL-AUTH-DMARC",
+      "slug": "email-authentication-spf-dkim-and-dmarc",
+      "name": "Email Anti-Spoofing: SPF, DKIM, DMARC, and MTA-STS",
+      "parentSlug": null,
+      "shortDescription": "Cryptographically authenticating domain mail origins cleanly (`DKIM` signatures, `SPF` sender IP constraints, `DMARC` alignment & `p=reject`, `MTA-STS` TLS).",
+      "secondaryDomainSlugs": ["networking-and-network-security"],
+      "difficulty": "beginner",
+      "estimatedMinutes": 35,
+      "aliases": [{ "alias": "DMARC / SPF / DKIM", "aliasType": "acronym" }],
+      "revision": {
+        "title": "Email Anti-Spoofing: SPF, DKIM, DMARC, and MTA-STS",
+        "summary": "SMTP defaults permit trivial From-header forging cleanly unless domains enforce cryptographic `DKIM` + IP `SPF` aligned strictly under `DMARC p=reject` policies.",
+        "bodyMarkdown": "Publishing **`p=none`** inside DMARC leaves domains wide open cleanly to exact-domain employee spoofing (`spoof@company.com`)! Enforce DKIM signing across every SaaS mail vendor, stay below the **SPF 10-DNS-lookup cap** cleanly (exceeding 10 causes silent `PermError`!), roll through `p=quarantine` cleanly to `p=reject`, and enforce **MTA-STS** stopping SMTP downgrade interception.",
+        "learningObjectives": [
+          "Audit SPF lookup counts, wildcard `-all` vs `~all` policies, and strict DMARC identifier alignment cleanly.",
+          "Park non-sending defensive domains cleanly with `v=spf1 -all` and `v=DMARC1; p=reject;`!"
+        ],
+        "sections": [
+          {
+            "id": "spf-10-limit",
+            "heading": "RFC 7208 10-Lookup SPF Pitfall",
+            "bodyMarkdown": "Chaining nested cloud SaaS `include:` records past 10 DNS resolutions invalidates SPF validation completely across receivers (`PermError`).",
+            "order": 0
+          },
+          {
+            "id": "mta-sts",
+            "heading": "Encrypted Mail Transport via MTA-STS",
+            "bodyMarkdown": "Without MTA-STS (`TLSRPT`), opportunistic SMTP `STARTTLS` stays vulnerable cleanly to passive plaintext stripping downgrades.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:DEF:SOAR-AUTOMATION",
+      "slug": "soar-playbooks-enrichment-and-safe-containment",
+      "name": "SOAR Automation, Enrichment, and Safe Containment Guardrails",
+      "parentSlug": "security-operations-center-and-detection-engineering",
+      "shortDescription": "Automating TI indicator enrichment, phishing mailbox purges, and cautious host containment safely with human-in-the-loop circuit breakers against false-positive outages.",
+      "secondaryDomainSlugs": ["threat-intelligence-and-osint"],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 30,
+      "aliases": [{ "alias": "SOAR Playbooks", "aliasType": "common_term" }],
+      "revision": {
+        "title": "SOAR Automation, Enrichment, and Safe Containment Guardrails",
+        "summary": "SOAR accelerates SOC triage reliably cleanly when automating read-only context enrichment silently while placing guardrails before critical host/account isolation actions.",
+        "bodyMarkdown": "Unconstrained auto-blocking scripts triggered by naive noisy alerts have locked out CEO accounts or quarantined critical domain controllers during production peaks! Use **SOAR safely**: run lossless enrichment (`Whois`, `VT/MISP lookup`, user department/asset tier, recent logins) automatically cleanly, auto-quarantine *strictly validated user workstations*, and route Tier-0 servers through prompt analyst human confirmation.",
+        "learningObjectives": [
+          "Design circuit breakers (`max isolated hosts per hour`, critical server exclusion lists) inside automated SOAR playbooks cleanly.",
+          "Eliminate slow manual indicator pivoting via standardized API enrichment playbooks."
+        ],
+        "sections": [
+          {
+            "id": "circuit-breakers",
+            "heading": "Preventing Automated Self-DoS Loops",
+            "bodyMarkdown": "Include critical infrastructure allowlists (`DCs`, `VPN concentrators`, `SOAR API`) plus rate-capped human approval prompts before bulk shutdowns execute.",
+            "order": 0
+          },
+          {
+            "id": "case-audit",
+            "heading": "Immutable Action Logs",
+            "bodyMarkdown": "Record every automated containment script parameter, trigger rule, and reversing command centrally inside incident case records.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:DEF:DECEPTION-CANARIES",
+      "slug": "deception-engineering-canarytokens-and-honeypots",
+      "name": "Deception Engineering, Honey Accounts, and Canarytokens",
+      "parentSlug": "security-operations-center-and-detection-engineering",
+      "shortDescription": "Deploying zero-false-positive high-signal decoys (`Canarytokens`, unused service SPNs, fake AWS keys, planted SharePoint lures) detecting lateral intruders instantaneously.",
+      "secondaryDomainSlugs": ["offensive-security-and-red-teaming"],
+      "difficulty": "beginner",
+      "estimatedMinutes": 25,
+      "aliases": [{ "alias": "Deception Engineering", "aliasType": "common_term" }],
+      "revision": {
+        "title": "Deception Engineering, Honey Accounts, and Canarytokens",
+        "summary": "Since authorized users never interact with non-existent fake secrets or unused honeypot shares, deception decoys fire near-zero-false-positive early intruder warnings cleanly.",
+        "bodyMarkdown": "Even clever attackers dodging SIEM rules via subtle LOLBins stumble immediately onto a planted **Canarytoken AWS key** inside `.aws/credentials` or a non-privileged **Honey SPN account** triggering Page-1 Kerberoast Event `4769` alerts! Ensure decoys stay purely passive alerting traps (`no fake active offensive retaliation`) and avoid confusing IT admins via clean asset tagging.",
+        "learningObjectives": [
+          "Place fake canary AWS/API keys, honeytoken Kerberos SPNs, and fake AD accounts safely cleanly to detect active discovery.",
+          "Ensure canary tokens hold zero real permissions (`Deny All` IAM policy firing CloudTrail alarms cleanly)."
+        ],
+        "sections": [
+          {
+            "id": "honey-spn",
+            "heading": "Zero-Login Kerberoast Honey Accounts",
+            "bodyMarkdown": "Create an unused disabled/restricted AD user holding an attractive SPN (`MSSQLSvc/finance-db-01`) and absurd 64-byte entropy: ANY `4769` request confirms domain reconnaissance instantly!",
+            "order": 0
+          },
+          {
+            "id": "canary-aws",
+            "heading": "Zero-Privilege Canary IAM Access Keys",
+            "bodyMarkdown": "AWS keys with empty/deny-all permissions alert CloudTrail cleanly upon ANY `GetCallerIdentity` execution cleanly without introducing new risk.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:DEF:HARDENING-BASELINES",
+      "slug": "cis-benchmarks-and-attack-surface-reduction",
+      "name": "CIS Benchmarks, STIGs, and Attack Surface Reduction Baselines",
+      "parentSlug": "edr-telemetry-containment-and-asr-policies",
+      "shortDescription": "Standardized OS/browser/cloud hardening templates (`CIS Benchmarks`, `DISA STIGs`), automated configuration drift scoring, and Windows Defender ASR rules.",
+      "secondaryDomainSlugs": ["operating-systems-internals", "governance-risk-and-compliance"],
+      "difficulty": "beginner",
+      "estimatedMinutes": 30,
+      "aliases": [{ "alias": "CIS Benchmarks", "aliasType": "common_term" }],
+      "revision": {
+        "title": "CIS Benchmarks, STIGs, and Attack Surface Reduction Baselines",
+        "summary": "CIS Benchmarks provide vetted Level 1 (practical hygiene) and Level 2 (high-security defense-in-depth) hardening baselines enforced continuously via MDM/Ansible.",
+        "bodyMarkdown": "Manually hardening individual endpoints drifts quickly. Codify **CIS Level 1** baselines cleanly via MDM/Ansible/OSQuery (`disable SMBv1`, `disable NetBIOS/LLMNR/mDNS poisoning protocols`, `enable Firewall`, `require LSASS PPL`, `enable PowerShell ScriptBlockLogging`, `enforce ASR blocks`), monitoring drift automatically.",
+        "learningObjectives": [
+          "Apply high-impact low-friction CIS Level 1 defaults safely across Windows, Linux, and macOS fleets.",
+          "Eliminate legacy LAN poisoning (`LLMNR`, `NBT-NS`, `WPAD`) consistently across endpoints."
+        ],
+        "sections": [
+          {
+            "id": "disable-llmnr",
+            "heading": "Killing LLMNR / NBT-NS Name Poisoning",
+            "bodyMarkdown": "Turning off LLMNR and NetBIOS over TCP/IP across Windows Group Policies prevents trivial subnet Responder credential captures immediately.",
+            "order": 0
+          },
+          {
+            "id": "powershell-logging",
+            "heading": "PowerShell ScriptBlock & Module Auditing",
+            "bodyMarkdown": "Enabling Event ID `4104` (`ScriptBlockLogging`) captures complete deobfuscated PowerShell script ASTs prior to invocation cleanly.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:DEF:PROXY-TLS-VISIBILITY",
+      "slug": "egress-proxy-filtering-and-encrypted-traffic-analysis",
+      "name": "Egress Web Proxies and Encrypted Metadata Analysis (JA4/SNI)",
+      "parentSlug": "network-security-monitoring-nsm-zeek-and-suricata",
+      "shortDescription": "Stopping malware download stagers via authenticated explicit/transparent outbound domain allowlisting, RPZ DNS sinks, and TLS `JA4+` client fingerprinting without breaking privacy recklessly.",
+      "secondaryDomainSlugs": ["networking-and-network-security"],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 35,
+      "aliases": [{ "alias": "JA4 Fingerprinting", "aliasType": "common_term" }],
+      "revision": {
+        "title": "Egress Web Proxies and Encrypted Metadata Analysis (JA4/SNI)",
+        "summary": "Modern Blue Teams catch malicious TLS C2 cleanly using encrypted metadata (`JA4`, SNI mismatches, ALPN, DNS RPZ) alongside selective authenticated egress controls.",
+        "bodyMarkdown": "Over 95% of internet flows use TLS! Servers shouldn't browse the web arbitrarily cleanly anyway: explicit egress proxies allowlist required package/OS repos (`deb.debian.org`, `pypi.org`) while denying raw IP HTTPS and newly registered domains (`NRD < 30 days`). Simultaneously, **JA4+** fingerprints TLS ClientHello ciphers/extensions/curves cleanly catching Python/Go malware impersonating Chrome headers!",
+        "learningObjectives": [
+          "Detect malicious custom TLS beacons cleanly using JA4 fingerprints and certificate/SNI anomalies.",
+          "Balance corporate TLS inspection scope safely cleanly against regulated banking/healthcare privacy exemptions."
+        ],
+        "sections": [
+          {
+            "id": "nrd-blocking",
+            "heading": "Blocking Newly Registered & Uncategorized Domains",
+            "bodyMarkdown": "Phishing and C2 drop sites predominantly stand up within days of delivery; DNS RPZ quarantining domains registered `< 14–30 days` cuts commodity malware dramatically.",
+            "order": 0
+          },
+          {
+            "id": "ja4-fingerprints",
+            "heading": "Resilient JA4+ ClientHello Profiling",
+            "bodyMarkdown": "Unlike spoofable HTTP `User-Agent` headers, TLS handshake cipher suite ordering (`JA4`) reflects underlying TLS stack code unless explicitly camouflaged carefully.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:DEF:BLUE-PATCH-PIPELINE",
+      "slug": "patch-orchestration-ssvc-and-edge-prioritization",
+      "name": "Emergency Edge Patching & SSVC Decision Playbooks",
+      "parentSlug": "risk-based-vulnerability-management-cvss-epss-kev",
+      "shortDescription": "Running accelerated emergency patching loops cleanly for internet-facing edge appliances (VPNs, firewalls, load balancers, mail gateways) exposed to zero-day exploitation.",
+      "secondaryDomainSlugs": ["governance-risk-and-compliance"],
+      "difficulty": "beginner",
+      "estimatedMinutes": 25,
+      "aliases": [{ "alias": "SSVC Framework", "aliasType": "acronym" }],
+      "revision": {
+        "title": "Emergency Edge Patching & SSVC Decision Playbooks",
+        "summary": "SSL VPNs, firewalls, and file-transfer edge gateways suffer rapid mass exploitation within hours of CVE disclosure cleanly—demanding dedicated pre-staged out-of-band patch plans.",
+        "bodyMarkdown": "Historical compromises repeatedly demonstrate edge network appliances (`VPNs`, `Citrix/Ivanti/Fortinet/Exchange`) get weaponized globally within `< 24 hours` cleanly via zero-days or N-days! Maintain offline forensic telemetry exports from appliances (which rarely run EDR!), strict out-of-band management network isolation, and pre-authorized emergency patching playbooks cleanly.",
+        "learningObjectives": [
+          "Protect network edge appliances that lack endpoint EDR visibility via external telemetry, management-plane isolation, and canary alerts.",
+          "Execute CISA SSVC (`Act`, `Attend`, `Track*`, `Track`) patching tiers systematically."
+        ],
+        "sections": [
+          {
+            "id": "oob-mgmt",
+            "heading": "Never Expose Appliance Admin UIs Publicly",
+            "bodyMarkdown": "Management portals (`port 4444/8443/SSH`) on firewalls and VPN appliances must bind strictly onto dedicated management VLANs behind PAM bastions—NEVER the WAN interface!",
+            "order": 0
+          },
+          {
+            "id": "post-patch-hunt",
+            "heading": "Patching Never Evicts Already-Planted Web Shells",
+            "bodyMarkdown": "Always treat emergency edge zero-day patches cleanly together with post-patch IOC inspection verifying attackers hadn't dropped persistence *before* patching completed.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:DEF:LOG-PIPELINE-SCALE",
+      "slug": "log-pipelines-filtering-and-schema-normalization-ocsf",
+      "name": "Log Pipelines, Filtering Noise, & OCSF Schema Normalization",
+      "parentSlug": "siem-log-architecture-and-telemetry-engineering",
+      "shortDescription": "Routing telemetry through Cribl/Vector/FluentBit cleanly: dropping benign noisy health-check noise before SIEM licensing while mapping fields into Open Cybersecurity Schema Framework (`OCSF`).",
+      "secondaryDomainSlugs": ["cloud-and-container-security"],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 30,
+      "aliases": [{ "alias": "OCSF Schema", "aliasType": "acronym" }],
+      "revision": {
+        "title": "Log Pipelines, Filtering Noise, & OCSF Schema Normalization",
+        "summary": "Telemetry pipelines separate cheap raw S3 compliance archiving (`keep 100%`) cleanly from expensive hot SIEM search indexing (`drop repetitive balancer health checks`, normalize to OCSF).",
+        "bodyMarkdown": "Shipping unfiltered VPC Flow logs and Kubernetes ingress health-checks straight into commercial SIEM ingest tiers drains security budgets cleanly! Insert a lightweight streaming log pipeline routing 100% of raw events onto compressed S3/Cold Parquet datalakes while trimming noisy LB `/healthz` probes cleanly before SIEM indexing.",
+        "learningObjectives": [
+          "Design dual-tier telemetry flows combining low-cost cold data lakes cleanly with curated hot SIEM alerting.",
+          "Normalize heterogeneous endpoint, cloud, and proxy logs consistently onto standard `OCSF`/`ECS` fields cleanly."
+        ],
+        "sections": [
+          {
+            "id": "cold-lake",
+            "heading": "Cold Object-Store Forensics + Hot SIEM Analytics",
+            "bodyMarkdown": "Keep multi-year CloudTrail, DNS, and Zeek Parquet partitions queryable on demand via Athena/DuckDB cheaply cleanly without breaking SIEM quotas.",
+            "order": 0
+          },
+          {
+            "id": "drop-safe",
+            "heading": "Safe Log Noise Filtering Discipline",
+            "bodyMarkdown": "Drop repetitive non-security debug noise cautiously while preserving ALL error, deny, authentication, DNS, and process-creation records cleanly.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:DEF:SOC-TIER-OPS",
+      "slug": "soc-metrics-alert-tuning-and-incident-triage",
+      "name": "SOC Operations, Alert Fatigue Tuning, & MTTA/MTTC",
+      "parentSlug": "security-operations-center-and-detection-engineering",
+      "shortDescription": "Measuring Mean-Time-to-Acknowledge (`MTTA`) and Contain (`MTTC`), running continuous alert hygiene reviews retiring noisy zero-value rules cleanly, and preventing analyst burnout.",
+      "secondaryDomainSlugs": ["governance-risk-and-compliance"],
+      "difficulty": "beginner",
+      "estimatedMinutes": 30,
+      "aliases": [{ "alias": "SOC Alert Tuning", "aliasType": "common_term" }],
+      "revision": {
+        "title": "SOC Operations, Alert Fatigue Tuning, & MTTA/MTTC",
+        "summary": "Every unactionable false-positive SIEM alert erodes human focus on genuine compromises cleanly—requiring rigorous weekly rule triage and automated benign enrichment.",
+        "bodyMarkdown": "If a Tier-1 SOC faces 800 identical noisy false positives daily, real ransomware warnings drown silently in ticket queues! Enforce weekly **Rule Noise Audits**: every rule exceeding >80% false positives over 30 days MUST either be fixed cleanly with precise allowlist context/correlation, demoted cleanly to hunting/enrichment scoring, or retired.",
+        "learningObjectives": [
+          "Track precision/recall alert disposition ratios across detection rules to crush analyst alert fatigue cleanly.",
+          "Enrich raw alert payloads automatically with user manager, device posture, and asset criticality before human review."
+        ],
+        "sections": [
+          {
+            "id": "composite-risk",
+            "heading": "Risk-Based Alerting (`RBA`)",
+            "bodyMarkdown": "Accumulate medium-confidence risk signals (`anomaly + rare CLI + unfamiliar geolocation`) cleanly on an entity until surpassing actionable alert thresholds!",
+            "order": 0
+          },
+          {
+            "id": "shift-handoff",
+            "heading": "24/7 Follow-the-Sun Playbooks",
+            "bodyMarkdown": "Document crisp investigation trees, containment authorities, and customer notification contacts cleanly across SOC runbooks.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:DEF:OSQUERY-FLEET",
+      "slug": "fleet-visibility-osquery-and-velociraptor-hunting",
+      "name": "Fleet Querying & Endpoint Triage (Osquery & Velociraptor)",
+      "parentSlug": "edr-telemetry-containment-and-asr-policies",
+      "shortDescription": "Querying enterprise Linux, macOS, and Windows endpoints declaratively cleanly as SQL tables (`listening_ports`, `startup_items`, `chrome_extensions`, `processes`) during rapid IOC sweeps.",
+      "secondaryDomainSlugs": [
+        "digital-forensics-and-incident-response",
+        "operating-systems-internals"
+      ],
+      "difficulty": "beginner",
+      "estimatedMinutes": 30,
+      "aliases": [{ "alias": "Osquery / Velociraptor", "aliasType": "common_term" }],
+      "revision": {
+        "title": "Fleet Querying & Endpoint Triage (Osquery & Velociraptor)",
+        "summary": "Osquery and Velociraptor let Blue Teams query thousands of endpoints live (`SELECT * FROM browser_extensions WHERE ...`) in seconds cleanly across macOS, Linux, and Windows.",
+        "bodyMarkdown": "When urgent CVE advisories or rogue browser-extension campaigns emerge, **Osquery** exposes kernel/OS state natively as SQL schemas (`listening_ports`, `deb_packages`, `chrome_extensions`, `authorized_keys`) while **Velociraptor (`VQL`)** scales live remote artifact hunting and forensic collection smoothly across huge fleets cleanly.",
+        "learningObjectives": [
+          "Write clean low-CPU Osquery SQL checks auditing rogue Chrome/Edge extensions, listening sockets, and SSH keys.",
+          "Avoid expensive full-filesystem `file` table wildcard queries cleanly that lock endpoint I/O across fleets!"
+        ],
+        "sections": [
+          {
+            "id": "diff-logging",
+            "heading": "Differential Scheduled Queries",
+            "bodyMarkdown": "Log ONLY state *changes* (`added`/`removed` listening sockets or crontab lines) cleanly to SIEM saving massive storage overhead.",
+            "order": 0
+          },
+          {
+            "id": "perf-guards",
+            "heading": "Osquery Watchdog Performance Caps",
+            "bodyMarkdown": "Built-in watchdogs automatically kill rogue queries exceeding memory or CPU slices cleanly protecting developer laptops.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:DEF:EDR-ISOLATION-PLAY",
+      "slug": "host-quarantine-token-revocation-and-safe-isolation",
+      "name": "Endpoint Isolation, Identity Sync Kill-Switches, & Safe Exclusions",
+      "parentSlug": "edr-telemetry-containment-and-asr-policies",
+      "shortDescription": "Coordinating simultaneous EDR network host containment + IdP token kill switches cleanly, while avoiding catastrophic blind antivirus exclusions (`Exclude C:\\Temp`!).",
+      "secondaryDomainSlugs": [
+        "digital-forensics-and-incident-response",
+        "identity-and-access-security"
+      ],
+      "difficulty": "beginner",
+      "estimatedMinutes": 25,
+      "aliases": [{ "alias": "EDR Exclusion Hygiene", "aliasType": "common_term" }],
+      "revision": {
+        "title": "Endpoint Isolation, Identity Sync Kill-Switches, & Safe Exclusions",
+        "summary": "Broad EDR path exclusions (`C:\\Users\\*`, `/tmp/*`) turn world-writable staging folders into blind malware havens—require time-bound justification and dual EDR+IdP containment.",
+        "bodyMarkdown": "Whenever IT teams add lazy `C:\\ProgramData\\*` or whole `.exe` name exclusions inside antivirus/EDR consoles for software compatibility, ransomware drops directly into those blind folders completely unseen! Enforce **strict hash/signer-scoped minimal exclusions reviewed quarterly** cleanly paired with rapid EDR+IdP kill playbooks.",
+        "learningObjectives": [
+          "Eliminate dangerous directory-level AV/EDR blind exclusions across user-writable paths.",
+          "Link EDR critical alerts automatically with IdP session revocation (`never isolate only the laptop while stolen cloud tokens stay active!`)."
+        ],
+        "sections": [
+          {
+            "id": "dual-isolate",
+            "heading": "Isolating Both Endpoint AND Identity Simultaneously",
+            "bodyMarkdown": "If malware already uploaded Chrome cookies off a host before EDR contained its NIC, revoking IdP refresh tokens immediately shuts down attacker cloud access too!",
+            "order": 0
+          },
+          {
+            "id": "tight-exclusions",
+            "heading": "Audit Antivirus Exclusions Monthly",
+            "bodyMarkdown": "Inspect Windows Defender / EDR policies ensuring zero user-writable directories remain excluded.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:DEF:NAC-8021X-ZERO",
+      "slug": "wired-802-1x-nac-and-rogue-device-blocking",
+      "name": "Network Access Control (NAC / 802.1X) and VLAN Quarantine",
+      "parentSlug": "zero-trust-architecture-nist-800-207",
+      "shortDescription": "Enforcing cryptographic EAP-TLS device certificates cleanly on corporate switch ports and enterprise Wi-Fi (`802.1X`), blocking spoofable MAC-bypass laptops cleanly into isolated remediation VLANs.",
+      "secondaryDomainSlugs": ["networking-and-network-security", "identity-and-access-security"],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 30,
+      "aliases": [{ "alias": "802.1X NAC", "aliasType": "common_term" }],
+      "revision": {
+        "title": "Network Access Control (NAC / 802.1X) and VLAN Quarantine",
+        "summary": "Without 802.1X EAP-TLS port authentication, anyone plugging a rogue Raspberry Pi or cloned MAC address into a wall Ethernet port reaches internal LAN segments directly.",
+        "bodyMarkdown": "Never equate MAC address allowlisting (`MAB`) with real authentication cleanly—MAC addresses spoof in one `ip link set` command! Enforce mutual **EAP-TLS client certificates** across managed switches & Wi-Fi, quarantining unmanaged/non-compliant hosts strictly onto isolated Guest Internet-only VLANs cleanly.",
+        "learningObjectives": [
+          "Contrast unauthenticated Ethernet jack access and trivially spoofed MAB against certificate-based EAP-TLS NAC.",
+          "Isolate untrusted VoIP/printer/badge hardware onto strictly firewalled non-corporate VLANs."
+        ],
+        "sections": [
+          {
+            "id": "mab-spoofer",
+            "heading": "Defeating MAC Authentication Bypass Spoofing",
+            "bodyMarkdown": "Restrict unavoidable legacy MAB printers tightly using port-security limits + continuous DHCP/HTTP profiling + strict ACLs.",
+            "order": 0
+          },
+          {
+            "id": "client-cert-eap",
+            "heading": "Automated MDM EAP-TLS Cert Provisioning",
+            "bodyMarkdown": "Deploy hardware/TPM-backed client certs transparently across managed laptops via SCEP/ACME.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:DEF:DNS-RPZ-SINK",
+      "slug": "protective-dns-rpz-and-dns-sinkholing",
+      "name": "Protective DNS (PDNS), Response Policy Zones, & Sinkholing",
+      "parentSlug": "network-security-monitoring-nsm-zeek-and-suricata",
+      "shortDescription": "Blocking known C2, phishing, DGA, and newly-registered domain resolutions directly cleanly at recursive resolvers via RPZ while capturing compromised internal caller IPs.",
+      "secondaryDomainSlugs": ["networking-and-network-security", "threat-intelligence-and-osint"],
+      "difficulty": "beginner",
+      "estimatedMinutes": 30,
+      "aliases": [{ "alias": "Protective DNS (RPZ)", "aliasType": "common_term" }],
+      "revision": {
+        "title": "Protective DNS (PDNS), Response Policy Zones, & Sinkholing",
+        "summary": "Recursive DNS resolvers act as lightweight global choke points blocking malware staging and logging exact infected client IPs cleanly regardless of port/OS!",
+        "bodyMarkdown": "Nearly every malware implant, phishing document, and IoT bot begins by querying recursive DNS before opening TCP sockets! **Protective DNS (RPZ)** blocks confirmed malicious/phishing/NRD domains universally cleanly, overrides external rogue DNS-over-HTTPS bypass attempts inside corporate networks cleanly, and logs queries centrally into SIEM.",
+        "learningObjectives": [
+          "Deploy DNS Response Policy Zones cleanly to block & log confirmed C2/phishing/DGA hits before connections form.",
+          "Close DNS bypass paths by blocking unauthorized outbound UDP/TCP 53 except sanctioned resolvers + disabling unmanaged DoH where policy requires."
+        ],
+        "sections": [
+          {
+            "id": "sinkhole-telemetry",
+            "heading": "Internal Sinkhole Victim Identification",
+            "bodyMarkdown": "Redirecting malicious C2 lookups cleanly to internal monitoring sinkhole IPs preserves clear caller attribution even across NAT gateways.",
+            "order": 0
+          },
+          {
+            "id": "egress-port-53",
+            "heading": "Block Unmanaged Direct Outbound Port 53",
+            "bodyMarkdown": "Force all corporate endpoints through logged recursive DNS resolvers cleanly via firewall rules blocking direct rogue DNS tunneling/bypass.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:DEF:EMAIL-FILTER-URL",
+      "slug": "email-gateway-defenses-attachment-sandboxing-and-bimi",
+      "name": "Email Gateway Defenses, Link Sandboxing, and External Banners",
+      "parentSlug": "email-authentication-spf-dkim-and-dmarc",
+      "shortDescription": "Beyond DMARC: stripping dangerous attachment scripts (`.hta`, `.iso`, `.lnk`, `.one`), time-of-click URL sandboxing, and defending lookalike internal vendor compromise.",
+      "secondaryDomainSlugs": ["offensive-security-and-red-teaming"],
+      "difficulty": "beginner",
+      "estimatedMinutes": 25,
+      "aliases": [{ "alias": "Secure Email Gateway", "aliasType": "common_term" }],
+      "revision": {
+        "title": "Email Gateway Defenses, Link Sandboxing, and External Banners",
+        "summary": "High-assurance email filtering blocks high-risk container formats (`.iso`, `.lnk`, `.hta`, `.js`) globally and defends against compromised trusted supplier threads (`BEC`).",
+        "bodyMarkdown": "Because attackers constantly compromise genuine vendor mailboxes (passing legitimate vendor SPF/DKIM/DMARC 100% cleanly!), combine transport authentication with **risky extension blocking (`LNK`/`ISO`/`VBS`/`HTA`/macros)**, **newly-observed domain URL warnings**, **external banner tagging** avoiding user desensitization, and out-of-band finance payment change callbacks.",
+        "learningObjectives": [
+          "Eliminate trivial initial-access attachments cleanly via Secure Email Gateway format stripping.",
+          "Recognize why compromised third-party vendor BEC emails pass valid SPF/DKIM/DMARC checks cleanly."
+        ],
+        "sections": [
+          {
+            "id": "block-containers",
+            "heading": "Deny High-Risk Script & Archive Attachments",
+            "bodyMarkdown": "Block raw `.js`, `.vbs`, `.hta`, `.lnk`, `.iso`, `.img`, `.chm`, and password-protected nested archive delivery cleanly at mail borders.",
+            "order": 0
+          },
+          {
+            "id": "oob-payment",
+            "heading": "Out-of-Band Financial Transfer Verification",
+            "bodyMarkdown": "No technical mail filter alone replaces phone verification via pre-registered vendor phone numbers cleanly before changing bank wire details!",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:DEF:ACTIVE-DIR-HARDEN",
+      "slug": "active-directory-defensive-monitoring-and-hardening",
+      "name": "Active Directory Blue-Team Monitoring & Honeypot Guardrails",
+      "parentSlug": "cis-benchmarks-and-attack-surface-reduction",
+      "shortDescription": "Monitoring AD security posture continuously (`DCSync`, `GPO modifications`, `AdminSDHolder`, AD CS `4886/4887`, `4662` directory ACL writes) alongside disabling SMBv1 and print spoolers.",
+      "secondaryDomainSlugs": ["identity-and-access-security", "operating-systems-internals"],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 35,
+      "aliases": [{ "alias": "AD Defensive Monitoring", "aliasType": "common_term" }],
+      "revision": {
+        "title": "Active Directory Blue-Team Monitoring & Honeypot Guardrails",
+        "summary": "Blue Teams detect Active Directory domain compromise early by alerting on DCSync replication from non-DC IPs (`4662`), unexpected `GPO` edits, and Print Spooler abuse on Domain Controllers.",
+        "bodyMarkdown": "Stop non-DC machines from dumping `krbtgt` quietly (`DCSync`): verify Event ID **`4662`** Directory Service Access filtering GUIDs `{1131f6aa...}` / `{1131f6ad...}` **strictly when requested from non-DC computer accounts**! Disable Print Spooler (`Spooler`) on every Domain Controller cleanly, enforce SMB Signing everywhere, and monitor GPO object `gPCFileSysPath` edits continuously.",
+        "learningObjectives": [
+          "Write Event `4662` SIEM alerts isolating illegitimate non-DC DCSync replication requests immediately.",
+          "Disable Print Spooler (`Spooler`) cleanly across Domain Controllers eliminating PrintNightmare / coercion risks."
+        ],
+        "sections": [
+          {
+            "id": "dc-spooler",
+            "heading": "Disabling Print Spooler on Domain Controllers",
+            "bodyMarkdown": "Domain Controllers have zero business hosting office printers—turning off `Spooler` instantly blocks `PrinterBug` TGT coercion!",
+            "order": 0
+          },
+          {
+            "id": "gpo-tamper",
+            "heading": "Auditing Group Policy File/ACL Mutations",
+            "bodyMarkdown": "Alert immediately whenever standard GPO editing logs (`5136`/`5137`) link scripts or security modifications onto high-value OUs.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:DEF:WORM-OFFLINE-RECOVERY",
+      "slug": "cleanroom-ransomware-recovery-and-validation",
+      "name": "Cleanroom Malware-Free Recovery & AD Rebuild Readiness",
+      "parentSlug": "ransomware-resilience-immutable-backups-3-2-1-1-0",
+      "shortDescription": "Recovering infected servers safely cleanly inside isolated cleanrooms—scanning restored snapshots cleanly for dormant web shells/RMMs before rejoining corporate networks cleanly.",
+      "secondaryDomainSlugs": [
+        "digital-forensics-and-incident-response",
+        "governance-risk-and-compliance"
+      ],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 30,
+      "aliases": [{ "alias": "Cleanroom Recovery", "aliasType": "common_term" }],
+      "revision": {
+        "title": "Cleanroom Malware-Free Recovery & AD Rebuild Readiness",
+        "summary": "Blindly restoring yesterday's backup directly onto live networks immediately re-infects the company if attackers breached days earlier; isolate, scan, harden, and rotate inside a cleanroom!",
+        "bodyMarkdown": "Ransomware frequently deploys encryption days or weeks *after* initial entry cleanly—meaning recent snapshots already carry dormant persistence! Recover Tier-0 services (`AD`, `PKI`, `IAM`, `Core DBs`) strictly into an **isolated Recovery Cleanroom**, patch root-cause CVEs, scrub rogue RMMs/tasks/keys cleanly, rotate credentials, and verify EDR sensor health before opening production routing.",
+        "learningObjectives": [
+          "Execute safe isolated cleanroom restoration avoiding immediate re-encryption loops cleanly.",
+          "Verify Active Directory authoritative forest recovery procedures safely before crises hit."
+        ],
+        "sections": [
+          {
+            "id": "dwell-time",
+            "heading": "Accounting for Pre-Ransomware Dwell Time",
+            "bodyMarkdown": "Verify exact initial access timestamps from IR forensics before selecting clean pre-compromise OS baselines vs re-building fresh OS + data restore!",
+            "order": 0
+          },
+          {
+            "id": "fresh-os-prefer",
+            "heading": "Rebuild Compute Fresh, Restore Data Clean",
+            "bodyMarkdown": "Wherever practical, rebuild stateless app/web/bastion hosts directly cleanly from verified Golden IaC images rather than trusting potentially tampered OS disks.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:DEF:SURICATA-YARA-NET",
+      "slug": "suricata-ids-rules-and-protocol-detection-tuning",
+      "name": "Suricata Network Signatures, Protocol Keywords, & Tuning",
+      "parentSlug": "network-security-monitoring-nsm-zeek-and-suricata",
+      "shortDescription": "Writing performant Suricata HTTP/TLS/DNS protocol-aware rules (`http.uri`, `tls.sni`, `ja4.hash`, `sticky buffers`) cleanly without global regex performance backtracking.",
+      "secondaryDomainSlugs": ["networking-and-network-security"],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 30,
+      "aliases": [{ "alias": "Suricata Rule Tuning", "aliasType": "common_term" }],
+      "revision": {
+        "title": "Suricata Network Signatures, Protocol Keywords, & Tuning",
+        "summary": "Suricata inspects multi-gigabit traffic cleanly via fast pattern pre-filtering (`fast_pattern`) and parsed app-layer sticky buffers (`http.user_agent`, `tls.cert_subject`).",
+        "bodyMarkdown": "Poorly written generic PCRE Suricata rules bottleneck wire capture sensors immediately and trigger packet drops! Always anchor rules to long literal `content:` strings using **`fast_pattern`**, restrict matching onto Suricata protocol **sticky buffers** (`http.header`, `dns.query`, `tls.sni`), and profile capture `stats.log` drop percentages systematically.",
+        "learningObjectives": [
+          "Author modern Suricata 7 sticky-buffer rules minimizing regex CPU load on sensors.",
+          "Monitor Suricata capture drop rates and bypass high-volume trusted encrypted backups safely (`stream.bypass`) cleanly."
+        ],
+        "sections": [
+          {
+            "id": "fast-pattern",
+            "heading": "Fast-Pattern Multi-Pattern Matching",
+            "bodyMarkdown": "Choose the rarest longest literal ASCII sequence cleanly as `fast_pattern` so regexes trigger on `<0.01%` of network traffic.",
+            "order": 0
+          },
+          {
+            "id": "tls-metadata-rules",
+            "heading": "Inspecting TLS Certs & Handshake Properties",
+            "bodyMarkdown": "Match self-signed suspicious defaults (`tls.cert_issuer`, expired `validity`) cleanly without full decryption.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:DEF:HONEYPOT-LABS",
+      "slug": "enterprise-honeypots-and-active-defense-boundaries",
+      "name": "Internal Honeypots & Segmented Trap Sensors",
+      "parentSlug": "deception-engineering-canarytokens-and-honeypots",
+      "shortDescription": "Deploying isolated OpenCanary / SMB / SSH / Web honeypot decoys inside unused internal subnets cleanly avoiding production impact or offensive hack-back risks.",
+      "secondaryDomainSlugs": ["threat-intelligence-and-osint"],
+      "difficulty": "beginner",
+      "estimatedMinutes": 25,
+      "aliases": [{ "alias": "Internal Honeypots", "aliasType": "common_term" }],
+      "revision": {
+        "title": "Internal Honeypots & Segmented Trap Sensors",
+        "summary": "Unadvertised internal decoy SSH/SMB/RDP honeypots catch automated lateral worms and internal reconnaissance cleanly with zero false-positive admin noise.",
+        "bodyMarkdown": "Legitimate corporate users never scan unused IP segments cleanly looking for port `445` or `1433` SQL servers! Lightweight low-interaction honeypots (`OpenCanary`) bound strictly on unrouted trap IPs fire immediate SOC alerts cleanly whenever unauthorized scanners sweep internal networks—while keeping strict egress blocking so honeypots never become pivot hops!",
+        "learningObjectives": [
+          "Isolate low-interaction deception listeners safely cleanly without creating outbound bridge pivots.",
+          "Contrast passive legal deception traps strictly against prohibited external aggressive hack-back."
+        ],
+        "sections": [
+          {
+            "id": "egress-jail-hp",
+            "heading": "Strict Outbound Containment on Decoys",
+            "bodyMarkdown": "Honeypots drop ALL outbound initiated traffic unconditionally cleanly (`egress DENY ALL`) except isolated syslog forwarding.",
+            "order": 0
+          },
+          {
+            "id": "low-vs-high",
+            "heading": "Low-Interaction vs High-Interaction Cost",
+            "bodyMarkdown": "Enterprise internal defense favors zero-maintenance low-interaction OpenCanary port banners over high-maintenance fragile OS honeypots.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:DEF:SOAR-PHISH-AUTO",
+      "slug": "automated-phishing-triage-and-mailbox-clawback",
+      "name": "Phishing Abuse Inbox Automation & Workspace Clawback",
+      "parentSlug": "email-authentication-spf-dkim-and-dmarc",
+      "shortDescription": "Building automated report-phish ingestion pipelines extracting SPF/DKIM/URLs cleanly, quarantining lookalike sender messages tenant-wide automatically, and neutralizing malicious OAuth tokens cleanly.",
+      "secondaryDomainSlugs": ["digital-forensics-and-incident-response"],
+      "difficulty": "beginner",
+      "estimatedMinutes": 30,
+      "aliases": [{ "alias": "Phishing Clawback SOAR", "aliasType": "common_term" }],
+      "revision": {
+        "title": "Phishing Abuse Inbox Automation & Workspace Clawback",
+        "summary": "Turning every employee Phish-Report button directly into tenant-wide automated SIEM enrichment and message purge reduces phishing dwell time dramatically cleanly.",
+        "bodyMarkdown": "When one attentive employee clicks 'Report Phish', dozens of peers probably received that identical campaign cleanly! Automated SOAR workflows parse headers, detonate safe sandbox link checks, match `Message-ID` / sender Subject patterns tenant-wide across M365/Google Workspace, purge remaining unread copies cleanly, and sweep URL proxy click logs immediately.",
+        "learningObjectives": [
+          "Automate employee phishing submission triage cleanly across header auth checks, URL reputation, and click-proxy correlation.",
+          "Execute safe tenant-wide soft-purge / hard-quarantine across matching unopened emails reliably."
+        ],
+        "sections": [
+          {
+            "id": "click-corr",
+            "heading": "Checking Who Actually Clicked (`Proxy/DNS Correlation`)",
+            "bodyMarkdown": "Prioritize immediate password/token resets specifically cleanly on users whose web proxies show actual HTTP requests onto reported phish URLs!",
+            "order": 0
+          },
+          {
+            "id": "header-parse",
+            "heading": "Parsing `Authentication-Results` Safely",
+            "bodyMarkdown": "Inspect strictly the *receiving perimeter hop's* `Authentication-Results` header rather than trivially forged upstream `Received` headers.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:DEF:MITRE-D3FEND",
+      "slug": "mitre-d3fend-defensive-countermeasures-matrix",
+      "name": "MITRE D3FEND Countermeasure Architecture Mapping",
+      "parentSlug": null,
+      "shortDescription": "Structuring technical defensive capabilities (`Harden`, `Detect`, `Isolate`, `Deceive`, `Evict`) systematically using MITRE D3FEND ontology linked directly back cleanly to ATT&CK techniques.",
+      "secondaryDomainSlugs": ["governance-risk-and-compliance"],
+      "difficulty": "beginner",
+      "estimatedMinutes": 25,
+      "aliases": [{ "alias": "MITRE D3FEND", "aliasType": "common_term" }],
+      "revision": {
+        "title": "MITRE D3FEND Countermeasure Architecture Mapping",
+        "summary": "Whereas ATT&CK catalogs offensive techniques cleanly, MITRE D3FEND standardizes exact defensive engineering controls (`Execution Isolation`, `Credential Eviction`, `DNS Allowlisting`).",
+        "bodyMarkdown": "Security architectures often buy overlapping tools across different marketing labels (`Zero Trust`, `XDR`, `EDR`). **MITRE D3FEND** organizes concrete engineering artifacts strictly under Harden, Detect, Isolate, Deceive, and Evict—allowing architects cleanly to spot redundant vendor alerts vs uncovered technical gaps.",
+        "learningObjectives": [
+          "Pair offensive MITRE ATT&CK gaps directly cleanly onto concrete MITRE D3FEND technical countermeasures.",
+          "Audit security control toolchains across preventative hardening vs detective alerting vs active eviction."
+        ],
+        "sections": [
+          {
+            "id": "prevent-first",
+            "heading": "Balancing Preventative vs Detective Depth",
+            "bodyMarkdown": "Never rely solely on noisy SIEM detections cleanly where inexpensive D3FEND hardening (disabling LLMNR, SMB signing, non-root) neutralizes classes outright cleanly.",
+            "order": 0
+          },
+          {
+            "id": "artifact-graph",
+            "heading": "Mapping Telemetry Artifacts",
+            "bodyMarkdown": "Verify exact host/network artifact feeds (`Process`, `DNS`, `Kernel Module`) backing each control cleanly.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:DEF:D3FEND-ISOLATE",
+      "slug": "execution-isolation-and-process-sandboxing-defense",
+      "name": "Execution Isolation & Browser/Attachment Sandboxing",
+      "parentSlug": "mitre-d3fend-defensive-countermeasures-matrix",
+      "shortDescription": "Confining high-risk parsers (`Chromium Site Isolation`, PDF viewers, email link isolation, Windows Defender Application Guard, Qubes/microVMs) cleanly so browser exploits cannot touch corporate cookies/disks.",
+      "secondaryDomainSlugs": ["operating-systems-internals"],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 30,
+      "aliases": [{ "alias": "Browser & App Isolation", "aliasType": "common_term" }],
+      "revision": {
+        "title": "Execution Isolation & Browser/Attachment Sandboxing",
+        "summary": "Even if a web browser renderer zero-day succeeds cleanly, Chromium Site Isolation + OS sandbox tokens trap shellcode inside low-integrity unprivileged processes cleanly.",
+        "bodyMarkdown": "Desktop browsers execute untrusted JavaScript, WebAssembly, fonts, and PDF streams globally! Modern defense relies cleanly on **Out-of-Process Site Isolation** (isolating each website origin cleanly inside distinct low-integrity processes without disk/credential access) plus remote browser isolation (`RBI`) for high-risk links.",
+        "learningObjectives": [
+          "Explain how Chrome/Edge Site Isolation protects cross-site corporate SaaS cookies against Spectre and renderer exploits cleanly.",
+          "Eliminate dangerous un-sandboxed plugin flags cleanly across managed enterprise browsers."
+        ],
+        "sections": [
+          {
+            "id": "site-isolation",
+            "heading": "Process-per-Origin Browser Boundaries",
+            "bodyMarkdown": "Preventing malicious `evil.com` JavaScript from sharing OS processes with `corp-bank.com` renders renderer memory disclosures harmless cross-site cleanly.",
+            "order": 0
+          },
+          {
+            "id": "extension-policy",
+            "heading": "Allowlisting Enterprise Browser Extensions",
+            "bodyMarkdown": "Restrict browser extensions via MDM allowlists (`ExtensionInstallAllowlist`) so rogue third-party extensions cannot read session tokens across corporate tabs cleanly!",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:DEF:D3FEND-HARDEN",
+      "slug": "system-hardening-bios-usb-and-peripheral-locks",
+      "name": "Physical & Peripheral Endpoint Hardening (USB/DMA/UEFI Locks)",
+      "parentSlug": "mitre-d3fend-defensive-countermeasures-matrix",
+      "shortDescription": "Defending corporate workstations cleanly against unattended USB Rubber Ducky HID attacks (`USBGuard`), Thunderbolt DMA memory attacks (`IOMMU`), and BIOS/UEFI password locks cleanly.",
+      "secondaryDomainSlugs": ["operating-systems-internals", "hardware-and-silicon-security"],
+      "difficulty": "beginner",
+      "estimatedMinutes": 25,
+      "aliases": [{ "alias": "Endpoint Physical Hardening", "aliasType": "common_term" }],
+      "revision": {
+        "title": "Physical & Peripheral Endpoint Hardening (USB/DMA/UEFI Locks)",
+        "summary": "Locking UEFI firmware menus, disabling boot-from-USB, enabling Kernel DMA Protection, and blocking mass USB storage mitigates physical walk-up/insider threats cleanly.",
+        "bodyMarkdown": "Without UEFI administrator passwords and disabled USB boot order, anyone briefly accessing an unlocked laptop chassis boots live USB Linux in seconds to scrape files cleanly (unless BitLocker/LUKS encrypted!) or injects Rogue USB HID/DMA implants! Apply **Kernel DMA Protection**, **USB Mass-Storage MDM blocklists / Linux `USBGuard`**, and automatic screen locks (`<= 5 min`).",
+        "learningObjectives": [
+          "Configure enterprise MDM USB storage read-only/block controls and Linux `USBGuard` policies safely cleanly.",
+          "Enable UEFI supervisor locks and Thunderbolt/PCIe Kernel DMA Protection cleanly across laptops."
+        ],
+        "sections": [
+          {
+            "id": "usb-hid-risk",
+            "heading": "Defending Unattended Workstations From HID Keystroke Injectors",
+            "bodyMarkdown": "Auto-lock screens quickly (`Win+L`) and guard high-security kiosks/PAWs cleanly against unapproved newly attached HID keyboards via USBGuard.",
+            "order": 0
+          },
+          {
+            "id": "usb-mass-exfil",
+            "heading": "Controlling Removable Mass Storage",
+            "bodyMarkdown": "Enforce BitLocker-To-Go encrypted hardware or disable unapproved external USB drives globally via MDM policies cleanly.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:DEF:ASM-CONTINUOUS",
+      "slug": "continuous-attack-surface-management-easm-caasm",
+      "name": "External Attack Surface (`EASM`) & Asset Inventory (`CAASM`)",
+      "parentSlug": null,
+      "shortDescription": "Continuously reconciling CMDB/Cloud/IdP inventories (`CAASM`) cleanly with automated internet discovery (`EASM`: open RDP/databases, expired certs, shadow AWS buckets, orphaned SaaS DNS cleanly).",
+      "secondaryDomainSlugs": [
+        "cloud-and-container-security",
+        "offensive-security-and-red-teaming"
+      ],
+      "difficulty": "beginner",
+      "estimatedMinutes": 30,
+      "aliases": [
+        { "alias": "EASM", "aliasType": "acronym" },
+        { "alias": "CAASM", "aliasType": "acronym" }
+      ],
+      "revision": {
+        "title": "External Attack Surface (`EASM`) & Asset Inventory (`CAASM`)",
+        "summary": "You cannot defend assets or verify EDR coverage cleanly over servers missing from IT inventories! CAASM correlates Cloud, MDM, EDR, and IdP APIs cleanly to surface blind spots.",
+        "bodyMarkdown": "Every major breach analysis discovers critical failures cleanly where **\"We deployed EDR everywhere — except that forgotten legacy dev VM running PostgreSQL exposed cleanly on TCP 5432!\"** Reconciling **`CAASM` asset coverage (`% cloud instances with running EDR agent`)** against **`EASM` external scanning** immediately spots shadow public assets and missing agent deployments cleanly.",
+        "learningObjectives": [
+          "Correlate cloud VM lists, MDM, Active Directory, and EDR agent APIs continuously to eliminate unmanaged shadow gaps.",
+          "Alert immediately cleanly whenever internet scans detect newly exposed SSH `22`, RDP `3389`, SMB `445`, Redis `6379`, or Docker APIs."
+        ],
+        "sections": [
+          {
+            "id": "agent-gap",
+            "heading": "Asset-to-Agent Coverage Reconciliation",
+            "bodyMarkdown": "Maintain continuously audited ratios tracking `(Active Cloud VMs / Endpoints) vs (Verified Reporting EDR + Vulnerability Agents)`!",
+            "order": 0
+          },
+          {
+            "id": "shadow-dns-easm",
+            "heading": "Continuous External Edge Exposure Alerts",
+            "bodyMarkdown": "Automate daily checks flagging newly published external ports, expired TLS certs, or unprotected buckets globally cleanly.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:DEF:NDR-EAST-WEST",
+      "slug": "network-detection-and-response-ndr-anomaly-analytics",
+      "name": "Network Detection & Response (NDR) Across East-West Telemetry",
+      "parentSlug": "continuous-attack-surface-management-easm-caasm",
+      "shortDescription": "Identifying unseen east-west credential abuse, unexpected internal RDP/SMB sweeps, DNS tunneling, and unmanaged IoT anomalies purely passively cleanly across network taps cleanly.",
+      "secondaryDomainSlugs": ["networking-and-network-security"],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 30,
+      "aliases": [{ "alias": "NDR", "aliasType": "acronym" }],
+      "revision": {
+        "title": "Network Detection & Response (NDR) Across East-West Telemetry",
+        "summary": "Agentless NDR sees every packet across cameras, OT equipment, printers, and compromised laptops cleanly even when attackers disable local host EDR agents cleanly!",
+        "bodyMarkdown": "Adversaries frequently land cleanly on unmanaged network printers, VPN appliances, or BYOD devices lacking EDR sensors! **NDR (`Zeek` / NDR ML)** watches internal core switches cleanly via passive network TAPs, flagging impossible internal protocols (`printer initiating LDAP/SMB scans!`), DGA DNS spikes, and suspicious cleartext Kerberos/NTLM relays immediately.",
+        "learningObjectives": [
+          "Explain how passive NDR uncovers lateral scanning cleanly across un-agented appliances and disabled-EDR endpoints.",
+          "Design internal SPAN/TAP telemetry coverage avoiding blind spots around virtual switch east-west flows cleanly."
+        ],
+        "sections": [
+          {
+            "id": "iot-blindspot",
+            "heading": "Covering Un-Agentable Network Devices",
+            "bodyMarkdown": "Printers, HVAC controllers, IP cameras, and storage NAS arrays rarely support endpoint EDR—NDR monitors their lateral anomalies cleanly!",
+            "order": 0
+          },
+          {
+            "id": "dns-entropy",
+            "heading": "Spotting DNS Tunneling & DGA Beacons",
+            "bodyMarkdown": "Detect abnormally high subdomain label Shannon entropy and long TXT/NULL record volumes cleanly signaling C2 DNS exfiltration!",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    }
+  ]
+}

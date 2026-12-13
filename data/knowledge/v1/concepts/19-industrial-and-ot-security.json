@@ -1,0 +1,1984 @@
+{
+  "domainSlug": "industrial-and-ot-security",
+  "wave": "m12.3",
+  "concepts": [
+    {
+      "canonicalId": "CNX:OT:PURDUE-IEC62443",
+      "slug": "ot-ics-purdue-model-zones-conduits-and-iec-62443",
+      "name": "ICS/OT Architecture: Purdue Reference Model (`Level 0–5`), Zones, & `IEC 62443`",
+      "parentSlug": null,
+      "shortDescription": "Physical process sensors/actuators (`L0`), PLCs/RTUs (`L1`), SCADA/HMI (`L2`), Plant Operations/Historians (`L3`), IDMZ (`L3.5`), Enterprise IT (`L4/5`), and Security Levels (`SL-1..4`).",
+      "secondaryDomainSlugs": ["networking-and-network-security", "governance-risk-and-compliance"],
+      "difficulty": "beginner",
+      "estimatedMinutes": 40,
+      "aliases": [
+        {
+          "alias": "Purdue Model & IEC 62443",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "ICS/OT Architecture: Purdue Reference Model (`Level 0–5`), Zones, & `IEC 62443`",
+        "summary": "Industrial security isolates physical process control (`Levels 0–2`) strictly behind Industrial DMZs (`Level 3.5`) structured into `IEC 62443` Zones and Conduits.",
+        "bodyMarkdown": "Operational Technology (`OT`) prioritizes physical human safety, plant uptime (`CIA inverted -> Availability, Integrity, Confidentiality`), and continuous 20-year deterministic loops over rapid weekly reboots! The classic **Purdue Model** plus **`IEC 62443-3-2 / 3-3`** splits networks cleanly into physical field loops (`L0`), real-time `PLC`/`SIS` controllers (`L1`), local HMI/SCADA (`L2`), plant historians/AD (`L3`), a mandatory **Industrial DMZ (`IDMZ` / `L3.5`)** breaking ALL direct IT-to-OT sessions cleanly, and Corporate IT (`L4–5`), graded across `SL-1` to `SL-4`.",
+        "learningObjectives": [
+          "Map sensors, PLCs, HMIs, Historians, jump hosts, and ERP ERP links across Purdue Levels 0 through 5 cleanly.",
+          "Design an `IDMZ (Level 3.5)` enforcing zero direct TCP routing between Corporate IT and Level 1–2 control networks (`historian mirroring`, `jump brokers`)."
+        ],
+        "sections": [
+          {
+            "id": "sec-idmz",
+            "heading": "Never Bridge IT Straight to L1",
+            "bodyMarkdown": "Terminating ALL corporate file shares, email, AD replication, and patching servers strictly inside the IDMZ contains enterprise IT ransomware cleanly away from factory PLCs.",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Industrial security isolates physical process control (`Levels 0–2`) strictly behind Industrial DMZs (`Level 3.5`) structured into `IEC 62443` Zones and Conduits.\n\n**Key engineering focus areas for ICS/OT Architecture: Purdue Reference Model (`Level 0–5`), Zones, & `IEC 62443`:**\n- Map sensors, PLCs, HMIs, Historians, jump hosts, and ERP ERP links across Purdue Levels 0 through 5 cleanly.\n- Design an `IDMZ (Level 3.5)` enforcing zero direct TCP routing between Corporate IT and Level 1–2 control networks (`historian mirroring`, `jump brokers`).",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:OT:PLC-RTU-SIS-CONCEPTS",
+      "slug": "plc-rtu-ied-hmi-scada-historian-and-safety-sis-architecture",
+      "name": "ICS Component Roles: `PLC`, `RTU`, `IED`, `SCADA`/`HMI`, Historian, & `SIS` Safety Systems",
+      "parentSlug": null,
+      "shortDescription": "PLC scan-cycle deterministic determinism (`read inputs -> ladder/ST logic -> write coils`), remote RTUs, substation IEDs, and Safety Instrumented Systems (`SIS` `Triconex`).",
+      "secondaryDomainSlugs": [
+        "iot-and-embedded-systems-security",
+        "electronics-and-electrical-engineering"
+      ],
+      "difficulty": "beginner",
+      "estimatedMinutes": 35,
+      "aliases": [
+        {
+          "alias": "PLC, SCADA & SIS Roles",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "ICS Component Roles: `PLC`, `RTU`, `IED`, `SCADA`/`HMI`, Historian, & `SIS` Safety Systems",
+        "summary": "Safety Instrumented Systems (`SIS`) sit physically isolated beneath basic process PLCs (`BPCS`) so last-resort emergency plant shutdowns survive BPCS compromises.",
+        "bodyMarkdown": "Industrial automation depends on specialized deterministic roles: **PLCs** run strict periodic microsecond/millisecond scan cycles (`IEC 61131-3` Ladder Logic / Structured Text) reading pressure/valve states; **RTUs** link remote pipelines/wellheads over cellular/VSAT radios; **IEDs** trip high-voltage substation breakers in milliseconds; and **Safety Instrumented Systems (`SIS`)** run completely independent hardware controllers (`Triconex`/`HIMA`) isolated physically away from regular `BPCS` control loops cleanly (`never share network switches or engineering stations without hardware keyswitches!`).",
+        "learningObjectives": [
+          "Trace the 3-step deterministic PLC scan cycle and why blocking active vulnerability scans (`Nmap` TCP floods) can trip sensitive PLCs offline cleanly.",
+          "Enforce strict air-gapped or hardware write-locked separation between Basic Process Control (`BPCS`) and emergency `SIS` trip controllers."
+        ],
+        "sections": [
+          {
+            "id": "sec-runkey",
+            "heading": "Hardware Mode Switches",
+            "bodyMarkdown": "Turning physical PLC/SIS front-panel switches strictly from `PROGRAM/REMOTE` to `RUN` blocks arbitrary network firmware/logic downloads natively in hardware!",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Safety Instrumented Systems (`SIS`) sit physically isolated beneath basic process PLCs (`BPCS`) so last-resort emergency plant shutdowns survive BPCS compromises.\n\n**Key engineering focus areas for ICS Component Roles: `PLC`, `RTU`, `IED`, `SCADA`/`HMI`, Historian, & `SIS` Safety Systems:**\n- Trace the 3-step deterministic PLC scan cycle and why blocking active vulnerability scans (`Nmap` TCP floods) can trip sensitive PLCs offline cleanly.\n- Enforce strict air-gapped or hardware write-locked separation between Basic Process Control (`BPCS`) and emergency `SIS` trip controllers.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:OT:MODBUS-TCP-SERIAL",
+      "slug": "modbus-rtu-and-modbus-tcp-unauthenticated-coil-control",
+      "name": "`Modbus` (`RTU` / `TCP` Port 502): Function Codes, Unauthenticated Writes, & TLS Security",
+      "parentSlug": null,
+      "shortDescription": "Analyzing `Modbus` registers/coils (`FC 01–06`, `15–16`), complete absence of built-in auth in classic TCP 502, `Modbus/TCP Security` (port 802 TLS), and DPI allowlisting.",
+      "secondaryDomainSlugs": ["networking-and-network-security"],
+      "difficulty": "beginner",
+      "estimatedMinutes": 30,
+      "aliases": [
+        {
+          "alias": "Modbus TCP / RTU Security",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "`Modbus` (`RTU` / `TCP` Port 502): Function Codes, Unauthenticated Writes, & TLS Security",
+        "summary": "Classic Modbus TCP port `502` accepts anonymous coil/register write commands straight over IP—requiring strict OT firewall function-code allowlists or `Modbus/TCP Security` port `802`.",
+        "bodyMarkdown": "Created in 1979 (`serial RS-485` -> `TCP/502`), `Modbus` lacks ANY authentication or encryption natively: any rogue packet reaching port `502` invokes `Function Code 05` (`Write Single Coil`) or `FC 16` (`Write Multiple Registers`) straight into relays and chemical dosing drives! Defenders upgrade modern controllers to **`Modbus/TCP Security` (`Port 802` `mTLS` + RBAC Role OIDs)** while defending legacy controllers cleanly via stateful OT Deep Packet Inspection (`DPI`) allowing read-only FCs from historians.",
+        "learningObjectives": [
+          "Inspect Modbus TCP frames cleanly in Wireshark (`Unit ID`, `FC 01–04 Read` vs `FC 05/06/15/16 Write` vs `FC 08/43` diagnostics).",
+          "Configure industrial DPI firewalls restricting untrusted hosts strictly to read-only `FC 03/04` register polling cleanly."
+        ],
+        "sections": [
+          {
+            "id": "sec-mod802",
+            "heading": "Port 802 Role Extensions",
+            "bodyMarkdown": "Modbus Security embeds client operational roles directly inside X.509 certificate extensions validated per connection at port `802`.",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Classic Modbus TCP port `502` accepts anonymous coil/register write commands straight over IP—requiring strict OT firewall function-code allowlists or `Modbus/TCP Security` port `802`.\n\n**Key engineering focus areas for `Modbus` (`RTU` / `TCP` Port 502): Function Codes, Unauthenticated Writes, & TLS Security:**\n- Inspect Modbus TCP frames cleanly in Wireshark (`Unit ID`, `FC 01–04 Read` vs `FC 05/06/15/16 Write` vs `FC 08/43` diagnostics).\n- Configure industrial DPI firewalls restricting untrusted hosts strictly to read-only `FC 03/04` register polling cleanly.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:OT:DNP3-IEC60870-SA",
+      "slug": "substation-scada-protocols-dnp3-secure-auth-and-iec-61850",
+      "name": "Power Grid Protocols (`DNP3-SA`, `IEC 60870-5-104`, & `IEC 61850` Substation GOOSE)",
+      "parentSlug": null,
+      "shortDescription": "Wide-area utility telemetry (`DNP3 port 20000`, `IEC 104 port 2404`), `Direct Operate` vs `Select-Before-Operate` breakers, `DNP3-SA` (`IEEE 1815`), and `IEC 62351` GOOSE MACs.",
+      "secondaryDomainSlugs": [
+        "networking-and-network-security",
+        "cryptography-and-post-quantum-cryptography"
+      ],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 35,
+      "aliases": [
+        {
+          "alias": "DNP3-SA & IEC 61850",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "Power Grid Protocols (`DNP3-SA`, `IEC 60870-5-104`, & `IEC 61850` Substation GOOSE)",
+        "summary": "Electric grid telemetry spans WAN `DNP3`/`IEC 104` master-outstation links wrapped in TLS/`DNP3-SAv5` alongside 4-millisecond substation `IEC 61850 GOOSE` multicast protections.",
+        "bodyMarkdown": "Electrical transmission grids rely on **`DNP3`** (`North America`, `TCP/20000`) and **`IEC 60870-5-104`** (`Europe/Global`, `TCP/2404`) connecting remote RTUs cleanly back to Control Centers—historically broken (`Industroyer`/`CrashOverride`) whenever unauthenticated breakers answered rogue `Select-Before-Operate (SBO)` or `Direct Operate` trips! Modern substations wrap `DNP3` / `IEC 104` strictly inside `IEC 62351-3 TLS` tunnels + `DNP3 Secure Auth (SAv5/SAv6)` challenge-MACs and protect sub-4ms Layer-2 `GOOSE` multicast trips via `IEC 62351-6` HMAC.",
+        "learningObjectives": [
+          "Contrast unauthenticated legacy `IEC 104` / `DNP3` breaker switching against `DNP3-SA` (`Challenge-Response HMAC`) + `IEC 62351 TLS`.",
+          "Explain strict Layer-2 `4-millisecond` latency budgets constraining `IEC 61850 GOOSE` & `SV` substation trip signing (`IEC 62351-6`)."
+        ],
+        "sections": [
+          {
+            "id": "sec-sbo",
+            "heading": "Industroyer Attack Anatomy",
+            "bodyMarkdown": "Automated `Industroyer` modules spoke native OPC DA, IEC 104, IEC 61850, and IEC 101 natively straight from compromised substation workstations—proving why air-gapping L2 from IT matters.",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Electric grid telemetry spans WAN `DNP3`/`IEC 104` master-outstation links wrapped in TLS/`DNP3-SAv5` alongside 4-millisecond substation `IEC 61850 GOOSE` multicast protections.\n\n**Key engineering focus areas for Power Grid Protocols (`DNP3-SA`, `IEC 60870-5-104`, & `IEC 61850` Substation GOOSE):**\n- Contrast unauthenticated legacy `IEC 104` / `DNP3` breaker switching against `DNP3-SA` (`Challenge-Response HMAC`) + `IEC 62351 TLS`.\n- Explain strict Layer-2 `4-millisecond` latency budgets constraining `IEC 61850 GOOSE` & `SV` substation trip signing (`IEC 62351-6`).",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:OT:OPCUA-ETHERCAT-PROF",
+      "slug": "opc-ua-security-profiles-and-proprietary-fieldbus-s7comm-ethernet-ip",
+      "name": "Industrial Fieldbuses (`OPC UA` PKI, `S7comm+`, `EtherNet/IP CIP`, `PROFINET`)",
+      "parentSlug": null,
+      "shortDescription": "Eliminating weak `OPC Classic` DCOM/RPC nightmares via `OPC UA` X.509 SignAndEncrypt policies, plus proprietary PLC protocol hardening (`S7-1500` TLS vs legacy S7-300).",
+      "secondaryDomainSlugs": ["networking-and-network-security", "identity-and-access-security"],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 35,
+      "aliases": [
+        {
+          "alias": "OPC UA & S7comm Security",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "Industrial Fieldbuses (`OPC UA` PKI, `S7comm+`, `EtherNet/IP CIP`, `PROFINET`)",
+        "summary": "`OPC UA` cures legacy Windows `OPC Classic DCOM` vulnerabilities with AES-GCM/ECDSA SignAndEncrypt modes—yet misconfigured `'SecurityPolicy: None'` leaves plants exposed.",
+        "bodyMarkdown": "Modern factories link `HMI`, `MES`, and robots through **`OPC UA`** (`TCP/4840`), **`Siemens S7comm+`** (`TCP/102`), **`Rockwell EtherNet/IP CIP`** (`TCP/44818`), and real-time **`PROFINET IO`**. Unlike cleartext `S7-300` CPU STOP/download flaws or unpatchable legacy `OPC DA DCOM` Windows traps, modern `OPC UA` supports full mutual X.509 certs (`Basic256Sha256`/`Aes128-Sha256-RsaOaep SignAndEncrypt`) + user RBAC—*provided engineers actively disable permissive `'SecurityPolicy: None'` defaults cleanly!*",
+        "learningObjectives": [
+          "Audit OPC UA servers strictly to disable `'SecurityPolicy: None'`, enforce `'SignAndEncrypt'`, and curate trusted peer certificate stores cleanly.",
+          "Contrast unauthenticated legacy `Siemens S7comm` (`S7-300/400`) cleanly against modern TLS-authenticated `S7-1500` (`PG/PC Security` certs) and `CIP Security`."
+        ],
+        "sections": [
+          {
+            "id": "sec-cipsec",
+            "heading": "CIP Security & TLS",
+            "bodyMarkdown": "Enabling `CIP Security` on Rockwell ControlLogix PLCs enforces DTLS/TLS mutual device certificates straight onto EtherNet/IP automation racks.",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "`OPC UA` cures legacy Windows `OPC Classic DCOM` vulnerabilities with AES-GCM/ECDSA SignAndEncrypt modes—yet misconfigured `'SecurityPolicy: None'` leaves plants exposed.\n\n**Key engineering focus areas for Industrial Fieldbuses (`OPC UA` PKI, `S7comm+`, `EtherNet/IP CIP`, `PROFINET`):**\n- Audit OPC UA servers strictly to disable `'SecurityPolicy: None'`, enforce `'SignAndEncrypt'`, and curate trusted peer certificate stores cleanly.\n- Contrast unauthenticated legacy `Siemens S7comm` (`S7-300/400`) cleanly against modern TLS-authenticated `S7-1500` (`PG/PC Security` certs) and `CIP Security`.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:OT:UNIDIR-DATA-DIODES",
+      "slug": "unidirectional-security-gateways-data-diodes-vs-ot-firewalls",
+      "name": "Hardware Data Diodes (`Unidirectional Gateways`) vs Stateful OT Firewalls",
+      "parentSlug": "ot-ics-purdue-model-zones-conduits-and-iec-62443",
+      "shortDescription": "Physical LED-to-photodiode optical one-way separation guaranteeing zero inbound return packets cleanly vs bidirectional stateful firewalls at the IDMZ.",
+      "secondaryDomainSlugs": ["networking-and-network-security", "hardware-and-silicon-security"],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 30,
+      "aliases": [
+        {
+          "alias": "OT Hardware Data Diodes",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "Hardware Data Diodes (`Unidirectional Gateways`) vs Stateful OT Firewalls",
+        "summary": "Hardware optical Data Diodes physically lack receive fibers into high-assurance control zones—guaranteeing outbound historian replication with mathematically zero network ingress.",
+        "bodyMarkdown": "Standard software firewalls can fall to firmware bugs, misconfigured `'any/any'` rules, or compromised VPN admins! Critical nuclear, hydro, and defense plants deploy **Hardware Unidirectional Security Gateways (`Data Diodes`)**: an inside TX laser shines telemetry frames (UDP/syslog/OPC historian mirrors) purely across single one-way fiber cables straight onto a physically isolated RX photodiode lacking ANY physical laser back inside—making remote IP attacks from IT/WAN literally physically impossible!",
+        "learningObjectives": [
+          "Contrast bidirectional OT-aware DPI firewall zones (`IDMZ`) cleanly against physical one-way optical Data Diodes (`L2 -> L4`).",
+          "Explain how `TCP Proxy Replication` inside Unidirectional Gateway software brokers mirrors TCP OPC/SQL Historians across one-way UDP optical diodes."
+        ],
+        "sections": [
+          {
+            "id": "sec-patching",
+            "heading": "Air-Gapped Offline Update Verification",
+            "bodyMarkdown": "Even plants shielded cleanly by Data Diodes still depend on scanned signed USB media kiosks (`Kiosk Antivirus + Hash Check`) for engineering updates!",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Hardware optical Data Diodes physically lack receive fibers into high-assurance control zones—guaranteeing outbound historian replication with mathematically zero network ingress.\n\n**Key engineering focus areas for Hardware Data Diodes (`Unidirectional Gateways`) vs Stateful OT Firewalls:**\n- Contrast bidirectional OT-aware DPI firewall zones (`IDMZ`) cleanly against physical one-way optical Data Diodes (`L2 -> L4`).\n- Explain how `TCP Proxy Replication` inside Unidirectional Gateway software brokers mirrors TCP OPC/SQL Historians across one-way UDP optical diodes.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:OT:ICS-MALWARE-CYBER-PHYS",
+      "slug": "historic-ics-cyberattacks-stuxnet-triton-industroyer-and-pipedream",
+      "name": "ICS Threat Evolution (`Stuxnet`, `Ukraine BlackEnergy/Industroyer`, `TRITON`, `PIPEDREAM`)",
+      "parentSlug": null,
+      "shortDescription": "Key lessons from physical centrifuge sabotage (`Stuxnet`), emergency safety `SIS` targeting (`TRITON`), grid protocol automation (`Industroyer2`), and modular `PIPEDREAM` frameworks.",
+      "secondaryDomainSlugs": [
+        "threat-intelligence-and-osint",
+        "malware-analysis-and-reverse-engineering"
+      ],
+      "difficulty": "beginner",
+      "estimatedMinutes": 35,
+      "aliases": [
+        {
+          "alias": "MITRE ATT&CK for ICS Cases",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "ICS Threat Evolution (`Stuxnet`, `Ukraine BlackEnergy/Industroyer`, `TRITON`, `PIPEDREAM`)",
+        "summary": "ICS threat actors progressed from custom worm logic (`Stuxnet`) toward safety-system overrides (`TRITON`) and reusable multi-vendor protocol toolkits (`PIPEDREAM`/`Incontroller`).",
+        "bodyMarkdown": "Studying historic cyber-physical campaigns (`mapped in MITRE ATT&CK for ICS`) prevents repeating solved mistakes: **`Stuxnet` (2010)** crossed air-gaps via USB LNKs and hid frequency manipulation behind HMI Step7 DLL hooks; **`Industroyer` (2016/2022)** automated native IEC 104/61850 breaker opens via scheduled Windows services; **`TRITON` (2017)** pushed custom TriStation logic straight into `Triconex SIS` controllers (`blocked if keyswitch left in RUN!`); and **`PIPEDREAM` (2022)** bundled modular CODESYS/OPC UA/Modbus ICS modules.",
+        "learningObjectives": [
+          "Distinguish basic IT ransomware disrupting business OT scheduling (`Colonial Pipeline IT billing`) cleanly from OT-native safety/process manipulation (`TRITON`/`FrostyGoop`).",
+          "Extract actionable defensive takeaways from `TRITON` (`SIS physical keyswitch in RUN + separate engineering jumps`) cleanly."
+        ],
+        "sections": [
+          {
+            "id": "sec-att4ics",
+            "heading": "MITRE ATT&CK for ICS Matrix",
+            "bodyMarkdown": "Detection engineers map OT monitoring directly onto ATT&CK for ICS tactics (`Inhibit Response Function`, `Impair Process Control`).",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "ICS threat actors progressed from custom worm logic (`Stuxnet`) toward safety-system overrides (`TRITON`) and reusable multi-vendor protocol toolkits (`PIPEDREAM`/`Incontroller`).\n\n**Key engineering focus areas for ICS Threat Evolution (`Stuxnet`, `Ukraine BlackEnergy/Industroyer`, `TRITON`, `PIPEDREAM`):**\n- Distinguish basic IT ransomware disrupting business OT scheduling (`Colonial Pipeline IT billing`) cleanly from OT-native safety/process manipulation (`TRITON`/`FrostyGoop`).\n- Extract actionable defensive takeaways from `TRITON` (`SIS physical keyswitch in RUN + separate engineering jumps`) cleanly.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:OT:OT-VISIBILITY-PASSIVE",
+      "slug": "passive-ot-asset-inventory-span-taps-and-zero-disruption-monitoring",
+      "name": "Passive OT Network Visibility (`SPAN`/`TAPs`, Protocol Dissection, & `Zeek` ICS)",
+      "parentSlug": null,
+      "shortDescription": "Why active aggressive scanners (`Nmap`, `Nessus` default SYN floods) crash legacy RTOS PLCs—and deploying optical TAP/SPAN DPI (`Zeek`/`Nozomi`/`Claroty`) cleanly.",
+      "secondaryDomainSlugs": [
+        "defensive-security-and-blue-teaming",
+        "networking-and-network-security"
+      ],
+      "difficulty": "beginner",
+      "estimatedMinutes": 30,
+      "aliases": [
+        {
+          "alias": "Passive OT Monitoring",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "Passive OT Network Visibility (`SPAN`/`TAPs`, Protocol Dissection, & `Zeek` ICS)",
+        "summary": "OT environments inventory assets, firmware versions, and unexpected PLC program uploads passively via mirror SPAN/optical TAP sensors without sending disruptive active probes.",
+        "bodyMarkdown": "Decades-old VxWorks/embedded PLC Ethernet stacks crash easily under fast port scans (`losing plant visibility or halting physical motion`)! Therefore OT Blue Teams rely primarily on **Passive Network TAPs & Switch SPAN Mirrors** inspecting real-time `Modbus`, `S7`, `CIP`, `DNP3`, and `BACnet` frames natively (e.g., `Zeek` ICS analyzers, `Dragos`, `Claroty`, `Nozomi`)—discovering exact PLC backplane firmware cards, spotting unauthorized Step7/TIA program downloads, and flagging unexpected IT-to-OT scans instantly.",
+        "learningObjectives": [
+          "Deploy non-intrusive fail-open optical TAPs and switch SPAN mirrors safely onto Level 1/Level 2 control switches.",
+          "Alert immediately in SIEM/SOAR upon anomalous `PLC Program Download`, `PLC CPU STOP`, or unapproved `Engineering Workstation` access."
+        ],
+        "sections": [
+          {
+            "id": "sec-safeact",
+            "heading": "Targeted Maintenance-Window Queries",
+            "bodyMarkdown": "Where active querying IS needed, schedule vendor-native read-only protocol polls strictly inside controlled maintenance turnarounds cleanly.",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "OT environments inventory assets, firmware versions, and unexpected PLC program uploads passively via mirror SPAN/optical TAP sensors without sending disruptive active probes.\n\n**Key engineering focus areas for Passive OT Network Visibility (`SPAN`/`TAPs`, Protocol Dissection, & `Zeek` ICS):**\n- Deploy non-intrusive fail-open optical TAPs and switch SPAN mirrors safely onto Level 1/Level 2 control switches.\n- Alert immediately in SIEM/SOAR upon anomalous `PLC Program Download`, `PLC CPU STOP`, or unapproved `Engineering Workstation` access.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:OT:NIST-800-82-NERC",
+      "slug": "ot-governance-nist-sp-800-82r3-nerc-cip-and-iec-62443-sl",
+      "name": "OT Compliance & Frameworks (`NIST SP 800-82r3`, `NERC CIP`, `IEC 62443` Maturity)",
+      "parentSlug": "ot-ics-purdue-model-zones-conduits-and-iec-62443",
+      "shortDescription": "North American Bulk Electric System mandates (`NERC CIP` BES Cyber Systems, Electronic Security Perimeters), NIST SP 800-82r3 OT CSF overlay, and compensating controls.",
+      "secondaryDomainSlugs": ["governance-risk-and-compliance"],
+      "difficulty": "beginner",
+      "estimatedMinutes": 30,
+      "aliases": [
+        {
+          "alias": "NIST SP 800-82r3 & NERC CIP",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "OT Compliance & Frameworks (`NIST SP 800-82r3`, `NERC CIP`, `IEC 62443` Maturity)",
+        "summary": "Because legacy PLCs cannot run EDR agents or patch monthly, OT frameworks (`NIST 800-82r3`, `NERC CIP`, `IEC 62443`) emphasize Electronic Security Perimeters and compensating controls.",
+        "bodyMarkdown": "`NIST SP 800-82 Rev. 3` (`Guide to Operational Technology Security`), `IEC 62443-2-1/3-3/4-2`, and legally audited **`NERC CIP`** standards (`Electric Bulk Grid`) formalize compensating architectures cleanly when physical legacy hardware cannot run antivirus or upgrade OSes: strict **`Electronic Security Perimeters (ESPs)`**, controlled **USB Kiosks** (`CIP-010 Transient Cyber Assets`), **Phishing-resistant MFA** on ALL remote jump hosts (`Interactive Remote Access`), and audited baseline change alerts.",
+        "learningObjectives": [
+          "Design Compensating Security Controls cleanly (`Zone Firewall + Application Allowlisting + Physical Lock`) for legacy unpatchable Windows XP/7 HMIs.",
+          "Map `NERC CIP` Electronic Security Perimeters (`ESP`), Electronic Access Points (`EAP`), and `CIP-010` TCA/USB controls clearly."
+        ],
+        "sections": [
+          {
+            "id": "sec-legacyhmi",
+            "heading": "Isolating Legacy HMIs Safely",
+            "bodyMarkdown": "When replacing an XP-era manufacturing CNC/HMI takes years, combine strict `AppLocker`/`USB disable`, dedicated micro-firewall, and jump isolation cleanly.",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Because legacy PLCs cannot run EDR agents or patch monthly, OT frameworks (`NIST 800-82r3`, `NERC CIP`, `IEC 62443`) emphasize Electronic Security Perimeters and compensating controls.\n\n**Key engineering focus areas for OT Compliance & Frameworks (`NIST SP 800-82r3`, `NERC CIP`, `IEC 62443` Maturity):**\n- Design Compensating Security Controls cleanly (`Zone Firewall + Application Allowlisting + Physical Lock`) for legacy unpatchable Windows XP/7 HMIs.\n- Map `NERC CIP` Electronic Security Perimeters (`ESP`), Electronic Access Points (`EAP`), and `CIP-010` TCA/USB controls clearly.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:OT:ENGINEERING-WORKSTATION",
+      "slug": "securing-engineering-workstations-hmi-kiosks-and-remote-ot-access",
+      "name": "Securing Engineering Workstations (`EWS`), `HMI` Kiosks, & Remote Vendor Access",
+      "parentSlug": null,
+      "shortDescription": "Hardening TIA Portal/Studio 5000 laptops (`no dual-homing IT email + OT cables!`), USB scanning kiosks, kiosk breakout prevention, and recorded jump-host MFA.",
+      "secondaryDomainSlugs": [
+        "identity-and-access-security",
+        "defensive-security-and-blue-teaming"
+      ],
+      "difficulty": "beginner",
+      "estimatedMinutes": 30,
+      "aliases": [
+        {
+          "alias": "EWS & Vendor Remote OT Access",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "Securing Engineering Workstations (`EWS`), `HMI` Kiosks, & Remote Vendor Access",
+        "summary": "Compromising a single dual-homed Engineering Workstation bypasses every DMZ firewall straight into PLCs—demanding dedicated jump/EWS fleets and session-recorded ZTNA.",
+        "bodyMarkdown": "Engineering Workstations (`EWS`) running TIA Portal, RSLogix/Studio 5000, or Step 7 hold direct project files, passwords, and flash write keys for the entire plant! Never allow engineers to browse corporate webmail/Wi-Fi on the same laptop plugged into Level 1 PLC switches cleanly (`dual-homing bridge`!). Deploy dedicated offline/IDMZ-only EWS machines, lock local HMIs in strict Windows Kiosk/Assigned-Access shells, sanitize ALL field USBs at scanning kiosks, and enforce MFA + screen recording on vendor jump hosts.",
+        "learningObjectives": [
+          "Eliminate unsafe TeamViewer/AnyDesk straight-to-HMI internet shortcuts cleanly via DMZ MFA jump brokers (`Zero Trust OT`).",
+          "Implement clean USB Media Sanitization Kiosks and `Physical Port Blockers` across plant HMI cabinets."
+        ],
+        "sections": [
+          {
+            "id": "sec-kiosk",
+            "heading": "HMI Kiosk Breakout Hygiene",
+            "bodyMarkdown": "Disable Ctrl+Alt+Del Task Manager, Win+R, File->Open Explorer dialogs (`Save Print PDF` traps!), and local admin logins on shop-floor HMIs cleanly.",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Compromising a single dual-homed Engineering Workstation bypasses every DMZ firewall straight into PLCs—demanding dedicated jump/EWS fleets and session-recorded ZTNA.\n\n**Key engineering focus areas for Securing Engineering Workstations (`EWS`), `HMI` Kiosks, & Remote Vendor Access:**\n- Eliminate unsafe TeamViewer/AnyDesk straight-to-HMI internet shortcuts cleanly via DMZ MFA jump brokers (`Zero Trust OT`).\n- Implement clean USB Media Sanitization Kiosks and `Physical Port Blockers` across plant HMI cabinets.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:OT:BUILDING-MARITIME-OT",
+      "slug": "building-automation-bacnet-and-maritime-oil-water-sector-ot",
+      "name": "Sector OT: Smart Buildings (`BACnet`/`KNX`/`LonWorks`), Water Utilities, & Maritime",
+      "parentSlug": null,
+      "shortDescription": "Unauthenticated UDP `BACnet/IP` (port 47808) HVAC/badge access hazards (`BACnet/SC TLS 1.3` fix), municipal water SCADA remote traps, and ship ECDIS/NMEA buses.",
+      "secondaryDomainSlugs": [
+        "networking-and-network-security",
+        "iot-and-embedded-systems-security"
+      ],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 30,
+      "aliases": [
+        {
+          "alias": "BACnet/SC & Water/Maritime OT",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "Sector OT: Smart Buildings (`BACnet`/`KNX`/`LonWorks`), Water Utilities, & Maritime",
+        "summary": "Exposed `BACnet` HVAC controllers on enterprise office VLANs and unauthenticated Shodan-exposed water-plant HMIs remain top real-world OT compromises—solved by BACnet/SC and OT VLAN isolation.",
+        "bodyMarkdown": "Corporate towers, hospitals, water treatment stations, and ships run vast OT networks often forgotten by IT security! Classic **`BACnet/IP` (`UDP/47808`)** broadcasts cleartext UDP HVAC chiller/chilled-water/elevator schedules (`Target: Oldsmar/FrostyGoop water/heating patterns`), while exposed public cellular HMIs let attackers turn chemical dosing dials over Shodan! Always move building controls onto isolated OT VLANs + **`BACnet/SC` (`Secure Connect` WebSocket + TLS 1.3 + mutual certs)** cleanly away from office/guest Wi-Fi.",
+        "learningObjectives": [
+          "Audit corporate network VLANs cleanly to block cross-routing between guest Wi-Fi/office printers and `UDP/47808 BACnet` HVAC controllers.",
+          "Configure `BACnet/SC` (`Secure Connect` TLS hub-spoke WebSockets) and remove ALL raw HMI VNC/RDP/WebUI interfaces straight off the public internet."
+        ],
+        "sections": [
+          {
+            "id": "sec-targetbreach",
+            "heading": "HVAC Pivoting Lesson",
+            "bodyMarkdown": "Remember major corporate breaches (`Target` POS) entered straight through third-party HVAC contractor vendor portals lacking OT-to-IT microsegmentation!",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Exposed `BACnet` HVAC controllers on enterprise office VLANs and unauthenticated Shodan-exposed water-plant HMIs remain top real-world OT compromises—solved by BACnet/SC and OT VLAN isolation.\n\n**Key engineering focus areas for Sector OT: Smart Buildings (`BACnet`/`KNX`/`LonWorks`), Water Utilities, & Maritime:**\n- Audit corporate network VLANs cleanly to block cross-routing between guest Wi-Fi/office printers and `UDP/47808 BACnet` HVAC controllers.\n- Configure `BACnet/SC` (`Secure Connect` TLS hub-spoke WebSockets) and remove ALL raw HMI VNC/RDP/WebUI interfaces straight off the public internet.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:OT:OT-INCIDENT-RECOVERY",
+      "slug": "ot-incident-response-and-cyber-informed-engineering-cie",
+      "name": "OT Incident Response, Known-Good PLC Backups, & Cyber-Informed Engineering (`CIE`)",
+      "parentSlug": null,
+      "shortDescription": "Safely containing plant compromises via pre-planned mechanical manual operations, preserving verified offline Golden PLC ladder/firmware images, and `CIE` physical engineering failsafes.",
+      "secondaryDomainSlugs": [
+        "digital-forensics-and-incident-response",
+        "governance-risk-and-compliance"
+      ],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 30,
+      "aliases": [
+        {
+          "alias": "OT Incident Response & CIE",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "OT Incident Response, Known-Good PLC Backups, & Cyber-Informed Engineering (`CIE`)",
+        "summary": "Never execute standard IT 'pull the network plug / wipe hosts' during active industrial incidents without Plant Operations review—use pre-tested manual safety fallback + offline Golden PLC project backups.",
+        "bodyMarkdown": "Unplugging OT core switches or reimaging an operator HMI blindly can leave hazardous chemical batches exothermic or turbine governors flying blind! Mature OT Response plans partner IT responders directly alongside Site Process Engineers (`safe plant controlled shutdown vs islanded local manual control`), restore verified **Immutable Offline Golden Backups** of proprietary PLC Ladder/EWS project files cleanly, and apply **`Cyber-Informed Engineering (CIE)`** designing physical analog over-pressure valves (`non-digital fail-safes`) eliminating digital damage scenarios structurally.",
+        "learningObjectives": [
+          "Maintain offline, version-verified, tested Golden Backups of ALL PLC logic projects, HMI runtime bundles, and EWS installers cleanly.",
+          "Apply INL/DOE `Cyber-Informed Engineering (CIE)` principles prioritizing physical passive relief/overspeed guards over purely cyber alerts."
+        ],
+        "sections": [
+          {
+            "id": "sec-liveir",
+            "heading": "OT Live Triage Coordination",
+            "bodyMarkdown": "Capture volatile HMI/EWS RAM + passive network pcaps without halting running industrial controller scan cycles dangerously.",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Never execute standard IT 'pull the network plug / wipe hosts' during active industrial incidents without Plant Operations review—use pre-tested manual safety fallback + offline Golden PLC project backups.\n\n**Key engineering focus areas for OT Incident Response, Known-Good PLC Backups, & Cyber-Informed Engineering (`CIE`):**\n- Maintain offline, version-verified, tested Golden Backups of ALL PLC logic projects, HMI runtime bundles, and EWS installers cleanly.\n- Apply INL/DOE `Cyber-Informed Engineering (CIE)` principles prioritizing physical passive relief/overspeed guards over purely cyber alerts.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:OT:PLC-FIRMWARE-SECURE",
+      "slug": "plc-hardening-signed-logic-project-protection-and-modes",
+      "name": "PLC Controller Hardening (Signed Logic, Passwords, Keyswitches, & `Secure Code`)",
+      "parentSlug": "plc-rtu-ied-hmi-scada-historian-and-safety-sis-architecture",
+      "shortDescription": "Validating PLC Access Control Levels, locking Web/SNMP/HTTP ports on CPU cards, physical Run-Mode locks, and `Top 20 Secure PLC Coding Practices`.",
+      "secondaryDomainSlugs": ["programming-and-software-engineering"],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 30,
+      "aliases": [
+        {
+          "alias": "Secure PLC Coding Practices",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "PLC Controller Hardening (Signed Logic, Passwords, Keyswitches, & `Secure Code`)",
+        "summary": "Applying `Top 20 Secure PLC Coding Practices` validates HMI sensor bounds inside PLC logic itself (`reject impossible tank temps`), disables unused ports, and locks CPU write passwords cleanly.",
+        "bodyMarkdown": "PLC security goes far beyond surrounding firewalls! Engineers enforce **PLC Top 20 Secure Coding Practices**: validate physical input plausibility ranges straight inside PLC code (`ignoring corrupted HMI setpoints`), detect abnormal timer/flag force states (`raising physical operator alarms`), separate read/HMI comms from engineering write ports, lock physical CPU mode switches into `RUN`, disable unused FTP/HTTP/SNMP CPU diagnostics, and verify `TIA`/`Studio 5000` project integrity hashes.",
+        "learningObjectives": [
+          "Implement in-PLC setpoint sanity clamping (`ignoring corrupted SCADA/HMI writes out of physical valve range`) cleanly.",
+          "Audit PLC hardware backplane comms modules strictly disabling clear HTTP/Telnet/SNMP v1 write defaults."
+        ],
+        "sections": [
+          {
+            "id": "sec-plc20",
+            "heading": "Defense Inside the Logic",
+            "bodyMarkdown": "Writing defensive alarm bits (`detect forced I/O coils or sudden HMI logic mode changes`) turns controllers themselves into early intrusion detectors.",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Applying `Top 20 Secure PLC Coding Practices` validates HMI sensor bounds inside PLC logic itself (`reject impossible tank temps`), disables unused ports, and locks CPU write passwords cleanly.\n\n**Key engineering focus areas for PLC Controller Hardening (Signed Logic, Passwords, Keyswitches, & `Secure Code`):**\n- Implement in-PLC setpoint sanity clamping (`ignoring corrupted SCADA/HMI writes out of physical valve range`) cleanly.\n- Audit PLC hardware backplane comms modules strictly disabling clear HTTP/Telnet/SNMP v1 write defaults.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:OT:SUB-OT-IDMZ-HIST-JUMP",
+      "slug": "idmz-historian-mirroring-patch-brokers-and-jump-architectures",
+      "name": "`IDMZ` Design Patterns: Two-Hop Historian Replication, WSUS/Patch Staging, & MFA Jump Hosts",
+      "parentSlug": "ot-ics-purdue-model-zones-conduits-and-iec-62443",
+      "shortDescription": "Constructing dual-firewall/VLAN Industrial DMZs where IT consumers pull replicated Level-3.5 historian data while OT control nodes never trust inbound IT connections.",
+      "secondaryDomainSlugs": ["networking-and-network-security"],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 30,
+      "aliases": [
+        {
+          "alias": "IDMZ Design Patterns",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "`IDMZ` Design Patterns: Two-Hop Historian Replication, WSUS/Patch Staging, & MFA Jump Hosts",
+        "summary": "An `IDMZ` forbids ANY cross-protocol direct session cleanly—forcing two-step staging across separate OT/IT firewalls for historians, patches, and jump remote sessions.",
+        "bodyMarkdown": "A compliant `Level 3.5 IDMZ` acts as an air-lock buffer between Enterprise IT (`L4`) and Plant Operations (`L3 -> L0`): `Level 3` OT Historians *push* time-series records solely outward to an `IDMZ Mirror Historian` (which IT BI analytics pull cleanly from `L4` without ever reaching `L3`), isolated `IDMZ WSUS/AV/Patch Mirrors` sync signatures in two distinct phases, and **Zero Direct RDP/SSH** crosses straight from IT onto L2—forcing jump-server protocol termination + FIDO2 MFA cleanly inside the `IDMZ`.",
+        "learningObjectives": [
+          "Diagram non-transiting `IDMZ` firewall rules (`OT->IDMZ` + `IT->IDMZ` ONLY — ZERO `IT<->OT` direct rules!).",
+          "Separate OT Active Directory forests completely cleanly from Corporate IT Active Directory so IT Domain Admin compromises zero OT endpoints!"
+        ],
+        "sections": [
+          {
+            "id": "sec-otad",
+            "heading": "Decouple OT Active Directory",
+            "bodyMarkdown": "Never span corporate Domain Trusts into OT networks—an enterprise Kerberoasting/AD takeover must stop hard at the IDMZ boundary!",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "An `IDMZ` forbids ANY cross-protocol direct session cleanly—forcing two-step staging across separate OT/IT firewalls for historians, patches, and jump remote sessions.\n\n**Key engineering focus areas for `IDMZ` Design Patterns: Two-Hop Historian Replication, WSUS/Patch Staging, & MFA Jump Hosts:**\n- Diagram non-transiting `IDMZ` firewall rules (`OT->IDMZ` + `IT->IDMZ` ONLY — ZERO `IT<->OT` direct rules!).\n- Separate OT Active Directory forests completely cleanly from Corporate IT Active Directory so IT Domain Admin compromises zero OT endpoints!",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:OT:SUB-OT-S7COMM-PLUS",
+      "slug": "siemens-s7comm-legacy-vs-s7comm-plus-tls-and-tiaportal-auth",
+      "name": "Siemens `S7comm` Legacy vs `S7comm+` (`S7-1200/1500`) TLS Protection & CPU Modes",
+      "parentSlug": "opc-ua-security-profiles-and-proprietary-fieldbus-s7comm-ethernet-ip",
+      "shortDescription": "Exploiting unauthenticated `TCP/102` S7-300/400 `PLC STOP` & logic reads vs configuring strict `PG/PC TLS` certificates and `No Access` Protection Levels cleanly on S7-1500.",
+      "secondaryDomainSlugs": ["networking-and-network-security"],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 25,
+      "aliases": [
+        {
+          "alias": "Siemens S7comm / S7comm+",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "Siemens `S7comm` Legacy vs `S7comm+` (`S7-1200/1500`) TLS Protection & CPU Modes",
+        "summary": "Legacy `S7-300`/`400` PLCs obey unauthenticated `CPU STOP` commands over port 102, requiring upgraded `S7-1500` TLS PG/PC certificates and strict TIA Protection Levels.",
+        "bodyMarkdown": "On older `S7-300`/`400` controllers (`TCP port 102`, `COTP`/`S7comm`), any client reaching the rack stops the CPU or extracts/overwrites DB blocks seamlessly unless shielded behind DPI firewalls and physical `RUN` keys! Newer `S7-1500` / `S7-1200` firmware introduces **`S7comm+`** encrypted with per-PLC asymmetric TLS certificates (`TIA Portal V17+ PG/PC Communication Security`), enforcing anti-replay session keys and granular Read/HMI/Full access protection tiers.",
+        "learningObjectives": [
+          "Audit Siemens `TIA Portal` protection tiers (`Full Access`, `HMI Access`, `No Access`) and enforce modern TLS PG/PC certs (`V17+`).",
+          "Block unapproved `S7comm` `Job/Setup` writes cleanly via inline OT firewalls when supporting legacy unupgraded S7-300 units."
+        ],
+        "sections": [
+          {
+            "id": "sec-putget",
+            "heading": "Disable Legacy PUT/GET",
+            "bodyMarkdown": "Leave unauthenticated legacy `PUT/GET` remote memory access disabled by default on `S7-1200`/`S7-1500` CPUs unless explicitly required.",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Legacy `S7-300`/`400` PLCs obey unauthenticated `CPU STOP` commands over port 102, requiring upgraded `S7-1500` TLS PG/PC certificates and strict TIA Protection Levels.\n\n**Key engineering focus areas for Siemens `S7comm` Legacy vs `S7comm+` (`S7-1200/1500`) TLS Protection & CPU Modes:**\n- Audit Siemens `TIA Portal` protection tiers (`Full Access`, `HMI Access`, `No Access`) and enforce modern TLS PG/PC certs (`V17+`).\n- Block unapproved `S7comm` `Job/Setup` writes cleanly via inline OT firewalls when supporting legacy unupgraded S7-300 units.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:OT:SUB-OT-ETHERNETIP-CIP",
+      "slug": "rockwell-ethernet-ip-cip-routing-and-cip-security-dtls",
+      "name": "`EtherNet/IP` `CIP` Backplane Routing Risks & `CIP Security` (`TLS`/`DTLS`) Profiles",
+      "parentSlug": "opc-ua-security-profiles-and-proprietary-fieldbus-s7comm-ethernet-ip",
+      "shortDescription": "Bypassing naïve IP subnets via CIP backplane slot-to-slot cross-chassis routing (`Path Segment pivoting`) vs enabling ODVA `CIP Security` certs.",
+      "secondaryDomainSlugs": ["networking-and-network-security"],
+      "difficulty": "advanced",
+      "estimatedMinutes": 25,
+      "aliases": [
+        {
+          "alias": "EtherNet/IP CIP Security",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "`EtherNet/IP` `CIP` Backplane Routing Risks & `CIP Security` (`TLS`/`DTLS`) Profiles",
+        "summary": "EtherNet/IP controllers support multi-hop backplane `CIP` packet bridging across card slots unless secured with ODVA `CIP Security` mutual TLS/HMAC profiles.",
+        "bodyMarkdown": "In multi-chassis automation racks (`ControlLogix`/`CompactLogix`), dual Ethernet modules bridging across a single PLC backplane can forward unauthenticated **`CIP Path Routing`** frames (`Port 44818 -> Backplane Slot -> Secondary Subnet NIC`) right across otherwise physically separated subnets! Mitigation deploys **ODVA `CIP Security`** (mutual TLS port `2221`, DTLS UDP `2221`, device trust policies, `Zone/User Auth`) while disabling unused bridging in dual-NIC PLC backplane cards cleanly.",
+        "learningObjectives": [
+          "Audit dual-NIC PLC racks rigorously to stop accidental `CIP` backplane network bridging across security zones cleanly.",
+          "Configure ODVA `CIP Security` confidentiality, HMAC integrity, and device-certificate allowlisting cleanly."
+        ],
+        "sections": [
+          {
+            "id": "sec-duallogix",
+            "heading": "Dual-Homed PLC Hazards",
+            "bodyMarkdown": "Never straddle two dual-NIC PLC ports straight across IT (`L4`) and Process (`L1`) VLANs—treat dual-homed controllers with extreme firewall scrutiny.",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "EtherNet/IP controllers support multi-hop backplane `CIP` packet bridging across card slots unless secured with ODVA `CIP Security` mutual TLS/HMAC profiles.\n\n**Key engineering focus areas for `EtherNet/IP` `CIP` Backplane Routing Risks & `CIP Security` (`TLS`/`DTLS`) Profiles:**\n- Audit dual-NIC PLC racks rigorously to stop accidental `CIP` backplane network bridging across security zones cleanly.\n- Configure ODVA `CIP Security` confidentiality, HMAC integrity, and device-certificate allowlisting cleanly.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:OT:SUB-OT-OPCUA-MISCONFIG",
+      "slug": "opc-ua-security-audits-none-mode-certificate-trust-and-dos",
+      "name": "Auditing `OPC UA` Implementations (`Trust Lists`, Session Hijacks, & Certificate Validation)",
+      "parentSlug": "opc-ua-security-profiles-and-proprietary-fieldbus-s7comm-ethernet-ip",
+      "shortDescription": "Identifying dangerous `'Auto-Accept All Certificates'` anti-patterns, weak `Basic128Rsa15` deprecation, and OPC UA server resource exhaustion bugs.",
+      "secondaryDomainSlugs": [
+        "application-security-engineering",
+        "cryptography-and-post-quantum-cryptography"
+      ],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 25,
+      "aliases": [
+        {
+          "alias": "OPC UA Auditing",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "Auditing `OPC UA` Implementations (`Trust Lists`, Session Hijacks, & Certificate Validation)",
+        "summary": "OPC UA security fails silently whenever ops teams click `'Auto-Trust Unknown Certs'` or retain legacy `'None'` security endpoints alongside secure modes.",
+        "bodyMarkdown": "Despite strong `OPC UA` crypto design, real plant deployments frequently negate it completely through convenience errors: keeping unencrypted **`SecurityPolicy#None`** active alongside TLS profiles (`allowing trivial client downgrade!`), configuring servers to **auto-accept any unknown X.509 client certificate** into the PKI Trust Store, or sharing single static `Anonymous` logins without RBAC node permissions! Enforce strict `Basic256Sha256`+`Aes128_Sha256_RsaOaep` `SignAndEncrypt` with manual GDS PKI pinning.",
+        "learningObjectives": [
+          "Audit OPC UA endpoint configs strictly using `UaExpert`/scanners to verify ZERO `None`, ZERO auto-trust, and mutual `SignAndEncrypt`.",
+          "Configure `Global Discovery Server (GDS)` automated certificate rotation and CRL checks across industrial floors cleanly."
+        ],
+        "sections": [
+          {
+            "id": "sec-dosua",
+            "heading": "OPC UA Memory Exhaustion",
+            "bodyMarkdown": "Keep embedded OPC UA server stacks patched cleanly against deeply nested `ExtensionObject`/chunk flood DoS vulnerabilities (`OPC Foundation advisories`).",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "OPC UA security fails silently whenever ops teams click `'Auto-Trust Unknown Certs'` or retain legacy `'None'` security endpoints alongside secure modes.\n\n**Key engineering focus areas for Auditing `OPC UA` Implementations (`Trust Lists`, Session Hijacks, & Certificate Validation):**\n- Audit OPC UA endpoint configs strictly using `UaExpert`/scanners to verify ZERO `None`, ZERO auto-trust, and mutual `SignAndEncrypt`.\n- Configure `Global Discovery Server (GDS)` automated certificate rotation and CRL checks across industrial floors cleanly.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:OT:SUB-OT-IEC61850-GOOSE",
+      "slug": "iec-61850-goose-sampled-values-mms-and-iec-62351-security",
+      "name": "Substation `IEC 61850` (`MMS`, `GOOSE`, `SV`) Layer-2 Speeds & `IEC 62351` Signing",
+      "parentSlug": "substation-scada-protocols-dnp3-secure-auth-and-iec-61850",
+      "shortDescription": "Why protection-relay `GOOSE` broadcasts trip circuit breakers in <3ms over Layer-2 Ethernet (`no IP/TCP`) and how `IEC 62351-6` authenticates multicast frames cleanly.",
+      "secondaryDomainSlugs": [
+        "electronics-and-electrical-engineering",
+        "networking-and-network-security"
+      ],
+      "difficulty": "research",
+      "estimatedMinutes": 30,
+      "aliases": [
+        {
+          "alias": "IEC 61850 GOOSE Security",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "Substation `IEC 61850` (`MMS`, `GOOSE`, `SV`) Layer-2 Speeds & `IEC 62351` Signing",
+        "summary": "GOOSE protection multicast prioritizes 3ms electrical-fault fault-clearing directly over Layer-2 Ethernet VLANs—requiring `IEC 62351-6` HMAC + strict PTP/MAC VLAN port locking.",
+        "bodyMarkdown": "Inside high-voltage substations, protective relays (`IEDs`) coordinate fault trips inside **`<3 milliseconds`** directly over Layer-2 Ethernet multicast (`GOOSE` EtherType `0x88B8`, `Sampled Values SV` `0x88BA`) skipping TCP/IP completely! Spoofing one high `stNum` / low `sqNum` `GOOSE` frame trips substation busbars instantaneously unless switches lock MAC/VLAN tables rigorously, isolate Process Bus fibers strictly within physical locked fences, and adopt `IEC 62351-6` symmetric HMAC/GMAC extension tags.",
+        "learningObjectives": [
+          "Trace `GOOSE` `stNum` (state counter) & `sqNum` (sequence number) stateful injection attacks tripping relays cleanly.",
+          "Implement `IEC 62351-3` TLS for TCP `MMS` (`102`) cleanly alongside `IEC 62351-6` HMAC/GMAC + PRP/HSR VLAN isolation for GOOSE."
+        ],
+        "sections": [
+          {
+            "id": "sec-ptpsub",
+            "heading": "Substation PTP Time Sync Attacks",
+            "bodyMarkdown": "Spoofing unprotected `IEEE C37.238 PTP` substation grandmasters desynchronizes differential line-protection relays cleanly (`use PTPv2 TLV security / multi-clock GNSS holdover`).",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "GOOSE protection multicast prioritizes 3ms electrical-fault fault-clearing directly over Layer-2 Ethernet VLANs—requiring `IEC 62351-6` HMAC + strict PTP/MAC VLAN port locking.\n\n**Key engineering focus areas for Substation `IEC 61850` (`MMS`, `GOOSE`, `SV`) Layer-2 Speeds & `IEC 62351` Signing:**\n- Trace `GOOSE` `stNum` (state counter) & `sqNum` (sequence number) stateful injection attacks tripping relays cleanly.\n- Implement `IEC 62351-3` TLS for TCP `MMS` (`102`) cleanly alongside `IEC 62351-6` HMAC/GMAC + PRP/HSR VLAN isolation for GOOSE.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:OT:SUB-OT-MODBUS-DPI-RULES",
+      "slug": "serial-rs485-converters-and-ot-deep-packet-inspection-policies",
+      "name": "Serial-to-Ethernet Converters (`RS-485`/`232`) & Stateful OT `DPI` Rules",
+      "parentSlug": "modbus-rtu-and-modbus-tcp-unauthenticated-coil-control",
+      "shortDescription": "Replacing transparent raw Serial-over-TCP bridges safely (`TCP/4001 -> RS-485`) and enforcing stateful OT protocol allowlists (`read vs write coils`, `register ranges`).",
+      "secondaryDomainSlugs": ["networking-and-network-security"],
+      "difficulty": "beginner",
+      "estimatedMinutes": 25,
+      "aliases": [
+        {
+          "alias": "OT DPI & Serial Gateways",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "Serial-to-Ethernet Converters (`RS-485`/`232`) & Stateful OT `DPI` Rules",
+        "summary": "Cheap Serial-to-Ethernet gateways expose raw RS-485 buses directly onto IP subnets unless replaced with protocol-validating TLS converters guarded by stateful DPI rules.",
+        "bodyMarkdown": "Thousands of legacy generators, UPS banks, and water pumps still talk `RS-485` / `RS-232` bridged straight onto Ethernet via `Moxa`/`Digi` Serial Device Servers—frequently left wide open in unencrypted `Raw TCP Server` mode on port `4001`! Always put serial gateways behind protocol-translating `Modbus/DNP3` proxies enabling TLS links, change default HTTP/Telnet management creds, and enforce OT DPI rules permitting solely expected Read/Write registers cleanly.",
+        "learningObjectives": [
+          "Inventory forgotten `Serial-to-IP` converters bridging IT/facility LANs directly onto physical industrial serial loops cleanly.",
+          "Write targeted OT DPI rules blocking dangerous Modbus `Write`/`Diagnostic` (`FC 05/06/08/15/16`) codes from read-only monitoring subnets."
+        ],
+        "sections": [
+          {
+            "id": "sec-serial",
+            "heading": "RS-485 Physical Tampering",
+            "bodyMarkdown": "Protect exposed outdoor `RS-485` twisted-pair conduits inside physical locked enclosures with tamper/telemetry continuity alarms cleanly.",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Cheap Serial-to-Ethernet gateways expose raw RS-485 buses directly onto IP subnets unless replaced with protocol-validating TLS converters guarded by stateful DPI rules.\n\n**Key engineering focus areas for Serial-to-Ethernet Converters (`RS-485`/`232`) & Stateful OT `DPI` Rules:**\n- Inventory forgotten `Serial-to-IP` converters bridging IT/facility LANs directly onto physical industrial serial loops cleanly.\n- Write targeted OT DPI rules blocking dangerous Modbus `Write`/`Diagnostic` (`FC 05/06/08/15/16`) codes from read-only monitoring subnets.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:OT:SUB-OT-BACNET-SC",
+      "slug": "bacnet-ip-vulnerabilities-and-bacnet-sc-secure-connect-migration",
+      "name": "Building Automation (`BACnet/IP` BBMDs vs `BACnet/SC` mTLS Architecture)",
+      "parentSlug": "building-automation-bacnet-and-maritime-oil-water-sector-ot",
+      "shortDescription": "Stopping global `Who-Is`/`I-Am` and `WriteProperty` UDP broadcasts across smart buildings cleanly via `BACnet/SC` (`ASHRAE 135-2020 Annex AB` TLS hubs).",
+      "secondaryDomainSlugs": ["networking-and-network-security"],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 25,
+      "aliases": [
+        {
+          "alias": "BACnet/SC Secure Connect",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "Building Automation (`BACnet/IP` BBMDs vs `BACnet/SC` mTLS Architecture)",
+        "summary": "`BACnet/SC` replaces unauthenticated UDP `47808` broadcasts and spoofable `BBMD` tables with encrypted `TLS 1.3` WebSocket hubs authenticated via building PKI.",
+        "bodyMarkdown": "Classic `BACnet/IP` uses unauthenticated UDP broadcasts (`Who-Is`) plus `BACnet Broadcast Management Devices (BBMDs)` bridging subnets cleanly—letting attackers on an office printer port enumerate AND overwrite HVAC/chiller/elevator points via single UDP `WriteProperty` packets (or trigger `BACnet` `ReinitializeDevice` reboots)! **`BACnet/SC`** wraps all messages strictly inside `WebSocket + TLS 1.3` mutual certificates connected via redundant Hub nodes cleanly on isolated Building OT VLANs.",
+        "learningObjectives": [
+          "Audit legacy `BACnet/IP` `UDP/47808` BBMD Distribution Tables (`BDT`) to ensure zero exposure to corporate/WAN routing cleanly.",
+          "Plan clean phased `BACnet/SC` (`TLS 1.3` Hub-Spoke) router upgrades protecting multi-building BAS controllers cleanly."
+        ],
+        "sections": [
+          {
+            "id": "sec-pacs",
+            "heading": "Physical Access & Fire Alarm Buses",
+            "bodyMarkdown": "Isolate door-access badge controllers (`OSDP AES-128` replacing cleartext `Wiegand` wires!) and life-safety panels completely onto dedicated building VLANs cleanly.",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "`BACnet/SC` replaces unauthenticated UDP `47808` broadcasts and spoofable `BBMD` tables with encrypted `TLS 1.3` WebSocket hubs authenticated via building PKI.\n\n**Key engineering focus areas for Building Automation (`BACnet/IP` BBMDs vs `BACnet/SC` mTLS Architecture):**\n- Audit legacy `BACnet/IP` `UDP/47808` BBMD Distribution Tables (`BDT`) to ensure zero exposure to corporate/WAN routing cleanly.\n- Plan clean phased `BACnet/SC` (`TLS 1.3` Hub-Spoke) router upgrades protecting multi-building BAS controllers cleanly.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:OT:SUB-OT-SIS-SAFETY-ISOL",
+      "slug": "safety-instrumented-systems-sis-iec-61511-and-triconex-lessons",
+      "name": "Securing Safety Instrumented Systems (`SIS`, `IEC 61511`, & `TRITON` Mitigations)",
+      "parentSlug": "plc-rtu-ied-hmi-scada-historian-and-safety-sis-architecture",
+      "shortDescription": "Mandatory engineering independence between BPCS control PLCs and emergency SIS trip units, hardware keyswitches, and TriStation protocol lessons cleanly.",
+      "secondaryDomainSlugs": ["governance-risk-and-compliance"],
+      "difficulty": "advanced",
+      "estimatedMinutes": 30,
+      "aliases": [
+        {
+          "alias": "Safety Instrumented Systems (SIS)",
+          "aliasType": "acronym"
+        }
+      ],
+      "revision": {
+        "title": "Securing Safety Instrumented Systems (`SIS`, `IEC 61511`, & `TRITON` Mitigations)",
+        "summary": "`SIS` safety controllers protect physical vessels against explosions—mandating physical isolation, `PROGRAM` keylocks removed cleanly, and dedicated offline engineering tools.",
+        "bodyMarkdown": "During the 2017 `TRITON` attack, adversaries crossed an unsegmented bridge straight from an engineering workstation into `Triconex SIS` safety controllers whose physical front-panel mode keyswitches were negligently left in `PROGRAM` (`allowing online logic tampering`!) instead of `RUN`! `IEC 61511` + `IEC 62443` mandate completely independent `SIS` networks, physical hardwired alarms when keyswitches leave `RUN`, unidirectional telemetry *out* of `SIS` to historians, and offline `SIS` engineering laptops.",
+        "learningObjectives": [
+          "Enforce strict physical network independence (`no shared switches or shared active engineering sessions`) separating `BPCS` and `SIS`.",
+          "Configure continuous physical keyswitch-state monitoring alarming plant control rooms immediately if any `SIS` switches off `RUN`."
+        ],
+        "sections": [
+          {
+            "id": "sec-tri",
+            "heading": "Dual Safety & Security Audits",
+            "bodyMarkdown": "Annual `HAZOP` functional safety reviews must jointly include cyber attack-tree vectors targeting common-mode `BPCS`+`SIS` failures cleanly.",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "`SIS` safety controllers protect physical vessels against explosions—mandating physical isolation, `PROGRAM` keylocks removed cleanly, and dedicated offline engineering tools.\n\n**Key engineering focus areas for Securing Safety Instrumented Systems (`SIS`, `IEC 61511`, & `TRITON` Mitigations):**\n- Enforce strict physical network independence (`no shared switches or shared active engineering sessions`) separating `BPCS` and `SIS`.\n- Configure continuous physical keyswitch-state monitoring alarming plant control rooms immediately if any `SIS` switches off `RUN`.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:OT:SUB-OT-OT-RANSOMWARE",
+      "slug": "ot-ransomware-containment-it-to-ot-isolation-and-recovery",
+      "name": "Defending Manufacturing & Utilities from IT-Originating Ransomware Spillovers",
+      "parentSlug": "historic-ics-cyberattacks-stuxnet-triton-industroyer-and-pipedream",
+      "shortDescription": "Containing Active Directory, SMB (`445`), and shared-ERP dependencies (`Colonial Pipeline`/`Norsk Hydro` scenarios) so plants survive IT outages safely.",
+      "secondaryDomainSlugs": [
+        "defensive-security-and-blue-teaming",
+        "digital-forensics-and-incident-response"
+      ],
+      "difficulty": "beginner",
+      "estimatedMinutes": 25,
+      "aliases": [
+        {
+          "alias": "IT-to-OT Ransomware Containment",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "Defending Manufacturing & Utilities from IT-Originating Ransomware Spillovers",
+        "summary": "Most plant shutdowns during ransomware stem from shared IT Active Directory, ERP ordering, or flat IT/OT routing rather than custom PLC zero-days.",
+        "bodyMarkdown": "When enterprise ransomware (`WannaCry`, `NotPetya`, `DarkSide`, `BlackCat`) encrypts Corporate IT, manufacturing lines grind to a halt unless **`Level 3.5 IDMZ`** decouples operations cleanly: zero cross-DMZ SMB `445`, separate OT AD/DNS/NTP authentication (able to run islanded indefinitely if Corporate WAN disconnects cleanly!), immutable air-gapped HMI/SCADA VM snapshots + PLC backups, and tested `'Kill-Switch Severance'` playbooks isolating IT bridges cleanly.",
+        "learningObjectives": [
+          "Verify whether plant SCADA, Historian, NTP, DNS, and Operator Logins operate 100% independently if Corporate IT fiber is unplugged cleanly (`Islanding Test`).",
+          "Rehearse fast `IDMZ Severance` playbooks shutting off non-essential IT conduits cleanly upon enterprise ransomware detection."
+        ],
+        "sections": [
+          {
+            "id": "sec-island",
+            "heading": "Plant Islanding Drill",
+            "bodyMarkdown": "Proving a plant runs smoothly with IT links disconnected eliminates forced safety stops caused by billing/IT outbreaks cleanly.",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Most plant shutdowns during ransomware stem from shared IT Active Directory, ERP ordering, or flat IT/OT routing rather than custom PLC zero-days.\n\n**Key engineering focus areas for Defending Manufacturing & Utilities from IT-Originating Ransomware Spillovers:**\n- Verify whether plant SCADA, Historian, NTP, DNS, and Operator Logins operate 100% independently if Corporate IT fiber is unplugged cleanly (`Islanding Test`).\n- Rehearse fast `IDMZ Severance` playbooks shutting off non-essential IT conduits cleanly upon enterprise ransomware detection.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:OT:SUB-OT-MARITIME-ECDIS",
+      "slug": "maritime-ot-security-ecdis-nmea-0183-2000-and-imo-2021",
+      "name": "Maritime OT Security (`NMEA 0183`/`2000`, `ECDIS` Chart USBs, & VSAT Separation)",
+      "parentSlug": "building-automation-bacnet-and-maritime-oil-water-sector-ot",
+      "shortDescription": "Isolating vessel bridge navigation (`ECDIS`/`AIS`/GPS/`NMEA 2000` CAN) safely away from crew guest Wi-Fi, cargo networks, and unauthenticated USB electronic charts.",
+      "secondaryDomainSlugs": ["wireless-and-rf-security", "automotive-security"],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 25,
+      "aliases": [
+        {
+          "alias": "Maritime OT & NMEA Security",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "Maritime OT Security (`NMEA 0183`/`2000`, `ECDIS` Chart USBs, & VSAT Separation)",
+        "summary": "Maritime bridge networks carry cleartext `NMEA 0183` serial / `NMEA 2000` CAN steering feeds—requiring strict VSAT VLAN isolation and verified `ECDIS` chart USB hygiene.",
+        "bodyMarkdown": "Modern vessels bridge passenger/crew satellite Wi-Fi (`VSAT`/`Starlink`), Engine Room PLCs, Cargo management, and Bridge navigation (`Radar`, `AIS`, `GNSS`, `ECDIS` electronic charts running `Windows`) often over poorly segmented marine switches! Complying with `IMO MSC.428(98)` / `IACS UR E26/E27` isolates Bridge Navigation strictly behind Data Diodes/IDMZs (`one-way NMEA export` toward shore telemetry), scans `ECDIS` USB updates via standalone kiosks, and pairs GNSS checks against Radar/dead-reckoning fixes cleanly.",
+        "learningObjectives": [
+          "Segment Maritime Crew Guest Wi-Fi, Ship Corporate Business IT, Engine Propulsion OT, and Bridge Navigation strictly.",
+          "Eliminate malware propagation straight onto `ECDIS` navigation charts via dedicated offline chart-update scanning kiosks."
+        ],
+        "sections": [
+          {
+            "id": "sec-nmea2k",
+            "heading": "NMEA 2000 = J1939 CAN",
+            "bodyMarkdown": "`NMEA 2000` shares underlying `SAE J1939` 29-bit CAN framing—mandating identical physical harness isolation and gateway firewalls at sea!",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Maritime bridge networks carry cleartext `NMEA 0183` serial / `NMEA 2000` CAN steering feeds—requiring strict VSAT VLAN isolation and verified `ECDIS` chart USB hygiene.\n\n**Key engineering focus areas for Maritime OT Security (`NMEA 0183`/`2000`, `ECDIS` Chart USBs, & VSAT Separation):**\n- Segment Maritime Crew Guest Wi-Fi, Ship Corporate Business IT, Engine Propulsion OT, and Bridge Navigation strictly.\n- Eliminate malware propagation straight onto `ECDIS` navigation charts via dedicated offline chart-update scanning kiosks.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:OT:SUB-OT-CIE-PHYSICAL-GUARD",
+      "slug": "cyber-informed-engineering-consequence-driven-cce-principles",
+      "name": "Consequence-Driven Cyber-Informed Engineering (`CCE`) & Non-Digital Fail-Safes",
+      "parentSlug": "ot-incident-response-and-cyber-informed-engineering-cie",
+      "shortDescription": "Idaho National Laboratory `CCE` 4-phase engineering methodology (`Priority Systems` -> `System of Systems` -> `Targeting` -> `Analog Mitigations` removing cyber catastrophic failure).",
+      "secondaryDomainSlugs": ["governance-risk-and-compliance"],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 25,
+      "aliases": [
+        {
+          "alias": "INL CCE Methodology",
+          "aliasType": "acronym"
+        }
+      ],
+      "revision": {
+        "title": "Consequence-Driven Cyber-Informed Engineering (`CCE`) & Non-Digital Fail-Safes",
+        "summary": "Consequence-Driven Cyber-Informed Engineering identifies unacceptable physical worst-case impacts first and engineers physical/mechanical circuit-breakers removing digital reliance.",
+        "bodyMarkdown": "Developed by Idaho National Laboratory for critical grid/water/defense systems, **`CCE`** starts from the worst-case physical failure (`permanent custom transformer destruction`, `chlorine reservoir over-dose`) assuming skilled adversaries will inevitably defeat perimeter firewalls cleanly—then enforces **engineered physical-mechanical barriers** (`mechanical pressure relief valves`, `analog overspeed trip governors`, `fixed chemical metering pumps physically capped below toxic max flow`, and physical out-of-band lockout!).",
+        "learningObjectives": [
+          "Apply the 4 phases of INL `CCE` cleanly onto critical industrial/utility infrastructures.",
+          "Design deterministic non-programmable physical/mechanical fail-safe caps limiting maximum possible digital sabotage impact cleanly."
+        ],
+        "sections": [
+          {
+            "id": "sec-cie-pump",
+            "heading": "Physical Ceiling Engineering",
+            "bodyMarkdown": "Capping valve actuator orifice size physically limits worst-case flow strictly below catastrophic consequences even if PLCs stay 100% owned.",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Consequence-Driven Cyber-Informed Engineering identifies unacceptable physical worst-case impacts first and engineers physical/mechanical circuit-breakers removing digital reliance.\n\n**Key engineering focus areas for Consequence-Driven Cyber-Informed Engineering (`CCE`) & Non-Digital Fail-Safes:**\n- Apply the 4 phases of INL `CCE` cleanly onto critical industrial/utility infrastructures.\n- Design deterministic non-programmable physical/mechanical fail-safe caps limiting maximum possible digital sabotage impact cleanly.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:OT:OT-NETWORK-DESIGN-PRP",
+      "slug": "industrial-network-redundancy-prp-hsr-mrp-and-ring-topology-security",
+      "name": "OT Deterministic Redundancy (`PRP`, `HSR`, `MRP`) & L2 Switch Port Hardening",
+      "parentSlug": null,
+      "shortDescription": "Protecting zero-recovery Parallel Redundancy Protocol (`PRP`) LANs, High-Availability Seamless Redundancy (`HSR`) rings, and industrial switch port/MAC locks cleanly.",
+      "secondaryDomainSlugs": ["networking-and-network-security"],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 25,
+      "aliases": [
+        {
+          "alias": "OT PRP / HSR Redundancy Security",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "OT Deterministic Redundancy (`PRP`, `HSR`, `MRP`) & L2 Switch Port Hardening",
+        "summary": "Zero-packet-loss `PRP`/`HSR` utility fabrics require synchronized LAN-A/LAN-B firewall separation, MAC allowlists, and `IEEE 802.1X`/`802.1Q` hardening across substations.",
+        "bodyMarkdown": "Unlike office spans tolerating 2-second RSTP convergence, mission-critical substations and robotics lines use **`IEC 62439-3 PRP` (`Parallel Redundancy Protocol` mirroring every frame simultaneously across physically separated LAN-A and LAN-B!)** and **`HSR` rings (`0-ms` failover)**! Securing `PRP` networks prevents cross-bridging leaks between LAN-A and LAN-B switches cleanly while enforcing physical port locks on rugged DIN-rail switches.",
+        "learningObjectives": [
+          "Explain dual-path `PRP` vs ring-based `HSR` zero-recovery failover properties cleanly.",
+          "Enforce symmetric mirrored firewall/IPS rules consistently across BOTH independent `PRP` LAN-A and LAN-B fabrics cleanly."
+        ],
+        "sections": [
+          {
+            "id": "sec-prp-tap",
+            "heading": "Monitoring Both PRP LANs",
+            "bodyMarkdown": "Passive OT IDS TAP monitors capture traffic across LAN-A AND LAN-B simultaneously so asymmetric rogue injections cannot evade one half.",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Zero-packet-loss `PRP`/`HSR` utility fabrics require synchronized LAN-A/LAN-B firewall separation, MAC allowlists, and `IEEE 802.1X`/`802.1Q` hardening across substations.\n\n**Key engineering focus areas for OT Deterministic Redundancy (`PRP`, `HSR`, `MRP`) & L2 Switch Port Hardening:**\n- Explain dual-path `PRP` vs ring-based `HSR` zero-recovery failover properties cleanly.\n- Enforce symmetric mirrored firewall/IPS rules consistently across BOTH independent `PRP` LAN-A and LAN-B fabrics cleanly.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:OT:SUB-OT-NERC-CIP-ESP",
+      "slug": "nerc-cip-electronic-security-perimeters-psp-and-bcs-scoping",
+      "name": "`NERC CIP` Engineering Architecture (`BES Cyber Systems`, `ESP`, & `PSP`)",
+      "parentSlug": "ot-governance-nist-sp-800-82r3-nerc-cip-and-iec-62443-sl",
+      "shortDescription": "Documenting routable vs serial `Electronic Security Perimeters (ESPs)`, `Electronic Access Control & Monitoring (EACMS)`, and physical badge `PSP` rules on Bulk Electric grids.",
+      "secondaryDomainSlugs": ["governance-risk-and-compliance", "networking-and-network-security"],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 30,
+      "aliases": [
+        {
+          "alias": "NERC CIP ESP Architecture",
+          "aliasType": "acronym"
+        }
+      ],
+      "revision": {
+        "title": "`NERC CIP` Engineering Architecture (`BES Cyber Systems`, `ESP`, & `PSP`)",
+        "summary": "`NERC CIP` compliance establishes strictly bounded routable perimeters (`ESPs`), Intermediate Systems (`jump hosts`), and continuous access logs around Bulk Electric System assets.",
+        "bodyMarkdown": "Mandatory North American **`NERC CIP` (`CIP-002` through `CIP-014`)** classifies High/Medium/Low Impact Bulk Electric Systems (`BES Cyber Systems`): every routable network edge traversing into an `ESP` passes exclusively through monitored **`Electronic Access Points (EAP)`** terminating interactive remote sessions inside **`Intermediate Systems`** guarded by encryption + MFA (`CIP-005`), paired strictly with **`Physical Security Perimeters (PSP)`** (`CIP-006`) and **`Transient Cyber Asset (TCA)`** USB scanner hygiene (`CIP-010`).",
+        "learningObjectives": [
+          "Define exact logical boundaries across `BCS`, `PCA` (`Protected Cyber Assets`), `EACMS`, and `PACS` under `NERC CIP-002`/`005`.",
+          "Eliminate unmonitored external serial-to-IP modems or dual-homed hosts bypassing `Electronic Access Points` cleanly."
+        ],
+        "sections": [
+          {
+            "id": "sec-tca",
+            "heading": "CIP-010 Transient Cyber Assets (TCA)",
+            "bodyMarkdown": "Laptops and USB media entering an ESP (`vendor service engineers`) MUST pass pre-entry malware verification, hardening checks, and authorization tracking cleanly.",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "`NERC CIP` compliance establishes strictly bounded routable perimeters (`ESPs`), Intermediate Systems (`jump hosts`), and continuous access logs around Bulk Electric System assets.\n\n**Key engineering focus areas for `NERC CIP` Engineering Architecture (`BES Cyber Systems`, `ESP`, & `PSP`):**\n- Define exact logical boundaries across `BCS`, `PCA` (`Protected Cyber Assets`), `EACMS`, and `PACS` under `NERC CIP-002`/`005`.\n- Eliminate unmonitored external serial-to-IP modems or dual-homed hosts bypassing `Electronic Access Points` cleanly.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:OT:SUB-OT-IEC62443-ZONES",
+      "slug": "iec-62443-zones-conduits-and-foundational-requirements-fr1-7",
+      "name": "`IEC 62443-3-2 / 3-3` Zones, Conduits, & 7 Foundational Requirements (`FR1–FR7`)",
+      "parentSlug": "ot-ics-purdue-model-zones-conduits-and-iec-62443",
+      "shortDescription": "Partitioning plants into risk-aligned Zones connected solely across audited Conduits (`FR1 IAC` through `FR7 Availability`) with Target Security Levels (`SL-T`).",
+      "secondaryDomainSlugs": ["governance-risk-and-compliance"],
+      "difficulty": "beginner",
+      "estimatedMinutes": 30,
+      "aliases": [
+        {
+          "alias": "IEC 62443 FR1-FR7",
+          "aliasType": "acronym"
+        }
+      ],
+      "revision": {
+        "title": "`IEC 62443-3-2 / 3-3` Zones, Conduits, & 7 Foundational Requirements (`FR1–FR7`)",
+        "summary": "`IEC 62443` guides manufacturers (`4-1`/`4-2`), integrators (`2-4`), and asset owners cleanly via risk-weighted Zone/Conduit segmentation and `SL-1..SL-4` controls.",
+        "bodyMarkdown": "Unlike flat IT networks, **`IEC 62443-3-2`** partitions OT environments cleanly into physical/logical **`Zones`** sharing identical Target Security Levels (`SL-T`) connected exclusively via strictly enforced **`Conduits`**. **`IEC 62443-3-3`** specifies concrete System Requirements across 7 Foundational Pillars: **`FR1`** Identification & Authentication, **`FR2`** Use Control, **`FR3`** System Integrity, **`FR4`** Data Confidentiality, **`FR5`** Restricted Data Flow (`segmentation!`), **`FR6`** Timely Response, and **`FR7`** Resource Availability.",
+        "learningObjectives": [
+          "Execute initial Zone & Conduit diagrams grouping PLCs, Safety SIS, Packaging HMIs, and Plant Historians properly.",
+          "Select pragmatic `SL-2` vs `SL-3` compensating security architecture controls (`IEC 62443-3-3`) per plant hazard tier cleanly."
+        ],
+        "sections": [
+          {
+            "id": "sec-4-1",
+            "heading": "IEC 62443-4-1 & 4-2 Vendor Specs",
+            "bodyMarkdown": "Asset owners enforce `IEC 62443-4-1` (`Secure Product Development Lifecycle`) & `4-2` (`Technical Component Security Requirements`) inside new PLC/drive procurement RFPs.",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "`IEC 62443` guides manufacturers (`4-1`/`4-2`), integrators (`2-4`), and asset owners cleanly via risk-weighted Zone/Conduit segmentation and `SL-1..SL-4` controls.\n\n**Key engineering focus areas for `IEC 62443-3-2 / 3-3` Zones, Conduits, & 7 Foundational Requirements (`FR1–FR7`):**\n- Execute initial Zone & Conduit diagrams grouping PLCs, Safety SIS, Packaging HMIs, and Plant Historians properly.\n- Select pragmatic `SL-2` vs `SL-3` compensating security architecture controls (`IEC 62443-3-3`) per plant hazard tier cleanly.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:OT:SUB-OT-HISTORIAN-PIPELINING",
+      "slug": "ot-historian-replication-osisoft-pi-opc-security-and-db-hardening",
+      "name": "Plant Historian Architecture (`AVEVA PI`, `Influx`/`SQL` Mirrors) & One-Way Data Sync",
+      "parentSlug": "unidirectional-security-gateways-data-diodes-vs-ot-firewalls",
+      "shortDescription": "Eliminating inbound Level-4 business ERP queries straight onto Level-3 OT Historians via unidirectional push collectors or IDMZ read-only Historian Buffer nodes.",
+      "secondaryDomainSlugs": ["cloud-and-container-security", "networking-and-network-security"],
+      "difficulty": "beginner",
+      "estimatedMinutes": 20,
+      "aliases": [
+        {
+          "alias": "OT Historian IDMZ Mirroring",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "Plant Historian Architecture (`AVEVA PI`, `Influx`/`SQL` Mirrors) & One-Way Data Sync",
+        "summary": "Safe plant telemetry shares real-time KPIs cleanly with business analytics by pushing data *outward* from Level-3 Historians into an IDMZ mirror (`never inbound IT SQL pulls into OT!`).",
+        "bodyMarkdown": "Enterprise executives and cloud ML dashboards crave live factory sensor metrics—yet opening inbound port `5450`/`1433` queries straight through firewalls into Level-3 **`PI` / `Historian`** databases creates an instant pivot bridge onto plant PLCs! Proper architecture places an **`IDMZ PI-to-PI Buffer/Relay Server`** inside Level `3.5`: the internal OT Collector opens exclusively *outbound* connections outward to the IDMZ relay, while Corporate IT/Cloud pipelines query ONLY the DMZ replica!",
+        "learningObjectives": [
+          "Configure push-only `OT Collector -> IDMZ Relay` telemetry replication eliminating inbound IT-to-OT firewall openings completely.",
+          "Disable direct OT Historian database links (`SQL Linked Servers`) reaching back toward corporate IT hosts."
+        ],
+        "sections": [
+          {
+            "id": "sec-piconfig",
+            "heading": "Securing Collector Agents",
+            "bodyMarkdown": "Enforce signed `mTLS` transport + narrow tag read-only ACLs across Interface Nodes polling OPC UA/Modbus devices cleanly.",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Safe plant telemetry shares real-time KPIs cleanly with business analytics by pushing data *outward* from Level-3 Historians into an IDMZ mirror (`never inbound IT SQL pulls into OT!`).\n\n**Key engineering focus areas for Plant Historian Architecture (`AVEVA PI`, `Influx`/`SQL` Mirrors) & One-Way Data Sync:**\n- Configure push-only `OT Collector -> IDMZ Relay` telemetry replication eliminating inbound IT-to-OT firewall openings completely.\n- Disable direct OT Historian database links (`SQL Linked Servers`) reaching back toward corporate IT hosts.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:OT:SUB-OT-DNP3-SA-MECH",
+      "slug": "dnp3-secure-authentication-sav5-sav6-hmac-challenges",
+      "name": "`DNP3 Secure Authentication` (`IEEE 1815` `SAv5` / `SAv6`): Asymmetric Updates & Challenge-MACs",
+      "parentSlug": "substation-scada-protocols-dnp3-secure-auth-and-iec-61850",
+      "shortDescription": "Authenticating critical DNP3 outstation `Operate` breakers via random session `HMAC-SHA256` challenges (`Critical ASDU` allowlists) while minimizing serial/WAN latency.",
+      "secondaryDomainSlugs": ["cryptography-and-post-quantum-cryptography"],
+      "difficulty": "advanced",
+      "estimatedMinutes": 25,
+      "aliases": [
+        {
+          "alias": "DNP3 Secure Authentication (SA)",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "`DNP3 Secure Authentication` (`IEEE 1815` `SAv5` / `SAv6`): Asymmetric Updates & Challenge-MACs",
+        "summary": "DNP3 Secure Authentication protects critical outstation commands (`Breaker Open/Close`, `Restart`) with challenge-response `HMAC` tags layered beneath or alongside TLS.",
+        "bodyMarkdown": "Because utility outstations frequently sit behind low-bandwidth serial/radio RTUs where wrapping persistent TLS breaks legacy concentrators, **`IEEE 1815 DNP3-SA` (`SAv5` / `SAv6`)** operates cleanly directly inside application-layer DNP3 frames: harmless cyclic status reads proceed fast un-challenged, whereas `Critical ASDUs` (`Direct Operate`, `Cold Restart`, `Write`) trigger an immediate outstation **`Challenge (Random Nonce)` -> Master `HMAC-SHA256` Reply** (`using rotated session keys derived via symmetric/X.509 Authority Update Keys!`).",
+        "learningObjectives": [
+          "Trace a `DNP3-SA` `Critical ASDU Challenge-Response` breaker sequence step-by-step on a substation RTU link cleanly.",
+          "Pair `IEC 62351-3 TLS` confidentiality cleanly alongside `DNP3-SAv5/v6` end-to-end command origin verification."
+        ],
+        "sections": [
+          {
+            "id": "sec-dnp3-aggr",
+            "heading": "Aggressive Mode Replay Risk",
+            "bodyMarkdown": "Configure strict monotonic sequence numbers inside Aggressive Mode `DNP3-SA` or require nonces on high-impact breaker opens cleanly.",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "DNP3 Secure Authentication protects critical outstation commands (`Breaker Open/Close`, `Restart`) with challenge-response `HMAC` tags layered beneath or alongside TLS.\n\n**Key engineering focus areas for `DNP3 Secure Authentication` (`IEEE 1815` `SAv5` / `SAv6`): Asymmetric Updates & Challenge-MACs:**\n- Trace a `DNP3-SA` `Critical ASDU Challenge-Response` breaker sequence step-by-step on a substation RTU link cleanly.\n- Pair `IEC 62351-3 TLS` confidentiality cleanly alongside `DNP3-SAv5/v6` end-to-end command origin verification.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:OT:SUB-OT-IEC104-HARDEN",
+      "slug": "iec-60870-5-104-substation-gateway-security-and-iec-62351-3-tls",
+      "name": "`IEC 60870-5-104` Transmission Grid Hardening & `IEC 62351-3` TLS Wrapping",
+      "parentSlug": "substation-scada-protocols-dnp3-secure-auth-and-iec-61850",
+      "shortDescription": "Stopping cleartext `TCP/2404 IEC 104` rogue `Single/Double Command` breaker injections cleanly via `IEC 62351-3 mTLS` + IPsec utility WAN tunnels and ASDU DPI.",
+      "secondaryDomainSlugs": ["networking-and-network-security"],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 25,
+      "aliases": [
+        {
+          "alias": "IEC 60870-5-104 Security",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "`IEC 60870-5-104` Transmission Grid Hardening & `IEC 62351-3` TLS Wrapping",
+        "summary": "Unwrapped `IEC 60870-5-104` runs cleartext TCP port `2404` commands (`C_SC_NA_1` / `C_DC_NA_1`)—requiring `IEC 62351-3` mTLS encapsulation and strict substation RTU whitelisting.",
+        "bodyMarkdown": "`IEC 60870-5-104` adapts serial IEC 101 substation telemetry seamlessly onto TCP/IP port `2404` (`widely across European, Asian, & Middle Eastern power grids`)—historically lacking native authentication cleanly exploited in major grid blackouts! Securing operational `IEC 104` architectures wraps traffic strictly inside **`IEC 62351-3` Mutual TLS (`X.509` + short renegotiation intervals)** or carrier-isolated **IPsec VPN gateways**, disables unused secondary master IP listeners, and logs unexpected `Interrogation/Command` ASDUs immediately cleanly.",
+        "learningObjectives": [
+          "Audit substation RTU `IEC 104` TCP `2404` master-station ACL allowlists (`strict single/redundant Control Center IPs only!`).",
+          "Implement `IEC 62351-3` TLS mutual auth (`plus IEC 62351-5 APDU authentication` on legacy gateways where supported)."
+        ],
+        "sections": [
+          {
+            "id": "sec-iec104-dpi",
+            "heading": "IEC 104 Firewall ASDU Filters",
+            "bodyMarkdown": "Inline OT DPI enforces strict `Monitor-Direction ONLY` profiles for telemetry-only aggregators blocking `C_DC_NA_1` actuator commands cleanly.",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Unwrapped `IEC 60870-5-104` runs cleartext TCP port `2404` commands (`C_SC_NA_1` / `C_DC_NA_1`)—requiring `IEC 62351-3` mTLS encapsulation and strict substation RTU whitelisting.\n\n**Key engineering focus areas for `IEC 60870-5-104` Transmission Grid Hardening & `IEC 62351-3` TLS Wrapping:**\n- Audit substation RTU `IEC 104` TCP `2404` master-station ACL allowlists (`strict single/redundant Control Center IPs only!`).\n- Implement `IEC 62351-3` TLS mutual auth (`plus IEC 62351-5 APDU authentication` on legacy gateways where supported).",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:OT:SUB-OT-ACTIVE-VS-PASSIVE",
+      "slug": "ot-asset-inventory-safe-active-querying-vs-passive-tap-tradeoffs",
+      "name": "OT Visibility Strategy: Safe Active Vendor Polling vs Zero-Touch Passive TAPs",
+      "parentSlug": "passive-ot-asset-inventory-span-taps-and-zero-disruption-monitoring",
+      "shortDescription": "Bridging passive monitoring blindspots (`silent dormant failover spares` / serial subnets) safely via read-only native protocol queries and switch-table correlation rather than Nmap SYN floods.",
+      "secondaryDomainSlugs": ["defensive-security-and-blue-teaming"],
+      "difficulty": "beginner",
+      "estimatedMinutes": 25,
+      "aliases": [
+        {
+          "alias": "Safe OT Asset Inventory",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "OT Visibility Strategy: Safe Active Vendor Polling vs Zero-Touch Passive TAPs",
+        "summary": "Combining passive network TAP sensors (`Zeek`/IDS) cleanly with switch CAM/ARP queries and controlled native read-only identification (`Modbus FC 43`, `S7 SZL`) inventories 100% of assets without crashing legacy PLCs.",
+        "bodyMarkdown": "Purely passive `SPAN`/`TAP` sensors miss silent backup standby PLCs or serial field instruments behind gateways—while aggressive enterprise IT vulnerability scanners (`Tenable/Qualys` default scans) crash aging PLC network cards! Mature OT visibility layers **1) Continuous Passive TAP DPI**, **2) Switch SNMP/CLI ARP & MAC CAM collection** (`0 packets touch PLCs!`), and **3) Strictly throttled Native-Protocol Read-Only Polls** (`e.g. CIP Identity ListIdentity`, `OPC UA GetEndpoints`) scheduled cleanly during maintenance reviews.",
+        "learningObjectives": [
+          "Never run default un-throttled IT port/vulnerability scanners across live `Purdue Level 0–2` manufacturing control networks!",
+          "Combine switch CAM/ARP harvesting + offline Engineering Workstation project file ingestion (`TIA`/`ACD` parsing) to inventory PLC backplanes safely cleanly."
+        ],
+        "sections": [
+          {
+            "id": "sec-projectparse",
+            "heading": "EWS Project File Auditing",
+            "bodyMarkdown": "Parsing backed-up `.ap17`/`.ACD` engineering files offline cleanly reveals nested backplane modules, firmware builds, and passwords with ZERO plant traffic!",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Combining passive network TAP sensors (`Zeek`/IDS) cleanly with switch CAM/ARP queries and controlled native read-only identification (`Modbus FC 43`, `S7 SZL`) inventories 100% of assets without crashing legacy PLCs.\n\n**Key engineering focus areas for OT Visibility Strategy: Safe Active Vendor Polling vs Zero-Touch Passive TAPs:**\n- Never run default un-throttled IT port/vulnerability scanners across live `Purdue Level 0–2` manufacturing control networks!\n- Combine switch CAM/ARP harvesting + offline Engineering Workstation project file ingestion (`TIA`/`ACD` parsing) to inventory PLC backplanes safely cleanly.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:OT:SUB-OT-VENDOR-ZTNA",
+      "slug": "securing-third-party-oem-vendor-remote-access-into-ot-plants",
+      "name": "Zero-Trust Remote Vendor Maintenance (`IDMZ` Jump Brokers, Approval Workflows, & Video Logs)",
+      "parentSlug": "securing-engineering-workstations-hmi-kiosks-and-remote-ot-access",
+      "shortDescription": "Replacing uncontrolled VPN clients and persistent remote desktop agents cleanly with just-in-time plant-operator approval, ephemeral jump accounts, and recorded RDP/SSH brokers.",
+      "secondaryDomainSlugs": ["identity-and-access-security", "governance-risk-and-compliance"],
+      "difficulty": "beginner",
+      "estimatedMinutes": 25,
+      "aliases": [
+        {
+          "alias": "Zero-Trust Vendor OT Access",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "Zero-Trust Remote Vendor Maintenance (`IDMZ` Jump Brokers, Approval Workflows, & Video Logs)",
+        "summary": "OEM machine vendors require remote troubleshooting—enforced safely ONLY via IDMZ PAM brokers needing explicit local Control Room approval, phishing-resistant MFA, and zero local shared accounts.",
+        "bodyMarkdown": "Installing always-on third-party VPN boxes (`eWON`/`Tosibox`/TeamViewer) straight onto factory PLC VLANs opens global vendor supply-chain compromises straight into shop floors! Zero-Trust OT access mandates: **1) No persistent outbound/inbound tunnel to L1/2**, **2) Plant-Operator Time-Bound Activation (`explicit ticket/physical or software enable window!`)**, **3) Phishing-resistant MFA strictly through IDMZ PAM Brokers** (`zero direct routing from vendor laptop -> PLC!`), and **4) Full keystroke/screen video recording**.",
+        "learningObjectives": [
+          "Eliminate unmanaged vendor cellular/broadband router backdoors plugged quietly inside OEM machine control cabinets (`physical switch audits!`).",
+          "Enforce time-boxed (`4-hour auto-expiring`), operator-approved remote support workflows strictly terminating at `IDMZ` Jump Hosts cleanly."
+        ],
+        "sections": [
+          {
+            "id": "sec-oemcab",
+            "heading": "Hidden Cabinet Cellular Modems",
+            "bodyMarkdown": "Inspect newly delivered OEM CNC/packaging skids rigorously for pre-installed cellular/Wi-Fi remote-support gateways bypassing plant firewalls cleanly!",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "OEM machine vendors require remote troubleshooting—enforced safely ONLY via IDMZ PAM brokers needing explicit local Control Room approval, phishing-resistant MFA, and zero local shared accounts.\n\n**Key engineering focus areas for Zero-Trust Remote Vendor Maintenance (`IDMZ` Jump Brokers, Approval Workflows, & Video Logs):**\n- Eliminate unmanaged vendor cellular/broadband router backdoors plugged quietly inside OEM machine control cabinets (`physical switch audits!`).\n- Enforce time-boxed (`4-hour auto-expiring`), operator-approved remote support workflows strictly terminating at `IDMZ` Jump Hosts cleanly.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:OT:SUB-OT-USB-KIOSK-SAN",
+      "slug": "removable-media-kiosks-ot-transfer-workflows-and-port-locks",
+      "name": "Removable Media Hygiene (`ICS Scanning Kiosks`, Multi-AV Engines, & Physical Port Locks)",
+      "parentSlug": "securing-engineering-workstations-hmi-kiosks-and-remote-ot-access",
+      "shortDescription": "Containing `Stuxnet`/`Raspberry Robin` USB propagation via dedicated air-gapped transfer stations, multi-engine AV scanning, and encrypted write-only plant media.",
+      "secondaryDomainSlugs": ["defensive-security-and-blue-teaming"],
+      "difficulty": "beginner",
+      "estimatedMinutes": 20,
+      "aliases": [
+        {
+          "alias": "OT USB Scanning Kiosks",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "Removable Media Hygiene (`ICS Scanning Kiosks`, Multi-AV Engines, & Physical Port Locks)",
+        "summary": "Unscanned personal vendor USB sticks bridge air gaps instantly—requiring centralized Multi-AV Transfer Kiosks issuing plant-whitelisted clean media + OS USB device blocking.",
+        "bodyMarkdown": "Even hardware Data-Dioded or strictly segmented OT plants still transfer calibration recipes, antivirus DATs, and firmware bundles via USB! Uncontrolled personal USB drives regularly trigger **`Stuxnet`/`LNK`/`autorun`** compromises. Compliant OT operations block generic mass-storage USB drivers via GPO/EDR strictly except **`Hardware-Serial-Allowlisted` Plant Vault Drives** formatted and scanned through air-gapped **Multi-Engine USB Kiosks**, paired cleanly with physical RJ45/USB cabinet port locks.",
+        "learningObjectives": [
+          "Configure Windows GPO / endpoint Device Control restricting USB storage strictly to clean Kiosk-signed corporate serials (`PID/VID/Serial`).",
+          "Implement air-gapped Transfer Kiosk workflows validating cryptographic SHA-256 vendor update digests cleanly ahead of plant transfer."
+        ],
+        "sections": [
+          {
+            "id": "sec-kioskflow",
+            "heading": "Air-Gap Media Transfer Hygiene",
+            "bodyMarkdown": "Never plug the SAME physical USB stick directly into an internet laptop and a shop-floor HMI cleanly—copy validated files exclusively onto sanitized OT-only drives via Kiosks!",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Unscanned personal vendor USB sticks bridge air gaps instantly—requiring centralized Multi-AV Transfer Kiosks issuing plant-whitelisted clean media + OS USB device blocking.\n\n**Key engineering focus areas for Removable Media Hygiene (`ICS Scanning Kiosks`, Multi-AV Engines, & Physical Port Locks):**\n- Configure Windows GPO / endpoint Device Control restricting USB storage strictly to clean Kiosk-signed corporate serials (`PID/VID/Serial`).\n- Implement air-gapped Transfer Kiosk workflows validating cryptographic SHA-256 vendor update digests cleanly ahead of plant transfer.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:OT:SUB-OT-PROFINET-ETHERCAT",
+      "slug": "profinet-io-and-ethercat-real-time-deterministic-frame-security",
+      "name": "Real-Time Motion Buses (`PROFINET RT/IRT`, `EtherCAT`, & Security Class Modules)",
+      "parentSlug": "opc-ua-security-profiles-and-proprietary-fieldbus-s7comm-ethernet-ip",
+      "shortDescription": "Handling sub-millisecond Layer-2 raw Ethernet frames (`0x8892 PROFINET`, `0x88A4 EtherCAT`) via strict physical port isolation + emerging `PROFINET Security Class 2/3`.",
+      "secondaryDomainSlugs": [
+        "electronics-and-electrical-engineering",
+        "networking-and-network-security"
+      ],
+      "difficulty": "advanced",
+      "estimatedMinutes": 25,
+      "aliases": [
+        {
+          "alias": "PROFINET & EtherCAT Security",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "Real-Time Motion Buses (`PROFINET RT/IRT`, `EtherCAT`, & Security Class Modules)",
+        "summary": "High-speed CNC/robotic servo buses skip IP/TCP completely for microsecond determinism—relying on strict Layer-2 physical port containment alongside new PROFINET Security Classes.",
+        "bodyMarkdown": "Factory robotics, packaging drives, and CNC spindles require microsecond jitter-free timing over raw Layer-2 EtherTypes (**`0x8892 PROFINET RT`**, **`0x88A4 EtherCAT`**, **`Sercos`**) where even TCP/IP timeouts fail determinism! Because unencrypted `DCP` (`Discovery & Config`) packets rename/reset industrial IO racks over Layer 2 trivially, engineers isolate real-time motion cells cleanly behind **Cell/Area Zone Firewalls**, lock unused switch ports physically (`VLAN isolation + LLDP/DCP port filtering`), and adopt **`PROFINET Security Class 2/3`** authentication.",
+        "learningObjectives": [
+          "Isolate non-routable Layer-2 `PROFINET`/`EtherCAT` servo segments strictly inside enclosed physical machine-cell switches (`no routing upward to plant L3/Wi-Fi!`).",
+          "Explain why `PROFINET DCP` NameOfStation spoofing swaps I/O drive identities trivially on unsegmented switches cleanly."
+        ],
+        "sections": [
+          {
+            "id": "sec-dcp",
+            "heading": "Securing DCP Configuration",
+            "bodyMarkdown": "Enforce `PROFINET Security Class 1+` configuration locks (`SNMPv3`/read-only DCP post-commissioning) so maintenance discovery packets cannot hijack running robots cleanly.",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "High-speed CNC/robotic servo buses skip IP/TCP completely for microsecond determinism—relying on strict Layer-2 physical port containment alongside new PROFINET Security Classes.\n\n**Key engineering focus areas for Real-Time Motion Buses (`PROFINET RT/IRT`, `EtherCAT`, & Security Class Modules):**\n- Isolate non-routable Layer-2 `PROFINET`/`EtherCAT` servo segments strictly inside enclosed physical machine-cell switches (`no routing upward to plant L3/Wi-Fi!`).\n- Explain why `PROFINET DCP` NameOfStation spoofing swaps I/O drive identities trivially on unsegmented switches cleanly.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:OT:SUB-OT-PIPEDREAM-CTRL",
+      "slug": "multi-vendor-ics-frameworks-codesys-plc-runtime-risks",
+      "name": "Universal Soft-PLC Runtimes (`CODESYS v2/v3` Security) & `PIPEDREAM` Framework Defenses",
+      "parentSlug": "historic-ics-cyberattacks-stuxnet-triton-industroyer-and-pipedream",
+      "shortDescription": "Why hundreds of heterogeneous PLC brands share vulnerable `CODESYS Runtime` engines (`port 1217/2455/11740`)—requiring mandatory User Management + TLS encrypted comms cleanly.",
+      "secondaryDomainSlugs": ["iot-and-embedded-systems-security", "vulnerability-research"],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 25,
+      "aliases": [
+        {
+          "alias": "CODESYS PLC Security",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "Universal Soft-PLC Runtimes (`CODESYS v2/v3` Security) & `PIPEDREAM` Framework Defenses",
+        "summary": "Shared `CODESYS` PLC runtimes power diverse multi-brand controllers (`Schneider`, `Wago`, `Beckhoff`, `ABB`), making default missing User Auth + unencrypted port `11740`/`2455` systemic OT risks.",
+        "bodyMarkdown": "Modular ICS attack toolkits (`PIPEDREAM` / `INCONTROLLER`) targeted **`CODESYS`** specifically because one runtime engine underpins hundreds of industrial controller brands cleanly! Older/default `CODESYS` commissions shipped with empty User Management (`anyone uploading logic via TCP/11740/2455`), vulnerable predictable PRNG auth (`CVE-2022-4048` families), or plaintext comms! Mitigation upgrades CODESYS Runtime >= V3.5 SP19+, enforces mandatory strong Device User Authentication + signed boot projects + **TLS 1.3 Gateway/Device communication**.",
+        "learningObjectives": [
+          "Audit multi-vendor OT floors specifically for hidden `CODESYS` TCP (`1217`/`2455`/`11740`) & `UDP` broadcast listeners cleanly.",
+          "Enable mandatory CODESYS User Management, encrypted TLS Device links, and signed project validation cleanly."
+        ],
+        "sections": [
+          {
+            "id": "sec-softplc",
+            "heading": "Embedded WebVisu Exposure",
+            "bodyMarkdown": "Disable unauthenticated `CODESYS WebVisu` port `8080` panels outside dedicated operator HMI VLANs cleanly.",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Shared `CODESYS` PLC runtimes power diverse multi-brand controllers (`Schneider`, `Wago`, `Beckhoff`, `ABB`), making default missing User Auth + unencrypted port `11740`/`2455` systemic OT risks.\n\n**Key engineering focus areas for Universal Soft-PLC Runtimes (`CODESYS v2/v3` Security) & `PIPEDREAM` Framework Defenses:**\n- Audit multi-vendor OT floors specifically for hidden `CODESYS` TCP (`1217`/`2455`/`11740`) & `UDP` broadcast listeners cleanly.\n- Enable mandatory CODESYS User Management, encrypted TLS Device links, and signed project validation cleanly.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:OT:SUB-OT-WATER-CHEM-LIMIT",
+      "slug": "municipal-water-wastewater-scada-dos-and-remote-hmi-exposure",
+      "name": "Water & Wastewater OT Security (`Remote HMIs`, Chemical Dosing Clamps, & Radio RTUs)",
+      "parentSlug": "building-automation-bacnet-and-maritime-oil-water-sector-ot",
+      "shortDescription": "Eliminating Shodan-exposed public cellular VNC/TeamViewer HMI bridges (`Oldsmar` / Unitronics patterns), securing VHF pump telemetry radios, and physical chemical valve bounds.",
+      "secondaryDomainSlugs": ["wireless-and-rf-security", "governance-risk-and-compliance"],
+      "difficulty": "beginner",
+      "estimatedMinutes": 25,
+      "aliases": [
+        {
+          "alias": "Water Utility SCADA Security",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "Water & Wastewater OT Security (`Remote HMIs`, Chemical Dosing Clamps, & Radio RTUs)",
+        "summary": "Small municipal water plants frequently expose unauthenticated VNC/TeamViewer/PLC HMIs directly onto public cellular WANs—requiring Zero-Trust VPN termination and mechanical dosing caps cleanly.",
+        "bodyMarkdown": "Repeated water-treatment incidents (`Oldsmar lye dosing`, `Aliquippa/Unitronics VNC exposures`) reveal identical systemic flaws across resource-constrained municipal utilities: plugging PLCs straight into public static cellular modems (`default 1111 PIN` / open `Port 5900 VNC` / shared `TeamViewer`!). Defenses follow `EPA`/`CISA Water Top Actions`: strip public WAN IPs off PLCs/HMIs completely behind MFA-gated Private APNs/VPNs, change all factory OEM passwords, install hardware manual interlocks + physical dosing-pump rate caps (`CIE`) cleanly.",
+        "learningObjectives": [
+          "Inspect internet-facing utility asset telemetry cleanly (`remove raw Modbus/S7/VNC/TeamViewer ports immediately from public IP ranges!`).",
+          "Implement mechanical/analog `pH/chlorine` chemical feed physical max caps protecting water safety completely against remote HMI compromise."
+        ],
+        "sections": [
+          {
+            "id": "sec-unitronics",
+            "heading": "Default OEM PIN Elimination",
+            "bodyMarkdown": "Always replace factory default numeric PLC/HMI passwords (`0000`, `1111`, `1234`) AND move screens off public internet behind MFA jump hosts cleanly!",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Small municipal water plants frequently expose unauthenticated VNC/TeamViewer/PLC HMIs directly onto public cellular WANs—requiring Zero-Trust VPN termination and mechanical dosing caps cleanly.\n\n**Key engineering focus areas for Water & Wastewater OT Security (`Remote HMIs`, Chemical Dosing Clamps, & Radio RTUs):**\n- Inspect internet-facing utility asset telemetry cleanly (`remove raw Modbus/S7/VNC/TeamViewer ports immediately from public IP ranges!`).\n- Implement mechanical/analog `pH/chlorine` chemical feed physical max caps protecting water safety completely against remote HMI compromise.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:OT:SUB-OT-PATCH-TEST-CADENCE",
+      "slug": "ot-vulnerability-management-patch-prioritization-without-reboots",
+      "name": "OT Vulnerability & Patch Management (`CVE` Enrichment, Turnarounds, & Virtual Patching)",
+      "parentSlug": "ot-governance-nist-sp-800-82r3-nerc-cip-and-iec-62443-sl",
+      "shortDescription": "Prioritizing OT patching via reachable Zone exposure (`is it IDMZ-isolated?`) + KEV exploitation status, coordinating 18-month scheduled plant turnarounds, and IPS virtual patches.",
+      "secondaryDomainSlugs": [
+        "defensive-security-and-blue-teaming",
+        "governance-risk-and-compliance"
+      ],
+      "difficulty": "beginner",
+      "estimatedMinutes": 25,
+      "aliases": [
+        {
+          "alias": "OT Patch & Compensating Strategy",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "OT Vulnerability & Patch Management (`CVE` Enrichment, Turnarounds, & Virtual Patching)",
+        "summary": "Rather than failing SLA metrics over un-rebootable `24/7` plant controllers, mature OT teams prioritize **`Perimeter/IDMZ & Dual-Homed EWS`** patches first while wrapping deep legacy PLCs in strict DPI compensating rules.",
+        "bodyMarkdown": "Applying standard IT `'Patch all Critical CVEs within 14 days'` fails violently in refineries and power plants running 18 months continuously between physical scheduled shutdowns (`Turnarounds`)! Modern **OT Risk-Based Remediation (`CISA SSVC for ICS`)** classifies assets into `'Now'` (exposed internet/IDMZ jump brokers, `EWS`, HMI Windows OS updates during shift handovers), `'Wait-for-Turnaround'` (internal deep Level-1 PLCs protected strictly behind DPI/whitelist firewalls!), and `'Compensating Virtual Patch'` cleanly (`IPS signatures blocking CVE exploits at conduits`).",
+        "learningObjectives": [
+          "Triage ICS security advisories (`CISA ICS-CERT` + `EPSS`/`SSVC`) factoring true Zone exposure rather than naive raw CVSS base scores alone!",
+          "Test vendor HMI/PLC OS security updates on cloned Staging HIL racks completely before scheduled plant turnaround deployment cleanly."
+        ],
+        "sections": [
+          {
+            "id": "sec-hiltest",
+            "heading": "Never Auto-Patch Live Plant Loops!",
+            "bodyMarkdown": "Automatic unattended Windows Update reboots or driver pushes mid-operation break SCADA visibility—stage, validate, and apply cleanly within maintenance windows!",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Rather than failing SLA metrics over un-rebootable `24/7` plant controllers, mature OT teams prioritize **`Perimeter/IDMZ & Dual-Homed EWS`** patches first while wrapping deep legacy PLCs in strict DPI compensating rules.\n\n**Key engineering focus areas for OT Vulnerability & Patch Management (`CVE` Enrichment, Turnarounds, & Virtual Patching):**\n- Triage ICS security advisories (`CISA ICS-CERT` + `EPSS`/`SSVC`) factoring true Zone exposure rather than naive raw CVSS base scores alone!\n- Test vendor HMI/PLC OS security updates on cloned Staging HIL racks completely before scheduled plant turnaround deployment cleanly.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:OT:SUB-OT-OPC-CLASSIC-DCOM",
+      "slug": "retiring-legacy-opc-classic-dcom-rpc-hardening-and-tunnelers",
+      "name": "Retiring Legacy `OPC Classic` (`DA`/`HDA`/`A&E` DCOM RPC) & `OPC UA` Tunneler Wrappers",
+      "parentSlug": "opc-ua-security-profiles-and-proprietary-fieldbus-s7comm-ethernet-ip",
+      "shortDescription": "Why Windows `DCOM`/`RPC` dynamic ports (`135 + ephemeral 49152–65535`) break OT firewalls hopelessly—and wrapping legacy plants cleanly via `OPC UA` Tunnelers.",
+      "secondaryDomainSlugs": ["operating-systems-internals", "networking-and-network-security"],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 25,
+      "aliases": [
+        {
+          "alias": "OPC Classic DCOM Risks & Tunneling",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "Retiring Legacy `OPC Classic` (`DA`/`HDA`/`A&E` DCOM RPC) & `OPC UA` Tunneler Wrappers",
+        "summary": "Legacy Windows `OPC Classic` forces wide ephemeral `DCOM` RPC firewall holes and `KB5004442` auth breaks—solved cleanly by terminating DCOM locally inside TLS `OPC UA` Tunnelers.",
+        "bodyMarkdown": "For 25 years, **`OPC Classic DA`** relied heavily on Windows `COM/DCOM` RPC opening massive dynamic port ranges (`TCP/135 + 49152–65535`) straight across OT firewalls alongside weak legacy `'Everyone'` COM activation defaults! Rather than weakening firewalls or disabling mandatory Microsoft `RPC_C_AUTHN_LEVEL_PKT_INTEGRITY` (`KB5004442`) hardening patches, plants wrap legacy OPC DA hosts locally inside **`OPC UA` Security Tunnelers** (`DCOM loopback ONLY` -> single clean TLS port `4840` across zones!).",
+        "learningObjectives": [
+          "Audit legacy plant firewalls strictly removing broad `RPC 49152–65535` DCOM conduits cleanly via local `OPC UA` Tunnel wrappers.",
+          "Configure Windows DCOM `Packet Integrity` compliance safely across upgraded plant HMI/SCADA fleets (`never globally disable DCOM auth hardening!`)."
+        ],
+        "sections": [
+          {
+            "id": "sec-dcomloop",
+            "heading": "Loopback-Only DCOM Rule",
+            "bodyMarkdown": "Keep legacy OPC DA COM communication confined purely on `127.0.0.1` loopback while transporting inter-zone data strictly over encrypted `OPC UA`!",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Legacy Windows `OPC Classic` forces wide ephemeral `DCOM` RPC firewall holes and `KB5004442` auth breaks—solved cleanly by terminating DCOM locally inside TLS `OPC UA` Tunnelers.\n\n**Key engineering focus areas for Retiring Legacy `OPC Classic` (`DA`/`HDA`/`A&E` DCOM RPC) & `OPC UA` Tunneler Wrappers:**\n- Audit legacy plant firewalls strictly removing broad `RPC 49152–65535` DCOM conduits cleanly via local `OPC UA` Tunnel wrappers.\n- Configure Windows DCOM `Packet Integrity` compliance safely across upgraded plant HMI/SCADA fleets (`never globally disable DCOM auth hardening!`).",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:OT:SUB-OT-DATA-DIODE-TCP",
+      "slug": "implementing-one-way-data-diodes-tcp-proxy-and-udp-replication",
+      "name": "Engineering Optical `Data Diodes`: Reliable `UDP Forward Error Correction` & Proxy Brokers",
+      "parentSlug": "unidirectional-security-gateways-data-diodes-vs-ot-firewalls",
+      "shortDescription": "Transporting reliable syslog, file transfers, and OPC/SQL mirrors across zero-ACK unidirectional fibers cleanly via Reed-Solomon `FEC` framing and dual-proxy architectures.",
+      "secondaryDomainSlugs": [
+        "networking-and-network-security",
+        "electronics-and-electrical-engineering"
+      ],
+      "difficulty": "advanced",
+      "estimatedMinutes": 25,
+      "aliases": [
+        {
+          "alias": "Optical Data Diode Engineering",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "Engineering Optical `Data Diodes`: Reliable `UDP Forward Error Correction` & Proxy Brokers",
+        "summary": "Because physical Data Diodes lack return fiber strands (`zero TCP SYN/ACK possible!`), dual-proxy software converts TCP streams into `FEC`-protected one-way optical UDP.",
+        "bodyMarkdown": "Sending standard TCP across a true physical LED->Photodiode hardware Data Diode fails immediately because TCP requires bidirectional `SYN-ACK` and retransmission acks! Unidirectional Security Gateways therefore deploy paired hardened proxies on each side cleanly: the **Low-Side (OT) Proxy** acts locally as the Historian/Syslog server, breaks payloads into numbered frames protected by **Forward Error Correction (`FEC`)** over one-way UDP optical diodes (`zero TX laser cleanly on High-Side RX!`), and the **High-Side (IT) Proxy** reconstructs valid TCP streams safely inside the IDMZ/IT!",
+        "learningObjectives": [
+          "Explain why pure hardware LED/Photodiode separation enforces unidirectional integrity even if both proxy OS kernels fall to zero-day RCE (`assuming high-side RX lacks return optics!`).",
+          "Verify syslog, SIEM telemetry, AV signature flips (`outbound-only vs controlled one-way inbound patch diode`), and Historian snapshots safely across Data Diodes."
+        ],
+        "sections": [
+          {
+            "id": "sec-patchdiode",
+            "heading": "Inbound One-Way Update Diodes?",
+            "bodyMarkdown": "Rare reverse-diode update setups carry extreme danger unless paired strictly with cryptographic offline signature validation inside clean room gates.",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Because physical Data Diodes lack return fiber strands (`zero TCP SYN/ACK possible!`), dual-proxy software converts TCP streams into `FEC`-protected one-way optical UDP.\n\n**Key engineering focus areas for Engineering Optical `Data Diodes`: Reliable `UDP Forward Error Correction` & Proxy Brokers:**\n- Explain why pure hardware LED/Photodiode separation enforces unidirectional integrity even if both proxy OS kernels fall to zero-day RCE (`assuming high-side RX lacks return optics!`).\n- Verify syslog, SIEM telemetry, AV signature flips (`outbound-only vs controlled one-way inbound patch diode`), and Historian snapshots safely across Data Diodes.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:OT:SUB-OT-ICS-THREAT-INTEL",
+      "slug": "using-mitre-attack-for-ics-and-cybertriage-playbooks",
+      "name": "Applying `MITRE ATT&CK for ICS` for Purple-Team Detection & Incident Playbooks",
+      "parentSlug": "historic-ics-cyberattacks-stuxnet-triton-industroyer-and-pipedream",
+      "shortDescription": "Mapping real-world OT intrusion behaviors (`Program Download`, `Modify Parameter`, `Inhibit Response Function`) directly to passive Zeek/Sigma detections & site response tabletop drills.",
+      "secondaryDomainSlugs": [
+        "threat-intelligence-and-osint",
+        "defensive-security-and-blue-teaming"
+      ],
+      "difficulty": "beginner",
+      "estimatedMinutes": 25,
+      "aliases": [
+        {
+          "alias": "ATT&CK for ICS Detections",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "Applying `MITRE ATT&CK for ICS` for Purple-Team Detection & Incident Playbooks",
+        "summary": "Bridging IT SOC alerts smoothly with Plant Operations via `ATT&CK for ICS` focuses SIEM rules on high-impact operational anomalies (`Modify Control Logic`, `Block Reporting Messages`).",
+        "bodyMarkdown": "Enterprise SOC teams often tune rules purely around PowerShell and Office macros—missing catastrophic OT-native maneuvers completely! **`MITRE ATT&CK for ICS`** standardizes shared cyber-physical adversary techniques (`T0843 Program Download`, `T0801 Monitor Process State`, `T0836 Modify Parameter`, `T0881 Service Stop`) so Blue Teams instrument SIEM detections specifically on unscheduled PLC programming edits, spoofed HMI alarm-suppression writes, and rogue Engineering Workstation logins—and practice tabletop drills with Plant Engineers yearly.",
+        "learningObjectives": [
+          "Map three concrete PLC/SCADA anomalies (`T0843 Program Download`, `T0858 Change Operating Mode`, `T0803 Block Command`) directly to passive IDS detections.",
+          "Conduct joint IT SOC + Plant Process Engineer incident response tabletop simulations verifying safe plant isolation cleanly."
+        ],
+        "sections": [
+          {
+            "id": "sec-golden-diff",
+            "heading": "Detecting Unauthorized Logic Drift",
+            "bodyMarkdown": "Scheduled read-only PLC configuration/ladder checksum comparisons spot silent tampered logic bytes cleanly even if real-time IDS packets missed initial entry.",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Bridging IT SOC alerts smoothly with Plant Operations via `ATT&CK for ICS` focuses SIEM rules on high-impact operational anomalies (`Modify Control Logic`, `Block Reporting Messages`).\n\n**Key engineering focus areas for Applying `MITRE ATT&CK for ICS` for Purple-Team Detection & Incident Playbooks:**\n- Map three concrete PLC/SCADA anomalies (`T0843 Program Download`, `T0858 Change Operating Mode`, `T0803 Block Command`) directly to passive IDS detections.\n- Conduct joint IT SOC + Plant Process Engineer incident response tabletop simulations verifying safe plant isolation cleanly.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:OT:SUB-OT-MODBUS-SEC-TLS",
+      "slug": "modbus-tcp-security-port-802-mtls-and-rbac-role-extensions",
+      "name": "`Modbus/TCP Security` Protocol (`TCP/802`, `mTLS` + X.509 Role Extensions)",
+      "parentSlug": "modbus-rtu-and-modbus-tcp-unauthenticated-coil-control",
+      "shortDescription": "Upgrading unauthenticated legacy `TCP/502 Modbus` safely onto mutual TLS (`TCP/802`) carrying explicit `1.3.6.1.4.1.50316.802.1` Role OIDs inside client certificates.",
+      "secondaryDomainSlugs": [
+        "cryptography-and-post-quantum-cryptography",
+        "identity-and-access-security"
+      ],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 20,
+      "aliases": [
+        {
+          "alias": "Modbus TCP Security (Port 802)",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "`Modbus/TCP Security` Protocol (`TCP/802`, `mTLS` + X.509 Role Extensions)",
+        "summary": "The official Modbus Organization Security Specification encapsulates raw Modbus ADUs directly inside mutual TLS 1.2/1.3 (`Port 802`) with X.509 RBAC authorization OIDs.",
+        "bodyMarkdown": "Instead of reinventing custom flawed crypto atop `TCP/502`, the **`Modbus/TCP Security`** standard preserves 100% existing Modbus function-code parsing cleanly inside **`TLS 1.2/1.3` over TCP port `802`**! Both client HMI/Historian and server PLC verify X.509 mutual certificates—and clients carry a custom Modbus **`Role` X.509 OID extension** (`e.g. ReadOnly_Historian` vs `Operator_Control`), letting compliant controllers enforce granular per-client function-code access controls natively!",
+        "learningObjectives": [
+          "Describe `Modbus/TCP Security` encapsulation (`TCP/802`) preserving standard Modbus PDUs safely inside mTLS records.",
+          "Design strict X.509 Role OIDs isolating read-only Historians strictly from write-capable PLC Operators cleanly."
+        ],
+        "sections": [
+          {
+            "id": "sec-wrap502",
+            "heading": "Secure Modbus Gateway Proxies",
+            "bodyMarkdown": "When older PLCs support strictly clear `TCP/502`, mounting a rugged `TCP/802 -> local 502` security gateway directly inside the PLC panel shields external plant cables cleanly!",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "The official Modbus Organization Security Specification encapsulates raw Modbus ADUs directly inside mutual TLS 1.2/1.3 (`Port 802`) with X.509 RBAC authorization OIDs.\n\n**Key engineering focus areas for `Modbus/TCP Security` Protocol (`TCP/802`, `mTLS` + X.509 Role Extensions):**\n- Describe `Modbus/TCP Security` encapsulation (`TCP/802`) preserving standard Modbus PDUs safely inside mTLS records.\n- Design strict X.509 Role OIDs isolating read-only Historians strictly from write-capable PLC Operators cleanly.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:OT:SUB-OT-BACKUP-GOLDEN-IM",
+      "slug": "immutable-ot-golden-backups-and-bare-metal-hmi-recovery",
+      "name": "Immutable OT `Golden Images`, Verified PLC Restores, & Disaster Recovery Testing",
+      "parentSlug": "ot-incident-response-and-cyber-informed-engineering-cie",
+      "shortDescription": "Maintaining offline offline/immutable backups of proprietary Windows/OS HMI installers, dongle license keys, SCADA databases, and tested PLC bare-metal reload sequences.",
+      "secondaryDomainSlugs": [
+        "defensive-security-and-blue-teaming",
+        "digital-forensics-and-incident-response"
+      ],
+      "difficulty": "beginner",
+      "estimatedMinutes": 25,
+      "aliases": [
+        {
+          "alias": "OT Golden Backup Recovery",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "Immutable OT `Golden Images`, Verified PLC Restores, & Disaster Recovery Testing",
+        "summary": "When OT attacks wipe operator HMIs or corrupt EWS workstations, fast plant recovery depends solely on tested immutable offline backups (`including ancient vendor USB software keys!`).",
+        "bodyMarkdown": "Unlike standard cloud apps redeployed effortlessly from Dockerfiles, restoring a wiped plant HMI or PLC often stalls for weeks if old proprietary SCADA installers (`2014 vendor ISOs`), hardware license dongles, custom serial-card drivers, or verified **last-known-good PLC logic + calibration setpoints** sit stored strictly online inside Domain-joined SMB shares wiped by ransomware! Mature plants maintain air-gapped write-once (`WORM`) **Golden Image Vaults** tested regularly inside staging spares cleanly.",
+        "learningObjectives": [
+          "Audit Golden OT Recovery kits verifying inclusion of `OS disk images`, `SCADA runtime configs`, `Hardware License Dongles`, and `Latest Audited PLC Logic + Tag Values`.",
+          "Enforce immutable offline separation preventing domain-wide ransomware from encrypting OT backup servers cleanly."
+        ],
+        "sections": [
+          {
+            "id": "sec-syncback",
+            "heading": "Synchronizing Live Engineering Edits",
+            "bodyMarkdown": "Hook automated change-management checks comparing running PLC logic checksums against offline Golden vaults weekly cleanly!",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "When OT attacks wipe operator HMIs or corrupt EWS workstations, fast plant recovery depends solely on tested immutable offline backups (`including ancient vendor USB software keys!`).\n\n**Key engineering focus areas for Immutable OT `Golden Images`, Verified PLC Restores, & Disaster Recovery Testing:**\n- Audit Golden OT Recovery kits verifying inclusion of `OS disk images`, `SCADA runtime configs`, `Hardware License Dongles`, and `Latest Audited PLC Logic + Tag Values`.\n- Enforce immutable offline separation preventing domain-wide ransomware from encrypting OT backup servers cleanly.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:OT:SUB-OT-TOP20-PLC-CODING",
+      "slug": "implementing-top-20-secure-plc-coding-practices-in-iec-61131",
+      "name": "Implementing `Top 20 Secure PLC Coding` Patterns in `IEC 61131-3` (`Ladder`/`ST`)",
+      "parentSlug": "plc-hardening-signed-logic-project-protection-and-modes",
+      "shortDescription": "Concrete defensive `Structured Text` & `Ladder` patterns: modular compartmentalized blocks, cryptographic/CRC config checks, physical I/O timer traps, and disabling debug modes.",
+      "secondaryDomainSlugs": ["programming-and-software-engineering"],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 25,
+      "aliases": [
+        {
+          "alias": "Secure IEC 61131-3 PLC Coding",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "Implementing `Top 20 Secure PLC Coding` Patterns in `IEC 61131-3` (`Ladder`/`ST`)",
+        "summary": "Writing defensive `IEC 61131-3` code limits dangerous HMI tag writes cleanly inside PLCs, detects impossible physical rates of change, and isolates HMI interface structs cleanly from internal safety control.",
+        "bodyMarkdown": "Endorsed broadly across automation security teams, **`Top 20 Secure PLC Coding Practices`** treats the PLC itself cleanly as an active defense layer rather than blindly obeying arbitrary HMI/network writes: separate externally writable **HMI Exchange Tags** cleanly from internal verified setpoints (`validate bounds, NaN/Inf floats, and physical ramp-rate limits before copying!`), initialize default failsafe variable values explicitly (`0` or safe-closed), check PLC internal diagnostics (`cycle time spikes`, forced I/O flags), and raise physical control-room alarms.",
+        "learningObjectives": [
+          "Write defensive Structured Text (`ST`) setpoint clamp + NaN guard + rate-of-change sanity filters cleanly across HMI->PLC tag buffers.",
+          "Monitor internal PLC Force-I/O flags and unexpected cold/warm restart reasons as active security indicators cleanly."
+        ],
+        "sections": [
+          {
+            "id": "sec-nanfloat",
+            "heading": "REAL Float NaN / Inf Traps",
+            "bodyMarkdown": "Passing malformed `IEEE-754 NaN` floats over HMI Modbus registers silently bypasses simple `if (val > MAX)` comparisons (`always false!`)—require explicit numeric finite checks!",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Writing defensive `IEC 61131-3` code limits dangerous HMI tag writes cleanly inside PLCs, detects impossible physical rates of change, and isolates HMI interface structs cleanly from internal safety control.\n\n**Key engineering focus areas for Implementing `Top 20 Secure PLC Coding` Patterns in `IEC 61131-3` (`Ladder`/`ST`):**\n- Write defensive Structured Text (`ST`) setpoint clamp + NaN guard + rate-of-change sanity filters cleanly across HMI->PLC tag buffers.\n- Monitor internal PLC Force-I/O flags and unexpected cold/warm restart reasons as active security indicators cleanly.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:OT:SUB-OT-WIEGAND-OSDP",
+      "slug": "physical-access-control-systems-pacs-wiegand-vs-osdp-aes",
+      "name": "Facility Physical Access Control (`PACS`): Retiring Cleartext `Wiegand` onto `OSDP v2` AES",
+      "parentSlug": "building-automation-bacnet-and-maritime-oil-water-sector-ot",
+      "shortDescription": "Why exposed 5V `DATA0/DATA1` Wiegand badge-reader wall wires leak raw card bits cleanly unless upgraded to mutual `AES-128` `SIA OSDP Secure Channel`.",
+      "secondaryDomainSlugs": [
+        "hardware-and-silicon-security",
+        "iot-and-embedded-systems-security"
+      ],
+      "difficulty": "beginner",
+      "estimatedMinutes": 20,
+      "aliases": [
+        {
+          "alias": "PACS Wiegand vs OSDP v2",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "Facility Physical Access Control (`PACS`): Retiring Cleartext `Wiegand` onto `OSDP v2` AES",
+        "summary": "Even high-security AES DESFire smartcards degrade to zero if readers still transmit cleartext `Wiegand DATA0/DATA1` pulses over exposed exterior door cables—mandating encrypted `OSDP v2`.",
+        "bodyMarkdown": "Physical facility assessments regularly spot a subtle architectural trap: a building upgrades door readers cleanly onto `DESFire EV3 AES` badges, yet leaves the wall reader wired back to the locked server-room Door Controller (`ACU`) over legacy **cleartext unidirectional `Wiegand` (`DATA0/DATA1` 5V wires!)**—letting anyone pry the exterior plastic reader off neatly and tap/replay any employee's card number silently (`BLE ESPKey`!). Enabling **`SIA OSDP v2` Secure Channel (`RS-485` + `AES-128`)** protects wall wiring + triggers optical tamper switches immediately.",
+        "learningObjectives": [
+          "Audit building physical security doors end-to-end (`Card Crypto` + `Reader-to-ACU OSDP` + `ACU VLAN`) catching exposed `Wiegand` reader wall links cleanly.",
+          "Configure `OSDP v2` unique per-reader `SCBK` AES encryption keys + optical rear wall-tamper alarms cleanly (`never leave default OSDP-SCBK!`)."
+        ],
+        "sections": [
+          {
+            "id": "sec-strike",
+            "heading": "Door Strike Lock Placement",
+            "bodyMarkdown": "Mount exterior door strikes strictly powered inside secure controller rooms (`never place electric strike unlock relays inside an unguarded exterior card reader shell!`).",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Even high-security AES DESFire smartcards degrade to zero if readers still transmit cleartext `Wiegand DATA0/DATA1` pulses over exposed exterior door cables—mandating encrypted `OSDP v2`.\n\n**Key engineering focus areas for Facility Physical Access Control (`PACS`): Retiring Cleartext `Wiegand` onto `OSDP v2` AES:**\n- Audit building physical security doors end-to-end (`Card Crypto` + `Reader-to-ACU OSDP` + `ACU VLAN`) catching exposed `Wiegand` reader wall links cleanly.\n- Configure `OSDP v2` unique per-reader `SCBK` AES encryption keys + optical rear wall-tamper alarms cleanly (`never leave default OSDP-SCBK!`).",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:OT:SUB-OT-PIPE-OIL-LEAK",
+      "slug": "pipeline-oil-gas-scada-telemetry-vsat-lte-outstations",
+      "name": "Long-Haul Oil, Gas, & Pipeline SCADA Security (`TSG` Guidelines & Outstation Telemetry)",
+      "parentSlug": "building-automation-bacnet-and-maritime-oil-water-sector-ot",
+      "shortDescription": "Securing hundreds of kilometers of unmanned solar RTU valve sites connected over UHF licensed radio, cellular APNs, and VSAT terminals cleanly (`API 1164`).",
+      "secondaryDomainSlugs": ["wireless-and-rf-security", "governance-risk-and-compliance"],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 25,
+      "aliases": [
+        {
+          "alias": "Pipeline SCADA (API 1164)",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "Long-Haul Oil, Gas, & Pipeline SCADA Security (`TSG` Guidelines & Outstation Telemetry)",
+        "summary": "Geographically dispersed pipeline RTUs and valve compressor stations rely on private cellular/VSAT IPsec VPNs, DNP3-SA, physical vault intrusion sensors, and manual safety isolation.",
+        "bodyMarkdown": "Pipeline transmission infrastructure spans thousands of unattended desert/subsea kilometers linking remote pump/compressor stations back toward centralized Control Centers over licensed UHF telemetry radios, `VSAT`, and cellular LTE links (`TSA Pipeline Directives` + **`API Standard 1164`**). Architecture enforces hardware IPsec VPN encryption (`FIPS 140-3`), zero direct public IP addressing (`Private Cellular APNs`), cabinet door tamper contacts into RTUs, and out-of-band mechanical Emergency Shutdown (`ESD`) reliefs.",
+        "learningObjectives": [
+          "Apply `API 1164` & `TSA Pipeline Security` controls cleanly across unattended remote RTU comms links and main control rooms.",
+          "Eliminate cross-zone bridging between pipeline leak-detection SCADA WAN links and corporate back-office SAP billing cleanly."
+        ],
+        "sections": [
+          {
+            "id": "sec-esd",
+            "heading": "Independent Mechanical ESD Systems",
+            "bodyMarkdown": "Separate emergency pipeline pressure-relief safety loops cleanly away from WAN-connected commercial SCADA polling servers.",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Geographically dispersed pipeline RTUs and valve compressor stations rely on private cellular/VSAT IPsec VPNs, DNP3-SA, physical vault intrusion sensors, and manual safety isolation.\n\n**Key engineering focus areas for Long-Haul Oil, Gas, & Pipeline SCADA Security (`TSG` Guidelines & Outstation Telemetry):**\n- Apply `API 1164` & `TSA Pipeline Security` controls cleanly across unattended remote RTU comms links and main control rooms.\n- Eliminate cross-zone bridging between pipeline leak-detection SCADA WAN links and corporate back-office SAP billing cleanly.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:OT:SUB-OT-CLOUD-IIOT-EDGE",
+      "slug": "industrial-iiot-edge-gateways-opc-pubsub-and-mqtt-sparkplug",
+      "name": "Industrial IIoT Edge Gateways (`MQTT Sparkplug B`, `OPC UA PubSub`, & Cloud Hygiene)",
+      "parentSlug": "ot-ics-purdue-model-zones-conduits-and-iec-62443",
+      "shortDescription": "Deploying modern `MQTT Sparkplug B` state-aware industrial telemetry safely via `IDMZ` Unified Namespace brokers without exposing factory PLC control upward to cloud tenants.",
+      "secondaryDomainSlugs": ["cloud-and-container-security", "iot-and-embedded-systems-security"],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 25,
+      "aliases": [
+        {
+          "alias": "IIoT & MQTT Sparkplug Security",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "Industrial IIoT Edge Gateways (`MQTT Sparkplug B`, `OPC UA PubSub`, & Cloud Hygiene)",
+        "summary": "Smart-factory IIoT Unified Namespaces (`Sparkplug B`) stay plant-safe only when `IDMZ` read-only edge brokers terminate TLS and enforce unidirectional/strict allowlisted PLC tag publishing.",
+        "bodyMarkdown": "Industry 4.0 predictive-maintenance teams pull vibration, current, and temperature telemetry cleanly toward cloud ML via **`MQTT Sparkplug B`** (`NDEATH`/`DBIRTH` deterministic node state) and **`OPC UA PubSub`** edge gateways (`UNS`). Never wire an IIoT edge gateway directly straight between PLC switches (`L1`) and public SaaS AWS/Azure brokers without read-only physical/firewall isolation (`strict Read-Only Modbus/OPC polling + IDMZ broker ACLs dropping cloud-to-PLC NCMD command overrides cleanly!`).",
+        "learningObjectives": [
+          "Enforce strict Read-Only field polling + blocked `NCMD`/`DCMD` broker ACLs cleanly on predictive-maintenance IIoT Unified Namespace gateways.",
+          "Validate Mutual TLS 1.3 + signed Edge Gateway OS images (`dm-verity`) before attaching any IIoT telemetry gateway to factory OT switches."
+        ],
+        "sections": [
+          {
+            "id": "sec-ncmd",
+            "heading": "Blocking Cloud-Originated NCMD Writes",
+            "bodyMarkdown": "Configure Sparkplug brokers cleanly to deny cloud clients publishing command topics (`spBv1.0/+/NCMD/#`, `DCMD/#`) down toward factory gateways!",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Smart-factory IIoT Unified Namespaces (`Sparkplug B`) stay plant-safe only when `IDMZ` read-only edge brokers terminate TLS and enforce unidirectional/strict allowlisted PLC tag publishing.\n\n**Key engineering focus areas for Industrial IIoT Edge Gateways (`MQTT Sparkplug B`, `OPC UA PubSub`, & Cloud Hygiene):**\n- Enforce strict Read-Only field polling + blocked `NCMD`/`DCMD` broker ACLs cleanly on predictive-maintenance IIoT Unified Namespace gateways.\n- Validate Mutual TLS 1.3 + signed Edge Gateway OS images (`dm-verity`) before attaching any IIoT telemetry gateway to factory OT switches.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:OT:SUB-OT-ENG-STATIONS-AD",
+      "slug": "isolating-ews-workstations-domainless-bastions-and-project-signing",
+      "name": "Engineering Workstation (`EWS`) Separation, Domainless Accounts, & Logic Integrity Hashing",
+      "parentSlug": "securing-engineering-workstations-hmi-kiosks-and-remote-ot-access",
+      "shortDescription": "Preventing corporate credential leaks from reaching PLC engineering software (`TIA Portal`, `Studio 5000`) via dedicated domain-isolated EWS consoles and hardware MFA.",
+      "secondaryDomainSlugs": ["identity-and-access-security"],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 25,
+      "aliases": [
+        {
+          "alias": "EWS Security & Logic Signing",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "Engineering Workstation (`EWS`) Separation, Domainless Accounts, & Logic Integrity Hashing",
+        "summary": "Isolating Engineering Workstations cleanly off corporate IT Active Directory prevents enterprise Phishing/Kerberoast compromises from converting instantly into plant-floor PLC logic edits.",
+        "bodyMarkdown": "Because Engineering Workstations (`EWS`) hold full unencrypted project repositories, drive parameterization, and physical flash-write connectivity straight into `Level 1` PLCs, treating them as standard corporate laptops guarantees rapid IT-to-OT takeover! Best practice isolates EWS hosts inside `Level 3/IDMZ` strictly off Corporate AD trusts, bans corporate email/browsers cleanly on EWS consoles, enforces strict Application Allowlisting (`WDAC`/`AppLocker`), and tracks every saved PLC project inside immutable version control (`Octoplant`/`Git` hash checks).",
+        "learningObjectives": [
+          "Separate EWS administrative accounts cleanly away from Corporate Enterprise AD (`zero credential overlap cleanly between L4 and L3/L1!`).",
+          "Automate periodic PLC live-project logic/firmware compare checks inside OT Version Control (`Octoplant`/`Copia`) catching stealth tampering quickly."
+        ],
+        "sections": [
+          {
+            "id": "sec-ews-usb",
+            "heading": "Physical Lockboxes for Portable EWS Laptops",
+            "bodyMarkdown": "Store specialized field-service engineering laptops locked physically inside monitored security cabinets strictly restricted from off-site internet/home Wi-Fi browsing cleanly!",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Isolating Engineering Workstations cleanly off corporate IT Active Directory prevents enterprise Phishing/Kerberoast compromises from converting instantly into plant-floor PLC logic edits.\n\n**Key engineering focus areas for Engineering Workstation (`EWS`) Separation, Domainless Accounts, & Logic Integrity Hashing:**\n- Separate EWS administrative accounts cleanly away from Corporate Enterprise AD (`zero credential overlap cleanly between L4 and L3/L1!`).\n- Automate periodic PLC live-project logic/firmware compare checks inside OT Version Control (`Octoplant`/`Copia`) catching stealth tampering quickly.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    }
+  ]
+}

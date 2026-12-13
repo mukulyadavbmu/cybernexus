@@ -1,0 +1,2207 @@
+{
+  "domainSlug": "automotive-security",
+  "wave": "m12.3",
+  "concepts": [
+    {
+      "canonicalId": "CNX:AUTO:VEHICLE-EE-ARCH",
+      "slug": "modern-vehicle-ee-architecture-ecus-gateways-and-zonal",
+      "name": "Vehicle E/E Architecture (`ECU` Domains, Central Gateways, & Zonal Controllers)",
+      "parentSlug": null,
+      "shortDescription": "Evolution from distributed CAN-bus Electronic Control Units toward domain/zonal Automotive Ethernet architectures with central security gateways.",
+      "secondaryDomainSlugs": ["iot-and-embedded-systems-security", "computer-architecture"],
+      "difficulty": "beginner",
+      "estimatedMinutes": 35,
+      "aliases": [
+        {
+          "alias": "Vehicle E/E Architecture",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "Vehicle E/E Architecture (`ECU` Domains, Central Gateways, & Zonal Controllers)",
+        "summary": "Central Security Gateways isolate untrusted infotainment/telematics buses strictly away from safety-critical powertrain, braking, and ADAS domains.",
+        "bodyMarkdown": "Vehicles integrate 50–100+ embedded Electronic Control Units (`ECUs`) across Powertrain, Chassis/ADAS, Body, Telematics (`TCU`), and Infotainment (`IVI`) zones. Older flat buses connected infotainment radios straight to brake/steering `CAN` lines; modern zonal E/E designs isolate external cellular/Wi-Fi/OBD ingress points strictly behind dedicated **Central Gateway ECU (`CGW`)** firewalls filtering allowed CAN/SOME-IP messages across safety boundaries.",
+        "learningObjectives": [
+          "Map Powertrain, Chassis, Infotainment (`IVI`), and Telematics (`TCU`) vehicle zones cleanly across Central Gateways.",
+          "Contrast external RF/telematics remote attack vectors cleanly from local OBD-II physical diagnostics."
+        ],
+        "sections": [
+          {
+            "id": "sec-cgw",
+            "heading": "Safety-Security Co-Engineering",
+            "bodyMarkdown": "Automotive threat models evaluate Financial, Operational, Privacy, and Physical Safety (`S.O.P.F.`) impact together alongside ISO 26262 `ASIL` grades.",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Central Security Gateways isolate untrusted infotainment/telematics buses strictly away from safety-critical powertrain, braking, and ADAS domains.\n\n**Key engineering focus areas for Vehicle E/E Architecture (`ECU` Domains, Central Gateways, & Zonal Controllers):**\n- Map Powertrain, Chassis, Infotainment (`IVI`), and Telematics (`TCU`) vehicle zones cleanly across Central Gateways.\n- Contrast external RF/telematics remote attack vectors cleanly from local OBD-II physical diagnostics.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:AUTO:CAN-BUS-CANFD",
+      "slug": "can-bus-can-fd-arbitration-and-lack-of-native-auth",
+      "name": "Controller Area Network (`CAN` 2.0B, `CAN-FD`) Arbitration & Spoofing",
+      "parentSlug": null,
+      "shortDescription": "Priority-based wired-AND CSMA/CR arbitration IDs (`0x000` dominant priority), plaintext broadcast frames, and bus-off denial-of-service vulnerabilities.",
+      "secondaryDomainSlugs": [
+        "electronics-and-electrical-engineering",
+        "networking-and-network-security"
+      ],
+      "difficulty": "beginner",
+      "estimatedMinutes": 35,
+      "aliases": [
+        {
+          "alias": "CAN Bus & CAN-FD",
+          "aliasType": "acronym"
+        }
+      ],
+      "revision": {
+        "title": "Controller Area Network (`CAN` 2.0B, `CAN-FD`) Arbitration & Spoofing",
+        "summary": "Classic CAN broadcasts unauthenticated frames keyed solely by 11/29-bit message IDs—letting any compromised node inject spoofed commands or force ECUs Bus-Off.",
+        "bodyMarkdown": "On classic `CAN` (`up to 1 Mbps`, 8-byte data) and faster `CAN-FD` (`up to 64 bytes`), every frame starts with an unauthenticated Arbitration ID where dominant `0` bits beat recessive `1` bits continuously! Because receivers cannot identify the physical sender from raw frames, any node hooked to a CAN pair can forge steering/RPM signals (`injection`) or repeatedly assert dominant Error Flags during another ECU's ID transmit to increment its TEC error counter > 255 (`Bus-Off DoS`).",
+        "learningObjectives": [
+          "Trace CSMA/CR dominant-zero arbitration and decode standard DBC signal scaling (`offset/scale/endianness`) cleanly.",
+          "Demonstrate the CAN Bus-Off (`TEC > 255`) targeted error-frame isolation attack and hardware CAN transceiver defenses."
+        ],
+        "sections": [
+          {
+            "id": "sec-secoc",
+            "heading": "SecOC Countermeasure Preview",
+            "bodyMarkdown": "Migrating safety ECUs to `CAN-FD` creates 64-byte frame room needed to carry `AUTOSAR SecOC` freshness + CMAC signatures.",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Classic CAN broadcasts unauthenticated frames keyed solely by 11/29-bit message IDs—letting any compromised node inject spoofed commands or force ECUs Bus-Off.\n\n**Key engineering focus areas for Controller Area Network (`CAN` 2.0B, `CAN-FD`) Arbitration & Spoofing:**\n- Trace CSMA/CR dominant-zero arbitration and decode standard DBC signal scaling (`offset/scale/endianness`) cleanly.\n- Demonstrate the CAN Bus-Off (`TEC > 255`) targeted error-frame isolation attack and hardware CAN transceiver defenses.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:AUTO:AUTOSAR-SECOC",
+      "slug": "autosar-secoc-cmac-freshness-and-automotive-ethernet-doip",
+      "name": "AUTOSAR `SecOC` Frame Auth & Automotive Ethernet (`SOME/IP`, `DoIP`, `MACsec`)",
+      "parentSlug": "can-bus-can-fd-arbitration-and-lack-of-native-auth",
+      "shortDescription": "Truncated AES-CMAC authentication + synchronized Freshness Value counters (`SecOC`), `SOME/IP` service discovery risks, and IEEE 802.1AE `MACsec` links.",
+      "secondaryDomainSlugs": [
+        "cryptography-and-post-quantum-cryptography",
+        "networking-and-network-security"
+      ],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 35,
+      "aliases": [
+        {
+          "alias": "AUTOSAR SecOC & SOME/IP",
+          "aliasType": "acronym"
+        }
+      ],
+      "revision": {
+        "title": "AUTOSAR `SecOC` Frame Auth & Automotive Ethernet (`SOME/IP`, `DoIP`, `MACsec`)",
+        "summary": "AUTOSAR `SecOC` adds truncated CMAC tags and freshness values over CAN-FD, while zonal Ethernet links shift cleanly toward IEEE `802.1AE MACsec` and TLS.",
+        "bodyMarkdown": "Because classic CAN cannot spare full 128-bit signatures per millisecond telemetry tick, `AUTOSAR SecOC` embeds a truncated `AES-CMAC` (`24–32 bits`) plus a truncated `Freshness Value` synced across a central `Freshness Master ECU` inside `CAN-FD` payloads! Meanwhile high-bandwidth 100BASE-T1/1000BASE-T1 Ethernet zonal trunks migrate away from unauthenticated `SOME/IP` UDP/TCP toward `DoIP TLS` diagnostics and hardware-rate `MACsec` + VLAN strictness.",
+        "learningObjectives": [
+          "Explain truncated MAC bit budgets (`24-bit` authenticator + `8-bit` freshness) inside safety-timed CAN-FD budgets.",
+          "Secure `SOME/IP` service discovery and `DoIP` (ISO 13400) diagnostic tunnels using `MACsec` and mutual TLS."
+        ],
+        "sections": [
+          {
+            "id": "sec-someip",
+            "heading": "SOME/IP Desync & ACLs",
+            "bodyMarkdown": "Filtering `SOME/IP-SD` multicast messages strictly per switch port prevents rogue ECUs from impersonating central ADAS providers.",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "AUTOSAR `SecOC` adds truncated CMAC tags and freshness values over CAN-FD, while zonal Ethernet links shift cleanly toward IEEE `802.1AE MACsec` and TLS.\n\n**Key engineering focus areas for AUTOSAR `SecOC` Frame Auth & Automotive Ethernet (`SOME/IP`, `DoIP`, `MACsec`):**\n- Explain truncated MAC bit budgets (`24-bit` authenticator + `8-bit` freshness) inside safety-timed CAN-FD budgets.\n- Secure `SOME/IP` service discovery and `DoIP` (ISO 13400) diagnostic tunnels using `MACsec` and mutual TLS.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:AUTO:UDS-OBDII-SECURITY",
+      "slug": "uds-iso-14229-obd-ii-diagnostics-and-securityaccess-bypass",
+      "name": "Diagnostics (`OBD-II` / `UDS ISO 14229`) & `SecurityAccess` Key-Seed Flaws",
+      "parentSlug": null,
+      "shortDescription": "UDS services (`0x27` Seed-Key auth, `0x34/36` firmware flash, `0x2F` I/O control, `0x23` memory reads), weak proprietary XOR Seed-Key PRNGs, and cert-based `0x29`.",
+      "secondaryDomainSlugs": [
+        "iot-and-embedded-systems-security",
+        "cryptography-and-post-quantum-cryptography"
+      ],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 35,
+      "aliases": [
+        {
+          "alias": "UDS ISO 14229 Diagnostics",
+          "aliasType": "acronym"
+        }
+      ],
+      "revision": {
+        "title": "Diagnostics (`OBD-II` / `UDS ISO 14229`) & `SecurityAccess` Key-Seed Flaws",
+        "summary": "Legacy UDS `0x27` Seed-Key diagnostic authentication relies frequently on reversible shared secrets unless superseded by asymmetric `UDS 0x29` PKI certs.",
+        "bodyMarkdown": "`Unified Diagnostic Services (UDS - ISO 14229)` empowers dealer repair tools (`OBD-II` CAN / `DoIP` Ethernet) cleanly to pull DTCs, actuate solenoids (`0x2F`), dump SRAM (`0x23`), and reflash ECUs (`0x34/0x36`). Historically, vendors implemented `Service 0x27 SecurityAccess` using small `16-bit`/`32-bit` seeds solved by shared XOR/shift secrets extracted directly from leaked aftermarket dealer tools! `ISO 14229-1` modern `Service 0x29` mandates X.509 ECDSA diagnostic authentication.",
+        "learningObjectives": [
+          "Enumerate standard UDS diagnostic service IDs (`0x10`, `0x22`, `0x23`, `0x27`, `0x29`, `0x2E`, `0x31`, `0x34`).",
+          "Replace weak fleet-shared `0x27` Seed-Key algorithms cleanly with asymmetric PKI `Service 0x29` role certificates."
+        ],
+        "sections": [
+          {
+            "id": "sec-s29",
+            "heading": "Role-Scoped UDS 0x29",
+            "bodyMarkdown": "Binding diagnostic roles cleanly inside expiring dealer certificates stops universal leaked workshop diagnostic bypasses.",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Legacy UDS `0x27` Seed-Key diagnostic authentication relies frequently on reversible shared secrets unless superseded by asymmetric `UDS 0x29` PKI certs.\n\n**Key engineering focus areas for Diagnostics (`OBD-II` / `UDS ISO 14229`) & `SecurityAccess` Key-Seed Flaws:**\n- Enumerate standard UDS diagnostic service IDs (`0x10`, `0x22`, `0x23`, `0x27`, `0x29`, `0x2E`, `0x31`, `0x34`).\n- Replace weak fleet-shared `0x27` Seed-Key algorithms cleanly with asymmetric PKI `Service 0x29` role certificates.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:AUTO:REG-21434-R155",
+      "slug": "automotive-regulation-iso-sae-21434-unece-r155-and-r156",
+      "name": "Automotive Regulation: `ISO/SAE 21434` (`TARA`), `UNECE R155` (`CSMS`), & `R156` (`SUMS`)",
+      "parentSlug": null,
+      "shortDescription": "Mandatory UNECE legal vehicle type-approval requirements governing Cybersecurity Management Systems (`R155`), OTA Software Updates (`R156`), and TARA lifecycle.",
+      "secondaryDomainSlugs": ["governance-risk-and-compliance"],
+      "difficulty": "beginner",
+      "estimatedMinutes": 30,
+      "aliases": [
+        {
+          "alias": "ISO/SAE 21434 & UNECE R155",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "Automotive Regulation: `ISO/SAE 21434` (`TARA`), `UNECE R155` (`CSMS`), & `R156` (`SUMS`)",
+        "summary": "Selling modern vehicles legally across UNECE markets requires certified CSMS/SUMS management processes (`R155`/`R156`) aligned strictly with `ISO/SAE 21434` engineering.",
+        "bodyMarkdown": "Unlike voluntary security guidance, **`UNECE R155` (`CSMS`)** and **`R156` (`SUMS`)** make vehicle type-approval legally conditional on OEM organizations maintaining auditable end-to-end cybersecurity governance across suppliers (`ISO/SAE 21434` Threat Analysis & Risk Assessment — `TARA`), continuous PSIRT vulnerability monitoring, verified software-version traceability (`RXSWIN`), and cryptographically authenticated OTA delivery.",
+        "learningObjectives": [
+          "Execute an `ISO/SAE 21434 TARA` computing Impact Rating x Attack Feasibility (`CAL` cybersecurity assurance levels).",
+          "Trace `UNECE R155` Annex 5 threats and `R156` `RXSWIN` software identification audit obligations cleanly."
+        ],
+        "sections": [
+          {
+            "id": "sec-rxswin",
+            "heading": "Supply-Chain Tier Flowdown",
+            "bodyMarkdown": "Cybersecurity Interface Agreements (`CIAs`) allocate explicit TARA vulnerability-disclosure and ECU patch duties across OEMs, Tier-1, and Tier-2 silicon vendors.",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Selling modern vehicles legally across UNECE markets requires certified CSMS/SUMS management processes (`R155`/`R156`) aligned strictly with `ISO/SAE 21434` engineering.\n\n**Key engineering focus areas for Automotive Regulation: `ISO/SAE 21434` (`TARA`), `UNECE R155` (`CSMS`), & `R156` (`SUMS`):**\n- Execute an `ISO/SAE 21434 TARA` computing Impact Rating x Attack Feasibility (`CAL` cybersecurity assurance levels).\n- Trace `UNECE R155` Annex 5 threats and `R156` `RXSWIN` software identification audit obligations cleanly.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:AUTO:KEYLESS-PKES-CAN-INJ",
+      "slug": "vehicle-entry-security-pkes-relay-headlight-can-injection-and-uwb",
+      "name": "Vehicle Theft Surfaces: `PKES` RF Relays, `Headlight CAN Injection`, & `UWB` Entry",
+      "parentSlug": null,
+      "shortDescription": "Modern car theft tactics bypassing cryptographic keys physically by tapping external bumper/headlight CAN lines—plus SecOC immobilizers and UWB Digital Keys.",
+      "secondaryDomainSlugs": ["wireless-and-rf-security", "hardware-and-silicon-security"],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 35,
+      "aliases": [
+        {
+          "alias": "Headlight CAN Injection & PKES",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "Vehicle Theft Surfaces: `PKES` RF Relays, `Headlight CAN Injection`, & `UWB` Entry",
+        "summary": "Physical CAN injection via exposed exterior headlight harnesses spoofs smart-key unlock frames cleanly unless Gateway ACLs and SecOC separate exterior CAN buses.",
+        "bodyMarkdown": "Beyond driveway `125kHz/433MHz PKES` keyfob RF relays (`cured cleanly by UWB 802.15.4z ToF`), automotive thieves exploit **Exterior CAN Injection**: peeling wheel-arch trim cleanly to plug an aftermarket JBL-disguised transceiver onto exterior adaptive-headlight CAN wires wired straight through unsegmented body buses, injecting forged smart-key `'Valid Key Present'` & `'Unlock Doors'` messages! True containment isolates exterior lighting buses cleanly behind strict Central Gateway ACL filters + `SecOC` ECM/Immobilizer challenge handshakes.",
+        "learningObjectives": [
+          "Trace exterior-sensor CAN bus exposure (`headlights`, `radar`, `tow hitches`) into interior door/immobilizer paths cleanly.",
+          "Prevent unauthenticated unlock/start spoofing via gateway domain ACLs + cryptographic ECM-BCM SecOC immobilizer challenges."
+        ],
+        "sections": [
+          {
+            "id": "sec-immo",
+            "heading": "Cryptographic Immobilizer Separation",
+            "bodyMarkdown": "Never allow unauthenticated exterior accessory CAN buses to bridge directly into Smart Key/BCM/Powertrain CAN domains cleanly.",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Physical CAN injection via exposed exterior headlight harnesses spoofs smart-key unlock frames cleanly unless Gateway ACLs and SecOC separate exterior CAN buses.\n\n**Key engineering focus areas for Vehicle Theft Surfaces: `PKES` RF Relays, `Headlight CAN Injection`, & `UWB` Entry:**\n- Trace exterior-sensor CAN bus exposure (`headlights`, `radar`, `tow hitches`) into interior door/immobilizer paths cleanly.\n- Prevent unauthenticated unlock/start spoofing via gateway domain ACLs + cryptographic ECM-BCM SecOC immobilizer challenges.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:AUTO:INFOTAINMENT-TELEMATICS",
+      "slug": "automotive-telematics-ivi-modems-connected-apps-and-ota-uptane",
+      "name": "Connected Vehicle Surfaces (`IVI`, `TCU` Cellular Modems, Connected Apps, & `Uptane` OTA)",
+      "parentSlug": null,
+      "shortDescription": "Remote cellular/Wi-Fi exploitation chains hitting Linux/Android-Automotive `IVI`/`TCU` units (`CVE-2015 Jeep`, API BOLA remote unlock), and `Uptane` multi-ECU OTA.",
+      "secondaryDomainSlugs": ["web-and-api-security", "iot-and-embedded-systems-security"],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 35,
+      "aliases": [
+        {
+          "alias": "Connected Car & Uptane OTA",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "Connected Vehicle Surfaces (`IVI`, `TCU` Cellular Modems, Connected Apps, & `Uptane` OTA)",
+        "summary": "Vehicle Infotainment/Telematics units bridge internet connectivity cleanly toward internal buses—requiring API auth (`no VIN BOLA`), private carrier APNs, and `Uptane` OTA verification.",
+        "bodyMarkdown": "Modern remote-access vehicle exploits target three connected links: **Backend Mobile APIs** suffering `BOLA`/broken VIN authorization allowing remote unlock/location stalking for ANY car globally by VIN; **Telematics Control Units (`TCU`)** listening on unauthenticated D-Bus/IP sockets over carrier networks (`disable public IP routes cleanly via Private APNs!`); and **OTA updates** solved safely by **`Uptane`** (separating Director vs Image repositories so single cloud breaches never flash bricking/trojan firmware onto braking ECUs).",
+        "learningObjectives": [
+          "Identify catastrophic `VIN`-based `BOLA/IDOR` flaws across connected-car telematics REST APIs.",
+          "Explain `Uptane`'s dual Primary/Secondary ECU verification protecting time-of-check/rollback against compromised OEM OTA servers."
+        ],
+        "sections": [
+          {
+            "id": "sec-ivican",
+            "heading": "Decoupling IVI from Safety Buses",
+            "bodyMarkdown": "Android Automotive / QNX infotainment hypervisors separate consumer Bluetooth/USB/App stacks firmly inside VM partitions guarded by Gateway firewalls.",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Vehicle Infotainment/Telematics units bridge internet connectivity cleanly toward internal buses—requiring API auth (`no VIN BOLA`), private carrier APNs, and `Uptane` OTA verification.\n\n**Key engineering focus areas for Connected Vehicle Surfaces (`IVI`, `TCU` Cellular Modems, Connected Apps, & `Uptane` OTA):**\n- Identify catastrophic `VIN`-based `BOLA/IDOR` flaws across connected-car telematics REST APIs.\n- Explain `Uptane`'s dual Primary/Secondary ECU verification protecting time-of-check/rollback against compromised OEM OTA servers.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:AUTO:EV-CHARGING-V2G-ISO15118",
+      "slug": "ev-charging-security-ocpp-iso-15118-plug-and-charge-and-slac",
+      "name": "EV Charging Security (`OCPP 2.0.1`, `ISO 15118` Plug&Charge PKI, & HomePlug PLC)",
+      "parentSlug": null,
+      "shortDescription": "Securing EVSE charger-to-cloud `OCPP` WebSockets (`TLS`), `ISO 15118` vehicle-to-charger V2G PKI TLS certs, and unencrypted `HomePlug GreenPHY SLAC` RF cable sniffing.",
+      "secondaryDomainSlugs": ["networking-and-network-security", "industrial-and-ot-security"],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 35,
+      "aliases": [
+        {
+          "alias": "EV Charging & OCPP Security",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "EV Charging Security (`OCPP 2.0.1`, `ISO 15118` Plug&Charge PKI, & HomePlug PLC)",
+        "summary": "EV fast charging unites vehicle-to-EVSE Power-Line communication (`SLAC`/`ISO 15118 TLS`) with station-to-CSMS cloud protocols (`OCPP 2.0.1`).",
+        "bodyMarkdown": "Electric vehicle charging infrastructures introduce sensitive cyber-physical risks across three planes: legacy **DC `HomePlug GreenPHY` PLC** running `SLAC` handshakes radiates unshielded RF leaking charging telemetry dozens of meters unless **`ISO 15118-2/-20` mandatory TLS 1.2/1.3 (`Plug & Charge` V2G PKI)** wraps sessions cleanly; meanwhile public AC/DC chargers connecting to Charging Station Management Systems must enforce **`OCPP 2.0.1` Profile 3 (`mTLS` + signed firmware)** instead of cleartext WS OCPP 1.6.",
+        "learningObjectives": [
+          "Audit OCPP 1.6 legacy cleartext WebSocket deployments vs OCPP 2.0.1 Security Profile 3 mTLS + signed firmware OTA.",
+          "Explain how `ISO 15118` Contract/Provisioning V2G certificates enable secure automated billing without vulnerable static RFID cards."
+        ],
+        "sections": [
+          {
+            "id": "sec-grid",
+            "heading": "Grid Demand-Spike Resilience",
+            "bodyMarkdown": "Mass-compromised unauthenticated EV charging networks present synchronous megawatt load-swing threats (`MaDIoT`) to distribution grids cleanly.",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "EV fast charging unites vehicle-to-EVSE Power-Line communication (`SLAC`/`ISO 15118 TLS`) with station-to-CSMS cloud protocols (`OCPP 2.0.1`).\n\n**Key engineering focus areas for EV Charging Security (`OCPP 2.0.1`, `ISO 15118` Plug&Charge PKI, & HomePlug PLC):**\n- Audit OCPP 1.6 legacy cleartext WebSocket deployments vs OCPP 2.0.1 Security Profile 3 mTLS + signed firmware OTA.\n- Explain how `ISO 15118` Contract/Provisioning V2G certificates enable secure automated billing without vulnerable static RFID cards.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:AUTO:V2X-ADAS-PERCEPTION",
+      "slug": "v2x-communication-ieee-1609-2-and-adas-sensor-spoofing",
+      "name": "Autonomous Driving Security (`C-V2X` `IEEE 1609.2` PKI & LiDAR/Camera Spoofing)",
+      "parentSlug": null,
+      "shortDescription": "Authenticating low-latency BSM vehicle telemetry via rotating SCMS pseudonymous `ECDSA` certificates (`1609.2`) and sensor spoofing (`phantom obstacles`, IR blinders, patches).",
+      "secondaryDomainSlugs": ["ai-and-machine-learning-security", "wireless-and-rf-security"],
+      "difficulty": "advanced",
+      "estimatedMinutes": 35,
+      "aliases": [
+        {
+          "alias": "V2X & ADAS Sensor Security",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "Autonomous Driving Security (`C-V2X` `IEEE 1609.2` PKI & LiDAR/Camera Spoofing)",
+        "summary": "V2X protects traffic privacy via rotating ephemeral `SCMS` pseudonym certificates while ADAS fuses multi-modal radar, camera, and LiDAR against physical sensor spoofing.",
+        "bodyMarkdown": "Cooperative `C-V2X` / `DSRC` safety beacons (`10Hz Basic Safety Messages`) sign every packet with rotating short-lived **`IEEE 1609.2` SCMS pseudonym certs** (`Butterfly Key Expansion`)—verifying safety honesty while preventing passive roadside commute tracking! Simultaneously, physical ADAS attacks project timed infrared lasers to erase/inject fake `LiDAR` obstacles, shine phantom traffic-sign projections onto camera lenses, or print adversarial patches—countered via multi-modal Radar+LiDAR+Vision sensor cross-verification cleanly.",
+        "learningObjectives": [
+          "Explain `SCMS Butterfly Key` pseudonym certificate issuance balancing sybil-resistance with driver location privacy.",
+          "Describe physical `LiDAR` laser replay injection vs Radar/Vision multi-modal anomaly consistency checks."
+        ],
+        "sections": [
+          {
+            "id": "sec-adverse",
+            "heading": "Graceful Minimal-Risk Maneuvers",
+            "bodyMarkdown": "Mismatch between radar, camera, and LiDAR object bounds triggers safe cautious speed fallback instead of violent phantom emergency braking.",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "V2X protects traffic privacy via rotating ephemeral `SCMS` pseudonym certificates while ADAS fuses multi-modal radar, camera, and LiDAR against physical sensor spoofing.\n\n**Key engineering focus areas for Autonomous Driving Security (`C-V2X` `IEEE 1609.2` PKI & LiDAR/Camera Spoofing):**\n- Explain `SCMS Butterfly Key` pseudonym certificate issuance balancing sybil-resistance with driver location privacy.\n- Describe physical `LiDAR` laser replay injection vs Radar/Vision multi-modal anomaly consistency checks.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:AUTO:AUTO-HYPERVISORS-HSM",
+      "slug": "automotive-mixed-criticality-hypervisors-and-evita-hsm",
+      "name": "Mixed-Criticality Hypervisors (`QNX`/`AUTOSAR`) & `EVITA` On-Chip Hardware HSMs",
+      "parentSlug": null,
+      "shortDescription": "Isolating ASIL-D safety RTOS partitions strictly from Android/Linux IVI apps inside Type-1 hypervisors alongside `SHE`/`EVITA` SoC hardware HSMs.",
+      "secondaryDomainSlugs": ["computer-architecture", "hardware-and-silicon-security"],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 30,
+      "aliases": [
+        {
+          "alias": "EVITA HSM & QNX Hypervisor",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "Mixed-Criticality Hypervisors (`QNX`/`AUTOSAR`) & `EVITA` On-Chip Hardware HSMs",
+        "summary": "Automotive SoCs run Type-1 safety hypervisors isolating instrument clusters cleanly from infotainment alongside hardware `EVITA` HSM cores handling `SecOC` and Secure Boot.",
+        "bodyMarkdown": "Modern cockpit SoCs consolidate both the ASIL-B/D digital instrument cluster (`speedometer`/`tell-tales` on `QNX`/`FreeRTOS`) and media Android OS apps on one powerful processor cleanly via Type-1 static hypervisors (`QNX Hypervisor`, `PikeOS`) enforcing CPU/RAM/virtio display isolation. Deeper inside automotive MCUs (`TriCore AURIX`), dedicated `SHE` / `EVITA Medium/Full` on-chip HSMs isolate `SecOC` CMAC keys and Secure Boot verification safely away from main application cores.",
+        "learningObjectives": [
+          "Contrast `SHE` symmetric hardware crypto blocks cleanly against asymmetric `EVITA Medium/Full` automotive SoC HSMs.",
+          "Explain display safety compositing (`Safe Framebuffers`) preventing compromised Android IVI VMs from obscuring safety warning icons."
+        ],
+        "sections": [
+          {
+            "id": "sec-evita",
+            "heading": "SHE vs EVITA Levels",
+            "bodyMarkdown": "Choosing `EVITA Full` enables high-throughput asymmetric ECDSA hardware checks required for V2X and asymmetric UDS `0x29` cleanly.",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Automotive SoCs run Type-1 safety hypervisors isolating instrument clusters cleanly from infotainment alongside hardware `EVITA` HSM cores handling `SecOC` and Secure Boot.\n\n**Key engineering focus areas for Mixed-Criticality Hypervisors (`QNX`/`AUTOSAR`) & `EVITA` On-Chip Hardware HSMs:**\n- Contrast `SHE` symmetric hardware crypto blocks cleanly against asymmetric `EVITA Medium/Full` automotive SoC HSMs.\n- Explain display safety compositing (`Safe Framebuffers`) preventing compromised Android IVI VMs from obscuring safety warning icons.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:AUTO:AUTO-VULN-TESTING-HIL",
+      "slug": "automotive-pentesting-bench-setups-can-fuzzing-and-ecu-dumping",
+      "name": "Automotive Bench Pentesting (`SocketCAN`, `can-utils`, `caringcaribou`, HIL Rigs)",
+      "parentSlug": null,
+      "shortDescription": "Building safe desktop ECU test benches (`OBD` power/termination resistors), recording/replaying frames via Linux `SocketCAN`, and fuzzing UDS safely off-road.",
+      "secondaryDomainSlugs": [
+        "offensive-security-and-red-teaming",
+        "iot-and-embedded-systems-security"
+      ],
+      "difficulty": "beginner",
+      "estimatedMinutes": 30,
+      "aliases": [
+        {
+          "alias": "Automotive SocketCAN Testing",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "Automotive Bench Pentesting (`SocketCAN`, `can-utils`, `caringcaribou`, HIL Rigs)",
+        "summary": "Safe automotive research validates ECUs on terminated desk HIL benches via `SocketCAN` and `caringcaribou` rather than fuzzing moving live vehicles.",
+        "bodyMarkdown": "Never inject fuzz frames onto live public vehicles where unexpected airbag/ABS/EPS triggers endanger life! Safe research isolates target ECUs cleanly on power-limited lab benches terminated with `120-ohm` differential bus resistors, bridging interfaces onto Linux **`SocketCAN`** (`can0` via `slcan`/`gs_usb` CANable), capturing baselines via `candump`/`SavvyCAN`, enumerating hidden UDS endpoints cleanly (`caringcaribou`), and applying `JTAG/SWD`/`glitching` extraction safely.",
+        "learningObjectives": [
+          "Wire a properly terminated (`120-ohm` end-to-end / `60-ohm` measurable CAN_H-CAN_L resistance) desktop ECU bench safely.",
+          "Enumerate ECU diagnostic IDs cleanly with `SocketCAN` (`cansend`, `candump`, `isotp`, `caringcaribou`) off-vehicle."
+        ],
+        "sections": [
+          {
+            "id": "sec-term",
+            "heading": "Bench Termination Rule",
+            "bodyMarkdown": "Missing `120-ohm` CAN termination causes constant frame error reflections, making zero ECUs ACK properly on the bench.",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Safe automotive research validates ECUs on terminated desk HIL benches via `SocketCAN` and `caringcaribou` rather than fuzzing moving live vehicles.\n\n**Key engineering focus areas for Automotive Bench Pentesting (`SocketCAN`, `can-utils`, `caringcaribou`, HIL Rigs):**\n- Wire a properly terminated (`120-ohm` end-to-end / `60-ohm` measurable CAN_H-CAN_L resistance) desktop ECU bench safely.\n- Enumerate ECU diagnostic IDs cleanly with `SocketCAN` (`cansend`, `candump`, `isotp`, `caringcaribou`) off-vehicle.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:AUTO:HEAVY-COMMERCIAL-J1939",
+      "slug": "commercial-trucking-and-agricultural-protocols-sae-j1939-isobus",
+      "name": "Commercial Fleet & Heavy Equipment (`SAE J1939`, `ISOBUS`, `ELD` Telematics)",
+      "parentSlug": null,
+      "shortDescription": "29-bit J1939 PGN/Source Address mechanics in semi-trucks/tractors, weak Bluetooth ELD dongle security, and standardized `J1939-91C` security extensions.",
+      "secondaryDomainSlugs": ["industrial-and-ot-security"],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 25,
+      "aliases": [
+        {
+          "alias": "SAE J1939 Fleet Security",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "Commercial Fleet & Heavy Equipment (`SAE J1939`, `ISOBUS`, `ELD` Telematics)",
+        "summary": "Commercial fleets rely universally on open 29-bit `SAE J1939` PGN tables—putting high-impact brake/speed control squarely behind Electronic Logging Device (`ELD`) adapters unless gatewayed.",
+        "bodyMarkdown": "Heavy trucks, excavators, marine engines, and tractors standardize around 29-bit `SAE J1939` CAN frames publishing public Parameter Group Numbers (`PGNs`: `TSC1` torque/speed control!), coupled ubiquitously with mandatory aftermarket fleet `ELD` telematics dongles wired over open BLE/Wi-Fi straight into vehicle diagnostic ports! Without explicit J1939 security filtering (`J1939-91C`) + locked BLE `ELD` authentication, proximity attackers can take command over truck idle/torque controllers.",
+        "learningObjectives": [
+          "Decode 29-bit `SAE J1939` Priority, PGN, and Source Address fields accurately cleanly.",
+          "Audit commercial fleet Bluetooth/LTE `ELD` telematics dongles for default PINs and bridge isolation."
+        ],
+        "sections": [
+          {
+            "id": "sec-j193991",
+            "heading": "J1939-91C Authentication",
+            "bodyMarkdown": "Adopting cryptographic `J1939-91C` message authentication + read-only OBD telemetry isolation guards critical fleet actuators.",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Commercial fleets rely universally on open 29-bit `SAE J1939` PGN tables—putting high-impact brake/speed control squarely behind Electronic Logging Device (`ELD`) adapters unless gatewayed.\n\n**Key engineering focus areas for Commercial Fleet & Heavy Equipment (`SAE J1939`, `ISOBUS`, `ELD` Telematics):**\n- Decode 29-bit `SAE J1939` Priority, PGN, and Source Address fields accurately cleanly.\n- Audit commercial fleet Bluetooth/LTE `ELD` telematics dongles for default PINs and bridge isolation.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:AUTO:AUTO-FORENSICS-EDR",
+      "slug": "automotive-digital-forensics-edr-infotainment-carving-and-privacy",
+      "name": "Vehicle Crash/Crime Forensics (`EDR` Event Data Recorders & `IVI` Artifacts) & Privacy",
+      "parentSlug": null,
+      "shortDescription": "Acquiring Bosch CDR crash telemetry safely vs Infotainment eMMC/SQLite location/call-history/Wi-Fi privacy risks cleanly before fleet resale.",
+      "secondaryDomainSlugs": [
+        "digital-forensics-and-incident-response",
+        "governance-risk-and-compliance"
+      ],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 25,
+      "aliases": [
+        {
+          "alias": "Vehicle Forensics & IVI Privacy",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "Vehicle Crash/Crime Forensics (`EDR` Event Data Recorders & `IVI` Artifacts) & Privacy",
+        "summary": "Vehicles accumulate granular location, synced phonebook, CarPlay/Android Auto identifiers, and pre-crash EDR logs—requiring cryptographic IVI wipes on resale.",
+        "bodyMarkdown": "Forensic responders extract crash delta-V/seatbelt telemetry from Airbag Control Module Event Data Recorders (`Bosch CDR`) cleanly alongside rich route/paired-Bluetooth/call-history databases left unencrypted inside Infotainment `eMMC` partitions (`Berla iVe`). Privacy engineering demands authenticated `Factory Reset` cryptographic erasure (`NIST SP 800-88`) clearing synced PII and vehicle telematics cloud tokens automatically across rentals and resales.",
+        "learningObjectives": [
+          "Compare transient safety-telemetry `EDR` snapshots with persistent personal PII stored across `IVI` eMMC databases.",
+          "Ensure OEM rental/resale workflows cryptographically erase local IVI user partitions and revoke legacy owner app tokens simultaneously."
+        ],
+        "sections": [
+          {
+            "id": "sec-rental",
+            "heading": "Revoking Previous Owner Telematics",
+            "bodyMarkdown": "Connected car backends must automatically sever old linked owner mobile app tokens when ownership/rental leases transfer cleanly.",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Vehicles accumulate granular location, synced phonebook, CarPlay/Android Auto identifiers, and pre-crash EDR logs—requiring cryptographic IVI wipes on resale.\n\n**Key engineering focus areas for Vehicle Crash/Crime Forensics (`EDR` Event Data Recorders & `IVI` Artifacts) & Privacy:**\n- Compare transient safety-telemetry `EDR` snapshots with persistent personal PII stored across `IVI` eMMC databases.\n- Ensure OEM rental/resale workflows cryptographically erase local IVI user partitions and revoke legacy owner app tokens simultaneously.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:AUTO:SUB-AUTO-CAN-IDS",
+      "slug": "in-vehicle-can-intrusion-detection-clock-skew-and-timing-ids",
+      "name": "In-Vehicle CAN Intrusion Detection (`Periodicity`, Sequence Anomalies, & Clock-Skew IDS)",
+      "parentSlug": "can-bus-can-fd-arbitration-and-lack-of-native-auth",
+      "shortDescription": "Detecting unauthenticated legacy CAN injections via sub-millisecond timing periodicity deviations and ECU physical transceiver clock-skew signatures.",
+      "secondaryDomainSlugs": ["defensive-security-and-blue-teaming"],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 25,
+      "aliases": [
+        {
+          "alias": "Automotive CAN IDS",
+          "aliasType": "acronym"
+        }
+      ],
+      "revision": {
+        "title": "In-Vehicle CAN Intrusion Detection (`Periodicity`, Sequence Anomalies, & Clock-Skew IDS)",
+        "summary": "Because legacy CAN cycles deterministically (10ms/20ms ticks), sudden timing cadence shifts and physical crystal drift flag spoofed frame injections rapidly.",
+        "bodyMarkdown": "When upgrading older CAN 2.0B microcontrollers cleanly to hardware cryptography isn't feasible immediately, automotive `IDS` monitors inside the Central Gateway flag spoofed frames immediately using cyclic frequency baselines (`two 0x120 frames within 2ms instead of fixed 10ms`!), rolling state-plausibility inconsistencies (`speed rising >100km/h instantly while parked`), and physical oscillator `Clock-Skew` / voltage-edge transceiver fingerprints (`CIDS`).",
+        "learningObjectives": [
+          "Spot CAN spoofing signatures immediately via periodic interval compression and rolling message counter jumps.",
+          "Route automotive IDS telemetry securely into cloud **VSOC** (`Vehicle Security Operations Center`) dashboards per `UNECE R155`."
+        ],
+        "sections": [
+          {
+            "id": "sec-vsoc",
+            "heading": "Vehicle SOC Integration",
+            "bodyMarkdown": "Aggregating privacy-safe summarized gateway IDS alerts across fleet clouds exposes widespread exploit waves before safety damage spreads.",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Because legacy CAN cycles deterministically (10ms/20ms ticks), sudden timing cadence shifts and physical crystal drift flag spoofed frame injections rapidly.\n\n**Key engineering focus areas for In-Vehicle CAN Intrusion Detection (`Periodicity`, Sequence Anomalies, & Clock-Skew IDS):**\n- Spot CAN spoofing signatures immediately via periodic interval compression and rolling message counter jumps.\n- Route automotive IDS telemetry securely into cloud **VSOC** (`Vehicle Security Operations Center`) dashboards per `UNECE R155`.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:AUTO:SUB-AUTO-OBD-GATEWAY",
+      "slug": "obd-ii-diagnostic-firewall-isolation-and-dongle-attack-surface",
+      "name": "Isolating `OBD-II` Ports via Gateway Session Firewalls & Stopping Rogue Aftermarket Dongles",
+      "parentSlug": "uds-iso-14229-obd-ii-diagnostics-and-securityaccess-bypass",
+      "shortDescription": "Why plugging cheap OBD-II insurance/fleet BLE dongles exposes raw internal CAN unless gateways block unauthenticated OBD diagnostic passthrough during drive states.",
+      "secondaryDomainSlugs": ["iot-and-embedded-systems-security"],
+      "difficulty": "beginner",
+      "estimatedMinutes": 25,
+      "aliases": [
+        {
+          "alias": "OBD-II Diagnostic Firewall",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "Isolating `OBD-II` Ports via Gateway Session Firewalls & Stopping Rogue Aftermarket Dongles",
+        "summary": "Diagnostic gateways strictly disallow unauthenticated `UDS` actuation (`0x2F`) and ECU reflashing whenever vehicle speed exceeds zero cleanly via Diagnostic Firewall modes.",
+        "bodyMarkdown": "Historically, the standard under-dash `OBD-II` connector wired directly onto the unfiltered Powertrain/Chassis `CAN` bus—so ANY rogue aftermarket ELM327 Bluetooth/cellular tracker could crash brakes mid-highway via raw frames! Compliant gateways terminate the OBD-II pinpair cleanly inside the **Central Gateway Firewall (`SGW`)**: permitting harmless read-only emissions queries (`SAE J1979`) freely while demanding PKI `UDS 0x29` unlocking and **`Vehicle Speed == 0`** before forwarding writes or actuation requests.",
+        "learningObjectives": [
+          "Enforce speed interlocks (`v == 0 km/h`) + `Service 0x29` role checks cleanly inside Diagnostic Gateways.",
+          "Explain residual safety/security risks around always-connected cellular OBD-II fleet insurance adapters."
+        ],
+        "sections": [
+          {
+            "id": "sec-sgw",
+            "heading": "FCA/Modern Security Gateways (SGW)",
+            "bodyMarkdown": "Modern vehicle SGW modules separate emission OBD compliance reads cleanly away from sensitive safety actuation buses.",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Diagnostic gateways strictly disallow unauthenticated `UDS` actuation (`0x2F`) and ECU reflashing whenever vehicle speed exceeds zero cleanly via Diagnostic Firewall modes.\n\n**Key engineering focus areas for Isolating `OBD-II` Ports via Gateway Session Firewalls & Stopping Rogue Aftermarket Dongles:**\n- Enforce speed interlocks (`v == 0 km/h`) + `Service 0x29` role checks cleanly inside Diagnostic Gateways.\n- Explain residual safety/security risks around always-connected cellular OBD-II fleet insurance adapters.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:AUTO:SUB-AUTO-CAN-SIGNAL-DBC",
+      "slug": "can-signal-reverse-engineering-dbc-files-and-checksum-cracking",
+      "name": "Reverse Engineering Raw CAN Payloads, `DBC` Signals, & Rolling Checksums/Counters",
+      "parentSlug": "can-bus-can-fd-arbitration-and-lack-of-native-auth",
+      "shortDescription": "Isolating unknown steering/speed bitfields from `candump` diffing (`cansniffer`), endianness decoding, and recovering weak CAN CRC-8 polynomials/counters.",
+      "secondaryDomainSlugs": ["malware-analysis-and-reverse-engineering"],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 30,
+      "aliases": [
+        {
+          "alias": "CAN DBC Signal Reversing",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "Reverse Engineering Raw CAN Payloads, `DBC` Signals, & Rolling Checksums/Counters",
+        "summary": "Automotive testers build functional DBC bitmaps systematically via state-differential CAN filtering (`cansniffer`), then examine safety CRC/Alive-Counter nibbles.",
+        "bodyMarkdown": "To audit safety integrity cleanly without OEM `.dbc` databases, researchers toggle isolated cabin actions (door ajar, turn indicator, brake pedal pressure) against live `cansniffer` masks highlighting changing bit positions cleanly, convert Motorola (`Big-Endian`) / Intel (`Little-Endian`) bit spans into physical `scale * raw + offset` equations, and note that `Alive Counter` + `CRC-8` functional-safety trailers (`ASAM E2E`) detect noise flips yet yield zero cryptographic defense against intentional injection (`needs SecOC`).",
+        "learningObjectives": [
+          "Differentiate non-cryptographic ASAM `E2E` CRC-8 safety checksums cleanly from cryptographic `SecOC` authentication.",
+          "Extract bit-level signal start/length parameters cleanly from `candump`/`SavvyCAN` action-diff captures."
+        ],
+        "sections": [
+          {
+            "id": "sec-e2e",
+            "heading": "Safety CRC != Security Auth",
+            "bodyMarkdown": "Functional safety `ISO 26262 E2E` checksums stop electrical bit flips reliably—never intentional spoofing by compromised peers.",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Automotive testers build functional DBC bitmaps systematically via state-differential CAN filtering (`cansniffer`), then examine safety CRC/Alive-Counter nibbles.\n\n**Key engineering focus areas for Reverse Engineering Raw CAN Payloads, `DBC` Signals, & Rolling Checksums/Counters:**\n- Differentiate non-cryptographic ASAM `E2E` CRC-8 safety checksums cleanly from cryptographic `SecOC` authentication.\n- Extract bit-level signal start/length parameters cleanly from `candump`/`SavvyCAN` action-diff captures.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:AUTO:SUB-AUTO-UPTANE-OTA",
+      "slug": "uptane-framework-automotive-ota-keys-and-partial-verification",
+      "name": "`Uptane` Automotive OTA Architecture (`Director` vs `Image` Repos & `Partial Verification`)",
+      "parentSlug": "automotive-telematics-ivi-modems-connected-apps-and-ota-uptane",
+      "shortDescription": "How Uptane protects resource-constrained ECUs from targeted downgrade, mix-and-match, and endless-data attacks even when OEM OTA servers get breached.",
+      "secondaryDomainSlugs": [
+        "iot-and-embedded-systems-security",
+        "cryptography-and-post-quantum-cryptography"
+      ],
+      "difficulty": "advanced",
+      "estimatedMinutes": 30,
+      "aliases": [
+        {
+          "alias": "Uptane OTA Standard",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "`Uptane` Automotive OTA Architecture (`Director` vs `Image` Repos & `Partial Verification`)",
+        "summary": "Uptane extends TUF cleanly across multi-ECU vehicles—requiring compromised cloud servers to break offline Image-Repository keys before malicious ECU images ever validate.",
+        "bodyMarkdown": "Standard web TLS protects packets in flight yet leaves vehicles doomed if attackers steal online OEM CDN/OTA servers! Built atop `TUF`, **`Uptane`** splits authority across an online `Director Repository` (assigning per-VIN target manifests) and an offline-rooted `Image Repository` (signing validated binaries independently): **Full Verification** `Primary` ECUs verify ALL 4 TUF/Uptane roles + anti-freeze timestamps, while tiny `Secondary` ECUs enforce `Partial Verification` cleanly checking Primary-relayed hashes + hardware anti-rollback cleanly.",
+        "learningObjectives": [
+          "Describe why splitting the `Director` vs offline `Image Repository` limits damage even when the live OEM cloud OTA server is compromised.",
+          "Prevent Mix-and-Match ECU compatibility failures across distributed braking/engine updates."
+        ],
+        "sections": [
+          {
+            "id": "sec-freeze",
+            "heading": "Time-Server Protection",
+            "bodyMarkdown": "Signed `Time Server` challenges cleanly stop attackers from rolling ECU clocks backward or infinitely withholding valid security updates (`Freeze Attack`).",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Uptane extends TUF cleanly across multi-ECU vehicles—requiring compromised cloud servers to break offline Image-Repository keys before malicious ECU images ever validate.\n\n**Key engineering focus areas for `Uptane` Automotive OTA Architecture (`Director` vs `Image` Repos & `Partial Verification`):**\n- Describe why splitting the `Director` vs offline `Image Repository` limits damage even when the live OEM cloud OTA server is compromised.\n- Prevent Mix-and-Match ECU compatibility failures across distributed braking/engine updates.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:AUTO:SUB-AUTO-SOMEIP-ETH",
+      "slug": "automotive-ethernet-1000base-t1-tsn-macsec-and-vlan-segmentation",
+      "name": "Automotive Ethernet (`100/1000BASE-T1`), `TSN` Scheduling, `DoIP`, & `MACsec`",
+      "parentSlug": "can-bus-can-fd-arbitration-and-lack-of-native-auth",
+      "shortDescription": "Securing switched automotive Ethernet backbones via static port-based VLANs, MAC binding, DoIP TLS diagnostics, and hardware `802.1AE MACsec` + `gPTP` clock integrity.",
+      "secondaryDomainSlugs": ["networking-and-network-security"],
+      "difficulty": "advanced",
+      "estimatedMinutes": 30,
+      "aliases": [
+        {
+          "alias": "Automotive Ethernet & MACsec",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "Automotive Ethernet (`100/1000BASE-T1`), `TSN` Scheduling, `DoIP`, & `MACsec`",
+        "summary": "Switched Zonal Ethernet eliminates shared CAN wires while enforcing deterministic port ACLs, `gPTP` time protection, and wire-speed `802.1AE MACsec` link encryption.",
+        "bodyMarkdown": "Modern zonal vehicles carry cameras, LiDAR, ADAS compute, and diagnostics over single-twisted-pair `100BASE-T1`/`MultiGBASE-T1` Automotive Ethernet switches implementing `IEEE TSN` (`gPTP` time sync). Hardening the switch fabric disables unused dynamic `ARP`/`DHCP`/broadcast storms in favor of static switch port MAC/VLAN tables (`TCAM ingress ACLs`), wraps `DoIP` (ISO 13400) diagnostics cleanly over mutual `TLS 1.3`, and adds switch-PHY **`IEEE 802.1AE MACsec`** stopping physical cable tapping cleanly.",
+        "learningObjectives": [
+          "Lock automotive Ethernet switch configurations against VLAN hopping, MAC spoofing, and rogue port injection.",
+          "Protect `gPTP (802.1AS)` time synchronization links cleanly so rogue nodes cannot skew `TSN` scheduling or `SecOC` freshness clocks."
+        ],
+        "sections": [
+          {
+            "id": "sec-switchlock",
+            "heading": "Static Embedded Switch Hygiene",
+            "bodyMarkdown": "Vehicle wiring harnesses remain static after assembly—allowing strict permanent `Port <-> MAC <-> IPv6/VLAN` binding!",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Switched Zonal Ethernet eliminates shared CAN wires while enforcing deterministic port ACLs, `gPTP` time protection, and wire-speed `802.1AE MACsec` link encryption.\n\n**Key engineering focus areas for Automotive Ethernet (`100/1000BASE-T1`), `TSN` Scheduling, `DoIP`, & `MACsec`:**\n- Lock automotive Ethernet switch configurations against VLAN hopping, MAC spoofing, and rogue port injection.\n- Protect `gPTP (802.1AS)` time synchronization links cleanly so rogue nodes cannot skew `TSN` scheduling or `SecOC` freshness clocks.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:AUTO:SUB-AUTO-APP-API-BOLA",
+      "slug": "connected-vehicle-telematics-api-security-and-vin-authorization",
+      "name": "Connected-Car Mobile & Cloud APIs: Stopping `VIN` `BOLA` & Replay Attacks",
+      "parentSlug": "automotive-telematics-ivi-modems-connected-apps-and-ota-uptane",
+      "shortDescription": "Enforcing strict cryptographically verified `User <-> VIN` ownership bindings on unlock/telemetry endpoints plus revoking legacy dealer/demo API credentials.",
+      "secondaryDomainSlugs": ["web-and-api-security", "identity-and-access-security"],
+      "difficulty": "beginner",
+      "estimatedMinutes": 25,
+      "aliases": [
+        {
+          "alias": "Connected Car API Security",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "Connected-Car Mobile & Cloud APIs: Stopping `VIN` `BOLA` & Replay Attacks",
+        "summary": "Because 17-character Vehicle Identification Numbers sit printed behind public windshields, telematics APIs must strictly verify per-request user ownership rather than trusting client-supplied VINs.",
+        "bodyMarkdown": "Across repeated global automotive vulnerability disclosures, attackers trivially bypassed authentication or exploited **Broken Object Level Authorization (`BOLA`)** merely by swapping a friend's visible `17-character VIN` (`printed on every windshield!`) into `/api/v1/vehicles/{vin}/remote-unlock`! Every telematics microservice MUST join authenticated user IDs against active verified Ownership Leases/Tokens server-side—and require fresh MFA/PIN confirmation strictly ahead of remote physical unlock/start dispatches.",
+        "learningObjectives": [
+          "Identify `VIN` as strictly public/semi-public identifiers (`never treat VIN as an API secret token!`).",
+          "Enforce strict backend ownership ACLs + secondary PIN/biometric re-auth for physical vehicle unlock/location endpoints."
+        ],
+        "sections": [
+          {
+            "id": "sec-dealer",
+            "heading": "Dealer Portal Weak Links",
+            "bodyMarkdown": "Locking down legacy dealer web portals via SSO+FIDO2 MFA prevents broad fleet-wide administrative lookups cleanly.",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Because 17-character Vehicle Identification Numbers sit printed behind public windshields, telematics APIs must strictly verify per-request user ownership rather than trusting client-supplied VINs.\n\n**Key engineering focus areas for Connected-Car Mobile & Cloud APIs: Stopping `VIN` `BOLA` & Replay Attacks:**\n- Identify `VIN` as strictly public/semi-public identifiers (`never treat VIN as an API secret token!`).\n- Enforce strict backend ownership ACLs + secondary PIN/biometric re-auth for physical vehicle unlock/location endpoints.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:AUTO:SUB-AUTO-CELL-TELE-V2G",
+      "slug": "iso-15118-plug-and-charge-pki-hierarchy-and-ocpp-hardening",
+      "name": "`ISO 15118` Plug&Charge Multi-Root PKI & EVSE Tamper Hardening (`OCPP 2.0.1`)",
+      "parentSlug": "ev-charging-security-ocpp-iso-15118-plug-and-charge-and-slac",
+      "shortDescription": "V2G Root -> MO/CPO Contract Certificates provisioning over TLS, locking exposed USB/Ethernet/Modbus service panels on public DC chargers, and signed `OCPP` firmware.",
+      "secondaryDomainSlugs": [
+        "cryptography-and-post-quantum-cryptography",
+        "governance-risk-and-compliance"
+      ],
+      "difficulty": "advanced",
+      "estimatedMinutes": 30,
+      "aliases": [
+        {
+          "alias": "ISO 15118 Plug&Charge PKI",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "`ISO 15118` Plug&Charge Multi-Root PKI & EVSE Tamper Hardening (`OCPP 2.0.1`)",
+        "summary": "Securing EV charging ecosystems requires mutually authenticated `ISO 15118` TLS sessions + tamper-hardened curbside cabinets running Profile-3 `OCPP 2.0.1`.",
+        "bodyMarkdown": "Curbside fast-chargers operate unattended 24/7 in public parking lots! Physical and network assessments verify locked internal cabinet microswitches (`preventing exposed USB/SD reflash slots`), strict **`OCPP 2.0.1` Security Profile 3** (`mTLS` charger-to-CSMS + ECDSA signed firmware), and clean **`ISO 15118-20`** mutual TLS over PLC (`V2G` certificates separating Mobility Operator contract billing from Charge Point Operator SECC identities with tight `OCSP` stapling).",
+        "learningObjectives": [
+          "Trace `ISO 15118` `OEM Provisioning Cert`, `Contract Cert`, and `SECC TLS Leaf` trust interactions safely offline/online.",
+          "Harden physical EVSE cabinets against USB/RJ45 port exposure and unencrypted Wi-Fi/Cellular APN backhauls."
+        ],
+        "sections": [
+          {
+            "id": "sec-rfidcharge",
+            "heading": "Retiring Legacy Static Charge RFID",
+            "bodyMarkdown": "Moving EV authentication off cloneable 13.56MHz UID swipe fobs straight onto `ISO 15118` ECDSA Plug&Charge certs stops free-charge card cloning.",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Securing EV charging ecosystems requires mutually authenticated `ISO 15118` TLS sessions + tamper-hardened curbside cabinets running Profile-3 `OCPP 2.0.1`.\n\n**Key engineering focus areas for `ISO 15118` Plug&Charge Multi-Root PKI & EVSE Tamper Hardening (`OCPP 2.0.1`):**\n- Trace `ISO 15118` `OEM Provisioning Cert`, `Contract Cert`, and `SECC TLS Leaf` trust interactions safely offline/online.\n- Harden physical EVSE cabinets against USB/RJ45 port exposure and unencrypted Wi-Fi/Cellular APN backhauls.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:AUTO:SUB-AUTO-ADAS-SENSOR-FUSE",
+      "slug": "autonomous-perception-sensor-spoofing-lidar-radar-and-ultrasonic",
+      "name": "Physical Sensor Spoofing (`LiDAR`, Millimeter-Wave `Radar`, & `Ultrasonic`) vs Fusion",
+      "parentSlug": "v2x-communication-ieee-1609-2-and-adas-sensor-spoofing",
+      "shortDescription": "Injecting delayed laser echoes onto 905nm ToF LiDAR (`phantom cars`), FMCW radar false targets, ultrasonic deadzone jamming, and cross-sensor redundancy defenses.",
+      "secondaryDomainSlugs": ["ai-and-machine-learning-security", "wireless-and-rf-security"],
+      "difficulty": "advanced",
+      "estimatedMinutes": 30,
+      "aliases": [
+        {
+          "alias": "ADAS Sensor Spoofing",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "Physical Sensor Spoofing (`LiDAR`, Millimeter-Wave `Radar`, & `Ultrasonic`) vs Fusion",
+        "summary": "Single-sensor perception breaks under physical signal injection (`LiDAR laser echoes`, `FMCW radar chirp spoofers`), making randomized waveform modulation and cross-sensor fusion essential.",
+        "bodyMarkdown": "Perception computers rely on physical wave sensors vulnerable beyond digital firewalls: shining synchronized 905nm laser pulses mimics phantom walls ahead of `LiDAR` receivers; synchronized `77GHz` RF repeaters spoof ghost braking reflections onto automotive millimeter-wave `Radar`; and ultrasonic parking sensors stall cleanly under 40kHz emitters! Countermeasures deploy randomized per-pulse LiDAR laser timing (`nonce-modulated FMCW radar`), spatial sensor consistency fusion, and physical failure safety envelopes.",
+        "learningObjectives": [
+          "Explain physical Time-of-Flight synchronous echo spoofing against unrandomized 905nm LiDAR sensors.",
+          "Design cross-sensor fusion plausibility checks catching camera-only stickers or single-LiDAR phantom points safely."
+        ],
+        "sections": [
+          {
+            "id": "sec-radarmod",
+            "heading": "Waveform Authentication",
+            "bodyMarkdown": "Pseudo-random phase/frequency chirp coding turns single external optical/RF sensors resistant against passive external echo injection.",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Single-sensor perception breaks under physical signal injection (`LiDAR laser echoes`, `FMCW radar chirp spoofers`), making randomized waveform modulation and cross-sensor fusion essential.\n\n**Key engineering focus areas for Physical Sensor Spoofing (`LiDAR`, Millimeter-Wave `Radar`, & `Ultrasonic`) vs Fusion:**\n- Explain physical Time-of-Flight synchronous echo spoofing against unrandomized 905nm LiDAR sensors.\n- Design cross-sensor fusion plausibility checks catching camera-only stickers or single-LiDAR phantom points safely.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:AUTO:SUB-AUTO-USB-CARPLAY-AA",
+      "slug": "infotainment-attack-surfaces-usb-adb-carplay-and-bluetooth-avrcp",
+      "name": "Infotainment Ingress Surfaces: USB Hubs, `CarPlay`/`Android Auto`, & `Bluetooth` Stacks",
+      "parentSlug": "automotive-telematics-ivi-modems-connected-apps-and-ota-uptane",
+      "shortDescription": "Why cabin USB/Bluetooth multimedia codecs, `MTP` image parsers, and `Android Auto`/`CarPlay` USB tunnels remain popular local IVI exploit entrypoints.",
+      "secondaryDomainSlugs": ["mobile-security", "wireless-and-rf-security"],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 25,
+      "aliases": [
+        {
+          "alias": "IVI USB & Bluetooth Attacks",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "Infotainment Ingress Surfaces: USB Hubs, `CarPlay`/`Android Auto`, & `Bluetooth` Stacks",
+        "summary": "Cabin USB sockets and Bluetooth A2DP/PBAP stacks feed untrusted USB descriptors and media tags directly into infotainment OS kernels unless tightly sandboxed.",
+        "bodyMarkdown": "Every vehicle invites unknown passenger phones onto cabin USB hubs (`USB Mass Storage` / `MTP` / `CarPlay IAP2` / `Android Auto AoA`) and Bluetooth profiles (`PBAP vCard parsers`, `MAP`, `AVRCP`)! Vulnerable head-unit C/C++ USB kernel drivers (`gadget`/ethernet-over-USB `CDC` accidentally left enabled!) and un-sandboxed media-art parsers turn plugged charging dongles into root IVI shells—mandating strict `USBGuard`/class allowlisting and gateway isolation.",
+        "learningObjectives": [
+          "Enumerate unnecessary risky Linux USB host drivers (`usb-net`, `ADB`, vendor debug serial) disabled cleanly on production head units.",
+          "Isolate Bluetooth daemon (`BlueZ` / media decoders) cleanly inside non-root SELinux/seccomp domains cleanly."
+        ],
+        "sections": [
+          {
+            "id": "sec-adb",
+            "heading": "Dealer Debug Engineering Menus",
+            "bodyMarkdown": "Disable hidden touchscreen passcode engineering menus and unauthenticated `ADB` Wi-Fi/USB debug modes cleanly prior to vehicle production.",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Cabin USB sockets and Bluetooth A2DP/PBAP stacks feed untrusted USB descriptors and media tags directly into infotainment OS kernels unless tightly sandboxed.\n\n**Key engineering focus areas for Infotainment Ingress Surfaces: USB Hubs, `CarPlay`/`Android Auto`, & `Bluetooth` Stacks:**\n- Enumerate unnecessary risky Linux USB host drivers (`usb-net`, `ADB`, vendor debug serial) disabled cleanly on production head units.\n- Isolate Bluetooth daemon (`BlueZ` / media decoders) cleanly inside non-root SELinux/seccomp domains cleanly.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:AUTO:SUB-AUTO-ECU-DUMP-JTAG",
+      "slug": "ecu-firmware-acquisition-tricore-renesas-rh850-and-debug-locks",
+      "name": "ECU Microcontroller Extraction (`TriCore AURIX`, `RH850`, `SPC5`) & Flash Readout Locks",
+      "parentSlug": "automotive-pentesting-bench-setups-can-fuzzing-and-ecu-dumping",
+      "shortDescription": "Analyzing `Infineon AURIX TriCore` & `Renesas RH850` bootloader protections, UDS `ReadMemoryByAddress` checks, and fault-injection lockouts during hardware audits.",
+      "secondaryDomainSlugs": [
+        "hardware-and-silicon-security",
+        "iot-and-embedded-systems-security"
+      ],
+      "difficulty": "advanced",
+      "estimatedMinutes": 30,
+      "aliases": [
+        {
+          "alias": "ECU TriCore & RH850 Auditing",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "ECU Microcontroller Extraction (`TriCore AURIX`, `RH850`, `SPC5`) & Flash Readout Locks",
+        "summary": "Automotive MCUs lock JTAG/DAP and `UD S 0x23 ReadMemory` via OTP UCBS/password locks—prompting Tier-1 teams to test EMFI/glitch lock robustness before SOP.",
+        "bodyMarkdown": "Unlike Raspberry Pi Linux boards, safety ECUs execute on automotive microcontrollers (`Infineon TriCore TC3xx/TC4xx`, `Renesas RH850`, `NXP S32K/MPC5xxx`) loaded via encrypted `OCDS`/`DAP` interfaces guarded by Password/UCB configuration blocks! Pre-production Tier-1 security evaluations strip unauthenticated UDS `0x23` reads, lock JTAG/DAP strictly with HSM-verified challenge passwords, and validate EMFI/glitch resistance cleanly prior to Start-of-Production.",
+        "learningObjectives": [
+          "Disable unauthenticated `UDS 0x23 ReadMemoryByAddress` and JTAG/DAP bridges permanently on production ECU flashes.",
+          "Configure `TriCore AURIX UCB` hardware confirmation locks safely without accidentally bricking development boards."
+        ],
+        "sections": [
+          {
+            "id": "sec-ota-dump",
+            "heading": "Encrypted OTA Containers",
+            "bodyMarkdown": "Decrypting signed ECU flash packages strictly inside the target ECU's Secure HSM protects Tier-1 calibration/firmware IP from trivial OEM portal extraction.",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Automotive MCUs lock JTAG/DAP and `UD S 0x23 ReadMemory` via OTP UCBS/password locks—prompting Tier-1 teams to test EMFI/glitch lock robustness before SOP.\n\n**Key engineering focus areas for ECU Microcontroller Extraction (`TriCore AURIX`, `RH850`, `SPC5`) & Flash Readout Locks:**\n- Disable unauthenticated `UDS 0x23 ReadMemoryByAddress` and JTAG/DAP bridges permanently on production ECU flashes.\n- Configure `TriCore AURIX UCB` hardware confirmation locks safely without accidentally bricking development boards.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:AUTO:SUB-AUTO-TARA-EXAMPLE",
+      "slug": "performing-automotive-tara-threat-analysis-and-risk-assessment",
+      "name": "Executing an `ISO/SAE 21434 TARA`: Assets, Damage Scenarios, & Attack Paths",
+      "parentSlug": "automotive-regulation-iso-sae-21434-unece-r155-and-r156",
+      "shortDescription": "Step-by-step TARA engineering pipeline identifying cybersecurity assets, S.O.P.F. damage ratings, `Attack Potential` feasibility scoring, and Security Goals.",
+      "secondaryDomainSlugs": [
+        "governance-risk-and-compliance",
+        "application-security-engineering"
+      ],
+      "difficulty": "beginner",
+      "estimatedMinutes": 30,
+      "aliases": [
+        {
+          "alias": "Automotive TARA Methodology",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "Executing an `ISO/SAE 21434 TARA`: Assets, Damage Scenarios, & Attack Paths",
+        "summary": "A structured TARA ties each physical vehicle function directly to verifiable attack trees, Attack Feasibility scores (`CVSS`/attack potential), and binding Cybersecurity Controls.",
+        "bodyMarkdown": "Under `ISO/SAE 21434 Clause 15`, engineers execute TARA systematically prior to writing ECU firmware: **1) Asset & CIA Identification** (`ABS brake actuator commands`, `UDS keys`), **2) Damage Scenarios** rated across **S**afety (`ASIL` correlation), **F**inancial, **O**perational, and **P**rivacy (`S.O.P.F.`), **3) Threat & Attack Path Enumeration** (`Telematics -> GW -> CAN`), **4) Attack Feasibility** (`Elapsed Time, Specialist Expertise, Target Knowledge, Window, Equipment`), **5) Risk Value -> Cybersecurity Goals & Claims**.",
+        "learningObjectives": [
+          "Compute ISO/SAE 21434 Attack Potential scores (`High / Medium / Low / Very Low` feasibility) cleanly for sample vehicle architectures.",
+          "Derive testable Cybersecurity Requirements (`SecOC`, `Gateway ACL`, `Secure Boot`) straight from Risk Treatment Decisions."
+        ],
+        "sections": [
+          {
+            "id": "sec-cal",
+            "heading": "Continuous TARA Updates",
+            "bodyMarkdown": "TARA documents live continuously—whenever public research discloses a new RF/ECU exploit, Attack Feasibility updates trigger engineering patching.",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "A structured TARA ties each physical vehicle function directly to verifiable attack trees, Attack Feasibility scores (`CVSS`/attack potential), and binding Cybersecurity Controls.\n\n**Key engineering focus areas for Executing an `ISO/SAE 21434 TARA`: Assets, Damage Scenarios, & Attack Paths:**\n- Compute ISO/SAE 21434 Attack Potential scores (`High / Medium / Low / Very Low` feasibility) cleanly for sample vehicle architectures.\n- Derive testable Cybersecurity Requirements (`SecOC`, `Gateway ACL`, `Secure Boot`) straight from Risk Treatment Decisions.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:AUTO:SUB-AUTO-V2X-SCMS-PRIV",
+      "slug": "c-v2x-pc5-sidelink-security-and-scms-misbehavior-detection",
+      "name": "`C-V2X` (`PC5` Sidelink) Security, Misbehavior Authority, & Pseudonym Unlinkability",
+      "parentSlug": "v2x-communication-ieee-1609-2-and-adas-sensor-spoofing",
+      "shortDescription": "Defending roadside V2X receivers against bogus collision alerts via local kinematic Misbehavior Detection (`MBD`) and `SCMS` pseudonym revocation.",
+      "secondaryDomainSlugs": [
+        "wireless-and-rf-security",
+        "cryptography-and-post-quantum-cryptography"
+      ],
+      "difficulty": "advanced",
+      "estimatedMinutes": 25,
+      "aliases": [
+        {
+          "alias": "C-V2X SCMS Misbehavior",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "`C-V2X` (`PC5` Sidelink) Security, Misbehavior Authority, & Pseudonym Unlinkability",
+        "summary": "V2X Security Credential Management Systems (`SCMS`) issue thousands of overlapping unlinkable pseudonym certs while Misbehavior Detection revokes rogue insiders cleanly.",
+        "bodyMarkdown": "Because every V2X Basic Safety Message broadcasts exact vehicle GPS coordinates/heading 10 times/second, static certificates would let anyone stalk every driver effortlessly! `SCMS` utilizes `Butterfly Keys` splitting CA visibility so neither Registration nor Certificate Authority alone maps driver identity to pseudonyms, rotates short-lived certs periodically (`except mid-intersection maneuvers!`), and empowers cooperative **`Misbehavior Detection` (`MBD`)** reporting implausible spoofed ghost-cars cleanly back for CRL revocation.",
+        "learningObjectives": [
+          "Explain split-trust `Butterfly Key` generation preserving privacy even against single rogue V2X CA operators.",
+          "Describe Misbehavior Authority checks spotting physically impossible telemetry (`teleportation`, overlapping coordinates) inside signed V2X beacons."
+        ],
+        "sections": [
+          {
+            "id": "sec-crl",
+            "heading": "Efficient Compact Revocation",
+            "bodyMarkdown": "Linked `SCMS` linkage values allow compactly revoking an attacker's whole 3,000-cert future pool cleanly via two short hashes.",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "V2X Security Credential Management Systems (`SCMS`) issue thousands of overlapping unlinkable pseudonym certs while Misbehavior Detection revokes rogue insiders cleanly.\n\n**Key engineering focus areas for `C-V2X` (`PC5` Sidelink) Security, Misbehavior Authority, & Pseudonym Unlinkability:**\n- Explain split-trust `Butterfly Key` generation preserving privacy even against single rogue V2X CA operators.\n- Describe Misbehavior Authority checks spotting physically impossible telemetry (`teleportation`, overlapping coordinates) inside signed V2X beacons.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:AUTO:SUB-AUTO-SECOC-SYNC",
+      "slug": "autosar-secoc-freshness-synchronization-and-replay-recovery",
+      "name": "`SecOC` Freshness Value Counter Synchronization (`Trip`/`Reset` Counters) & Truncation",
+      "parentSlug": "autosar-secoc-cmac-freshness-and-automotive-ethernet-doip",
+      "shortDescription": "How ECU fleets stay cryptographically synchronized across ignition power cycles and transient bus frame drops using hierarchical `Trip/Reset/Message` counters.",
+      "secondaryDomainSlugs": ["cryptography-and-post-quantum-cryptography"],
+      "difficulty": "advanced",
+      "estimatedMinutes": 25,
+      "aliases": [
+        {
+          "alias": "SecOC Freshness Sync",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "`SecOC` Freshness Value Counter Synchronization (`Trip`/`Reset` Counters) & Truncation",
+        "summary": "Hierarchical Trip/Reset/Message counters let automotive SecOC transmit just 8 freshness bits per CAN-FD packet while verifying full 64-bit replay resistance.",
+        "bodyMarkdown": "Transmitting a complete 64-bit monotonic counter inside every small 8-to-64-byte CAN message wastes critical frame real estate! `AUTOSAR SecOC` divides Freshness cleanly into a non-volatile `Trip Counter` (`incremented once per ignition cycle`), periodic `Reset Flag` (`synchronized periodically by Central Master ECU broadcasts`), and implicit upper message bits—sending merely the lowest `8` bits per real-time message while computing full `AES-CMAC` across the entire reconstructed 64-bit value cleanly!",
+        "learningObjectives": [
+          "Reconstruct full SecOC 64-bit Freshness Values cleanly across Master `Sync` frames, `Reset`, and truncated on-wire LSB bits.",
+          "Assess truncated `24-bit CMAC` brute-force probabilities against `Bus-Off`/ECU verification rate limits."
+        ],
+        "sections": [
+          {
+            "id": "sec-ratelim",
+            "heading": "Rate-Limiting 24-Bit MAC Forgery",
+            "bodyMarkdown": "Strict 24-bit CMAC truncation (`1 in 16.7 million`) remains practically unbreakable cleanly along millisecond CAN buses ONLY when receivers reject flood bursts cleanly.",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Hierarchical Trip/Reset/Message counters let automotive SecOC transmit just 8 freshness bits per CAN-FD packet while verifying full 64-bit replay resistance.\n\n**Key engineering focus areas for `SecOC` Freshness Value Counter Synchronization (`Trip`/`Reset` Counters) & Truncation:**\n- Reconstruct full SecOC 64-bit Freshness Values cleanly across Master `Sync` frames, `Reset`, and truncated on-wire LSB bits.\n- Assess truncated `24-bit CMAC` brute-force probabilities against `Bus-Off`/ECU verification rate limits.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:AUTO:SUB-AUTO-OTA-DOIP-TLS",
+      "slug": "diagnostic-over-ip-doip-iso-13400-security-and-firewalling",
+      "name": "Diagnostic over IP (`DoIP`, ISO 13400) Architecture & TLS Transition",
+      "parentSlug": "uds-iso-14229-obd-ii-diagnostics-and-securityaccess-bypass",
+      "shortDescription": "Securing Ethernet OBD activation lines, UDP `Vehicle Identification` broadcast spoofing risks, and DoIP `TCP port 3496` TLS 1.3 encapsulation.",
+      "secondaryDomainSlugs": ["networking-and-network-security"],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 25,
+      "aliases": [
+        {
+          "alias": "DoIP Security (ISO 13400)",
+          "aliasType": "acronym"
+        }
+      ],
+      "revision": {
+        "title": "Diagnostic over IP (`DoIP`, ISO 13400) Architecture & TLS Transition",
+        "summary": "Plaintext DoIP port `13400` runs unencrypted TCP UDS commands cleanly unless migrated strictly onto `ISO 13400-2` mutual TLS over port `3496` guarded by Activation Lines.",
+        "bodyMarkdown": "Replacing slow CAN diagnostics with `100BASE-TX` Ethernet OBD cables (`DoIP` `ISO 13400`) sped up whole-car OTA programming enormously—yet early DoIP opened raw `TCP port 13400` and `UDP discovery port 13400` unencrypted whenever an Ethernet Activation Line pin pulled high! Modern `ISO 13400-2:2019` adds **`TLS` over TCP port `3496`** with mutual certificates and gateway authentication before diagnostic routing activates.",
+        "learningObjectives": [
+          "Audit legacy cleartext DoIP `TCP/13400` ports vs authenticated `TLS TCP/3496` implementations cleanly.",
+          "Configure gateway activation-line hardware switches (`OBD pin 8` pull-up + gateway checks) cleanly preventing unexpected external IP bridges."
+        ],
+        "sections": [
+          {
+            "id": "sec-doipwifi",
+            "heading": "Wireless DoIP Hazards",
+            "bodyMarkdown": "Never expose internal DoIP routing bridges onto consumer Wi-Fi hotspots inside Infotainment subsystems!",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Plaintext DoIP port `13400` runs unencrypted TCP UDS commands cleanly unless migrated strictly onto `ISO 13400-2` mutual TLS over port `3496` guarded by Activation Lines.\n\n**Key engineering focus areas for Diagnostic over IP (`DoIP`, ISO 13400) Architecture & TLS Transition:**\n- Audit legacy cleartext DoIP `TCP/13400` ports vs authenticated `TLS TCP/3496` implementations cleanly.\n- Configure gateway activation-line hardware switches (`OBD pin 8` pull-up + gateway checks) cleanly preventing unexpected external IP bridges.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:AUTO:SUB-AUTO-LIN-FLEXRAY",
+      "slug": "legacy-vehicle-buses-lin-flexray-and-most-isolation",
+      "name": "Auxiliary In-Vehicle Buses (`LIN`, `FlexRay`, `SENT`) & Isolation Boundaries",
+      "parentSlug": "modern-vehicle-ee-architecture-ecus-gateways-and-zonal",
+      "shortDescription": "Single-wire UART-based `LIN` sub-buses (`doors/mirrors/seats`), deterministic time-triggered `FlexRay` chassis buses, and gateway bridging hygiene.",
+      "secondaryDomainSlugs": ["electronics-and-electrical-engineering"],
+      "difficulty": "beginner",
+      "estimatedMinutes": 20,
+      "aliases": [
+        {
+          "alias": "LIN & FlexRay Vehicle Buses",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "Auxiliary In-Vehicle Buses (`LIN`, `FlexRay`, `SENT`) & Isolation Boundaries",
+        "summary": "Low-cost `LIN` single-wire buses (`20 kbps` UART) drive doors, mirrors, and wipers cleanly—requiring master ECUs never to trust LIN peripheral inputs across CAN gateways.",
+        "bodyMarkdown": "Beneath CAN and Automotive Ethernet sit cost-optimized sub-buses: single-wire unauthenticated **`LIN`** (`19.2 kbps` master-slave polling powering window switches, wipers, seat sensors) and deterministic TDMA **`FlexRay`** (`10 Mbps` in legacy chassis steering). Because LIN runs across easily accessed exterior door/mirror harnesses carrying zero authentication, master ECUs MUST filter external LIN anomalies strictly rather than bridging peripheral commands unfiltered upward onto CAN.",
+        "learningObjectives": [
+          "Contrast master-scheduled `LIN` polling cleanly against multi-master `CAN` arbitration.",
+          "Isolate exposed exterior door/mirror `LIN` master nodes safely away from critical vehicle immobilizer unlocks."
+        ],
+        "sections": [
+          {
+            "id": "sec-mirror",
+            "heading": "Exterior LIN Door/Mirror Attack",
+            "bodyMarkdown": "Never wire central door-lock triggers directly from exterior LIN mirror harnesses without central gateway validation cleanly.",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Low-cost `LIN` single-wire buses (`20 kbps` UART) drive doors, mirrors, and wipers cleanly—requiring master ECUs never to trust LIN peripheral inputs across CAN gateways.\n\n**Key engineering focus areas for Auxiliary In-Vehicle Buses (`LIN`, `FlexRay`, `SENT`) & Isolation Boundaries:**\n- Contrast master-scheduled `LIN` polling cleanly against multi-master `CAN` arbitration.\n- Isolate exposed exterior door/mirror `LIN` master nodes safely away from critical vehicle immobilizer unlocks.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:AUTO:SUB-AUTO-BMS-BATTERY-SEC",
+      "slug": "ev-battery-management-system-bms-security-and-thermal-safety",
+      "name": "Electric Vehicle `BMS` (Battery Management System) Safety-Security Coupling",
+      "parentSlug": "modern-vehicle-ee-architecture-ecus-gateways-and-zonal",
+      "shortDescription": "Preventing unauthorized contactor opening, false state-of-charge spoofing, or cooling-pump shutdown across high-voltage lithium-ion packs cleanly via BMS isolation.",
+      "secondaryDomainSlugs": [
+        "industrial-and-ot-security",
+        "electronics-and-electrical-engineering"
+      ],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 25,
+      "aliases": [
+        {
+          "alias": "EV BMS Security",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "Electric Vehicle `BMS` (Battery Management System) Safety-Security Coupling",
+        "summary": "BMS firmware integrates hardware cell-voltage/thermal interlocks strictly independent of remote infotainment/telematics commands to prevent battery thermal abuse.",
+        "bodyMarkdown": "An Electric Vehicle's High-Voltage Battery Management System (`BMS`) monitors individual cell voltages, temperatures, isolation resistance (`400V/800V`), and high-voltage contactors cleanly—commonly communicating with chargers (`ISO 15118`) and powertrain gateways over isolated CAN/BMS links (`wireless BMS` BLE/sub-GHz in newer packs). Hardware comparators MUST cut HV contactors directly on over-voltage/over-temp conditions strictly beneath any network software layer.",
+        "learningObjectives": [
+          "Explain independent hardware safety thermal-cutoff layers separating HV pack protection cleanly from network software bugs.",
+          "Secure Wireless `BMS` (`wBMS`) pack RF links cleanly via factory-paired AES encryption and tamper shielding inside sealed battery trays."
+        ],
+        "sections": [
+          {
+            "id": "sec-wbms",
+            "heading": "Wireless BMS RF Security",
+            "bodyMarkdown": "Metallic battery enclosures attenuate ambient RF naturally, yet wireless pack BMS telemetry still enforces strict symmetric session integrity.",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "BMS firmware integrates hardware cell-voltage/thermal interlocks strictly independent of remote infotainment/telematics commands to prevent battery thermal abuse.\n\n**Key engineering focus areas for Electric Vehicle `BMS` (Battery Management System) Safety-Security Coupling:**\n- Explain independent hardware safety thermal-cutoff layers separating HV pack protection cleanly from network software bugs.\n- Secure Wireless `BMS` (`wBMS`) pack RF links cleanly via factory-paired AES encryption and tamper shielding inside sealed battery trays.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:AUTO:SUB-AUTO-KEY-IMMOBILIZER",
+      "slug": "cryptographic-automotive-immobilizers-hitag2-megamos-to-aes",
+      "name": "Vehicle Transponder Immobilizers (`Hitag2`/`Megamos` Failures -> `AES-128` DST80/PRO)",
+      "parentSlug": "vehicle-entry-security-pkes-relay-headlight-can-injection-and-uwb",
+      "shortDescription": "Why weak proprietary 48-bit `Hitag2`/`Megamos Crypto` RFID key immobilizers succumbed cleanly to algebraic/Dismantling cryptanalysis before modern AES-128 transponders.",
+      "secondaryDomainSlugs": [
+        "cryptography-and-post-quantum-cryptography",
+        "wireless-and-rf-security"
+      ],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 25,
+      "aliases": [
+        {
+          "alias": "Car Immobilizer Crypto",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "Vehicle Transponder Immobilizers (`Hitag2`/`Megamos` Failures -> `AES-128` DST80/PRO)",
+        "summary": "Years of secret proprietary 48-bit transponder algorithms failed against algebraic recovery—driving modern automotive entry strictly toward audited AES-128 and ECDSA.",
+        "bodyMarkdown": "For two decades, OEMs locked engine start ignition behind proprietary LF transponder ciphers (`Hitag2` 48-bit stream, `Megamos Crypto` 96-bit weak update rounds, `DST40`)—every one broken completely (`Minutes-to-Second` key clones from two RF sniffed handshakes!) once researchers decapped/reversed key-fob silicon cleanly (`Dismantling Megamos Crypto`). Modern `AES-128` (`Hitag AES`) and `ECDSA` hardware challenge-response transponders enforce NIST-grade Kerckhoffs security cleanly.",
+        "learningObjectives": [
+          "Trace historic `Hitag2` / `Megamos Crypto` security-through-obscurity breaks demonstrating Kerckhoffs's Principle cleanly.",
+          "Verify ECU engine-control (`ECM`) cryptographic handshake isolation against OBD-II/Headlight unauthenticated replay."
+        ],
+        "sections": [
+          {
+            "id": "sec-keyprog",
+            "heading": "Securing Key-Programming Windows",
+            "bodyMarkdown": "Modern vehicle theft rings also use OBD key-programming tablets via dealer portals—stopped cleanly via `UDS 0x29` online OEM auth + speed/delay locks.",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Years of secret proprietary 48-bit transponder algorithms failed against algebraic recovery—driving modern automotive entry strictly toward audited AES-128 and ECDSA.\n\n**Key engineering focus areas for Vehicle Transponder Immobilizers (`Hitag2`/`Megamos` Failures -> `AES-128` DST80/PRO):**\n- Trace historic `Hitag2` / `Megamos Crypto` security-through-obscurity breaks demonstrating Kerckhoffs's Principle cleanly.\n- Verify ECU engine-control (`ECM`) cryptographic handshake isolation against OBD-II/Headlight unauthenticated replay.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:AUTO:SUB-AUTO-UNECER156-SUMS",
+      "slug": "unece-r156-software-update-management-system-and-rxswin",
+      "name": "UNECE `R156` (`SUMS`), `RXSWIN` Configuration Control, & OTA Safety Gating",
+      "parentSlug": "automotive-regulation-iso-sae-21434-unece-r155-and-r156",
+      "shortDescription": "Ensuring OTA updates NEVER activate mid-drive (`safe state checks`), preserving `RXSWIN` regulatory software manifests, and atomic dual-bank fallback recovery.",
+      "secondaryDomainSlugs": [
+        "governance-risk-and-compliance",
+        "iot-and-embedded-systems-security"
+      ],
+      "difficulty": "beginner",
+      "estimatedMinutes": 25,
+      "aliases": [
+        {
+          "alias": "UNECE R156 SUMS",
+          "aliasType": "acronym"
+        }
+      ],
+      "revision": {
+        "title": "UNECE `R156` (`SUMS`), `RXSWIN` Configuration Control, & OTA Safety Gating",
+        "summary": "R156 links OTA cybersecurity with physical vehicle safety—blocking updates unless parked safely with healthy battery margins and tracked `RXSWIN` manifests.",
+        "bodyMarkdown": "Unlike smartphone updates that reboot anytime, reflashing vehicle powertrain/steering ECUs mid-highway risks immediate catastrophic loss of propulsion or braking! `UNECE R156` mandates a certified `Software Update Management System (SUMS)`: recording unique Regulation Software Identifiers (`RXSWIN`) tracking every approved regulatory software calibration, enforcing strict **`Safe State Preconditions`** (`Gear == Park`, `Speed == 0`, `Battery SOC > threshold`, `Driver Confirmation`), and requiring verified cryptographic OTA rollback.",
+        "learningObjectives": [
+          "Enumerate mandatory `UNECE R156` vehicle OTA preconditions preventing unsafe dynamic reflash bricking.",
+          "Trace `RXSWIN` audit records binding regulatory braking/emissions behaviors to exact signed software builds cleanly."
+        ],
+        "sections": [
+          {
+            "id": "sec-abauto",
+            "heading": "Dual-Bank A/B Automotive Flash",
+            "bodyMarkdown": "Dual-bank ECU memories verify new signed images completely in inactive partitions ahead of clean ignition-off atomic pointer swaps.",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "R156 links OTA cybersecurity with physical vehicle safety—blocking updates unless parked safely with healthy battery margins and tracked `RXSWIN` manifests.\n\n**Key engineering focus areas for UNECE `R156` (`SUMS`), `RXSWIN` Configuration Control, & OTA Safety Gating:**\n- Enumerate mandatory `UNECE R156` vehicle OTA preconditions preventing unsafe dynamic reflash bricking.\n- Trace `RXSWIN` audit records binding regulatory braking/emissions behaviors to exact signed software builds cleanly.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:AUTO:SUB-AUTO-ROS-AD-PILOT",
+      "slug": "autonomous-stack-isolation-safety-island-and-ad-compute-hardening",
+      "name": "Autonomous Driving Compute Safety Islands (`ASIL-D` MCU) vs High-Performance `SoC`s",
+      "parentSlug": "automotive-mixed-criticality-hypervisors-and-evita-hsm",
+      "shortDescription": "Running ASIL-D lockstep safety microcontrollers downstream to bound AI perception trajectories within safe kinematic limits.",
+      "secondaryDomainSlugs": ["computer-architecture", "ai-and-machine-learning-security"],
+      "difficulty": "advanced",
+      "estimatedMinutes": 25,
+      "aliases": [
+        {
+          "alias": "ADAS Safety Island",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "Autonomous Driving Compute Safety Islands (`ASIL-D` MCU) vs High-Performance `SoC`s",
+        "summary": "Autonomous driving computers place deterministic ASIL-D lockstep safety microcontrollers downstream to sanity-check trajectories proposed by complex Linux/AI compute SoCs.",
+        "bodyMarkdown": "High-performance AI perception SoCs (`Orin`, `EyeQ`) run complex Linux, CUDA/NPU neural models, ROS 2 graphs, and camera codecs—a massive attack surface! Safety architectures therefore force every acceleration/steering trajectory through an isolated lockstep `ASIL-D Safety Island` microcontroller validating kinematic bounds (`max lateral accel`, `AEB collision override`, `watchdog heartbeat`) before relaying commands onto CAN actuators.",
+        "learningObjectives": [
+          "Explain architectural decoupling separating complex AI perception SoCs cleanly from lockstep ASIL-D actuation safety islands.",
+          "Configure kinematic velocity/acceleration sanity clamps enforcing physical fail-safe ceilings against software anomalies."
+        ],
+        "sections": [
+          {
+            "id": "sec-kin",
+            "heading": "Physics-Based Plausibility Clamps",
+            "bodyMarkdown": "Hardwired/safety-island physical deceleration limits stop hacked or hallucinating perception models cleanly from ordering physically unstable steering angles at highway speed.",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Autonomous driving computers place deterministic ASIL-D lockstep safety microcontrollers downstream to sanity-check trajectories proposed by complex Linux/AI compute SoCs.\n\n**Key engineering focus areas for Autonomous Driving Compute Safety Islands (`ASIL-D` MCU) vs High-Performance `SoC`s:**\n- Explain architectural decoupling separating complex AI perception SoCs cleanly from lockstep ASIL-D actuation safety islands.\n- Configure kinematic velocity/acceleration sanity clamps enforcing physical fail-safe ceilings against software anomalies.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:AUTO:SUB-AUTO-WIFI-PKES-UWB",
+      "slug": "smartphone-digital-car-key-ccc-ble-nfc-uwb-architecture",
+      "name": "Smartphone Digital Keys (`CCC Digital Key R3/R4` — BLE, NFC SE, & UWB)",
+      "parentSlug": "vehicle-entry-security-pkes-relay-headlight-can-injection-and-uwb",
+      "shortDescription": "Storing revocable vehicle owner/friend keys cleanly inside Apple/Android Secure Elements supporting NFC dead-battery mode + UWB hands-free ranging.",
+      "secondaryDomainSlugs": ["mobile-security", "wireless-and-rf-security"],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 25,
+      "aliases": [
+        {
+          "alias": "CCC Digital Key",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "Smartphone Digital Keys (`CCC Digital Key R3/R4` — BLE, NFC SE, & UWB)",
+        "summary": "Car Connectivity Consortium Digital Key isolates ECDSA keys strictly inside mobile Secure Elements (`Apple Wallet` / `Android StrongBox`), pairing NFC Express dead-battery backup with UWB hands-free passive entry.",
+        "bodyMarkdown": "`CCC Digital Key 3.0+` embeds vehicle private keys purely inside mobile tamper-resistant hardware Secure Elements (`never OS app files!`), pairing standardized BLE session setup with **`IEEE 802.15.4z` UWB** encrypted distance-bounding (`stopping driveway relays natively`), revocable cloud friend-sharing tokens (`valet speed/geofence scopes`), and `NFC SE` door-handle backup surviving depleted phone batteries safely via Express Mode.",
+        "learningObjectives": [
+          "Contrast CCC Digital Key cryptographic SE storage + UWB distance-bounding against legacy smartphone proprietary Bluetooth cloud apps.",
+          "Implement time-bound cryptographic revocation for friend-shared/rental digital keys even when the vehicle is parked offline in underground garages."
+        ],
+        "sections": [
+          {
+            "id": "sec-valet",
+            "heading": "Offline Key Revocation",
+            "bodyMarkdown": "Short-TTL attestation proofs synced via owner/BLE gateways revoke stolen digital friend keys safely offline in parking structures.",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Car Connectivity Consortium Digital Key isolates ECDSA keys strictly inside mobile Secure Elements (`Apple Wallet` / `Android StrongBox`), pairing NFC Express dead-battery backup with UWB hands-free passive entry.\n\n**Key engineering focus areas for Smartphone Digital Keys (`CCC Digital Key R3/R4` — BLE, NFC SE, & UWB):**\n- Contrast CCC Digital Key cryptographic SE storage + UWB distance-bounding against legacy smartphone proprietary Bluetooth cloud apps.\n- Implement time-bound cryptographic revocation for friend-shared/rental digital keys even when the vehicle is parked offline in underground garages.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:AUTO:SUB-AUTO-TELEMETRY-VSOC",
+      "slug": "vehicle-security-operations-center-vsoc-and-fleet-telemetry",
+      "name": "Automotive `VSOC` Architecture: Fleet Anomaly Telemetry & Incident Response",
+      "parentSlug": "automotive-regulation-iso-sae-21434-unece-r155-and-r156",
+      "shortDescription": "Forwarding Gateway CAN-IDS, Secure Boot fails, and UDS intrusion events over cellular `TCU` pipelines into cloud SIEM/SOAR while honoring GDPR fleet privacy.",
+      "secondaryDomainSlugs": [
+        "defensive-security-and-blue-teaming",
+        "digital-forensics-and-incident-response"
+      ],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 25,
+      "aliases": [
+        {
+          "alias": "Automotive VSOC",
+          "aliasType": "acronym"
+        }
+      ],
+      "revision": {
+        "title": "Automotive `VSOC` Architecture: Fleet Anomaly Telemetry & Incident Response",
+        "summary": "Mandatory UNECE R155 continuous monitoring routes compact CAN-IDS and bootloader integrity alerts securely from millions of vehicles into cloud VSOC triage pipelines.",
+        "bodyMarkdown": "Under `UNECE R155`, vehicle cybersecurity extends years beyond factory launch! Gateways run onboard lightweight `IDPS` sensors recording high-signal events (unexpected UDS flash sessions, SecOC CMAC spike drops, Linux `TCU` eBPF process anomalies), transmit deduplicated/signed telemetry summaries via `TCU` mTLS into OEM **`Vehicle SOC (VSOC)`** queues, and correlate coordinated multi-VIN attack telemetry while stripping unrelated GPS PII cleanly.",
+        "learningObjectives": [
+          "Select high-signal, low-bandwidth onboard automotive `IDPS` event detections suited to intermittent cellular fleets.",
+          "Coordinate `VSOC` fleet containment (`temporarily disabling vulnerable remote APIs`, `pushing rapid Uptane OTA patches`) cleanly within R155 timelines."
+        ],
+        "sections": [
+          {
+            "id": "sec-dedup",
+            "heading": "Cellular Bandwidth Hygiene",
+            "bodyMarkdown": "Aggregating local CAN errors on-board (`rate-limited summary counters`) avoids DoSing both gateway CPUs and cellular IoT plans.",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Mandatory UNECE R155 continuous monitoring routes compact CAN-IDS and bootloader integrity alerts securely from millions of vehicles into cloud VSOC triage pipelines.\n\n**Key engineering focus areas for Automotive `VSOC` Architecture: Fleet Anomaly Telemetry & Incident Response:**\n- Select high-signal, low-bandwidth onboard automotive `IDPS` event detections suited to intermittent cellular fleets.\n- Coordinate `VSOC` fleet containment (`temporarily disabling vulnerable remote APIs`, `pushing rapid Uptane OTA patches`) cleanly within R155 timelines.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:AUTO:SUB-AUTO-V2G-CHARGE-TAMPER",
+      "slug": "homeplug-greenphy-plc-slac-eavesdropping-and-physical-shocks",
+      "name": "Charging Cable `HomePlug GreenPHY` (`SLAC`) Side-Channel & Physical Safety",
+      "parentSlug": "ev-charging-security-ocpp-iso-15118-plug-and-charge-and-slac",
+      "shortDescription": "Over-the-air electromagnetic sniffing of unencrypted `SLAC` PLC charger handshakes (`BrokenWire` DoS) and enforcing mandatory TLS 1.2+ V2G encapsulation.",
+      "secondaryDomainSlugs": [
+        "wireless-and-rf-security",
+        "electronics-and-electrical-engineering"
+      ],
+      "difficulty": "advanced",
+      "estimatedMinutes": 25,
+      "aliases": [
+        {
+          "alias": "EV Charging SLAC & BrokenWire",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "Charging Cable `HomePlug GreenPHY` (`SLAC`) Side-Channel & Physical Safety",
+        "summary": "DC fast-charger unshielded HV cables act as antennas leaking `SLAC` Power-Line packets wirelessly—making TLS wrapping and `BrokenWire` DoS awareness essential.",
+        "bodyMarkdown": "Because `CCS` DC fast charging negotiates charging control via `HomePlug GreenPHY` orthogonal frequency-division multiplexing (`2–30 MHz`) carried directly over unshielded physical copper charge cables, external cables radiate RF emissions dozens of meters away (`BrokenWire` demonstrated low-power RF tones interrupting DC charge sessions simultaneously across lots)! Countermeasures wrap all upper `V2G` sessions strictly inside **`ISO 15118 TLS`** and monitor anomalous PLC attenuation.",
+        "learningObjectives": [
+          "Explain how unshielded DC charge leads convert wired `HomePlug` PLC communications into unintended RF emanations.",
+          "Contrast unauthenticated legacy `DIN 70121` cleartext sessions against mutual `ISO 15118` TLS authentication."
+        ],
+        "sections": [
+          {
+            "id": "sec-din",
+            "heading": "Retiring Legacy DIN 70121",
+            "bodyMarkdown": "Fallback support for cleartext `DIN 70121` exposes charging telemetry and weakens TLS downgrade resilience cleanly on older public stations.",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "DC fast-charger unshielded HV cables act as antennas leaking `SLAC` Power-Line packets wirelessly—making TLS wrapping and `BrokenWire` DoS awareness essential.\n\n**Key engineering focus areas for Charging Cable `HomePlug GreenPHY` (`SLAC`) Side-Channel & Physical Safety:**\n- Explain how unshielded DC charge leads convert wired `HomePlug` PLC communications into unintended RF emanations.\n- Contrast unauthenticated legacy `DIN 70121` cleartext sessions against mutual `ISO 15118` TLS authentication.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:AUTO:SUB-AUTO-AUTOSAR-CLASSIC-ADAPTIVE",
+      "slug": "autosar-classic-vs-adaptive-posix-memory-and-cryptostack",
+      "name": "AUTOSAR `Classic` (Static RTOS) vs `Adaptive` (`POSIX C++` / ARA::Crypto) Security",
+      "parentSlug": "modern-vehicle-ee-architecture-ecus-gateways-and-zonal",
+      "shortDescription": "Comparing compile-time fixed MPU/OSEK RTOS scheduling (`Classic`) against dynamic POSIX service-oriented compute (`Adaptive`) + Crypto Service Manager (`CSM`).",
+      "secondaryDomainSlugs": [
+        "operating-systems-internals",
+        "programming-and-software-engineering"
+      ],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 25,
+      "aliases": [
+        {
+          "alias": "AUTOSAR Classic vs Adaptive",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "AUTOSAR `Classic` (Static RTOS) vs `Adaptive` (`POSIX C++` / ARA::Crypto) Security",
+        "summary": "Classic AUTOSAR secures deterministic deeply embedded MCUs via static MPU/SecOC configs while Adaptive AUTOSAR runs dynamic POSIX ADAS apps guarded by IAM/CMake hardening.",
+        "bodyMarkdown": "Automotive architectures split cleanly between **`AUTOSAR Classic`** (static OSEK RTOS tasks on TriCore/ARM Cortex-R MCUs handling braking/engine timing, secured cleanly via static `MemMap`, `CSM` Hardware HSM calls, and `SecOC`) and **`AUTOSAR Adaptive`** (POSIX `QNX`/`Embedded Linux` high-compute domains executing dynamic C++ `ara::com` SOME/IP services guarded by ASLR, `ara::iam` capability policies, and `ara::crypto`).",
+        "learningObjectives": [
+          "Match AUTOSAR `Classic` vs `Adaptive` cleanly to real-time safety MCUs vs high-bandwidth ADAS/Zone processors.",
+          "Apply modern C++ compiler protections (`ASLR`, `Stack Canaries`, `CFI`) and `ara::iam` least-privilege policies onto Adaptive apps."
+        ],
+        "sections": [
+          {
+            "id": "sec-misra",
+            "heading": "MISRA C / AUTOSAR C++14",
+            "bodyMarkdown": "Deterministic safety+security coding standards (`MISRA C:2023`, `AUTOSAR C++14`, moving toward Rust safety) curb dynamic allocation hazards in Classic/Adaptive builds.",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Classic AUTOSAR secures deterministic deeply embedded MCUs via static MPU/SecOC configs while Adaptive AUTOSAR runs dynamic POSIX ADAS apps guarded by IAM/CMake hardening.\n\n**Key engineering focus areas for AUTOSAR `Classic` (Static RTOS) vs `Adaptive` (`POSIX C++` / ARA::Crypto) Security:**\n- Match AUTOSAR `Classic` vs `Adaptive` cleanly to real-time safety MCUs vs high-bandwidth ADAS/Zone processors.\n- Apply modern C++ compiler protections (`ASLR`, `Stack Canaries`, `CFI`) and `ara::iam` least-privilege policies onto Adaptive apps.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:AUTO:AUTO-SUPPLY-CSMS",
+      "slug": "automotive-supply-chain-sbom-and-tier1-interface-agreements",
+      "name": "Tier-1 / OEM Supply-Chain Cybersecurity (`CIA` Agreements & ECU `SBOM` Lifecycle)",
+      "parentSlug": null,
+      "shortDescription": "Coordinating 15-year vehicle vulnerability management, signed `CIA` (Cybersecurity Interface Agreements), Tier-2 silicon PSIRT alerts, and immutable ECU `SBOM` tracking.",
+      "secondaryDomainSlugs": [
+        "governance-risk-and-compliance",
+        "application-security-engineering"
+      ],
+      "difficulty": "beginner",
+      "estimatedMinutes": 25,
+      "aliases": [
+        {
+          "alias": "Automotive CIA & ECU SBOM",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "Tier-1 / OEM Supply-Chain Cybersecurity (`CIA` Agreements & ECU `SBOM` Lifecycle)",
+        "summary": "Automotive `UNECE R155` requires binding `Cybersecurity Interface Agreements` + ECU SBOM manifests across multi-tier suppliers supporting 15-year post-SOP vulnerability response.",
+        "bodyMarkdown": "One vehicle combines closed firmware written by dozens of independent Tier-1 ECU houses wrapping Tier-2 RTOS, Bluetooth, and cellular modem SDKs! Under `ISO/SAE 21434 Clause 7`, OEMs execute legally binding **`Cybersecurity Interface Agreements (CIAs)`** defining TARA ownership, 24–72h PSIRT escalation SLAs, mandatory machine-readable ECU **`SBOMs`** (spotting buried `QNX`/`LwIP`/`OpenSSL` CVEs fast!), and clean end-of-cybersecurity-support retirement milestones.",
+        "learningObjectives": [
+          "Structure clear Tier-1 <-> OEM `Cybersecurity Interface Agreements` assigning TARA, pen-testing, and emergency patching duties cleanly.",
+          "Collect standardized CycloneDX/SPDX ECU SBOMs across third-party closed binary modules cleanly ahead of vehicle SOP."
+        ],
+        "sections": [
+          {
+            "id": "sec-eol",
+            "heading": "Legacy Platform Maintenance",
+            "bodyMarkdown": "Automotive models live 15+ years on highways—requiring architectural firewall/gateway isolation once Tier-2 silicon reaches vendor End-of-Life!",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Automotive `UNECE R155` requires binding `Cybersecurity Interface Agreements` + ECU SBOM manifests across multi-tier suppliers supporting 15-year post-SOP vulnerability response.\n\n**Key engineering focus areas for Tier-1 / OEM Supply-Chain Cybersecurity (`CIA` Agreements & ECU `SBOM` Lifecycle):**\n- Structure clear Tier-1 <-> OEM `Cybersecurity Interface Agreements` assigning TARA, pen-testing, and emergency patching duties cleanly.\n- Collect standardized CycloneDX/SPDX ECU SBOMs across third-party closed binary modules cleanly ahead of vehicle SOP.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:AUTO:SUB-AUTO-ISOTP-TP",
+      "slug": "iso-tp-15765-2-transport-layer-fragmentation-and-uds-fuzzing",
+      "name": "`ISO-TP (ISO 15765-2)` Frame Reassembly Mechanics & Gateway Buffer Safety",
+      "parentSlug": "uds-iso-14229-obd-ii-diagnostics-and-securityaccess-bypass",
+      "shortDescription": "How 8-byte classic CAN frames reassemble 4KB UDS/flash blobs (`SF`/`FF`/`CF`/`FC`), flow-control timeout DoS, and boundary overflows inside ECU ISO-TP C stacks.",
+      "secondaryDomainSlugs": ["vulnerability-research", "iot-and-embedded-systems-security"],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 25,
+      "aliases": [
+        {
+          "alias": "ISO-TP (ISO 15765-2) Security",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "`ISO-TP (ISO 15765-2)` Frame Reassembly Mechanics & Gateway Buffer Safety",
+        "summary": "Multi-frame `ISO-TP` diagnostic reassembly exposes classic C integer/buffer overflow risks (`length > rx_buf` in `First Frame`) plus `Flow Control` frame spoofing.",
+        "bodyMarkdown": "Because classic CAN frames pack at most 8 bytes, `UDS` certificates and firmware transfers segment across **`ISO 15765-2` (`ISO-TP`)** headers (`Single Frame 0x0L`, `First Frame 0x1LLL` carrying `4095`-byte lengths, `Flow Control 0x30`, `Consecutive Frames 0x2N`). Custom bare-metal C ECU parsers omitting upper length bounds on `First Frame` lengths (`> buffer_size`), dropping sequence verification on `Consecutive Frames`, or overflowing under `CAN-FD` 64B frames risk remote memory corruption!",
+        "learningObjectives": [
+          "Decode raw `ISO-TP` hex headers (`0x02 10 03`, `0x10 14 ...`, `0x30 00 00`) cleanly during OBD/UDS diagnostics.",
+          "Fuzz ECU `ISO-TP` length and out-of-order consecutive-frame state machines cleanly on desktop HIL rigs."
+        ],
+        "sections": [
+          {
+            "id": "sec-fcspoof",
+            "heading": "Flow Control Frame Interference",
+            "bodyMarkdown": "Rogue peers sending forged `FC Overflow/Wait` (`0x32`) frames on open shared CAN buses abort legitimate diagnostic programming unless segmented.",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Multi-frame `ISO-TP` diagnostic reassembly exposes classic C integer/buffer overflow risks (`length > rx_buf` in `First Frame`) plus `Flow Control` frame spoofing.\n\n**Key engineering focus areas for `ISO-TP (ISO 15765-2)` Frame Reassembly Mechanics & Gateway Buffer Safety:**\n- Decode raw `ISO-TP` hex headers (`0x02 10 03`, `0x10 14 ...`, `0x30 00 00`) cleanly during OBD/UDS diagnostics.\n- Fuzz ECU `ISO-TP` length and out-of-order consecutive-frame state machines cleanly on desktop HIL rigs.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:AUTO:SUB-AUTO-CERT-TRUST-AGILE",
+      "slug": "automotive-pki-and-post-quantum-agility-over-15-year-vehicle-lives",
+      "name": "Vehicle 15-Year PKI Lifecycles: Rotating Root CAs & `PQC` Crypto-Agility in ECUs",
+      "parentSlug": "automotive-supply-chain-sbom-and-tier1-interface-agreements",
+      "shortDescription": "Avoiding mass fleet bricking when 10-year factory Root/TLS/V2X certs expire or ECDSA turns quantum-broken—designing agile HSM boot slots & redundant OTA root anchors.",
+      "secondaryDomainSlugs": [
+        "cryptography-and-post-quantum-cryptography",
+        "quantum-computing-and-quantum-security"
+      ],
+      "difficulty": "advanced",
+      "estimatedMinutes": 25,
+      "aliases": [
+        {
+          "alias": "15-Year Vehicle PKI & PQC Agility",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "Vehicle 15-Year PKI Lifecycles: Rotating Root CAs & `PQC` Crypto-Agility in ECUs",
+        "summary": "Vehicles engineered today stay active into the 2040s—requiring rotatable OTA CA trust stores and dual classical/post-quantum hash (`LMS`/`ML-DSA`) Boot ROM anchors.",
+        "bodyMarkdown": "Hardcoding a single 5-year TLS or OTA Root CA straight inside un-updatable factory ECU flash guarantees mass connectivity outages or insecure fallback bypasses midway through a vehicle's 15-year road life! Modern E/E security builds **redundant revocable secondary trust anchors** verified securely by immutable Mask ROM + **`LMS`/`XMSS` post-quantum hash-based boot fallback** (`tiny ROM verifiers surviving Shor's algorithm through 2045!`) alongside automated `EST`/`ACME` fleet telemetry certificate rotation cleanly.",
+        "learningObjectives": [
+          "Audit every vehicle certificate chain (`Telematics TLS`, `DoIP`, `ISO 15118 Plug&Charge`, `Uptane`) strictly preventing single expiring hard-baked roots.",
+          "Incorporate compact post-quantum `LMS`/`XMSS` verification alongside classical ECDSA inside new ECU hardware specification RFQs."
+        ],
+        "sections": [
+          {
+            "id": "sec-expcheck",
+            "heading": "Offline Clock Expiry Handling",
+            "bodyMarkdown": "Disconnected garage ECUs lacking reliable RTC clocks handle short OTA cert expirations cleanly via signed relative `Time Server` syncs (`never trust raw OBD-spoofed GPS time!`).",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Vehicles engineered today stay active into the 2040s—requiring rotatable OTA CA trust stores and dual classical/post-quantum hash (`LMS`/`ML-DSA`) Boot ROM anchors.\n\n**Key engineering focus areas for Vehicle 15-Year PKI Lifecycles: Rotating Root CAs & `PQC` Crypto-Agility in ECUs:**\n- Audit every vehicle certificate chain (`Telematics TLS`, `DoIP`, `ISO 15118 Plug&Charge`, `Uptane`) strictly preventing single expiring hard-baked roots.\n- Incorporate compact post-quantum `LMS`/`XMSS` verification alongside classical ECDSA inside new ECU hardware specification RFQs.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:AUTO:SUB-AUTO-BOOT-HSM-SEC",
+      "slug": "ecu-secure-boot-hardware-hsm-chains-and-debug-authentication",
+      "name": "Tier-1 ECU Secure Boot (`SHE` / `EVITA`), Authenticated Diagnostics, & `Debug Unlock` PKI",
+      "parentSlug": "automotive-mixed-criticality-hypervisors-and-evita-hsm",
+      "shortDescription": "Validating application flash ahead of CAN initialization via hardware HSM cores (`CMAC`/`ECDSA`), plus non-shared per-VIN ECDSA field-RMA JTAG debugging unlocks.",
+      "secondaryDomainSlugs": [
+        "hardware-and-silicon-security",
+        "iot-and-embedded-systems-security"
+      ],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 25,
+      "aliases": [
+        {
+          "alias": "ECU HSM Secure Boot",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "Tier-1 ECU Secure Boot (`SHE` / `EVITA`), Authenticated Diagnostics, & `Debug Unlock` PKI",
+        "summary": "Automotive HSMs perform fast hardware `AES-CMAC` flash checks at ignition within millisecond crank budgets (`keeping CAN offline on tamper`) and tie JTAG unlocks cleanly to per-VIN ECDSA tokens.",
+        "bodyMarkdown": "Unlike consumer laptops booting over seconds, safety ECUs (`ABS`/`Airbag`) MUST wake and signal valid CAN heartbeats inside `< 50 milliseconds`! Therefore Tier-1 HSMs run ultra-fast parallel **`AES-CMAC` (`SHE`)** or hardware **`ECDSA`/`SHA`** checks straight out of isolated lockstep ROM during initial SRAM power-on (`halting or quarantining CAN TX cleanly if flash integrity fails!`), while factory/field failure analysis authenticates **`JTAG/SWD Debug Unlock`** cleanly via per-device ECUID-bound OEM PKI challenges.",
+        "learningObjectives": [
+          "Meet strict `< 50ms` automotive ignition Secure Boot latency budgets safely using hardware HSM parallel MAC/hash checks.",
+          "Eliminate static universal fleet JTAG passwords strictly in favor of per-ECU-unique (`ECUID` + random challenge) asymmetric RMA unlocks cleanly."
+        ],
+        "sections": [
+          {
+            "id": "sec-shecmac",
+            "heading": "Symmetric Key Derivation Hygiene",
+            "bodyMarkdown": "When `SHE Secure Boot` relies on symmetric CMAC keys stored in OTP/HSM, keys MUST derive cleanly uniquely per ECU silicon (`HKDF(Master, ECUID)`)—zero shared global fleet CMAC keys!",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Automotive HSMs perform fast hardware `AES-CMAC` flash checks at ignition within millisecond crank budgets (`keeping CAN offline on tamper`) and tie JTAG unlocks cleanly to per-VIN ECDSA tokens.\n\n**Key engineering focus areas for Tier-1 ECU Secure Boot (`SHE` / `EVITA`), Authenticated Diagnostics, & `Debug Unlock` PKI:**\n- Meet strict `< 50ms` automotive ignition Secure Boot latency budgets safely using hardware HSM parallel MAC/hash checks.\n- Eliminate static universal fleet JTAG passwords strictly in favor of per-ECU-unique (`ECUID` + random challenge) asymmetric RMA unlocks cleanly.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:AUTO:SUB-AUTO-CLOUD-OTA-BACKEND",
+      "slug": "oem-connected-fleet-cloud-and-ota-pipeline-hardening",
+      "name": "Connected Fleet Cloud Hardening (`MQTT` / `gRPC` Telemetry, KMS Signing, & Rate Limits)",
+      "parentSlug": "automotive-telematics-ivi-modems-connected-apps-and-ota-uptane",
+      "shortDescription": "Protecting cloud connected-vehicle brokers (`mTLS per-VIN X.509` client certs, preventing cross-tenant MQTT `#` wildcard leaks), KMS HSM artifact signing, and DDoS shedding.",
+      "secondaryDomainSlugs": ["cloud-and-container-security", "web-and-api-security"],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 25,
+      "aliases": [
+        {
+          "alias": "Connected Car Cloud & MQTT Security",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "Connected Fleet Cloud Hardening (`MQTT` / `gRPC` Telemetry, KMS Signing, & Rate Limits)",
+        "summary": "Million-vehicle telematics cloud brokers validate per-vehicle hardware `mTLS` certs bound cleanly to topic ACLs so one reverse-engineered car cannot sniff or push commands across sibling fleets.",
+        "bodyMarkdown": "Millions of vehicles publish continuous driving telemetry and wait silently for remote unlock/OTA pings over persistent cloud `MQTT`/`gRPC` brokers. A critical cloud error occurs when brokers use ONE shared fleet credential or allow any connected vehicle to subscribe cleanly to wildcard topics (`vehicles/+/command`)! Compliant telematics brokers mandate **per-VIN hardware HSM `mTLS` certs** enforcing strict `%client_vin` topic authorization ACLs alongside offline `Uptane`/KMS firmware signing.",
+        "learningObjectives": [
+          "Configure AWS IoT / EMQX / broker ACL policies enforcing strict per-vehicle certificate-CN topic isolation (`zero wildcard cross-VIN reads!`).",
+          "Separate telemetry ingestion queues strictly away from privileged OTA command-dispatch control planes cleanly."
+        ],
+        "sections": [
+          {
+            "id": "sec-vincn",
+            "heading": "Cryptographic VIN Binding",
+            "bodyMarkdown": "Deriving subscriber authorization exclusively from verified `X.509 mTLS SAN/CN` rather than trusting JSON payload `\"vin\"` fields prevents instant cross-fleet spoofing!",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Million-vehicle telematics cloud brokers validate per-vehicle hardware `mTLS` certs bound cleanly to topic ACLs so one reverse-engineered car cannot sniff or push commands across sibling fleets.\n\n**Key engineering focus areas for Connected Fleet Cloud Hardening (`MQTT` / `gRPC` Telemetry, KMS Signing, & Rate Limits):**\n- Configure AWS IoT / EMQX / broker ACL policies enforcing strict per-vehicle certificate-CN topic isolation (`zero wildcard cross-VIN reads!`).\n- Separate telemetry ingestion queues strictly away from privileged OTA command-dispatch control planes cleanly.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:AUTO:SUB-AUTO-ADAS-AI-ROB",
+      "slug": "autonomous-ai-perception-adversarial-patches-and-odometry-checks",
+      "name": "Defending Autonomous Vision & Sign-Recognition Models Against Physical `Adversarial Patches`",
+      "parentSlug": "v2x-communication-ieee-1609-2-and-adas-sensor-spoofing",
+      "shortDescription": "Preventing malicious printed stickers/IR patterns on speed signs (`45->85mph` phantom triggers) via certified smoothing, temporal frame consistency, and HD map priors cleanly.",
+      "secondaryDomainSlugs": [
+        "ai-and-machine-learning-security",
+        "emerging-technology-and-specialised-security"
+      ],
+      "difficulty": "advanced",
+      "estimatedMinutes": 25,
+      "aliases": [
+        {
+          "alias": "ADAS Vision Adversarial Patch Defense",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "Defending Autonomous Vision & Sign-Recognition Models Against Physical `Adversarial Patches`",
+        "summary": "Safety-critical vision stacks layer physical camera classification strictly with HD map priors, temporal tracking, and adversarial-training defenses against sign-sticker spoofing.",
+        "bodyMarkdown": "Unconstrained roadside vision CNNs misclassified subtle black-and-white stickers taped cleanly across real physical `STOP` signs (`Eykholt et al.`)—and confused temporary projected phantom signs straight off bridges into sudden ADAS phantom braking! Production automotive autonomy cross-checks single-frame camera inference strictly against **temporal optical flow consistency** (`does that 'sign' have flat projection depth on LiDAR/stereo?`), **verified HD navigation map limits**, and adversarial-patch robust vision training.",
+        "learningObjectives": [
+          "Contrast 2D flat optical projections (`camera spoof`) cleanly against 3D stereo-depth / LiDAR surface validation (`no physical 3D sign thickness!`).",
+          "Combine HD map speed priors safely with real-time vision outputs without introducing sudden dangerous emergency-braking overrides cleanly."
+        ],
+        "sections": [
+          {
+            "id": "sec-phantom",
+            "heading": "Depth Sanity Filtering",
+            "bodyMarkdown": "Checking 3D LiDAR/radar physical geometry before elevating camera sign/pedestrian detections stops split-second billboard/projector hallucinations cleanly.",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Safety-critical vision stacks layer physical camera classification strictly with HD map priors, temporal tracking, and adversarial-training defenses against sign-sticker spoofing.\n\n**Key engineering focus areas for Defending Autonomous Vision & Sign-Recognition Models Against Physical `Adversarial Patches`:**\n- Contrast 2D flat optical projections (`camera spoof`) cleanly against 3D stereo-depth / LiDAR surface validation (`no physical 3D sign thickness!`).\n- Combine HD map speed priors safely with real-time vision outputs without introducing sudden dangerous emergency-braking overrides cleanly.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:AUTO:SUB-AUTO-BLE-AA-CARPLAY",
+      "slug": "wireless-carplay-and-android-auto-wifi-pairing-and-ble-surfaces",
+      "name": "Wireless Projection Security (`Wireless CarPlay` / `Android Auto`) & Cabin Wi-Fi AP Isolation",
+      "parentSlug": "automotive-telematics-ivi-modems-connected-apps-and-ota-uptane",
+      "shortDescription": "Locking IVI `5GHz Wi-Fi Direct` / BLE projection onboarding (`WPA2/WPA3` random ephemeral pairing keys vs static presets) cleanly from internal vehicle CAN/ethernet control planes.",
+      "secondaryDomainSlugs": ["wireless-and-rf-security", "mobile-security"],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 20,
+      "aliases": [
+        {
+          "alias": "Wireless CarPlay / Android Auto Security",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "Wireless Projection Security (`Wireless CarPlay` / `Android Auto`) & Cabin Wi-Fi AP Isolation",
+        "summary": "Wireless CarPlay and Android Auto bridge high-speed 5GHz Wi-Fi video directly into vehicle head units—demanding strong per-pairing random passphrases and strict Gateway firewalling.",
+        "bodyMarkdown": "Modern cabins spin up dedicated internal `5GHz Wi-Fi` hotspots + Bluetooth BLE beacons so driver phones project `CarPlay`/`Android Auto` UIs smoothly! Vulnerabilities surface cleanly whenever head units reuse static/predictable Wi-Fi passphrases (`allowing parking-lot passengers to join cabin APs silently!`), expose debug `SSH`/`Telnet`/`ADB` over wireless projection interfaces, or leave `IVI` Wi-Fi subnets insufficiently isolated off internal automotive gateways.",
+        "learningObjectives": [
+          "Audit cabin wireless hotspot/projection AP profiles verifying zero static passphrases, enabled client isolation (`AP isolation`), and zero open debug ports.",
+          "Verify strict IVI-to-Gateway packet filtering regardless of whether USB or Wi-Fi projection is active cleanly."
+        ],
+        "sections": [
+          {
+            "id": "sec-cabinwifi",
+            "heading": "Guest Hotspot Client Isolation",
+            "bodyMarkdown": "Always enable L2 `Client-to-Client Isolation` across in-car passenger cellular Wi-Fi hotspots so passenger devices cannot attack each other or car infrastructure.",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Wireless CarPlay and Android Auto bridge high-speed 5GHz Wi-Fi video directly into vehicle head units—demanding strong per-pairing random passphrases and strict Gateway firewalling.\n\n**Key engineering focus areas for Wireless Projection Security (`Wireless CarPlay` / `Android Auto`) & Cabin Wi-Fi AP Isolation:**\n- Audit cabin wireless hotspot/projection AP profiles verifying zero static passphrases, enabled client isolation (`AP isolation`), and zero open debug ports.\n- Verify strict IVI-to-Gateway packet filtering regardless of whether USB or Wi-Fi projection is active cleanly.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:AUTO:SUB-AUTO-PASSIVE-PRIVACY",
+      "slug": "connected-car-data-privacy-gdpr-telematics-telemetry-and-cameras",
+      "name": "Connected Vehicle Privacy Engineering (`Telemetry Opt-Out`, `Dashcam/Sentry PII`, & Erasure)",
+      "parentSlug": "automotive-digital-forensics-edr-infotainment-carving-and-privacy",
+      "shortDescription": "Minimizing location/biometric cabin camera exports (`Data Minimization`), GDPR Subject Erasure across fleet data lakes, and automatic rental-fleet token wipes cleanly.",
+      "secondaryDomainSlugs": ["governance-risk-and-compliance"],
+      "difficulty": "beginner",
+      "estimatedMinutes": 20,
+      "aliases": [
+        {
+          "alias": "Connected Car Data Privacy",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "Connected Vehicle Privacy Engineering (`Telemetry Opt-Out`, `Dashcam/Sentry PII`, & Erasure)",
+        "summary": "Modern internet-connected cars capture continuous GPS trips, voice commands, and exterior cameras—requiring edge anonymization, clear consent, and automatic lease/resale cloud decoupling.",
+        "bodyMarkdown": "Regulatory privacy audits repeatedly flag connected automakers over harvesting fine-grained GPS commutes, driver harsh-braking scores sold silently to third-party insurers, and unredacted exterior Sentry/cabin camera captures! Engineering privacy cleanly mandates **strict local pre-processing** (`anonymous aggregate traffic telemetry rather than raw VIN+GPS coordinates`), explicit granular consent prompts separating safety recall alerts away from insurance data sharing, and instant ownership-transfer token clearing cleanly.",
+        "learningObjectives": [
+          "Implement privacy-preserving fleet telemetry aggregation cleanly stripping continuous `VIN + home/work GPS` linkage wherever unneeded.",
+          "Guarantee complete cryptographic local + backend account revocation workflows during vehicle trade-ins, rentals, and fleet decommissioning."
+        ],
+        "sections": [
+          {
+            "id": "sec-cabin-cam",
+            "heading": "In-Cabin Driver Monitoring (DMS) Hygiene",
+            "bodyMarkdown": "Process mandatory `DMS` drowsiness/distraction camera feeds strictly inside local edge NPU RAM (`zero raw driver face video uploads to clouds!`).",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Modern internet-connected cars capture continuous GPS trips, voice commands, and exterior cameras—requiring edge anonymization, clear consent, and automatic lease/resale cloud decoupling.\n\n**Key engineering focus areas for Connected Vehicle Privacy Engineering (`Telemetry Opt-Out`, `Dashcam/Sentry PII`, & Erasure):**\n- Implement privacy-preserving fleet telemetry aggregation cleanly stripping continuous `VIN + home/work GPS` linkage wherever unneeded.\n- Guarantee complete cryptographic local + backend account revocation workflows during vehicle trade-ins, rentals, and fleet decommissioning.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:AUTO:SUB-AUTO-UDS-BOOTLOADER-VER",
+      "slug": "uds-reflash-verification-ecdsa-crc-checks-and-fail-safe-boot",
+      "name": "Securing ECU `UDS` Reflash Sequences (`0x34`/`0x36`/`0x37`/`0x31 Verify` & CRC Myths)",
+      "parentSlug": "uds-iso-14229-obd-ii-diagnostics-and-securityaccess-bypass",
+      "shortDescription": "Why legacy CRC-32 `CheckMemory` checks inside UDS `RoutineControl 0x31` fail completely against tampered flashes—and mandating full ECDSA/Ed25519 signature checks prior to flash commit.",
+      "secondaryDomainSlugs": [
+        "cryptography-and-post-quantum-cryptography",
+        "iot-and-embedded-systems-security"
+      ],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 25,
+      "aliases": [
+        {
+          "alias": "UDS Secure Flash Signing",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "Securing ECU `UDS` Reflash Sequences (`0x34`/`0x36`/`0x37`/`0x31 Verify` & CRC Myths)",
+        "summary": "Diagnostic `RoutineControl 0x31` verification routines MUST verify cryptographic OEM asymmetric signatures + anti-rollback version numbers inside inactive flash banks rather than relying solely on CRCs or UDS `0x27` passwords.",
+        "bodyMarkdown": "Classic OBD ECU flashing follows `RequestDownload (0x34) -> TransferData (0x36) -> RequestTransferExit (0x37) -> RoutineControl CheckMemory (0x31)`. Historically, once an attacker cracked `Service 0x27` Seed-Key (or bypassed it via memory tricks), `0x31` verified merely a trivial **non-cryptographic CRC-32**! Secure bootloaders ALWAYS verify an asymmetric **OEM ECDSA/ML-DSA signature** strictly across the transferred binary (`plus Security Version monotonicity`) inside the Bootloader *before* erasing/marking active application sectors valid.",
+        "learningObjectives": [
+          "Explain why `UDS 0x27 / 0x29` access authentication alone is insufficient unless flashed payloads carry verified asymmetric OEM signatures.",
+          "Design atomic A/B or Boot-Protected flash sequences resisting bricking cleanly if power drops mid-`TransferData`."
+        ],
+        "sections": [
+          {
+            "id": "sec-anti-tune",
+            "heading": "Dual Safety + Anti-Rollback Integrity",
+            "bodyMarkdown": "Check both OEM cryptographic signature AND rollback counter strictly inside immutable Boot/HSM routines prior to activating reflashed banks.",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Diagnostic `RoutineControl 0x31` verification routines MUST verify cryptographic OEM asymmetric signatures + anti-rollback version numbers inside inactive flash banks rather than relying solely on CRCs or UDS `0x27` passwords.\n\n**Key engineering focus areas for Securing ECU `UDS` Reflash Sequences (`0x34`/`0x36`/`0x37`/`0x31 Verify` & CRC Myths):**\n- Explain why `UDS 0x27 / 0x29` access authentication alone is insufficient unless flashed payloads carry verified asymmetric OEM signatures.\n- Design atomic A/B or Boot-Protected flash sequences resisting bricking cleanly if power drops mid-`TransferData`.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:AUTO:SUB-AUTO-TSN-PTP-SECURITY",
+      "slug": "automotive-ieee-802-1as-gptp-time-synchronization-security",
+      "name": "Automotive Time-Sync Integrity (`IEEE 802.1AS gPTP` Best Master Spoofing & Redundancy)",
+      "parentSlug": "automotive-ethernet-1000base-t1-tsn-macsec-and-vlan-segmentation",
+      "shortDescription": "Locking `Best Master Clock Algorithm (BMCA)` switch port configurations cleanly (`grandmaster isolation`) so compromised endpoints cannot desynchronize ADAS LiDAR/camera timestamps.",
+      "secondaryDomainSlugs": ["networking-and-network-security"],
+      "difficulty": "advanced",
+      "estimatedMinutes": 20,
+      "aliases": [
+        {
+          "alias": "Automotive gPTP TSN Security",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "Automotive Time-Sync Integrity (`IEEE 802.1AS gPTP` Best Master Spoofing & Redundancy)",
+        "summary": "Static automotive Ethernet switch port roles block dynamic BMCA grandmaster hijacks cleanly so infotainment ECUs cannot skew synchronized ADAS sensor fusion timestamps.",
+        "bodyMarkdown": "Autonomous fusion computers correlate `LiDAR`, camera, and `Radar` timestamps synchronously to sub-microsecond accuracy over **`IEEE 802.1AS gPTP`** (`Time-Sensitive Networking`). In open Ethernet profiles running dynamic **`Best Master Clock Algorithm (BMCA)`**, any rogue compromised node advertising `Priority1 = 0` wins grandmaster election cleanly and jumps time arbitrarily—desynchronizing sensor tracking AND breaking `SecOC` freshness! Automotive TSN disables dynamic `BMCA` cleanly via static switch-port `Master/Slave` roles + `MACsec`.",
+        "learningObjectives": [
+          "Lock static switch port `gPTP` roles (`drop inbound Announce/Sync packets cleanly on untrusted ECU edge ports!`).",
+          "Combine `gPTP` switch role locks cleanly with local clock slew-rate clamping (`reject crazy millisecond-per-tick jumps!`)."
+        ],
+        "sections": [
+          {
+            "id": "sec-staticbmca",
+            "heading": "Static Vehicle Harness Advantage",
+            "bodyMarkdown": "Unlike open IT offices, static fixed vehicle harnesses let TSN switches hardcode the single verified Central Grandmaster port permanently.",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Static automotive Ethernet switch port roles block dynamic BMCA grandmaster hijacks cleanly so infotainment ECUs cannot skew synchronized ADAS sensor fusion timestamps.\n\n**Key engineering focus areas for Automotive Time-Sync Integrity (`IEEE 802.1AS gPTP` Best Master Spoofing & Redundancy):**\n- Lock static switch port `gPTP` roles (`drop inbound Announce/Sync packets cleanly on untrusted ECU edge ports!`).\n- Combine `gPTP` switch role locks cleanly with local clock slew-rate clamping (`reject crazy millisecond-per-tick jumps!`).",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:AUTO:SUB-AUTO-MACSEC-KEYING",
+      "slug": "automotive-macsec-static-cak-vs-mka-key-agreement",
+      "name": "Implementing Automotive `802.1AE MACsec` (`MKA` Keying & ECU Fast-Boot Requirements)",
+      "parentSlug": "automotive-ethernet-1000base-t1-tsn-macsec-and-vlan-segmentation",
+      "shortDescription": "Negotiating wire-speed AES-GCM link keys over `802.1X MKA` within strict `< 50ms` ignition boot budgets across zonal automotive switches and ADAS computers cleanly.",
+      "secondaryDomainSlugs": [
+        "cryptography-and-post-quantum-cryptography",
+        "networking-and-network-security"
+      ],
+      "difficulty": "advanced",
+      "estimatedMinutes": 25,
+      "aliases": [
+        {
+          "alias": "Automotive MACsec MKA",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "Implementing Automotive `802.1AE MACsec` (`MKA` Keying & ECU Fast-Boot Requirements)",
+        "summary": "Zonal Ethernet switches deploy PHY-integrated `MACsec` (`AES-128/256-GCM`) keyed cleanly via `MKA` Pre-Shared/TLS-Provisioned CAKs avoiding cold-boot link latency spikes.",
+        "bodyMarkdown": "Physical Ethernet backbones crossing exterior bumpers (`front radar` <-> `zonal switch`) face easy splicing/MitM exposure cleanly eliminated by hardware **`IEEE 802.1AE MACsec`** (`0-latency line-rate AES-GCM encryption + XPN 64-bit packet numbers`) integrated directly inside automotive switch/PHY silicon! Because classic enterprise `802.1X EAP-TLS` adds hundreds of milliseconds on cold start, zonal architectures bootstrap **`MKA` (`MACsec Key Agreement`)** rapidly cleanly using unique per-link hardware-derived `CAK` secrets provisioned via HSM.",
+        "learningObjectives": [
+          "Compare slow IT `802.1X EAP-TLS` cold-start delays against fast automotive `MKA` pre-provisioned per-port CAK key handshakes cleanly.",
+          "Configure periodic `SAK` (Security Association Key) rotation cleanly without dropping critical active TSN sensor streams."
+        ],
+        "sections": [
+          {
+            "id": "sec-xpn",
+            "heading": "64-Bit Extended Packet Number (XPN)",
+            "bodyMarkdown": "Enabling `XPN` (`64-bit` replay numbers) prevents 1000BASE-T1 high-speed frame counter wraparound exhaustions during long drives safely cleanly.",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Zonal Ethernet switches deploy PHY-integrated `MACsec` (`AES-128/256-GCM`) keyed cleanly via `MKA` Pre-Shared/TLS-Provisioned CAKs avoiding cold-boot link latency spikes.\n\n**Key engineering focus areas for Implementing Automotive `802.1AE MACsec` (`MKA` Keying & ECU Fast-Boot Requirements):**\n- Compare slow IT `802.1X EAP-TLS` cold-start delays against fast automotive `MKA` pre-provisioned per-port CAK key handshakes cleanly.\n- Configure periodic `SAK` (Security Association Key) rotation cleanly without dropping critical active TSN sensor streams.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:AUTO:SUB-AUTO-CAR-BENCH-TOOLS",
+      "slug": "automotive-security-tooling-savvcan-wireshark-isotp-and-udsoncan",
+      "name": "Open Automotive Analysis Tooling (`SavvyCAN`, `python-can`, `udsoncan`, & `Wireshark`)",
+      "parentSlug": "automotive-pentesting-bench-setups-can-fuzzing-and-ecu-dumping",
+      "shortDescription": "Analyzing live DBC/CAN-FD logs cleanly inside `SavvyCAN`, scripting reproducible `udsoncan`/`can-isotp` diagnostic tests cleanly in Python, and Wireshark protocol dissectors.",
+      "secondaryDomainSlugs": ["defensive-security-and-blue-teaming"],
+      "difficulty": "beginner",
+      "estimatedMinutes": 20,
+      "aliases": [
+        {
+          "alias": "SavvyCAN & udsoncan Tooling",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "Open Automotive Analysis Tooling (`SavvyCAN`, `python-can`, `udsoncan`, & `Wireshark`)",
+        "summary": "Linux `SocketCAN` pairs smoothly with `SavvyCAN`, `Wireshark`, and Python `udsoncan` to inspect live ECU bench behaviors without proprietary dealer licensing locks.",
+        "bodyMarkdown": "Open Linux tooling democratizes defensive and OEM ECU bench testing completely: **`vcan0`** virtual interfaces simulate multi-node CAN networks locally in CI pipelines; **`SavvyCAN`** graphs signal plots and reverse-engineers DBC bitfields cleanly from PCAP/ASC captures; **`Wireshark`** dissects native `SocketCAN`, `ISO-TP`, `UDS`, `DoIP`, and `SOME/IP` directly; and typed Python libraries (`python-can`, `can-isotp`, `udsoncan`) automate clean compliance/access-control verification cleanly on desk benches.",
+        "learningObjectives": [
+          "Spin up virtual `vcan0` test interfaces (`modprobe vcan && ip link add dev vcan0 type vcan`) cleanly inside Linux test CI.",
+          "Script repeatable Python `udsoncan` compliance assertions checking locked production ECUs reject `0x23 ReadMemory` / unauthorized `0x27` seeds."
+        ],
+        "sections": [
+          {
+            "id": "sec-vcanci",
+            "heading": "ECU Gateway Regression CI",
+            "bodyMarkdown": "Running automated virtual `vcan` + `SocketCAN` integration suites catches accidental firewall/gateway rule drops before hardware builds ship!",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Linux `SocketCAN` pairs smoothly with `SavvyCAN`, `Wireshark`, and Python `udsoncan` to inspect live ECU bench behaviors without proprietary dealer licensing locks.\n\n**Key engineering focus areas for Open Automotive Analysis Tooling (`SavvyCAN`, `python-can`, `udsoncan`, & `Wireshark`):**\n- Spin up virtual `vcan0` test interfaces (`modprobe vcan && ip link add dev vcan0 type vcan`) cleanly inside Linux test CI.\n- Script repeatable Python `udsoncan` compliance assertions checking locked production ECUs reject `0x23 ReadMemory` / unauthorized `0x27` seeds.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:AUTO:SUB-AUTO-ISOBUS-AGRI",
+      "slug": "agricultural-autonomous-tractor-security-iso-11783-isobus",
+      "name": "Autonomous Agriculture Security (`ISO 11783 ISOBUS`, Guidance RTK Spoofing, & Implements)",
+      "parentSlug": "commercial-trucking-and-agricultural-protocols-sae-j1939-isobus",
+      "shortDescription": "How unauthenticated `ISOBUS` implements plug directly onto tractor J1939 guidance buses—requiring gateway implement firewalling and resilient RTK-GNSS spoofing checks cleanly.",
+      "secondaryDomainSlugs": ["industrial-and-ot-security", "wireless-and-rf-security"],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 25,
+      "aliases": [
+        {
+          "alias": "ISO 11783 ISOBUS Security",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "Autonomous Agriculture Security (`ISO 11783 ISOBUS`, Guidance RTK Spoofing, & Implements)",
+        "summary": "Modern precision tractors run autonomous GPS RTK autosteer and third-party external `ISOBUS` sprayers/planters requiring strict Task-Controller gateway filtering.",
+        "bodyMarkdown": "Precision agriculture blends automated combine harvesters, centimeter-precision RTK GPS receivers, cloud farm telemetry, and third-party rear `ISOBUS (ISO 11783 — built atop J1939)` sprayers plugged directly into open tractor rear sockets! Securing precision ag mandates isolating exposed rear Implement CAN buses behind strict **Tractor ECU Gateway Filters** (`blocking arbitrary external implements from injecting autosteer guidance commands!`), hardening farm LTE/cloud links, and cross-checking RTK correction streams.",
+        "learningObjectives": [
+          "Enforce strict Tractor Implement ECU filtering blocking unauthenticated external `ISOBUS` nodes from steering propulsion buses cleanly.",
+          "Protect cloud RTK-GNSS correction streams (`NTRIP over TLS`) against precision-guidance disruption cleanly."
+        ],
+        "sections": [
+          {
+            "id": "sec-agcloud",
+            "heading": "Fleet Telematics Food-Supply Impact",
+            "bodyMarkdown": "Protecting farm-fleet cloud portals and offline manual-steer overrides avoids ransomware halts cleanly during tight critical planting/harvest windows.",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Modern precision tractors run autonomous GPS RTK autosteer and third-party external `ISOBUS` sprayers/planters requiring strict Task-Controller gateway filtering.\n\n**Key engineering focus areas for Autonomous Agriculture Security (`ISO 11783 ISOBUS`, Guidance RTK Spoofing, & Implements):**\n- Enforce strict Tractor Implement ECU filtering blocking unauthenticated external `ISOBUS` nodes from steering propulsion buses cleanly.\n- Protect cloud RTK-GNSS correction streams (`NTRIP over TLS`) against precision-guidance disruption cleanly.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:AUTO:SUB-AUTO-EV-SMART-ROAMING",
+      "slug": "ev-roaming-ecosystems-ocpi-billing-integrity-and-smart-charging",
+      "name": "EV Roaming Backend Security (`OCPI` APIs, `ISO 15118` Cross-Network Billing, & Demand Shaving)",
+      "parentSlug": "ev-charging-security-ocpp-iso-15118-plug-and-charge-and-slac",
+      "shortDescription": "Securing eMSP <-> CPO `OCPI` REST roaming tokens, stopping QR-code sticker tampering at pay-by-app stations, and grid-safe demand-response power bounds.",
+      "secondaryDomainSlugs": [
+        "web-and-api-security",
+        "emerging-technology-and-specialised-security"
+      ],
+      "difficulty": "beginner",
+      "estimatedMinutes": 20,
+      "aliases": [
+        {
+          "alias": "EV OCPI Roaming Security",
+          "aliasType": "acronym"
+        }
+      ],
+      "revision": {
+        "title": "EV Roaming Backend Security (`OCPI` APIs, `ISO 15118` Cross-Network Billing, & Demand Shaving)",
+        "summary": "Beyond station hardware, EV backends enforce `OCPI` mutual auth, verify digital terminal screens over sticker-prone physical QR decals (`Quishing`), and cap fleet load ramps.",
+        "bodyMarkdown": "Public EV charging spans competing Charge Point Operators (`CPOs`) and e-Mobility Service Providers (`eMSPs`) connected over **`OCPI`** REST APIs. Operators harden `OCPI` server-to-server tokens via mTLS + strict HMAC/rate-limits, replace static physical QR-code stickers (`frequently overlaid by roadside QR phishing Quishing stickers stealing credit cards!`) with dynamically generated charger LCD screen QR URLs, and bound automated `OCPP Smart Charging` grid ramp profiles cleanly.",
+        "learningObjectives": [
+          "Mitigate public EV station QR-sticker overlay scams (`Quishing`) cleanly via LCD dynamic QR displays, Plug&Charge, or contactless EMV terminals.",
+          "Secure `OCPI` roaming API endpoints cleanly against BOLA billing fraud and unauthorized remote charger start/stop calls."
+        ],
+        "sections": [
+          {
+            "id": "sec-quish",
+            "heading": "Retire Static Printed QR Stickers",
+            "bodyMarkdown": "Adhesive QR payment decals on outdoor poles are trivial physical phishing targets—render dynamic signed session URLs inside vandal-resistant LCDs instead!",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Beyond station hardware, EV backends enforce `OCPI` mutual auth, verify digital terminal screens over sticker-prone physical QR decals (`Quishing`), and cap fleet load ramps.\n\n**Key engineering focus areas for EV Roaming Backend Security (`OCPI` APIs, `ISO 15118` Cross-Network Billing, & Demand Shaving):**\n- Mitigate public EV station QR-sticker overlay scams (`Quishing`) cleanly via LCD dynamic QR displays, Plug&Charge, or contactless EMV terminals.\n- Secure `OCPI` roaming API endpoints cleanly against BOLA billing fraud and unauthorized remote charger start/stop calls.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:AUTO:SUB-AUTO-SDV-SOA-ARCH",
+      "slug": "software-defined-vehicle-sdv-containers-and-zero-trust-zones",
+      "name": "Software-Defined Vehicle (`SDV`) Architecture: Containers, Service Meshes, & App Stores",
+      "parentSlug": "modern-vehicle-ee-architecture-ecus-gateways-and-zonal",
+      "shortDescription": "Deploying signed Linux/POSIX containers cleanly inside High-Performance Vehicle Computers (`HPCs`), isolating third-party apps away from vehicle actuation APIs via capability Zero Trust.",
+      "secondaryDomainSlugs": ["cloud-and-container-security", "application-security-engineering"],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 25,
+      "aliases": [
+        {
+          "alias": "Software-Defined Vehicle Security",
+          "aliasType": "acronym"
+        }
+      ],
+      "revision": {
+        "title": "Software-Defined Vehicle (`SDV`) Architecture: Containers, Service Meshes, & App Stores",
+        "summary": "SDVs mirror cloud-native container isolation inside central vehicle HPCs while isolating third-party apps behind strict brokered vehicle-signal capability APIs (`COVESA VSS`).",
+        "bodyMarkdown": "Modern Software-Defined Vehicles (`SDVs`) replace scattered fixed-function firmware with centralized High-Performance Computers (`HPCs`) running containerized services (`Podman`/`SELinux`/`SOME/IP`/`gRPC`) plus dynamic third-party ecosystem apps! Securing SDVs requires immutable verified root filesystems (`dm-verity`), cryptographically signed container images, strict cgroup/CPU deterministic quotas (`preventing cabin media containers from starving ADAS compute!`), and zero direct CAN permissions for non-OEM apps cleanly.",
+        "learningObjectives": [
+          "Isolate non-safety containerized third-party cabin apps cleanly via read-only signed images, user namespaces, and CPU/RAM cgroup QoS bounds.",
+          "Gate COVESA Vehicle Signal Specification (`VSS`) API access rigorously with signed capability tokens (`never grant arbitrary write signals to app-store packages!`)."
+        ],
+        "sections": [
+          {
+            "id": "sec-qos",
+            "heading": "Compute Starvation Protection",
+            "bodyMarkdown": "Guaranteed deterministic CPU/memory partitioning ensures rogue runaway infotainment containers never delay critical vehicle driver notifications.",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "SDVs mirror cloud-native container isolation inside central vehicle HPCs while isolating third-party apps behind strict brokered vehicle-signal capability APIs (`COVESA VSS`).\n\n**Key engineering focus areas for Software-Defined Vehicle (`SDV`) Architecture: Containers, Service Meshes, & App Stores:**\n- Isolate non-safety containerized third-party cabin apps cleanly via read-only signed images, user namespaces, and CPU/RAM cgroup QoS bounds.\n- Gate COVESA Vehicle Signal Specification (`VSS`) API access rigorously with signed capability tokens (`never grant arbitrary write signals to app-store packages!`).",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:AUTO:SUB-AUTO-BLACKBOX-CAR-DFIR",
+      "slug": "car-resale-privacy-sanitization-and-telematics-ownership-transfer",
+      "name": "Automotive DFIR: Validating Infotainment Privacy Wipes & Ownership Handover Workflows",
+      "parentSlug": "automotive-digital-forensics-edr-infotainment-carving-and-privacy",
+      "shortDescription": "Testing cryptographic factory reset completeness (`NIST 800-88`) over IVI navigation/Bluetooth caches cleanly alongside revocation of previous-owner mobile app API links.",
+      "secondaryDomainSlugs": ["digital-forensics-and-incident-response"],
+      "difficulty": "beginner",
+      "estimatedMinutes": 20,
+      "aliases": [
+        {
+          "alias": "Vehicle Ownership Handover Privacy",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "Automotive DFIR: Validating Infotainment Privacy Wipes & Ownership Handover Workflows",
+        "summary": "Car resale privacy verification checks BOTH physical eMMC cryptographic key-destruction on `Factory Reset` AND automatic cloud revocation of former owners' companion mobile apps.",
+        "bodyMarkdown": "Following real-world used-car privacy incidents where previous owners retained remote unlock/GPS tracking via cloud smartphone apps months after trade-in (`or repair shops extracted unencrypted contacts cleanly from swapped head units!`), OEM verification suites verify: **1)** Head-unit `Factory Reset` triggers full cryptographic key-erasure (`zero residual SQLite WAL logs or unlinked flash blocks!`); and **2)** On-board reset signals OEM clouds immediately to purge previous-owner tokens cleanly.",
+        "learningObjectives": [
+          "Audit used-vehicle infotainment units cleanly post-reset verifying absence of residual paired phone MACs, garage codes (`HomeLink`), Wi-Fi PSKs, and SQLite home coordinates.",
+          "Automate bilateral OEM cloud <-> vehicle synchronization revoking legacy owner mobile keys cleanly on title transfer or reset."
+        ],
+        "sections": [
+          {
+            "id": "sec-homelink",
+            "heading": "Garage Remote (HomeLink) Residuals",
+            "bodyMarkdown": "Always remember physical mirror/overhead `HomeLink` RF transceivers store homeowner rolling keys separately outside OS infotainment menus—wipe separately!",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Car resale privacy verification checks BOTH physical eMMC cryptographic key-destruction on `Factory Reset` AND automatic cloud revocation of former owners' companion mobile apps.\n\n**Key engineering focus areas for Automotive DFIR: Validating Infotainment Privacy Wipes & Ownership Handover Workflows:**\n- Audit used-vehicle infotainment units cleanly post-reset verifying absence of residual paired phone MACs, garage codes (`HomeLink`), Wi-Fi PSKs, and SQLite home coordinates.\n- Automate bilateral OEM cloud <-> vehicle synchronization revoking legacy owner mobile keys cleanly on title transfer or reset.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    }
+  ]
+}

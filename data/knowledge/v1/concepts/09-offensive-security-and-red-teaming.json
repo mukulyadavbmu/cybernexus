@@ -1,0 +1,1211 @@
+{
+  "domainSlug": "offensive-security-and-red-teaming",
+  "wave": "m12.2",
+  "concepts": [
+    {
+      "canonicalId": "CNX:OFF:ETHICS-METHODOLOGY",
+      "slug": "offensive-testing-rules-of-engagement-and-ptes",
+      "name": "Penetration Testing Methodology (PTES) & Rules of Engagement",
+      "parentSlug": null,
+      "shortDescription": "Authorized adversary simulation governance: written RoE authorization, clear IP/domain scopes, out-of-bounds protections, emergency deconfliction, and CVSS/risk reporting.",
+      "secondaryDomainSlugs": ["governance-risk-and-compliance"],
+      "difficulty": "beginner",
+      "estimatedMinutes": 35,
+      "aliases": [
+        { "alias": "PTES", "aliasType": "acronym" },
+        { "alias": "Rules of Engagement", "aliasType": "common_term" }
+      ],
+      "revision": {
+        "title": "Penetration Testing Methodology (PTES) & Rules of Engagement",
+        "summary": "Authorized offensive security begins strictly with signed Rules of Engagement (`RoE`), verified target boundaries, safety guardrails, and clear deconfliction contacts.",
+        "bodyMarkdown": "Unlike unauthorized intrusion, ethical security testing follows explicit legal/contractual **Rules of Engagement**: Pre-Engagement Interactions, Intelligence Gathering, Threat Modeling, Vulnerability Analysis, Exploitation, Post-Exploitation, and Executive + Technical Reporting (**PTES**).\n\nCritical guardrails require explicit approval before touching production Availability/DoS, third-party SaaS vendors, or live customer PII beyond clean proof-of-concept flags.",
+        "learningObjectives": [
+          "Draft clear scope definitions, emergency stop contacts, and data-handling policies before any scan begins.",
+          "Differentiate compliance vulnerability scanning from objective-led Red Teaming and Penetration Testing."
+        ],
+        "sections": [
+          {
+            "id": "roe-pillars",
+            "heading": "Mandatory RoE Authorization Controls",
+            "bodyMarkdown": "Confirm explicit CIDR/domain ownership, allowed testing windows, third-party cloud notices where applicable, and clean-up verification obligations.",
+            "order": 0
+          },
+          {
+            "id": "red-vs-pentest",
+            "heading": "Pentest vs Adversary Emulation (Red Team)",
+            "bodyMarkdown": "Penetration testing enumerates broad technical flaws rapidly across a defined target surface; Red Teaming tests detection/SOC resilience stealthily against specific business crown-jewel objectives.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:OFF:THREAT-OP-FRAMEWORK",
+      "slug": "adversary-emulation-and-mitre-attack-mapping",
+      "name": "Adversary Emulation and Cyber Kill Chain / MITRE ATT&CK",
+      "parentSlug": "offensive-testing-rules-of-engagement-and-ptes",
+      "shortDescription": "Structuring realistic purple/red team exercises directly from documented TTPs (`MITRE ATT&CK` tactics & techniques) to validate defensive telemetry gaps cleanly.",
+      "secondaryDomainSlugs": [
+        "threat-intelligence-and-osint",
+        "defensive-security-and-blue-teaming"
+      ],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 35,
+      "aliases": [{ "alias": "Adversary Emulation", "aliasType": "common_term" }],
+      "revision": {
+        "title": "Adversary Emulation and Cyber Kill Chain / MITRE ATT&CK",
+        "summary": "Adversary Emulation selects real threat-group MITRE ATT&CK chains, executes transparent test behaviors, and drives purple-team SIEM detection improvements.",
+        "bodyMarkdown": "Instead of running static unchained metasploit scanners noisily, Red/Purple exercises emulate concrete adversary workflows: Initial Access -> Execution -> Persistence -> Credential Access -> Lateral Movement -> Exfiltration/Impact—tagging every exercise timestamp directly to MITRE ATT&CK IDs so Blue Teams tune alerts objectively.",
+        "learningObjectives": [
+          "Map offensive execution techniques accurately onto MITRE ATT&CK tactics for purple-team telemetry validation.",
+          "Verify SIEM/EDR alert coverage objectively across end-to-end attack chains."
+        ],
+        "sections": [
+          {
+            "id": "purple-teaming",
+            "heading": "Collaborative Purple Team Cycles",
+            "bodyMarkdown": "Red Team demonstrates exact technique execution transparently while SOC engineers verify real logs (`Sysmon`/`CloudTrail`) in parallel cleanly.",
+            "order": 0
+          },
+          {
+            "id": "deconfliction",
+            "heading": "Test Attribution & Clean Deconfliction Logs",
+            "bodyMarkdown": "Maintain tamper-evident timestamped test logs cleanly distinguishing Red Team commands from real hostile intrusions.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:OFF:PASSIVE-ACTIVE-RECON",
+      "slug": "attack-surface-enumeration-and-active-discovery",
+      "name": "External Attack Surface Discovery and Enumeration",
+      "parentSlug": null,
+      "shortDescription": "Mapping exposed assets responsibly across Certificate Transparency logs (`crt.sh`), BGP/ASN blocks, DNS records, cloud buckets, and non-destructive port/service probes.",
+      "secondaryDomainSlugs": ["threat-intelligence-and-osint", "networking-and-network-security"],
+      "difficulty": "beginner",
+      "estimatedMinutes": 40,
+      "aliases": [{ "alias": "Attack Surface Mapping", "aliasType": "common_term" }],
+      "revision": {
+        "title": "External Attack Surface Discovery and Enumeration",
+        "summary": "Asset discovery uncovers forgotten shadow subdomains, exposed staging environments, stale CNAMEs (dangling DNS), and legacy TLS services before attackers do.",
+        "bodyMarkdown": "Breaches regularly strike unmonitored shadow IT rather than hardened flagship web portals! Combine passive **ASN/WHOIS lookup**, **Certificate Transparency log mining**, **DNS zone/subdomain enumeration**, and careful service fingerprinting (`Nmap -sV`) within explicitly authorized test boundaries cleanly.",
+        "learningObjectives": [
+          "Enumerate authorized organizational assets across CT logs, BGP ASNs, DNS records, and public metadata cleanly.",
+          "Identify dangling CNAME subdomain-takeover exposures proactively."
+        ],
+        "sections": [
+          {
+            "id": "ct-logs",
+            "heading": "Certificate Transparency Discovery Trade-Offs",
+            "bodyMarkdown": "Public TLS CAs append every issued cert to immutable CT logs—exposing internal `staging-internal.example` names unless wildcards or private PKI are used cleanly.",
+            "order": 0
+          },
+          {
+            "id": "dangling-cname",
+            "heading": "Subdomain Takeover via Dangling CNAMEs",
+            "bodyMarkdown": "Decommissioning a Heroku/CloudFront/Azure app while leaving DNS `CNAME` records dangling allows attackers to claim the target SaaS tenant hostname cleanly!",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:OFF:SUBDOMAIN-TAKEOVER",
+      "slug": "dangling-dns-and-subdomain-takeover-mechanics",
+      "name": "Dangling DNS Records and Subdomain Takeover Assessment",
+      "parentSlug": "attack-surface-enumeration-and-active-discovery",
+      "shortDescription": "Detecting unallocated cloud CNAME/A targets (`NS`, S3, GitHub Pages, Azure Traffic Manager) permitting Same-Site cookie/CSP trust exploitation.",
+      "secondaryDomainSlugs": ["networking-and-network-security", "cloud-and-container-security"],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 30,
+      "aliases": [{ "alias": "Subdomain Takeover", "aliasType": "common_term" }],
+      "revision": {
+        "title": "Dangling DNS Records and Subdomain Takeover Assessment",
+        "summary": "Leaving DNS records pointing toward deleted cloud endpoints exposes subdomain takeover, breaking parent wildcard cookies, OAuth redirects, and CORS trusts.",
+        "bodyMarkdown": "Whenever developers delete a cloud bucket, App Service, or CDN distribution before removing its public DNS record cleanly, any external tenant claiming that unclaimed resource name serves malicious payloads directly under `dev.company.com`—stealing wildcard `.company.com` cookies or bypassing strict parent CORS/CSP trusts!",
+        "learningObjectives": [
+          "Verify stale CNAME/A/MX/NS DNS targets regularly before/after cloud resource teardown.",
+          "Prevent cookie leakage across subdomains using `__Host-` cookie prefixes cleanly."
+        ],
+        "sections": [
+          {
+            "id": "teardown-order",
+            "heading": "DNS-First Decommissioning Order",
+            "bodyMarkdown": "Always remove DNS records FIRST cleanly and wait TTL propagation before deleting target cloud services or releasing Elastic IPs!",
+            "order": 0
+          },
+          {
+            "id": "host-prefix",
+            "heading": "Cookie Scoping (`__Host-`) Defense",
+            "bodyMarkdown": "Cookies omitting `Domain=` (`__Host-session`) stay bound strictly to exact origins cleanly, protecting apex apps from compromised subdomains.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:OFF:WEB-APP-PENTEST",
+      "slug": "web-application-exploitation-and-chaining",
+      "name": "Web Vulnerability Chaining & Exploitation Analysis",
+      "parentSlug": null,
+      "shortDescription": "Demonstrating real business impact ethically by chaining lower-severity weaknesses (e.g., SSRF -> IMDS -> IAM secrets, Open Redirect -> OAuth token leak).",
+      "secondaryDomainSlugs": ["web-and-api-security", "application-security-engineering"],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 40,
+      "aliases": [{ "alias": "Exploit Chaining", "aliasType": "common_term" }],
+      "revision": {
+        "title": "Web Vulnerability Chaining & Exploitation Analysis",
+        "summary": "Isolated informational issues often combine into Critical impact chains cleanly—such as chaining Info Leak + Weak JWT + BOLA/SSRF.",
+        "bodyMarkdown": "Automated scanners treat findings in isolation, rarely noticing how one open-redirect weakens strict OAuth `redirect_uri` validation, or how an internal version leak enables deserialization gadget selection cleanly. Ethical assessors demonstrate impact safely using minimal benign proof-of-concept validation (`whoami` / dummy read) without pivoting into unauthorized third-party tenant data cleanly.",
+        "learningObjectives": [
+          "Assess chained real-world attack impact responsibly without destructive persistence or PII exfiltration.",
+          "Break multi-step exploit chains cleanly by addressing primary root trust violations first."
+        ],
+        "sections": [
+          {
+            "id": "safe-poc",
+            "heading": "Safe Non-Destructive Proof-of-Concept",
+            "bodyMarkdown": "Stop cleanly upon demonstrating verified unauthorized capability cleanly (e.g., reading controlled test marker/non-sensitive metadata) rather than dumping entire production tables.",
+            "order": 0
+          },
+          {
+            "id": "root-remedy",
+            "heading": "Root-Cause Defense Against Chains",
+            "bodyMarkdown": "Defense in depth (IMDSv2 + SSRF egress block + non-privileged containers) breaks chains even if one outer layer falters.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:OFF:INITIAL-ACCESS-PHISH",
+      "slug": "phishing-simulation-aitm-and-payload-delivery",
+      "name": "Initial Access Vector Analysis & Phishing Resilience Testing",
+      "parentSlug": null,
+      "shortDescription": "Evaluating human, browser, and mail controls against credential harvesting (`AitM`), HTML smuggling, malicious LNK/ISO containers, and Edge/Office macro hardening.",
+      "secondaryDomainSlugs": [
+        "identity-and-access-security",
+        "defensive-security-and-blue-teaming"
+      ],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 35,
+      "aliases": [{ "alias": "Initial Access Testing", "aliasType": "common_term" }],
+      "revision": {
+        "title": "Initial Access Vector Analysis & Phishing Resilience Testing",
+        "summary": "Modern initial access simulations focus heavily on MFA-bypassing AitM links, DMARC gaps, and LOLBin script-container delivery over legacy Macro files.",
+        "bodyMarkdown": "Because Microsoft blocked internet-downloaded Office Macros (`Mark-of-the-Web` default block), adversaries pivoted toward **AitM credential reverse proxies**, **malicious LNK/OneNote/MSIX containers**, and trusted RMM tools (`ScreenConnect`/`AnyDesk`). Evaluating initial access controls assesses DMARC enforcement, MotW enforcement, ASR rules, and WebAuthn MFA coverage cleanly.",
+        "learningObjectives": [
+          "Assess organization readiness across DMARC/DKIM/SPF, Attachment Blocking, and MotW/ASR Endpoint rules.",
+          "Explain why WebAuthn phishing simulations verify technical barriers rather than blaming employees cleanly."
+        ],
+        "sections": [
+          {
+            "id": "html-smuggling",
+            "heading": "HTML Smuggling Bypass Mechanics",
+            "bodyMarkdown": "JavaScript assembling encrypted binary blobs directly cleanly inside client browsers (`Blob + createObjectURL`) evades naive network gateway attachment MIME filters unless Endpoint EDR inspects dropped payloads.",
+            "order": 0
+          },
+          {
+            "id": "asr-mitigations",
+            "heading": "Technical Controls Over Security Theater",
+            "bodyMarkdown": "Deploying WebAuthn passkeys, Attack Surface Reduction (`ASR`) rules blocking JS/VBS/LNK spawns, and strict app-execution allowlisting prevents clicks from becoming domain compromises.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:OFF:AD-LATERAL-PIVOT",
+      "slug": "enterprise-lateral-movement-and-pivoting-concepts",
+      "name": "Enterprise Lateral Movement, Pivoting, and Tunneling",
+      "parentSlug": null,
+      "shortDescription": "Post-compromise network traversal techniques (WMI/WinRM/PsExec/DCOM, SSH SOCKS proxies, Chisel/Ligolo tunneling) and how defenders segment/detect them cleanly.",
+      "secondaryDomainSlugs": [
+        "defensive-security-and-blue-teaming",
+        "networking-and-network-security"
+      ],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 40,
+      "aliases": [{ "alias": "Lateral Movement & Pivoting", "aliasType": "common_term" }],
+      "revision": {
+        "title": "Enterprise Lateral Movement, Pivoting, and Tunneling",
+        "summary": "Once inside a single Tier-2 workstation, adversaries attempt Pass-the-Hash/Ticket lateral execution over SMB, WinRM, RDP, or WMI cleanly unless workstation firewalls & host segmentation intervene.",
+        "bodyMarkdown": "Stopping lateral movement turns a single phished laptop from enterprise-wide ransomware into an isolated non-event! Combining **local workstation host firewalls blocking inbound SMB (445)/WinRM (5985)/WMI (135) peer-to-peer traffic**, **LAPS unique local administrator passwords**, and **tier isolation** stops lateral pivots completely.",
+        "learningObjectives": [
+          "Contrast SMB/RPC service creation vs WinRM vs WMI/DCOM vs SSH lateral execution footprints.",
+          "Design peer-to-peer workstation firewall isolation alongside Windows LAPS to stop lateral sprawl."
+        ],
+        "sections": [
+          {
+            "id": "host-firewall-eastwest",
+            "heading": "Blocking Workstation-to-Workstation SMB/RPC",
+            "bodyMarkdown": "Corporate laptops almost NEVER need peer-to-peer SMB/RDP connectivity; Windows Defender Firewall Domain policies can drop workstation-to-workstation 445/5985/135 cleanly.",
+            "order": 0
+          },
+          {
+            "id": "windows-laps",
+            "heading": "Eliminating Shared Local Admin Passwords (LAPS)",
+            "bodyMarkdown": "Randomized unique per-host LAPS passwords stored cleanly in Entra/AD completely stop single-hash lateral spraying across fleets.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:OFF:PRIVESC-LINUX",
+      "slug": "linux-local-privilege-escalation-vectors",
+      "name": "Linux Local Privilege Escalation (LPE) Assessment",
+      "parentSlug": null,
+      "shortDescription": "Evaluating Linux hosts for misconfigured sudoers (`GTFOBins`), SUID binaries, excessive Linux capabilities, writable systemd/cron paths, Docker/LXD group membership, and unpatched kernel CVEs.",
+      "secondaryDomainSlugs": [
+        "operating-systems-internals",
+        "defensive-security-and-blue-teaming"
+      ],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 45,
+      "aliases": [{ "alias": "Linux LPE", "aliasType": "acronym" }],
+      "revision": {
+        "title": "Linux Local Privilege Escalation (LPE) Assessment",
+        "summary": "Auditing local privilege boundaries cleanly uncovers sudo wildcards, dangerous capabilities (`cap_setuid`), writable cron/service scripts, and privileged socket groups.",
+        "bodyMarkdown": "Common Linux privilege escalation vectors reflect configuration/permission errors rather than kernel zero-days: permissive `sudo` grants (`(ALL) NOPASSWD`), binaries granted `cap_setuid`/`cap_dac_read_search`, writable service files or `PATH` hijack scripts executed cleanly by cron/root timers, `LD_PRELOAD` misconfigurations, and membership inside `docker`/`lxd`/`adm` groups.",
+        "learningObjectives": [
+          "Audit SUID binaries, POSIX file capabilities (`getcap`), sudo rules, and systemd unit ACLs cleanly.",
+          "Eliminate wildcard cron traps and writable script directories owned by lower-privilege users."
+        ],
+        "sections": [
+          {
+            "id": "sudo-cron-traps",
+            "heading": "Wildcard Glob Injection & Cron Traps",
+            "bodyMarkdown": "Running `tar *` as root inside a user-writable folder executes `--checkpoint-action=exec=...` flags created as filenames cleanly (`Wildcard Injection`).",
+            "order": 0
+          },
+          {
+            "id": "docker-lxd",
+            "heading": "Privileged Container Admin Groups",
+            "bodyMarkdown": "Membership in `docker`, `lxd`, or `libvirt` equates to trivial instant root access cleanly via host bind mounts!",
+            "order": 1
+          }
+        ],
+        "examples": [
+          {
+            "title": "Inspect SUID and POSIX file capabilities safely",
+            "description": "Audit non-standard privileged binaries on Linux.",
+            "code": "find /usr /bin /sbin -perm -4000 2>/dev/null\ngetcap -r /usr /bin /sbin 2>/dev/null",
+            "language": "bash"
+          }
+        ],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:OFF:PRIVESC-WINDOWS",
+      "slug": "windows-local-privilege-escalation-vectors",
+      "name": "Windows Local Privilege Escalation Assessment",
+      "parentSlug": null,
+      "shortDescription": "Evaluating unquoted service paths, writable service/DLL locations, weak registry ACLs, `SeImpersonate` Potato chains, AlwaysInstallElevated, and cached credentials.",
+      "secondaryDomainSlugs": [
+        "operating-systems-internals",
+        "defensive-security-and-blue-teaming"
+      ],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 45,
+      "aliases": [{ "alias": "Windows LPE", "aliasType": "acronym" }],
+      "revision": {
+        "title": "Windows Local Privilege Escalation Assessment",
+        "summary": "Windows privilege assessments audit service binary ACLs, registry paths, unquoted executables, AlwaysInstallElevated MSI policies, and token impersonation privileges.",
+        "bodyMarkdown": "Frequent Windows server/workstation LPE findings include writable executables (`C:\\Tools\\Svc\\app.exe` where `Authenticated Users` hold Modify rights), unquoted multi-word paths (`C:\\Program Files\\Vendor App\\svc.exe`), `AlwaysInstallElevated=1` MSI registry policies, and IIS/SQL `SeImpersonatePrivilege` abuse.",
+        "learningObjectives": [
+          "Audit Windows service paths, binary/registry ACLs, and `whoami /priv` privileges systematically.",
+          "Harden `AlwaysInstallElevated`, unquoted service paths, and service-account scopes cleanly."
+        ],
+        "sections": [
+          {
+            "id": "unquoted-paths",
+            "heading": "Unquoted Service Path Resolution",
+            "bodyMarkdown": "Windows CreateProcess probes `C:\\Program.exe`, `C:\\Program Files\\My.exe` cleanly before reaching the intended binary unless explicitly enclosed in double quotes!",
+            "order": 0
+          },
+          {
+            "id": "always-install",
+            "heading": "Removing `AlwaysInstallElevated`",
+            "bodyMarkdown": "Setting `AlwaysInstallElevated=1` lets ANY local user run custom `.msi` packages directly with silent SYSTEM privileges!",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:OFF:C2-OPSEC",
+      "slug": "command-and-control-c2-and-evasion-concepts",
+      "name": "Command & Control (C2) Architectures & Egress Concepts",
+      "parentSlug": null,
+      "shortDescription": "Understanding Red Team HTTP/HTTPS malleable profiles, DNS/DoH beacons, redirector isolation, sleep/jitter mechanics, and network detection countermeasures.",
+      "secondaryDomainSlugs": [
+        "defensive-security-and-blue-teaming",
+        "networking-and-network-security"
+      ],
+      "difficulty": "advanced",
+      "estimatedMinutes": 40,
+      "aliases": [{ "alias": "C2 Architecture", "aliasType": "common_term" }],
+      "revision": {
+        "title": "Command & Control (C2) Architectures & Egress Concepts",
+        "summary": "Understanding how C2 redirectors, sleep jitter, TLS JA3/JA4 fingerprints, and benign cloud domain reuse function empowers Blue Teams to deploy effective egress hunting.",
+        "bodyMarkdown": "Adversaries shelter internal teamservers cleanly behind Nginx/Apache redirectors forwarding only exact HTTP profile routes while returning benign decoy websites to scanners. Defenders counter C2 communications using **TLS JA4+ client fingerprinting**, **RITA long-connection & beacon periodicity analysis**, **SMB peer-to-peer named-pipe telemetry**, and **authenticated HTTP egress proxies blocking uncategorized/newly registered domains** cleanly.",
+        "learningObjectives": [
+          "Explain how C2 sleep/jitter, domain redirectors, and malleable headers conceal beacon traffic.",
+          "Design layered Blue Team detections catching C2 beacons (JA4 mismatch, periodic flows, DNS entropy, unexpected outbound TLS)."
+        ],
+        "sections": [
+          {
+            "id": "beacon-analysis",
+            "heading": "Beacon Periodicity & Connection Telemetry",
+            "bodyMarkdown": "Long-duration HTTPS connections from non-browser processes (`rundll32.exe`, `powershell.exe`) or consistent rhythmic intervals stand out clearly in Zeek/NetFlow summaries.",
+            "order": 0
+          },
+          {
+            "id": "egress-allowlists",
+            "heading": "Restrictive Outbound Egress Filtering",
+            "bodyMarkdown": "Back-end database and application servers should never establish unapproved arbitrary outbound TCP 443 connections to the open Internet cleanly!",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:OFF:EDRV-OPSEC",
+      "slug": "in-memory-execution-unhooking-and-defensive-countermeasures",
+      "name": "In-Memory Execution, User-Mode Hooks, and Kernel Defenses",
+      "parentSlug": "command-and-control-c2-and-evasion-concepts",
+      "shortDescription": "Defensive awareness of reflective DLL loading, direct/indirect syscalls, call-stack spoofing, and why kernel ETW-TI / stack-walking EDR frustrates evasion cleanly.",
+      "secondaryDomainSlugs": [
+        "operating-systems-internals",
+        "defensive-security-and-blue-teaming"
+      ],
+      "difficulty": "advanced",
+      "estimatedMinutes": 40,
+      "aliases": [{ "alias": "EDR Evasion vs Telemetry", "aliasType": "common_term" }],
+      "revision": {
+        "title": "In-Memory Execution, User-Mode Hooks, and Kernel Defenses",
+        "summary": "Offense-defense co-evolution moved beyond naive `ntdll.dll` user hooks onto kernel-level ETW-TI, stack-frame validation, and unbacked executable memory scanners.",
+        "bodyMarkdown": "When early EDR engines hooked only user-mode API stubs in `ntdll.dll`, red team implants resolved clean syscall stubs (`direct syscalls` / Halo's Gate) to step directly into kernel `ntoskrnl`. Modern enterprise EDRs counter via **kernel ETW Threat Intelligence (`ETW-TI`) + hardware LBR/call-stack walking**, catching syscalls whose return address sits inside unbacked private `RWX` heap memory rather than legitimate signed modules!",
+        "learningObjectives": [
+          "Explain why kernel callbacks (`ETW-TI`) detect user-mode `ntdll` unhooking attempts cleanly.",
+          "Analyze how unbacked RWX thread return-address inspection flags reflective in-memory implants."
+        ],
+        "sections": [
+          {
+            "id": "stack-walking",
+            "heading": "Kernel Call-Stack Telemetry",
+            "bodyMarkdown": "Genuine `VirtualAllocEx` calls always return through documented OS/app DLL frames (`kernelbase` -> `ntdll`); private floating heap return frames reveal reflective execution cleanly.",
+            "order": 0
+          },
+          {
+            "id": "am-memory-scan",
+            "heading": "Periodic Sleep & Unbacked Memory Auditing",
+            "bodyMarkdown": "Inspecting unbacked `MEM_PRIVATE` executable pages (`PAGE_EXECUTE_*`) exposes beacon payloads during runtime scans.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:OFF:PENTEST-REPORT",
+      "slug": "vulnerability-reporting-cvss-and-remediation-writing",
+      "name": "Executive & Technical Vulnerability Reporting (CVSS 4.0 / Impact)",
+      "parentSlug": "offensive-testing-rules-of-engagement-and-ptes",
+      "shortDescription": "Documenting reproducible steps, affected endpoints, business risk context, CVSS v4.0 scoring honestly, and actionable defensive remediation code fixes.",
+      "secondaryDomainSlugs": ["governance-risk-and-compliance"],
+      "difficulty": "beginner",
+      "estimatedMinutes": 30,
+      "aliases": [{ "alias": "Pentest Reporting", "aliasType": "common_term" }],
+      "revision": {
+        "title": "Executive & Technical Vulnerability Reporting (CVSS 4.0 / Impact)",
+        "summary": "A penetration test generates zero lasting security improvement unless findings translate clearly into reproducible steps, honest risk ratings, and concrete engineering remediations.",
+        "bodyMarkdown": "Avoid generic copy-paste scanner dumps! Strong findings clearly pair exact minimal reproduction payloads (`curl`/HTTP evidence redacted cleanly for secrets), precise root cause (`missing ownership check on /api/invoices/:id`), architectural blast radius, environment-adjusted risk severity (`CVSS 4.0` + exploitability context), and tailored framework-level remediation.",
+        "learningObjectives": [
+          "Structure reproducible technical evidence without leaking unredacted production customer data inside reports cleanly.",
+          "Adjust generic base CVSS scores thoughtfully against compensating controls and real business impact."
+        ],
+        "sections": [
+          {
+            "id": "secret-redaction",
+            "heading": "Sanitizing Captured Credentials in Reports",
+            "bodyMarkdown": "Redact plaintext passwords, full JWT tokens, and PII (`email`, SSNs) before emailing PDF engagement reports to stakeholders.",
+            "order": 0
+          },
+          {
+            "id": "retest-closure",
+            "heading": "Verification Retesting Discipline",
+            "bodyMarkdown": "Confirm fixes verify underlying root invariants (e.g., parameterized binding) rather than superficial regex input patches.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:OFF:RECON-CLOUD-OSINT",
+      "slug": "passive-cloud-and-code-repository-recon",
+      "name": "Repository History, Public Cloud, and Shodan Attack Surface Checks",
+      "parentSlug": "attack-surface-enumeration-and-active-discovery",
+      "shortDescription": "Evaluating authorized public exposure across public code search, forgotten S3/Azure container endpoints, Shodan/Censys banners, and SPF/DMARC leaks.",
+      "secondaryDomainSlugs": ["threat-intelligence-and-osint", "cloud-and-container-security"],
+      "difficulty": "beginner",
+      "estimatedMinutes": 30,
+      "aliases": [{ "alias": "External Exposure Recon", "aliasType": "common_term" }],
+      "revision": {
+        "title": "Repository History, Public Cloud, and Shodan Attack Surface Checks",
+        "summary": "Authorized exposure assessments check public ASN/banner databases (`Censys`/`Shodan`), misconfigured public SaaS boards, and accidental public repo commits.",
+        "bodyMarkdown": "Before scanning external targets noisily with raw packets, passive telemetry (Censys, Shodan, DNS histories, BGP prefix announcements, SPF/MX IP lists) reveals origin IPs hiding behind WAF CDNs, open Redis/Elastic ports on secondary test boxes, and exposed K8s dashboards.",
+        "learningObjectives": [
+          "Reconstruct historical DNS A records cleanly to identify uncloaked origin server IPs behind CDNs.",
+          "Monitor public code repositories continuously for employee accidental uploads referencing company staging domains cleanly."
+        ],
+        "sections": [
+          {
+            "id": "origin-leaks",
+            "heading": "SSL Cert & MX Record Origin Discovery",
+            "bodyMarkdown": "Even when A records sit cleanly behind Cloudflare, colocated mail servers (`MX`) or historical DNS records frequently expose origin IPs unless rotated cleanly upon CDN onboarding!",
+            "order": 0
+          },
+          {
+            "id": "public-saas",
+            "heading": "Shadow Trello, Postman & Swagger Leaks",
+            "bodyMarkdown": "Assess unauthenticated Postman workspaces, S3 static files, and exposed `/swagger.json` debug docs cleanly.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:OFF:PIVOT-SOCKS-TUNNELS",
+      "slug": "socks-proxying-ssh-tunnels-and-ligolo-routing",
+      "name": "Network Pivoting Mechanics: SSH Dynamic Proxies & Virtual TUNs",
+      "parentSlug": "enterprise-lateral-movement-and-pivoting-concepts",
+      "shortDescription": "Understanding multi-hop internal traffic routing (`ssh -D`, `ssh -L`/`-R`, `SOCKS5`, virtual L3 `tun` tunnels) and defending against unauthorized internal relay tools.",
+      "secondaryDomainSlugs": ["networking-and-network-security"],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 30,
+      "aliases": [{ "alias": "SOCKS Pivoting", "aliasType": "common_term" }],
+      "revision": {
+        "title": "Network Pivoting Mechanics: SSH Dynamic Proxies & Virtual TUNs",
+        "summary": "Adversaries convert single dual-homed bastion/jump footholds into internal network proxies unless internal firewall segmentation and SSH forwarding restrictions block routing.",
+        "bodyMarkdown": "When a compromised DMZ host reaches non-routable internal VLANs cleanly, dynamic SOCKS proxies (`ssh -D 1080`) or reverse TUN relays (`Ligolo-ng`, `Chisel`) route attacker tooling straight into internal private subnets! Disable unauthorized `AllowTcpForwarding`, enforce strict server-to-server microsegmentation, and watch long-lived outbound high-entropy WebSocket/TLS proxy flows cleanly.",
+        "learningObjectives": [
+          "Explain how `AllowTcpForwarding no` in `sshd_config` + egress microsegmentation prevent DMZ hop relaying.",
+          "Detect abnormal process-bound outbound tunnels and unexpected internal port sweeps originating from DMZ web servers."
+        ],
+        "sections": [
+          {
+            "id": "dmz-egress",
+            "heading": "Deny DMZ-Initiated Lateral Connections",
+            "bodyMarkdown": "DMZ reverse proxies only need strictly targeted upstream HTTP/RPC ports cleanly toward internal backend VLANs—never SSH 22, SMB 445, or WinRM 5985!",
+            "order": 0
+          },
+          {
+            "id": "tunnel-signals",
+            "heading": "Identifying Anomalous Pivot Clients",
+            "bodyMarkdown": "Web worker UIDs (`www-data`, `nginx`) opening internal TCP 445 or LDAP 389 sockets represent immediate critical pivot indicators.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:OFF:PASS-HASH-TICKET",
+      "slug": "credential-replay-pass-the-hash-and-overpass",
+      "name": "Credential Replay: Pass-the-Hash, Overpass-the-Hash, & Pass-the-Ticket",
+      "parentSlug": "enterprise-lateral-movement-and-pivoting-concepts",
+      "shortDescription": "Understanding why extracted NT hashes (`PtH`), AES Kerberos keys (`Overpass`), and cached `.kirbi`/ccache TGTs (`PtT`) bypass plaintext password needs—and how defenders isolate them.",
+      "secondaryDomainSlugs": ["identity-and-access-security", "operating-systems-internals"],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 35,
+      "aliases": [
+        { "alias": "Pass-the-Hash", "aliasType": "common_term" },
+        { "alias": "Pass-the-Ticket", "aliasType": "common_term" }
+      ],
+      "revision": {
+        "title": "Credential Replay: Pass-the-Hash, Overpass-the-Hash, & Pass-the-Ticket",
+        "summary": "Because NTLM and Kerberos use NT hashes/AES keys natively as cryptographic inputs, extracting raw credential material bypasses plaintext cracking completely.",
+        "bodyMarkdown": "Long 30-character random passwords provide zero immunity against **Pass-the-Hash** if an admin leaves their cached NT hash or Kerberos TGT sitting inside accessible LSASS memory on a Tier-2 host! Counter completely cleanly with **Tier-0/1/2 administrative separation**, **Protected Users group**, **Windows LAPS**, and **Credential Guard (VBS)**.",
+        "learningObjectives": [
+          "Differentiate NTLM Pass-the-Hash, Overpass-the-Hash (`AES -> TGT`), and Kerberos Pass-the-Ticket.",
+          "Eliminate cross-machine admin hash reuse completely via Windows LAPS and Protected Users."
+        ],
+        "sections": [
+          {
+            "id": "protected-users",
+            "heading": "Microsoft Protected Users Group Defenses",
+            "bodyMarkdown": "Adding privileged admins to `Protected Users` disables NTLM, disables DES/RC4, disables credential delegation, and slashes TGT renewal lifetimes cleanly!",
+            "order": 0
+          },
+          {
+            "id": "credential-guard-fix",
+            "heading": "Credential Guard Memory Shielding",
+            "bodyMarkdown": "Isolates derived Kerberos/NTLM secrets cleanly in VTL1 hypervisor memory unreachable cleanly by standard LSASS dumpers.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:OFF:NET-SCANNING",
+      "slug": "network-port-service-discovery-and-fingerprinting",
+      "name": "Authorized Port Scanning, Service Fingerprinting, & NSE",
+      "parentSlug": "attack-surface-enumeration-and-active-discovery",
+      "shortDescription": "TCP SYN half-open vs Connect scanning (`Nmap`), UDP ICMP-unreachable throttling, TLS/HTTP banner grabbing, and avoiding fragile ICS/legacy timeouts safely.",
+      "secondaryDomainSlugs": ["networking-and-network-security"],
+      "difficulty": "beginner",
+      "estimatedMinutes": 35,
+      "aliases": [{ "alias": "Service Fingerprinting", "aliasType": "common_term" }],
+      "revision": {
+        "title": "Authorized Port Scanning, Service Fingerprinting, & NSE",
+        "summary": "Controlled port and banner fingerprinting discovers exposed management interfaces (`2379`, `6379`, `9200`, `5900`, RDP) safely without saturating fragile operational devices.",
+        "bodyMarkdown": "Within written test scope, SYN scanning (`nmap -sS`) probes state tables efficiently without completing three-way handshakes, while UDP scanning relies on slow ICMP Port Unreachable rate-limited responses cleanly. **Caution:** High-rate SYN/banner probes (`masscan` / aggressive NSE) can freeze embedded PLCs, printers, or legacy financial hardware—always verify scope and throttle rate safely!",
+        "learningObjectives": [
+          "Interpret open, closed, and filtered port states accurately across TCP SYN/ACK/RST and ICMP codes.",
+          "Protect operational availability safely by throttling scans and excluding fragile OT/ICS assets."
+        ],
+        "sections": [
+          {
+            "id": "open-filtered",
+            "heading": "Distinguishing Open vs Filtered vs Closed",
+            "bodyMarkdown": "Open returns `SYN+ACK`; Closed returns immediate `RST`; Stateful-Firewall Filtered drops packets silently or sends `ICMP Type 3 Code 13 Admin Prohibited`.",
+            "order": 0
+          },
+          {
+            "id": "banner-verify",
+            "heading": "Confirming Version Banners Beyond Port Numbers",
+            "bodyMarkdown": "Never assume TCP port `443` runs Nginx or `8080` runs HTTP—inspect service TLS/protocol handshakes directly cleanly without false positives.",
+            "order": 1
+          }
+        ],
+        "examples": [
+          {
+            "title": "Safe targeted service enumeration",
+            "description": "Standard rate-controlled authorized TCP service check.",
+            "code": "nmap -sS -sV -Pn --top-ports 100 -T3 <authorized-target-ip>",
+            "language": "bash"
+          }
+        ],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:OFF:API-OFFENSIVE-RECON",
+      "slug": "api-endpoint-discovery-fuzzing-and-mass-assignment",
+      "name": "API Endpoint Fuzzing, GraphQL Introspection, and Parameter Discovery",
+      "parentSlug": "web-application-exploitation-and-chaining",
+      "shortDescription": "Safely assessing undocumented `/v1/` API endpoints, hidden JSON parameters (`role`, `isAdmin`), HTTP verb tampering, and GraphQL introspection schemas during pentests.",
+      "secondaryDomainSlugs": ["web-and-api-security", "application-security-engineering"],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 35,
+      "aliases": [{ "alias": "API Penetration Testing", "aliasType": "common_term" }],
+      "revision": {
+        "title": "API Endpoint Fuzzing, GraphQL Introspection, and Parameter Discovery",
+        "summary": "API pentests systematically check legacy `/v1` parallel routes, HTTP verb mismatches, hidden JSON object parameters, and authorization across object IDs.",
+        "bodyMarkdown": "Even if frontends call `/api/v2/users` behind strict gateways, deprecated `/api/v1/users` or undocumented GraphQL introspection schemas often remain wired cleanly onto production databases! Systematic assessment checks multiple authenticated roles cleanly across every endpoint (`admin vs user vs unauth`).",
+        "learningObjectives": [
+          "Design matrix authorization tests comparing Unauthenticated, Low-Privilege User A, User B, and Admin tokens across all endpoints cleanly.",
+          "Identify stale unpatched API versions (`v1/internal`), HTTP verb bypasses (`GET/POST/HEAD/PUT`), and mass assignment (`PATCH`) vectors cleanly."
+        ],
+        "sections": [
+          {
+            "id": "multi-role-matrix",
+            "heading": "Dual-Account BOLA/BFLA Differential Matrix",
+            "bodyMarkdown": "Replaying User A's API calls cleanly using User B's JWT systematically uncovers BOLA/IDOR authorization gaps.",
+            "order": 0
+          },
+          {
+            "id": "version-zombie",
+            "heading": "Zombie Shadow API Versions",
+            "bodyMarkdown": "Inventory every active OpenAPI route cleanly and decommission unmaintained `/api/v1` endpoints rather than hiding routes simply in frontend UIs.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:OFF:LINUX-SUID-CAP-LPE",
+      "slug": "linux-capabilities-sudo-and-cron-audit",
+      "name": "Auditing Sudo Wildcards, POSIX Capabilities, and Writable Services",
+      "parentSlug": "linux-local-privilege-escalation-vectors",
+      "shortDescription": "Concrete defensive & assessment checklist reviewing `sudo -l`, `getcap`, writable `/etc/systemd/system`, NFS `no_root_squash`, and cron `PATH` order.",
+      "secondaryDomainSlugs": ["operating-systems-internals"],
+      "difficulty": "beginner",
+      "estimatedMinutes": 30,
+      "aliases": [{ "alias": "Linux PrivEsc Checklist", "aliasType": "common_term" }],
+      "revision": {
+        "title": "Auditing Sudo Wildcards, POSIX Capabilities, and Writable Services",
+        "summary": "Even fully patched Linux kernels fall cleanly to local escalation if administrators permit `no_root_squash` NFS shares or writable systemd unit paths.",
+        "bodyMarkdown": "Key recurring Linux misconfigurations include mounting remote NFS shares with **`no_root_squash`** (allowing remote rogue root to create `suid` binaries directly onto exported volumes!), leaving cron `PATH` prefixed with user directories cleanly, or granting interpreters (`python3`, `node`, `perl`, `openssl`) **`cap_setuid+ep`** capabilities.",
+        "learningObjectives": [
+          "Verify `root_squash` enforcement across all exported NFS volumes cleanly.",
+          "Check systemd units, cron scripts, and environment configs systematically using least-privilege audits."
+        ],
+        "sections": [
+          {
+            "id": "nfs-root-squash",
+            "heading": "Closing NFS `no_root_squash` Escalations",
+            "bodyMarkdown": "Always keep `root_squash` active so client UID 0 maps safely to `nobody` (`65534`), and mount shares with `nosuid,nodev` cleanly.",
+            "order": 0
+          },
+          {
+            "id": "interp-caps",
+            "heading": "Never Grant Interpreters Elevated Caps/SUID",
+            "bodyMarkdown": "Any general interpreter (`python3`, `awk`, `tar`, `vim`) receiving `cap_setuid` spawns immediate uid 0 interactive shells!",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:OFF:PURPLE-TEAM-ATOMIC",
+      "slug": "automated-breach-and-attack-simulation-atomic-tests",
+      "name": "Atomic Detection Tests & Breach-and-Attack Simulation (BAS)",
+      "parentSlug": "adversary-emulation-and-mitre-attack-mapping",
+      "shortDescription": "Running repeatable scoped single-technique atomic tests (Atomic Red Team style) continuously to catch silent SIEM log breakage or EDR sensor regression.",
+      "secondaryDomainSlugs": ["defensive-security-and-blue-teaming"],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 30,
+      "aliases": [{ "alias": "Atomic Detection Testing", "aliasType": "common_term" }],
+      "revision": {
+        "title": "Atomic Detection Tests & Breach-and-Attack Simulation (BAS)",
+        "summary": "Automated detection unit tests run harmless scoped single-technique markers continuously so silently broken log pipelines never remain blind until an outage.",
+        "bodyMarkdown": "SOC pipelines decay invisibly: log forwarders lose network certs, sysmon updates break field names, or CloudTrail bucket policies drift. Scheduling benign non-destructive **atomic detection canaries** tied directly cleanly to MITRE ATT&CK techniques verifies end-to-end ingestion -> normalization -> SIEM alert firing reliably.",
+        "learningObjectives": [
+          "Write isolated benign detection-validation unit tests corresponding cleanly to critical SIEM rules.",
+          "Track Detection Mean-Time-to-Alert alongside false-negative pipeline degradation."
+        ],
+        "sections": [
+          {
+            "id": "detection-as-code",
+            "heading": "Detection Engineering CI Validation",
+            "bodyMarkdown": "Execute Sigma/YARA/KQL rule unit tests inside CI pipelines using synthetic benign log replay alongside live isolated lab canaries.",
+            "order": 0
+          },
+          {
+            "id": "safe-markers",
+            "heading": "Non-Destructive Telemetry Triggers",
+            "bodyMarkdown": "Trigger benign process command flags cleanly rather than live destructive malware strings inside production canary tests.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:OFF:PASSWORD-SPRAY-ASSESS",
+      "slug": "controlled-password-spraying-and-credential-auditing",
+      "name": "Controlled Credential Auditing & Spraying Risks",
+      "parentSlug": "phishing-simulation-aitm-and-payload-delivery",
+      "shortDescription": "Assessing horizontal weak-password resilience (`1–2 seasonal passwords across accounts`) respectfully within RoE lockout limits without disrupting production users.",
+      "secondaryDomainSlugs": ["identity-and-access-security"],
+      "difficulty": "beginner",
+      "estimatedMinutes": 25,
+      "aliases": [{ "alias": "Password Spraying Risk", "aliasType": "common_term" }],
+      "revision": {
+        "title": "Controlled Credential Auditing & Spraying Risks",
+        "summary": "Password spraying targets single ubiquitous weak passwords across wide directories smoothly—bypassing naive lockouts unless breached lists and MFA block access cleanly.",
+        "bodyMarkdown": "When organizations allow seasonal passwords (`Winter2026!`) or weak service accounts without FIDO2/MFA cleanly on VPN/OWA/Entra portals, even testing two guesses every 4 hours avoids lockout thresholds while compromising real identities! Require `RoE` lockout policy inspection *before* any authorized audit and eliminate weak passwords permanently via breached-dictionary screening + mandatory MFA.",
+        "learningObjectives": [
+          "Calculate safe authorized lockout observation intervals (`ResetAccountLockoutCounterAfter`) so engagements never cause user lockouts.",
+          "Eliminate spray vulnerability globally via Conditional Access MFA and breached-password screening."
+        ],
+        "sections": [
+          {
+            "id": "lockout-safety",
+            "heading": "Preventing Accidental Account Lockout DoS",
+            "bodyMarkdown": "Never attempt repeated brute-force login trials against live AD/IdP targets before verifying lockout threshold & reset timer cleanly!",
+            "order": 0
+          },
+          {
+            "id": "legacy-endpoint-spray",
+            "heading": "Close Unprotected VPN & Legacy Protocols",
+            "bodyMarkdown": "Ensure every VPN, IMAP, SMTP, and SSH bastion checks modern MFA and bans weak initial onboarding defaults.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:OFF:AD-COERCION-ASSESS",
+      "slug": "active-directory-coercion-and-relay-assessment",
+      "name": "AD Authentication Coercion & Relay Risk Evaluation",
+      "parentSlug": "enterprise-lateral-movement-and-pivoting-concepts",
+      "shortDescription": "Assessing Active Directory exposure cleanly for unauthenticated RPC coercion (`PetitPotam`, `PrinterBug`), missing SMB signing, LDAPS EPA gaps, and WebClient WebDAV relay vectors.",
+      "secondaryDomainSlugs": [
+        "identity-and-access-security",
+        "defensive-security-and-blue-teaming"
+      ],
+      "difficulty": "advanced",
+      "estimatedMinutes": 35,
+      "aliases": [{ "alias": "NTLM Relay Assessment", "aliasType": "common_term" }],
+      "revision": {
+        "title": "AD Authentication Coercion & Relay Risk Evaluation",
+        "summary": "Evaluating unguarded RPC coercion + unsigned SMB/LDAP/HTTP AD CS targets identifies zero-credential domain takeover chains safely before real intrusion occurs.",
+        "bodyMarkdown": "Without stealing a single password hash first, missing SMB Signing alongside vulnerable `WebClient` or AD CS HTTP Web Enrollment (`ESC8`) enables authenticating Domain Controller computer accounts over NTLM relays! Assessors enumerate unsigned SMB hosts cleanly without malicious state alteration, flag missing LDAP EPA (`LdapEnforceChannelBinding`), and guide clean remediation.",
+        "learningObjectives": [
+          "Identify SMB/LDAP/HTTP NTLM relay chains cleanly during non-destructive AD assessments.",
+          "Guide administrators cleanly onto SMB Signing (`Required`), LDAP Channel Binding, and patched RPC EFSRPC filters."
+        ],
+        "sections": [
+          {
+            "id": "safe-relay-audit",
+            "heading": "Auditing Signing & EPA Without Impact",
+            "bodyMarkdown": "Verify SMB negotiation flags (`Signing required`) and `/certsrv` HTTPS+EPA cleanly passively cleanly rather than coercing live production Domain Controllers unexpectedly!",
+            "order": 0
+          },
+          {
+            "id": "webclient-stop",
+            "heading": "Disabling Unused WebClient Service",
+            "bodyMarkdown": "Blocking/disabling Windows `WebClient` removes unexpected HTTP coercion vectors toward attacker WebDAV listeners.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:OFF:KERB-OFFENSE-ENUM",
+      "slug": "kerberos-spn-discovery-and-delegation-auditing",
+      "name": "Kerberos SPN Auditing, Delegation Graphs, & Weak ETypes",
+      "parentSlug": "enterprise-lateral-movement-and-pivoting-concepts",
+      "shortDescription": "Auditing human SPNs (`Kerberoastable`), missing Kerberos pre-auth (`AS-REP`), legacy RC4 `EType 23` fallback, and Unconstrained/Constrained/RBCD delegation cleanly inside AD tests.",
+      "secondaryDomainSlugs": ["identity-and-access-security"],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 35,
+      "aliases": [{ "alias": "Kerberos Auditing", "aliasType": "common_term" }],
+      "revision": {
+        "title": "Kerberos SPN Auditing, Delegation Graphs, & Weak ETypes",
+        "summary": "Read-only LDAP queries reveal Kerberoastable service SPNs, legacy RC4 support, unconstrained servers, and dangerous delegation chains across entire AD forests in seconds.",
+        "bodyMarkdown": "Authorized internal assessors run non-intrusive LDAP queries (`servicePrincipalName=*` on non-computer users, `userAccountControl` `TRUSTED_FOR_DELEGATION` / `DONT_REQ_PREAUTH`, `msDS-AllowedToActOnBehalfOfOtherIdentity`) to identify fragile accounts before upgrading to AES-256 gMSAs and clearing unconstrained hosts cleanly.",
+        "learningObjectives": [
+          "Identify weak SPN service accounts (`adminCount=1` + SPN!) via read-only LDAP posture enumeration.",
+          "Eliminate legacy `RC4_HMAC` EType 23 downgrade vulnerabilities cleanly across service principals."
+        ],
+        "sections": [
+          {
+            "id": "aes-spn",
+            "heading": "Mandating AES-256 + gMSAs",
+            "bodyMarkdown": "Standardize Tier-1 services onto 240-byte Managed Service Accounts (`gMSA`) enforcing AES encryption only.",
+            "order": 0
+          },
+          {
+            "id": "acl-rbcd",
+            "heading": "Guarding `msDS-AllowedToActOnBehalfOfOtherIdentity`",
+            "bodyMarkdown": "Monitor Event ID `5136` whenever any computer object receives modified RBCD ACLs (`WriteProperty`), catching post-exploitation persistence instantly!",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:OFF:CLOUD-PENTEST",
+      "slug": "cloud-iam-ssrf-and-tenant-penetration-testing",
+      "name": "Cloud Environment Penetration Testing (IAM, IMDS, & Buckets)",
+      "parentSlug": "web-application-exploitation-and-chaining",
+      "shortDescription": "Ethically evaluating cloud API/STS scopes, IMDSv1 SSRF boundaries, overly broad AssumeRole trusts, exposed Lambda/container creds, and public storage misconfigurations safely.",
+      "secondaryDomainSlugs": ["cloud-and-container-security", "identity-and-access-security"],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 35,
+      "aliases": [{ "alias": "Cloud Pentesting", "aliasType": "common_term" }],
+      "revision": {
+        "title": "Cloud Environment Penetration Testing (IAM, IMDS, & Buckets)",
+        "summary": "Cloud pentesting tests real reachable trust chains (App SSRF -> IMDS -> IAM Role -> Secrets/S3!) cleanly within strict authorized AWS/Azure/GCP account boundaries.",
+        "bodyMarkdown": "When scoped by Rules of Engagement (and provider rules cleanly), cloud testers verify IMDSv2 enforcement, prove impact via benign `sts:GetCallerIdentity` rather than dumping customer databases, audit `iam:PassRole`/wildcard policies cleanly using Pacu/ScoutSuite read enumeration, and identify cross-account Role trust without `ExternalId`.",
+        "learningObjectives": [
+          "Avoid cross-tenant unauthorized probing (`prove SSRF safely solely against approved tenant metadata endpoints`).",
+          "Detect confused-deputy cross-account IAM trust policies missing required `sts:ExternalId` conditions."
+        ],
+        "sections": [
+          {
+            "id": "confused-deputy-iam",
+            "heading": "Missing `ExternalId` on SaaS IAM Roles",
+            "bodyMarkdown": "Third-party SaaS monitor IAM roles trusting an entire vendor AWS Account ARN *without* unique tenant `sts:ExternalId` conditions expose cross-customer Confused Deputy takeovers cleanly!",
+            "order": 0
+          },
+          {
+            "id": "metadata-bounds",
+            "heading": "Demonstrating Cloud SSRF Safely",
+            "bodyMarkdown": "Prove reachability cleanly via `sts:GetCallerIdentity` role ARN output rather than downloading unapproved customer records cleanly.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:OFF:CONTAINER-BREAKOUT-ASSESS",
+      "slug": "auditing-container-isolation-and-kubernetes-exposures",
+      "name": "Assessing Container & Kubernetes Runtime Exposures",
+      "parentSlug": "linux-local-privilege-escalation-vectors",
+      "shortDescription": "Identifying exposed Kubelet ports (`10250`), mounted `serviceaccount` tokens, `CAP_SYS_ADMIN` pods, writable `hostPath` volumes, and Cloud Metadata access from inside pods cleanly.",
+      "secondaryDomainSlugs": ["cloud-and-container-security", "operating-systems-internals"],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 35,
+      "aliases": [{ "alias": "Kubernetes Pentesting", "aliasType": "common_term" }],
+      "revision": {
+        "title": "Assessing Container & Kubernetes Runtime Exposures",
+        "summary": "Container assessments start cleanly checking `CapEff`, cgroup mounts, ServiceAccount JWT scopes (`kubectl auth can-i --list`), and reachability to host IMDS / kubelet sockets.",
+        "bodyMarkdown": "Assumed-breach pod assessments inspect immediately whether the pod runs privileged, drops `ALL` capabilities, exposes host PID/IPC namespaces, holds overly permissive K8s RBAC rights (`create pods`, read `Secrets`), or can curl `169.254.169.254` to harvest underlying worker EC2 Node IAM credentials cleanly!",
+        "learningObjectives": [
+          "Evaluate pod isolation programmatically using `CapEff` decoding (`capsh --decode`), `/proc/1/cgroup`, and `auth can-i --list` cleanly.",
+          "Guide remediation toward `Restricted` Pod Security Admission, `automountServiceAccountToken: false`, and IMDS `hop-limit=1`."
+        ],
+        "sections": [
+          {
+            "id": "cap-decode",
+            "heading": "Decoding `/proc/self/status` `CapEff`",
+            "bodyMarkdown": "`0000003fffffffff` reveals `--privileged` (`full host capability mask`) immediately inside non-destructive pod audits!",
+            "order": 0
+          },
+          {
+            "id": "sa-token-audit",
+            "heading": "Least-Privilege SA Verification",
+            "bodyMarkdown": "Use `kubectl auth can-i --list` from within assumed-breach pods to catch accidental cluster-wide `secrets` read permissions cleanly.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:OFF:LOLBINS-AWARENESS",
+      "slug": "living-off-the-land-lolbins-and-gtfobins-analysis",
+      "name": "Living-off-the-Land Binaries (LOLBins / GTFOBins / WMI)",
+      "parentSlug": "command-and-control-c2-and-evasion-concepts",
+      "shortDescription": "Understanding abuse of trusted signed OS utilities (`certutil`, `mshta`, `rundll32`, `regsvr32`, `bitsadmin`, `curl`, `python`) and blocking unnecessary dual-use scripts cleanly.",
+      "secondaryDomainSlugs": [
+        "defensive-security-and-blue-teaming",
+        "operating-systems-internals"
+      ],
+      "difficulty": "beginner",
+      "estimatedMinutes": 30,
+      "aliases": [
+        { "alias": "LOLBins", "aliasType": "acronym" },
+        { "alias": "GTFOBins", "aliasType": "common_term" }
+      ],
+      "revision": {
+        "title": "Living-off-the-Land Binaries (LOLBins / GTFOBins / WMI)",
+        "summary": "Adversaries hijack Microsoft-signed OS tools (`certutil -urlcache`, `rundll32`) to bypass simple unknown-hash blocking cleanly—requiring behavioral CLI detections and firewall/ASR controls.",
+        "bodyMarkdown": "Trusted signed OS binaries carry genuine vendor Authenticode signatures! Rather than dropping unfamiliar executables immediately, operators download stages with `certutil`/`bitsadmin`, proxy execution through `msbuild`/`installutil`, or spawn subshells via `vim`/`tar`. Defend cleanly via WDAC/ASR blocking (`mshta`, `wscript`, `certutil -urlcache`) + alerting rare parent-child/network args!",
+        "learningObjectives": [
+          "Audit endpoint firewalls & ASR policies blocking outbound internet downloads from OS administrative tools cleanly.",
+          "Detect rare behavioral CLI flags (`certutil -urlcache`, `rundll32 javascript:`, `vssadmin delete shadows`) regardless of file signature cleanly."
+        ],
+        "sections": [
+          {
+            "id": "behavior-vs-hash",
+            "heading": "Command-Line Behavioral Detections Over Hashes",
+            "bodyMarkdown": "Hash allowlists trust `certutil.exe` and `powershell.exe` inherently; telemetry MUST alert on anomalous command-line parameters and child sockets!",
+            "order": 0
+          },
+          {
+            "id": "proxy-egress-lol",
+            "heading": "Killing Non-Browser Binary Egress",
+            "bodyMarkdown": "Workstations don't need arbitrary unsigned OS tools (`mshta`, `certutil`, `curl`) reaching open external internet ports directly!",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:OFF:WEB-JWT-OAUTH-TESTS",
+      "slug": "testing-authentication-session-and-oauth-flaws",
+      "name": "Assessing Authentication, Session & OAuth Federation Flows",
+      "parentSlug": "web-application-exploitation-and-chaining",
+      "shortDescription": "Systematically testing JWT verification edge cases (`alg`, `kid`, unverified claims), OAuth `state`/`redirect_uri` prefix bypasses, PKCE downgrade acceptance, and reset token hygiene cleanly.",
+      "secondaryDomainSlugs": ["web-and-api-security", "identity-and-access-security"],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 35,
+      "aliases": [{ "alias": "Auth & OAuth Pentesting", "aliasType": "common_term" }],
+      "revision": {
+        "title": "Assessing Authentication, Session & OAuth Federation Flows",
+        "summary": "High-impact auth assessments test real identity invariants: strict exact `redirect_uri` comparisons, mandatory `state`/PKCE validation, unverified signature acceptance, and post-logout session cleanup.",
+        "bodyMarkdown": "Checklist testing catches critical account-takeover flaws fast: does backend ignore `state` or `code_verifier` when omitted (PKCE downgrade)? Does `redirect_uri` use insecure `.startsWith()` (`https://app.com.evil.com`)? Do sessions survive password changes or logout completely cleanly? Every check converts immediately into high-impact automated tests.",
+        "learningObjectives": [
+          "Execute safe non-destructive OAuth redirect, `state` CSRF, PKCE downgrade, and JWT signature checks.",
+          "Confirm full server-side session revocation upon password reset, MFA change, and sign-out cleanly."
+        ],
+        "sections": [
+          {
+            "id": "redirect-tricks",
+            "heading": "Testing `redirect_uri` Validation Edge Cases",
+            "bodyMarkdown": "Test domain suffix tricks (`app.com.attacker.test`), open redirects on whitelisted paths (`/logout?next=...`), and path traversal normalization cleanly.",
+            "order": 0
+          },
+          {
+            "id": "logout-verify",
+            "heading": "Server Session Invalidation Check",
+            "bodyMarkdown": "Replay captured cookies/refresh tokens cleanly *after* clicking Sign Out or changing password—stale replay success indicates missing server revocation!",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:OFF:SMTP-INTERNAL-APP",
+      "slug": "testing-internal-services-redis-docker-ssrf-chaining",
+      "name": "Assessing Exposed Internal Services & SSRF Trust Chains",
+      "parentSlug": "web-application-exploitation-and-chaining",
+      "shortDescription": "Evaluating unintended internal service reachability (unauthenticated Redis, Elasticsearch, Docker API, Prometheus `/metrics`, Grafana) and safe non-destructive SSRF boundary verification cleanly.",
+      "secondaryDomainSlugs": ["cloud-and-container-security", "networking-and-network-security"],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 30,
+      "aliases": [{ "alias": "Internal Trust Assessment", "aliasType": "common_term" }],
+      "revision": {
+        "title": "Assessing Exposed Internal Services & SSRF Trust Chains",
+        "summary": "Many internal enterprise services run zero authentication relying strictly on VPC trust—making internal segmentation, mTLS, Redis ACLs, and SSRF protection critical.",
+        "bodyMarkdown": "Internal audits routinely expose unauthenticated Redis/Memcached (`PORT 6379`), Prometheus `/metrics`/`debug/pprof`, or Grafana dashboards cleanly across dev/staging networks! Assessors document exposed unauthenticated admin interfaces safely cleanly without overwriting Redis configs/SSH keys, recommending loopback binding, ACL auth, and egress isolation cleanly.",
+        "learningObjectives": [
+          "Verify internal data stores (`Postgres`, `Redis`, `MongoDB`, `Elasticsearch`, `etcd`) mandate TLS + explicit auth even inside VPC subnets.",
+          "Eliminate unauthenticated `/actuator/env`, `/debug/pprof`, and `/metrics` debug leaks cleanly from production routing."
+        ],
+        "sections": [
+          {
+            "id": "debug-endpoints",
+            "heading": "Actuator, GraphQL & Debug Path Hygiene",
+            "bodyMarkdown": "Exposed Spring `/actuator/heapdump` or Rails/Django tracebacks leak live memory DB credentials and signing keys effortlessly cleanly!",
+            "order": 0
+          },
+          {
+            "id": "loopback-bind",
+            "heading": "Never Bind Unauthenticated Management Ports to `0.0.0.0`",
+            "bodyMarkdown": "Bind sidecar admin & metrics endpoints strictly cleanly to `127.0.0.1` or authenticated mTLS internal ports.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:OFF:WIN-POTATO-SERVICE",
+      "slug": "windows-service-binary-unquoted-and-token-audits",
+      "name": "Auditing Windows Service Permissions, Unquoted Paths, & Tokens",
+      "parentSlug": "windows-local-privilege-escalation-vectors",
+      "shortDescription": "Systematic review of `sc qc` unquoted multi-space binary paths, weak `icacls` directory/file DACLs, `SeImpersonate` abuse vectors, and registry autorun/IFEO permissions cleanly.",
+      "secondaryDomainSlugs": ["operating-systems-internals"],
+      "difficulty": "beginner",
+      "estimatedMinutes": 30,
+      "aliases": [{ "alias": "Windows Service Auditing", "aliasType": "common_term" }],
+      "revision": {
+        "title": "Auditing Windows Service Permissions, Unquoted Paths, & Tokens",
+        "summary": "Auditing third-party Windows installer permissions locates standard-user-writable `C:\\Program Files` folders, unquoted service paths, and overly broad `Authenticated Users` service rights.",
+        "bodyMarkdown": "Legacy enterprise agents frequently install binaries into `C:\\VendorApp\\service.exe` inheriting permissive `Users: Full/Append` permissions—or forget enclosing `C:\\Program Files\\Vendor Suite\\agent.exe` inside quotes cleanly! Audit all `LocalSystem` services regularly via AccessChk / PowerShell, quote every binary path cleanly, and restrict folder write ACLs exclusively to `TrustedInstaller`/`Administrators` cleanly.",
+        "learningObjectives": [
+          "Locate unquoted service paths and weak file/directory/registry service ACLs systematically via built-in PowerShell/WMI/icacls checks.",
+          "Verify installer directories deny `BUILTIN\\Users` write/modify access cleanly post-deployment."
+        ],
+        "sections": [
+          {
+            "id": "writable-root",
+            "heading": "Why Non-ProgramFiles Root Folders Are Risky",
+            "bodyMarkdown": "Root folders like `C:\\Tools\\Svc` grant standard authenticated users `FILE_ADD_FILE` creation rights by Windows default inheritance unless explicitly locked down!",
+            "order": 0
+          },
+          {
+            "id": "token-removal",
+            "heading": "Minimizing Service Token Privileges",
+            "bodyMarkdown": "Migrate custom app pools cleanly off `LocalSystem` toward virtual `IIS AppPool\\...` accounts with only minimal needed rights.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:OFF:WIRELESS-PHYSICAL-TEST",
+      "slug": "physical-wireless-and-social-testing-boundaries",
+      "name": "Wireless, Physical Security, & Controlled Social Assessment Scope",
+      "parentSlug": "offensive-testing-rules-of-engagement-and-ptes",
+      "shortDescription": "Safe authorization gates for WPA2/WPA3 Enterprise tests (rogue evil-twin restrictions), physical badge/drop-box rules, and phishing pre-approvals preventing workplace trauma or third-party radio spillover.",
+      "secondaryDomainSlugs": ["wireless-and-rf-security", "governance-risk-and-compliance"],
+      "difficulty": "beginner",
+      "estimatedMinutes": 25,
+      "aliases": [{ "alias": "Physical & Wireless RoE", "aliasType": "common_term" }],
+      "revision": {
+        "title": "Wireless, Physical Security, & Controlled Social Assessment Scope",
+        "summary": "Wireless RF waves and physical facility tests cross legal/safety boundaries rapidly—demanding crystal-clear RF spectrum, building lease permissions, and ethical social-engineering boundaries cleanly.",
+        "bodyMarkdown": "Unlike logical IP CIDR scopes, wireless RF tests easily accidentally impact co-tenant neighboring offices cleanly inside shared corporate buildings, while physical tailgating/USB-drop tests risk security-guard confrontation unless assessors hold live signed CEO/Head-of-Security **\"Get Out of Jail Free\" authorization letters** with 24/7 emergency verification contacts!",
+        "learningObjectives": [
+          "Scope wireless tests explicitly preventing deauthentication storms (`avoid DoS`) or unintended neighboring SSID interference cleanly.",
+          "Maintain ethical psychological boundaries on social engineering simulations (`no distress/emergency pretexts`)."
+        ],
+        "sections": [
+          {
+            "id": "rf-bounds",
+            "heading": "Co-Tenant Radio Boundaries & Zero-Deauth Rules",
+            "bodyMarkdown": "Never run continuous deauthentication floods cleanly over shared corporate Wi-Fi channels; validate 802.1X EAP server cert pinning safely in controlled SSID probes.",
+            "order": 0
+          },
+          {
+            "id": "physical-auth-letter",
+            "heading": "Live Signed Physical Verification Letters",
+            "bodyMarkdown": "Keep verified 24/7 incident escalation phone numbers directly on physical assessment authorization letters before testing badges/gates.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:OFF:THREAT-LED-TIBER",
+      "slug": "threat-led-penetration-testing-tiber-eu-cbset-tlpt",
+      "name": "Threat-Led Penetration Testing (TIBER-EU / DORA TLPT)",
+      "parentSlug": "adversary-emulation-and-mitre-attack-mapping",
+      "shortDescription": "Regulatory intelligence-led live-environment adversary emulation (`DORA TLPT`, `TIBER-EU`, `CBEST`) coupling CTI threat profiles, external Red Teams, White Teams, and Blue Team replay reviews.",
+      "secondaryDomainSlugs": ["governance-risk-and-compliance", "threat-intelligence-and-osint"],
+      "difficulty": "advanced",
+      "estimatedMinutes": 30,
+      "aliases": [{ "alias": "TLPT / TIBER-EU", "aliasType": "common_term" }],
+      "revision": {
+        "title": "Threat-Led Penetration Testing (TIBER-EU / DORA TLPT)",
+        "summary": "Mandated cleanly across major financial infrastructure under EU DORA, Threat-Led Penetration Testing tests live production resilience against real CTI adversary TTPs rather than sterile lab checklists.",
+        "bodyMarkdown": "**TLPT / TIBER-EU** unifies three discrete teams cleanly under strict Risk Management oversight: **Threat Intelligence** builds realistic bespoke adversary scenarios targeting the bank's live Critical Functions; an accredited external **Red Team** emulates those exact TTPs stealthily against live production while trusted insiders (**White Team**) safeguard operational safety before full **Purple Team** replay remediation closes findings.",
+        "learningObjectives": [
+          "Structure White Team governance, CTI Threat Scenarios, Red Execution, and Blue Replay inside TLPT cycles cleanly.",
+          "Ensure realistic live-production operational testing avoids customer downtime or regulatory data leakage cleanly."
+        ],
+        "sections": [
+          {
+            "id": "white-team",
+            "heading": "White Team Operational Risk Guards",
+            "bodyMarkdown": "Tiny trusted White Teams coordinate safety kill-switches cleanly without leaking Red Team timing to unbriefed Blue SOC defenders prior to discovery.",
+            "order": 0
+          },
+          {
+            "id": "purple-replay",
+            "heading": "Post-Exercise Purple Replay Workshops",
+            "bodyMarkdown": "Walk every red move alongside real Blue SIEM timelines so missed detection pivots generate immediate durable telemetry rules.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:OFF:OSINT-CREDS-EXPOSURE",
+      "slug": "leaked-api-keys-git-secrets-and-cicd-attacks",
+      "name": "CI/CD Workflow & Leaked Secret Exploitation Analysis",
+      "parentSlug": "attack-surface-enumeration-and-active-discovery",
+      "shortDescription": "Evaluating risks cleanly across public repository commit leaks, exposed `.git/HEAD` folders on web roots, CI artifact read permissions, and runner escape paths cleanly.",
+      "secondaryDomainSlugs": ["application-security-engineering", "cloud-and-container-security"],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 30,
+      "aliases": [{ "alias": "Exposed .git & Secrets", "aliasType": "common_term" }],
+      "revision": {
+        "title": "CI/CD Workflow & Leaked Secret Exploitation Analysis",
+        "summary": "Static web deployments accidentally copying hidden `.git` directories (`/.git/config`) or leaving secret leaks inside historic PR commits yield full source/credential leakage cleanly.",
+        "bodyMarkdown": "Whenever automated CI builds publish static directories lazily (`cp -r . /var/www`), hidden `/.git/` objects let external browsers reconstruct exact proprietary source code + config commits! Equally, overly permissive GitHub Actions workflows trigger unauthorized OIDC/cloud secret leakage via PR metadata unless strictly hardened.",
+        "learningObjectives": [
+          "Verify public web servers block dotfile directories (`/.git`, `/.env`, `/.DS_Store`) cleanly at ingress proxies AND exclude `.git` from deploy artifacts.",
+          "Audit GitHub/GitLab workflow trigger configs cleanly against PR code-injection pivots."
+        ],
+        "sections": [
+          {
+            "id": "dotfile-block",
+            "heading": "Eliminating Deployed `.git` & `.env` Paths",
+            "bodyMarkdown": "Never deploy `.git` folders onto production web roots cleanly; block dotfile prefixes cleanly as secondary defense-in-depth.",
+            "order": 0
+          },
+          {
+            "id": "ci-pivot",
+            "heading": "PR-to-Production CI/CD Trust Chains",
+            "bodyMarkdown": "Separate public untrusted PR validation sandboxes cleanly from privileged release signing runners.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:OFF:DEF-EVASION-AWARENESS",
+      "slug": "evasion-testing-amsi-etw-and-telemetry-gaps",
+      "name": "Telemetry Evasion Testing (AMSI/ETW/Logging Blindspots)",
+      "parentSlug": "command-and-control-c2-and-evasion-concepts",
+      "shortDescription": "Validating safely cleanly during Purple engagements whether Blue SIEM/EDR catches user-mode AMSI/ETW blinding, process hollowing, and unlogged PowerShell downgrade (`-Version 2`) attempts cleanly.",
+      "secondaryDomainSlugs": [
+        "defensive-security-and-blue-teaming",
+        "operating-systems-internals"
+      ],
+      "difficulty": "advanced",
+      "estimatedMinutes": 35,
+      "aliases": [{ "alias": "Telemetry Blindspot Testing", "aliasType": "common_term" }],
+      "revision": {
+        "title": "Telemetry Evasion Testing (AMSI/ETW/Logging Blindspots)",
+        "summary": "Testing whether Blue Team defenses catch log-tampering, `powershell -Version 2` downgrade, or memory patching closes dangerous blind spots before real adversaries abuse them cleanly.",
+        "bodyMarkdown": "Legacy Windows systems retaining optional **PowerShell v2** allow running scripts silently bypassing ScriptBlockLogging and AMSI (`introduced in v5`!) completely! Purple assessments confirm `.NET 2.0/PowerShell v2` removal cleanly alongside testing alerts for unexpected user-mode DLL tampering and dropped log streams.",
+        "learningObjectives": [
+          "Verify PowerShell v2 engine removal across Windows fleets cleanly closing trivial logging downgrades.",
+          "Test SIEM/EDR visibility cleanly when attackers inspect or unload user-mode telemetry hooks."
+        ],
+        "sections": [
+          {
+            "id": "psv2-downgrade",
+            "heading": "Remove PowerShell v2 Feature Everywhere",
+            "bodyMarkdown": "`powershell -Version 2` strips all ScriptBlockLogging (`4104`) and AMSI checks natively unless disabled cleanly via DISM!",
+            "order": 0
+          },
+          {
+            "id": "etw-ti-verify",
+            "heading": "Kernel-Backed Protection Checks",
+            "bodyMarkdown": "Ensure EDR relies heavily cleanly on protected kernel-mode ETW-TI callbacks rather than user-mode hooks alone.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    }
+  ]
+}

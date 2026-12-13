@@ -1,0 +1,757 @@
+{
+  "domainSlug": "governance-risk-and-compliance",
+  "wave": "m12.2",
+  "concepts": [
+    {
+      "canonicalId": "CNX:GRC:PRIVACY-ENGINEERING",
+      "slug": "privacy-engineering",
+      "name": "Privacy Engineering and Privacy by Design",
+      "parentSlug": null,
+      "shortDescription": "Translating data protection principles (minimization, purpose limitation, anonymization, differential privacy, PETs) cleanly into enforceable software architecture and data-pipeline controls.",
+      "secondaryDomainSlugs": [
+        "application-security-engineering",
+        "cryptography-and-post-quantum-cryptography"
+      ],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 45,
+      "aliases": [
+        { "alias": "Privacy Engineering", "aliasType": "common_term" },
+        { "alias": "Privacy by Design", "aliasType": "common_term" },
+        { "alias": "PbD", "aliasType": "acronym" }
+      ],
+      "revision": {
+        "title": "Privacy Engineering and Privacy by Design",
+        "summary": "Privacy Engineering builds measurable confidentiality, data minimization, unlinkability, and user consent invariants directly into system schemas rather than relying on legal policies alone.",
+        "bodyMarkdown": "Security protects data from unauthorized external intruders, whereas **Privacy Engineering** limits even *authorized* first-party collection, linkage, retention, and secondary analytics cleanly through technical architecture! Guided by **NIST Privacy Framework** and **LINDDUN** privacy threat modeling, privacy engineers embed default data minimization, pseudonymization, automated retention TTL pruning, and Privacy-Enhancing Technologies (`PETs`) directly into production schemas and telemetry pipelines.",
+        "learningObjectives": [
+          "Distinguish confidentiality security controls cleanly from privacy properties (unlinkability, non-observability, minimal retention, transparency).",
+          "Apply LINDDUN threat modeling cleanly alongside technical anonymization, pseudonymization, and TTL enforcement."
+        ],
+        "sections": [
+          {
+            "id": "privacy-vs-security",
+            "heading": "Why Strong Encryption Alone Never Equals Privacy",
+            "bodyMarkdown": "Over-collecting invasive exact geolocation or unencrypted personal analytics securely over TLS still violates minimization and harms users cleanly upon subpoena/insider/breach events—collect ONLY strictly necessary fields!",
+            "order": 0
+          },
+          {
+            "id": "linddun-model",
+            "heading": "LINDDUN Privacy Threat Taxonomy",
+            "bodyMarkdown": "Evaluate Data Flows systematically against Linkability, Identifiability, Non-repudiation, Detectability, Disclosure, Unawareness, and Non-compliance.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0 — Canonical root concept for Privacy Engineering (CONF-015)."
+      }
+    },
+    {
+      "canonicalId": "CNX:GRC:PRIV-DATA-MIN",
+      "slug": "data-minimization-pseudonymization-and-retention-ttl",
+      "name": "Data Minimization, Pseudonymization, and Automated Retention TTL",
+      "parentSlug": "privacy-engineering",
+      "shortDescription": "Architecting irreversible erasure queues, schema-enforced PII minimization, key-separated tokenization, and avoiding broken naive SHA-256 PII 'anonymization' cleanly.",
+      "secondaryDomainSlugs": [
+        "application-security-engineering",
+        "cryptography-and-post-quantum-cryptography"
+      ],
+      "difficulty": "beginner",
+      "estimatedMinutes": 35,
+      "aliases": [{ "alias": "PII Minimization & Pseudonymization", "aliasType": "common_term" }],
+      "revision": {
+        "title": "Data Minimization, Pseudonymization, and Automated Retention TTL",
+        "summary": "Hashing predictable phone numbers/emails with unsalted SHA-256 leaves data trivially reversible cleanly; true pseudonymization separates keyed HMAC/token vaults cleanly paired with hard automated TTL deletion.",
+        "bodyMarkdown": "You cannot leak PII that was never collected or already cleanly expired! Never market plain `SHA256(email)` as irreversible anonymous telemetry (all 10-digit phone numbers reverse in <1 second!). Separate raw identifiers into isolated vault partitions, enforce explicit automated retention `DELETE` / `pg_cron` TTL expiration across logs/backups cleanly, and test right-to-erasure (`DSAR`) propagation end-to-end.",
+        "learningObjectives": [
+          "Explain why naive SHA-256 email/phone hashing fails anonymization due to small preimage search spaces cleanly.",
+          "Implement privacy-preserving analytics via rotated HMAC salts, bucketization, and strict DB TTL pruning."
+        ],
+        "sections": [
+          {
+            "id": "pseudo-vs-anon",
+            "heading": "GDPR Pseudonymous vs Truly Anonymous Data",
+            "bodyMarkdown": "Reversible keyed tokens (`HMAC` / encrypted vaults) remain **personal data** requiring strict legal protection cleanly; only irreversible aggregate/differentially-private outputs leave PII scope.",
+            "order": 0
+          },
+          {
+            "id": "dsar-deletion",
+            "heading": "Designing Cascading DSAR Erasure & Audit Log Safety",
+            "bodyMarkdown": "Keep immutable security audit trails (`userId = UUID` pseudonym) intact while scrambling/purging mutable profile email/PII lookup links upon account deletion cleanly!",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:GRC:PRIV-PETS-DP",
+      "slug": "privacy-enhancing-technologies-differential-privacy-and-k-anon",
+      "name": "Privacy-Enhancing Technologies (PETs), Differential Privacy, & `k`-Anonymity",
+      "parentSlug": "privacy-engineering",
+      "shortDescription": "Preventing database re-identification linkage attacks cleanly (`Latanya Sweeney` 87% zip+birthdate+sex proof!), `k`-anonymity/`l`-diversity limits, and mathematical `epsilon`-Differential Privacy.",
+      "secondaryDomainSlugs": ["mathematics-for-cybersecurity", "ai-and-machine-learning-security"],
+      "difficulty": "advanced",
+      "estimatedMinutes": 40,
+      "aliases": [{ "alias": "Differential Privacy & PETs", "aliasType": "common_term" }],
+      "revision": {
+        "title": "Privacy-Enhancing Technologies (PETs), Differential Privacy, & `k`-Anonymity",
+        "summary": "Dropping names/SSNs fails cleanly when quasi-identifiers (`ZIP + Birthdate + Gender`) re-identify individuals uniquely; mathematical Differential Privacy bounds individual inference strictly.",
+        "bodyMarkdown": "Dr. Latanya Sweeney famously re-identified state governor health files cleanly simply joining anonymized birthdates, gender, and 5-digit ZIP codes against voter rolls! Protect published analytics using **Differential Privacy (`(epsilon, delta)` calibrated noise + strict privacy budget `epsilon` caps)**, **Federated Learning**, and **Private Set Intersection (`PSI`/k-anonymity breach checks)**.",
+        "learningObjectives": [
+          "Identify dangerous quasi-identifier linkage risks (`location history`, `rare diagnostics`, `ZIP + DoB`) inside supposedly scrubbed datasets.",
+          "Contrast syntactic grouping (`k`-anonymity) cleanly against formal mathematical Differential Privacy (`epsilon` budget)."
+        ],
+        "sections": [
+          {
+            "id": "quasi-ids",
+            "heading": "Quasi-Identifier Re-Identification Risks",
+            "bodyMarkdown": "Four coarse spatio-temporal timestamps pinpoint >90% of individuals uniquely inside mobility traces—even with zero names attached!",
+            "order": 0
+          },
+          {
+            "id": "dp-budget",
+            "heading": "Enforcing Strict Cumulative Privacy Budgets (`epsilon`)",
+            "bodyMarkdown": "Allowing unlimited noisy queries over identical datasets leaks raw records cleanly by averaging out noise—enforce monotonic privacy budget tracking.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:GRC:RISK-MANAGEMENT",
+      "slug": "cybersecurity-risk-management-fair-and-nist-rmf",
+      "name": "Cybersecurity Risk Assessment (NIST RMF & Quantitative FAIR)",
+      "parentSlug": null,
+      "shortDescription": "Risk identification, Likelihood x Impact, FAIR quantitative loss-exposure modeling, risk treatment options (Mitigate, Transfer, Avoid, Accept), and formal Risk Registers cleanly.",
+      "secondaryDomainSlugs": ["defensive-security-and-blue-teaming"],
+      "difficulty": "beginner",
+      "estimatedMinutes": 40,
+      "aliases": [
+        { "alias": "Risk Management", "aliasType": "common_term" },
+        { "alias": "FAIR Model", "aliasType": "acronym" }
+      ],
+      "revision": {
+        "title": "Cybersecurity Risk Assessment (NIST RMF & Quantitative FAIR)",
+        "summary": "Effective GRC aligns engineering budgets with measurable business risk reduction—replacing vague Red/Yellow/Green heatmaps with accountable Risk Acceptance governance.",
+        "bodyMarkdown": "Organizations cannot eliminate 100% of risk; risk frameworks weigh Inherent Threat Frequency & Vulnerability against Loss Magnitude (**FAIR** probabilistic modeling vs **NIST SP 800-37 RMF**). Every unpatched exception demands formal time-bound executive **Risk Acceptance** documenting compensating controls and automatic expiration review dates cleanly.",
+        "learningObjectives": [
+          "Distinguish Threat, Vulnerability, Asset Value, Likelihood, Impact, Inherent Risk, and Residual Risk accurately.",
+          "Manage time-boxed exception & risk acceptance workflows cleanly with accountable business risk owners."
+        ],
+        "sections": [
+          {
+            "id": "treatment-options",
+            "heading": "Four Risk Treatment Strategies",
+            "bodyMarkdown": "Mitigate (engineer controls), Transfer (contractual SLAs/cyber insurance—never transfers reputational or regulatory obligations!), Avoid (retire insecure legacy line), or Accept (time-bound executive sign-off).",
+            "order": 0
+          },
+          {
+            "id": "fair-quant",
+            "heading": "FAIR Quantitative Exposure Distributions",
+            "bodyMarkdown": "Replace arbitrary 'High = 4' ordinal math cleanly with calibrated annualized loss distributions (`PERT` Monte Carlo simulations).",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:GRC:FRAMEWORKS-CSF-ISO",
+      "slug": "security-frameworks-nist-csf-2-0-and-iso-27001",
+      "name": "Security Governance Frameworks: NIST CSF 2.0, ISO/IEC 27001, & SOC 2",
+      "parentSlug": null,
+      "shortDescription": "Structuring Information Security Management Systems (`ISMS` ISO 27001), NIST CSF 2.0's six Functions (`Govern`, `Identify`, `Protect`, `Detect`, `Respond`, `Recover`), and AICPA SOC 2 Trust Services Criteria.",
+      "secondaryDomainSlugs": ["defensive-security-and-blue-teaming"],
+      "difficulty": "beginner",
+      "estimatedMinutes": 45,
+      "aliases": [
+        { "alias": "NIST CSF 2.0", "aliasType": "common_term" },
+        { "alias": "ISO 27001 & SOC 2", "aliasType": "common_term" }
+      ],
+      "revision": {
+        "title": "Security Governance Frameworks: NIST CSF 2.0, ISO/IEC 27001, & SOC 2",
+        "summary": "ISO 27001 establishes an auditable risk-driven ISMS, NIST CSF 2.0 organizes capability maturity around `Govern`, and SOC 2 Type II attests operating effectiveness over time cleanly.",
+        "bodyMarkdown": "Rather than treating frameworks independently as duplicate spreadsheet marathons, build one unified **Common Controls Framework (CCF)** mapped simultaneously onto **NIST CSF 2.0**, **ISO/IEC 27001:2022 Annex A**, and **SOC 2 Type II** (unlike Type I point-in-time design checks, Type II verifies continuous operation over 6–12 months via automated evidence collectors!).",
+        "learningObjectives": [
+          "Contrast SOC 2 Type I point-in-time design attestation cleanly against SOC 2 Type II operational effectiveness.",
+          "Explain why NIST CSF 2.0 promoted `Govern (GV)` cleanly as the central cross-cutting function over all five technical functions."
+        ],
+        "sections": [
+          {
+            "id": "common-controls",
+            "heading": "Unified Common Controls Mapping",
+            "bodyMarkdown": "One automated database evidence check (e.g., S3 encryption + PR approval + IAM MFA) satisfies ISO, SOC 2, HIPAA, and PCI controls cleanly once!",
+            "order": 0
+          },
+          {
+            "id": "continuous-compliance",
+            "heading": "Evidence Automation Over Screenshot Drills",
+            "bodyMarkdown": "Replace manual quarterly auditor screenshots cleanly with continuous read-only posture API evidence pipelines.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:GRC:REGULATORY-PRIV-LAW",
+      "slug": "global-privacy-and-cyber-regulations-gdpr-nis2-dora-hipaa",
+      "name": "Global Cyber & Privacy Regulations (GDPR, NIS2, DORA, HIPAA, PCI-DSS)",
+      "parentSlug": "privacy-engineering",
+      "shortDescription": "Translating statutory rules—GDPR lawful bases/72h breach notification/cross-border transfers, EU NIS2/DORA operational resilience, HIPAA safeguards, and PCI-DSS v4.0—into technical architectures cleanly.",
+      "secondaryDomainSlugs": ["digital-forensics-and-incident-response"],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 45,
+      "aliases": [
+        { "alias": "GDPR / NIS2 / DORA", "aliasType": "common_term" },
+        { "alias": "PCI-DSS 4.0", "aliasType": "common_term" }
+      ],
+      "revision": {
+        "title": "Global Cyber & Privacy Regulations (GDPR, NIS2, DORA, HIPAA, PCI-DSS)",
+        "summary": "Modern regulations impose strict statutory breach-reporting clocks (24h/72h NIS2/GDPR), executive accountability, client-side script integrity (`PCI-DSS 4.0`), and operational resilience testing.",
+        "bodyMarkdown": "Regulations shape real systems engineering cleanly: **GDPR** mandates Privacy by Design, explicit DSAR/erasure workflows, Data Protection Impact Assessments (`DPIAs`), and 72-hour supervisory breach notification; **PCI-DSS v4.0** requires strict cardholder network segmentation (`CDE`), CSP/SRI script integrity (`Req 6.4.3 / 11.6.1`) neutralizing Magecart client skimmers cleanly, and MFA everywhere; **EU DORA / NIS2** enforces 24-hour early warnings and supplier ICT resilience cleanly.",
+        "learningObjectives": [
+          "Derive technical architectural controls (`CDE segmentation`, client SRI/CSP integrity, automated DPIA, regional data residency) directly from regulatory clauses cleanly.",
+          "Plan IR legal/compliance handoffs seamlessly respecting tight 24–72 hour notification rules without rushing unverified speculation cleanly."
+        ],
+        "sections": [
+          {
+            "id": "pci-client-scripts",
+            "heading": "PCI-DSS 4.0 Client-Side Payment Script Rules",
+            "bodyMarkdown": "Requirements `6.4.3` & `11.6.1` specifically target Magecart e-skimming by demanding authorized checkout JS inventories + integrity verification + header tamper monitoring cleanly!",
+            "order": 0
+          },
+          {
+            "id": "controller-processor",
+            "heading": "Data Controller vs Data Processor Boundaries",
+            "bodyMarkdown": "B2B SaaS vendors acting as Data Processors must follow customer Controller deletion, residency, and subprocessor notice obligations strictly cleanly.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:GRC:TPRM-VENDORS",
+      "slug": "third-party-vendor-risk-management-tprm",
+      "name": "Third-Party & Supply-Chain Risk Management (TPRM)",
+      "parentSlug": "cybersecurity-risk-management-fair-and-nist-rmf",
+      "shortDescription": "Tiering third-party SaaS/AI/code vendors by data sensitivity & blast radius, auditing SOC 2 complementary user entity controls (`CUECs`), Data Processing Addendums, and technical isolation cleanly.",
+      "secondaryDomainSlugs": ["application-security-engineering", "cloud-and-container-security"],
+      "difficulty": "beginner",
+      "estimatedMinutes": 30,
+      "aliases": [{ "alias": "TPRM", "aliasType": "acronym" }],
+      "revision": {
+        "title": "Third-Party & Supply-Chain Risk Management (TPRM)",
+        "summary": "Beyond collecting 300-row questionnaires, effective TPRM tiers vendors cleanly by access privilege and enforces technical scoping (`least-privilege OAuth/SSO/IAM`) so vendor breaches stay contained.",
+        "bodyMarkdown": "Notice that a vendor holding a clean SOC 2 Type II PDF can still get breached cleanly via an unpatched edge VPN (`MoveIT`, `SolarWinds`)! Rather than relying solely on compliance questionnaires, **tier vendors strictly by PII/privilege blast radius**, inspect SOC 2 *Scope Exceptions & CUECs*, demand prompt incident notification SLAs (`<= 24–48h`), enforce SCIM/SSO offboarding, and strictly restrict cross-tenant OAuth/API scopes.",
+        "learningObjectives": [
+          "Read SOC 2 reports skeptically—checking Report Scope, Bridge Letters, Subservice Carve-outs, and CUECs cleanly.",
+          "Minimize supply-chain blast radius technically via scoped OAuth tokens, read-only replicas, and network segmentation cleanly."
+        ],
+        "sections": [
+          {
+            "id": "cuecs-scope",
+            "heading": "SOC 2 Scope Exceptions & CUECs",
+            "bodyMarkdown": "Check which products and months the SOC 2 report actually covers, and enforce the *Complementary User Entity Controls* (like enforcing SSO/MFA yourself!) cleanly.",
+            "order": 0
+          },
+          {
+            "id": "offboarding-clause",
+            "heading": "Vendor Exit & Certified Data Destruction",
+            "bodyMarkdown": "Contractually guarantee data export formats + certified cryptographic erasure cleanly upon vendor offboarding.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:GRC:BCP-DRP-RESILIENCE",
+      "slug": "business-continuity-disaster-recovery-rto-and-rpo",
+      "name": "Business Continuity (BCP), Disaster Recovery, RTO & RPO",
+      "parentSlug": null,
+      "shortDescription": "Conducting Business Impact Analyses (`BIA`), setting measurable Recovery Time Objectives (`RTO`) vs Recovery Point Objectives (`RPO`), out-of-band crisis comms, and tested failover runbooks cleanly.",
+      "secondaryDomainSlugs": [
+        "defensive-security-and-blue-teaming",
+        "digital-forensics-and-incident-response"
+      ],
+      "difficulty": "beginner",
+      "estimatedMinutes": 35,
+      "aliases": [
+        { "alias": "BCP and DRP", "aliasType": "acronym" },
+        { "alias": "RTO and RPO", "aliasType": "acronym" }
+      ],
+      "revision": {
+        "title": "Business Continuity (BCP), Disaster Recovery, RTO & RPO",
+        "summary": "Unverified backups equal zero recovery guarantee—measure realistic `RTO` (downtime tolerance) and `RPO` (data-loss tolerance) cleanly through scheduled tabletop and live failover drills.",
+        "bodyMarkdown": "When ransomware encrypts domain controllers, email servers, AND VoIP directories simultaneously, storing recovery runbooks exclusively inside your primary Confluence wiki or Teams locks your entire response out! Keep **offline/independent Crisis Communication & Runbooks**, match replication cadence cleanly to `RPO` and failover automation cleanly to `RTO`, and drill cyber-recovery (`rebuild identity plane cleanly`) annually.",
+        "learningObjectives": [
+          "Calculate realistic `RTO` (maximum tolerable outage duration) and `RPO` (maximum tolerable data-loss age) per Tier-0/1/2 service.",
+          "Run realistic cyber-incident tabletop exercises cleanly testing non-AD out-of-band communication backups."
+        ],
+        "sections": [
+          {
+            "id": "cyber-vs-natural-dr",
+            "heading": "Why Cyber Recovery Differs From Flood/Hardware Failover",
+            "bodyMarkdown": "Replicating live active ransomware encryption asynchronously straight into warm standby replicas breaks traditional HA DR completely—immutability (`air-gapped snapshots`) is mandatory!",
+            "order": 0
+          },
+          {
+            "id": "oob-comms",
+            "heading": "Out-of-Band Incident Communications",
+            "bodyMarkdown": "Maintain dedicated offline Signal/secondary external mail channels cleanly independent of primary corporate AD/Okta tenants.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:GRC:POLICY-CLASSIFICATION",
+      "slug": "security-policies-standards-and-data-classification",
+      "name": "Security Policy Hierarchy & Data Classification Lifecycle",
+      "parentSlug": null,
+      "shortDescription": "Distinguishing high-level Policies vs enforceable technical Standards/Baselines vs optional Guidelines, alongside clear data classification tiers (`Public`, `Internal`, `Confidential`, `Restricted PII/Secrets`).",
+      "secondaryDomainSlugs": [],
+      "difficulty": "beginner",
+      "estimatedMinutes": 30,
+      "aliases": [{ "alias": "Data Classification", "aliasType": "common_term" }],
+      "revision": {
+        "title": "Security Policy Hierarchy & Data Classification Lifecycle",
+        "summary": "Clear organizational governance keeps high-level Principles concise (`Policy`) while putting concrete verifiable metrics cleanly into versioned `Standards` and automated labeling cleanly.",
+        "bodyMarkdown": "Policies failing developer usability get ignored silently! Anchor concise human-readable **Policies** cleanly (`All production data requires encryption and least-privilege access`), codify concrete technical parameters (`TLS 1.3 / AES-256-GCM / Argon2id`) inside **Technical Standards** enforced cleanly by CI/CSPM scanners, and restrict `Restricted` PII/Secret labeling consistently across storage and DLP boundaries.",
+        "learningObjectives": [
+          "Distinguish mandatory high-level Policies, concrete technical Standards, step-by-step Procedures, and advisory Guidelines.",
+          "Tie clear technical handling requirements (`encryption`, `retention`, `sharing`, `disposal`) directly to each data classification level cleanly."
+        ],
+        "sections": [
+          {
+            "id": "living-standards",
+            "heading": "Paved-Road Standards Beat 200-Page PDFs",
+            "bodyMarkdown": "Keep security standards actionable inside searchable engineering docs linked directly cleanly into Terraform/template Golden Paths!",
+            "order": 0
+          },
+          {
+            "id": "labeling-automation",
+            "heading": "Automated Classification Discovery",
+            "bodyMarkdown": "Combine user classification labels with automated cloud/DB DSPM discovery scans spotting unlabelled PII/secret tables cleanly.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:GRC:PRIV-DPIA-CONSENT",
+      "slug": "dpia-consent-management-and-telemetry-governance",
+      "name": "Data Protection Impact Assessments (DPIA) & Consent Architecture",
+      "parentSlug": "privacy-engineering",
+      "shortDescription": "Conducting pre-launch DPIAs on high-risk profiling/AI features, preventing dark-pattern cookie/consent manipulation, and maintaining immutable verifiable consent-receipt ledgers cleanly.",
+      "secondaryDomainSlugs": [
+        "application-security-engineering",
+        "ai-and-machine-learning-security"
+      ],
+      "difficulty": "beginner",
+      "estimatedMinutes": 30,
+      "aliases": [{ "alias": "DPIA", "aliasType": "acronym" }],
+      "revision": {
+        "title": "Data Protection Impact Assessments (DPIA) & Consent Architecture",
+        "summary": "A DPIA evaluates high-risk personal data workflows *before* launch cleanly—enforcing purpose-scoped technical flags so rejected non-essential trackers genuinely never fire!",
+        "bodyMarkdown": "Countless websites display decorative \"Reject All Cookies\" banners that still load third-party tracking SDKs quietly before or despite opt-out! True consent governance gates script loading cleanly via **Consent Management Enforcement** before third-party analytics/ad requests ever touch browsers, logs immutable consent state versions server-side cleanly, and runs **DPIAs** early during new AI/biometric/profiling feature design.",
+        "learningObjectives": [
+          "Trigger DPIA reviews accurately before shipping biometric, large-scale tracking, AI training, or sensitive child/health workflows cleanly.",
+          "Eliminate deceptive UI dark patterns and verify opted-out clients strictly fire zero non-essential tracking tags."
+        ],
+        "sections": [
+          {
+            "id": "consent-enforcement",
+            "heading": "Zero-Leak Pre-Consent Script Gating",
+            "bodyMarkdown": "Audit network browser DevTools cleanly on initial cold loads confirming third-party pixels remain unloaded until explicit opt-in consent completes cleanly.",
+            "order": 0
+          },
+          {
+            "id": "purpose-limitation",
+            "heading": "Enforcing Purpose Tags in Data Warehouses",
+            "bodyMarkdown": "Tag ingested schemas with `allowed_purpose` metadata cleanly so billing records aren't repurposed covertly cleanly for unconsented ad targeting.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:GRC:NIST-800-53-CONTROLS",
+      "slug": "nist-sp-800-53-control-families-and-inheritance",
+      "name": "NIST SP 800-53 Rev. 5 Control Families & Control Inheritance",
+      "parentSlug": "security-frameworks-nist-csf-2-0-and-iso-27001",
+      "shortDescription": "Understanding the 20 technical/operational control families (`AC`, `AU`, `CM`, `IA`, `SC`, `SI`, `SR`, `PT` Privacy!), FedRAMP tailoring, and Shared Cloud Control Inheritance.",
+      "secondaryDomainSlugs": ["cloud-and-container-security"],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 35,
+      "aliases": [{ "alias": "NIST 800-53", "aliasType": "common_term" }],
+      "revision": {
+        "title": "NIST SP 800-53 Rev. 5 Control Families & Control Inheritance",
+        "summary": "NIST SP 800-53 Rev. 5 integrates security AND privacy (`PT`) catalogs cleanly across 20 control families, separating inherited provider physical controls from customer workload responsibilities.",
+        "bodyMarkdown": "High-assurance government and regulated environments (`FedRAMP`, `FISMA`) structure System Security Plans around **NIST SP 800-53 Rev. 5**'s Low/Moderate/High/Privacy baselines—explicitly mapping `Inherited` controls (e.g., AWS Physical `PE-*` data-center guards), `Shared` (`CM-*` patching), and `Customer-Owned` (`AC-*` App RBAC cleanly via Customer Responsibility Matrices!).",
+        "learningObjectives": [
+          "Navigate major 800-53 technical families (`AC`, `AU`, `CM`, `IA`, `SC`, `SI`, `SA`, `PT`) smoothly.",
+          "Avoid blindly assuming cloud FedRAMP inheritance relieves customer app/IAM control responsibilities (`AU-2`, `AC-2`, `CM-7`)."
+        ],
+        "sections": [
+          {
+            "id": "crm-inheritance",
+            "heading": "Reading Provider Customer Responsibility Matrices",
+            "bodyMarkdown": "Verify every single `Customer` / `Hybrid` implementation detail rather than marking inherited blindly cleanly!",
+            "order": 0
+          },
+          {
+            "id": "oscal-automation",
+            "heading": "Machine-Readable OSCAL Artifacts",
+            "bodyMarkdown": "NIST **OSCAL** standardizes JSON/YAML SSPs and POA&Ms natively cleanly for CI compliance validation.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:GRC:METRICS-KRIS",
+      "slug": "security-metrics-kpis-and-kris-for-leadership",
+      "name": "Meaningful Security Metrics, SLIs/SLOs, & Board KRIs",
+      "parentSlug": "cybersecurity-risk-management-fair-and-nist-rmf",
+      "shortDescription": "Measuring actionable engineering reliability (coverage %, Mean-Time-to-Contain, critical KEV remediation SLA compliance, WebAuthn adoption %) instead of vanity blocked-firewall counters cleanly.",
+      "secondaryDomainSlugs": ["defensive-security-and-blue-teaming"],
+      "difficulty": "beginner",
+      "estimatedMinutes": 25,
+      "aliases": [{ "alias": "Security KPIs & KRIs", "aliasType": "common_term" }],
+      "revision": {
+        "title": "Meaningful Security Metrics, SLIs/SLOs, & Board KRIs",
+        "summary": "Strong Key Risk Indicators (`KRIs`) illuminate gaps cleanly (`% endpoints with EDR missing`, `% admins without phishing-resistant MFA`, `KEV past-SLA count`), avoiding vanity scan statistics.",
+        "bodyMarkdown": "Reporting \"Our WAF blocked 12 million attacks this quarter\" tells leadership zero about actual compromise risk! Pair clear **Key Performance Indicators** (`% critical PRs scanned`, `backup restore test success rate`) with crisp **Key Risk Indicators** (`aged unpatched public KEVs > 7d`, `phishable-MFA exception counts`) tied cleanly to SLO targets.",
+        "learningObjectives": [
+          "Replace meaningless firewall-drop vanity counters with exposure-driven risk & velocity metrics cleanly.",
+          "Tie security KPIs directly to positive developer velocity cleanly (reducing friction via paved-road defaults)."
+        ],
+        "sections": [
+          {
+            "id": "denominator-rule",
+            "heading": "Always Report Both Numerator AND Coverage Denominator",
+            "bodyMarkdown": "Never report '10 critical bugs fixed' without total asset scope (`98% of production services scanned and verified < SLA`)!",
+            "order": 0
+          },
+          {
+            "id": "goodharts-law",
+            "heading": "Preventing Metric Gaming (`Goodhart's Law`)",
+            "bodyMarkdown": "Don't tie individual bonus quotas rigidly cleanly to raw finding volume, which discourages honest security bug filing!",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:GRC:PRIV-THREAT-LINDDUN",
+      "slug": "privacy-threat-modeling-with-linddun",
+      "name": "Privacy Threat Modeling With LINDDUN",
+      "parentSlug": "privacy-engineering",
+      "shortDescription": "Systematically identifying Linkability, Identifiability, Non-repudiation exposure, Detectability, Information Disclosure, Unawareness, and Non-compliance cleanly across data flows.",
+      "secondaryDomainSlugs": ["application-security-engineering"],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 35,
+      "aliases": [{ "alias": "LINDDUN", "aliasType": "acronym" }],
+      "revision": {
+        "title": "Privacy Threat Modeling With LINDDUN",
+        "summary": "Complementing security STRIDE, LINDDUN surfaces privacy leaks (`Linkability` across anonymized traces, unintended `Non-repudiation` proof, behavioral `Detectability`) before shipping features.",
+        "bodyMarkdown": "Traditional security STRIDE celebrates *strong non-repudiation* cleanly—yet in whistleblower hotlines, voting, or private browsing, unintended **Linkability** (`correlating two anonymous sessions via shared telemetry IDs!`) and **Detectability** violate user privacy even without leaking user names! Pair STRIDE cleanly with LINDDUN Go/Pro analysis on sensitive data features.",
+        "learningObjectives": [
+          "Run streamlined LINDDUN privacy reviews on telemetry pipelines, analytics cookies, and account profiles.",
+          "Contrast STRIDE confidentiality failures cleanly against LINDDUN Linkability and Unawareness threats."
+        ],
+        "sections": [
+          {
+            "id": "linkability-vs-id",
+            "heading": "Linkability Risk Even Without Legal Names",
+            "bodyMarkdown": "Assigning a persistent opaque analytics UUID across multi-site telemetry lets trackers connect disparate actions cleanly even when zero email/name appears!",
+            "order": 0
+          },
+          {
+            "id": "privacy-patterns",
+            "heading": "Technical Mitigation Patterns",
+            "bodyMarkdown": "Break cross-context linkability cleanly via rotated ephemeral session identifiers, aggregated batch metrics, and client-side local computation.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:GRC:PRIV-DATA-RESIDENCY",
+      "slug": "cross-border-data-transfers-residency-and-dsar",
+      "name": "Data Residency, Cross-Border Transfers, & DSAR Automation",
+      "parentSlug": "privacy-engineering",
+      "shortDescription": "Designing EU/US regional data-plane sharding (`SCCs`, EU Data Boundary), automated Subject Access/Export/Erasure APIs (`DSAR`), and preventing cross-region log/backup spillovers cleanly.",
+      "secondaryDomainSlugs": ["cloud-and-container-security", "application-security-engineering"],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 35,
+      "aliases": [{ "alias": "DSAR & Data Residency", "aliasType": "common_term" }],
+      "revision": {
+        "title": "Data Residency, Cross-Border Transfers, & DSAR Automation",
+        "summary": "True regional data sovereignty isolates both primary databases AND observability logs, error crashes, backups, and support attachments strictly inside selected regional boundaries.",
+        "bodyMarkdown": "Spinning up an EU PostgreSQL RDS replica means little cleanly if your Sentry crash tracker, Stripe webhook debug logs, or SaaS search index ship EU customer PII straight back to US analytics clusters! Build region-isolated stacks (`eu-central-1`), verify subprocessors cleanly, and automate self-serve Data Subject Access & Deletion (`DSAR`) pipelines end-to-end.",
+        "learningObjectives": [
+          "Prevent silent regional boundary leaks across error tracking, email delivery logs, CDN logs, and S3 replications cleanly.",
+          "Implement reliable cascading user export and erasure (`DSAR`) jobs without breaking relational referential audit logs cleanly."
+        ],
+        "sections": [
+          {
+            "id": "telemetry-residency",
+            "heading": "Scrubbing Telemetry Across Borders",
+            "bodyMarkdown": "Pin analytics/APM collectors natively inside regional regions OR scrub 100% of PII before central ingestion.",
+            "order": 0
+          },
+          {
+            "id": "crypto-shredding",
+            "heading": "Crypto-Shredding for Immutable Archives",
+            "bodyMarkdown": "Encrypting per-user sensitive archive blobs with distinct user DEKs allows fulfilling statutory erasure securely across immutable WORM storage cleanly by purging the user's wrapping key!",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:GRC:AUDIT-EVIDENCE-SOC2",
+      "slug": "soc2-trust-services-and-continuous-audit-evidence",
+      "name": "SOC 2 Type II Audits, Trust Services Criteria, & Evidence Automation",
+      "parentSlug": "security-frameworks-nist-csf-2-0-and-iso-27001",
+      "shortDescription": "Scoping AICPA Trust Services Criteria (`Security`, `Availability`, `Confidentiality`, `Processing Integrity`, `Privacy`), Change Management PR proofs, and eliminating fake audit theater cleanly.",
+      "secondaryDomainSlugs": ["application-security-engineering"],
+      "difficulty": "beginner",
+      "estimatedMinutes": 30,
+      "aliases": [{ "alias": "SOC 2 Type II", "aliasType": "common_term" }],
+      "revision": {
+        "title": "SOC 2 Type II Audits, Trust Services Criteria, & Evidence Automation",
+        "summary": "SOC 2 audits inspect actual sample logs across months (`who approved this production PR?`, `did every departing employee lose Okta cleanly <24h?`) rather than policy wishes.",
+        "bodyMarkdown": "Never treat compliance checkboxes lazily as real security cleanly—yet treat automated SOC 2 controls (`100% protected main branches requiring peer review`, `HR-triggered offboarding audit tickets`, `automated CSPM drift resolution`) cleanly as engineering hygiene guardrails backed directly by verifiable git/API logs.",
+        "learningObjectives": [
+          "Prepare reliable Change Management (`PR + CI pass + peer approval`), Access Review, and Incident evidence cleanly via API exports.",
+          "Recognize common audit exceptions (`late offboarding revocation`, `self-merged prod hotfixes`, `missed quarterly access sign-off`)."
+        ],
+        "sections": [
+          {
+            "id": "change-mgmt-pr",
+            "heading": "Code-to-Prod Change Management Provenance",
+            "bodyMarkdown": "Lock `main` branches cleanly forbidding direct push or self-approval (`require 1+ external reviewer`)—leaving crisp native audit trails cleanly for every production deploy.",
+            "order": 0
+          },
+          {
+            "id": "availability-dr",
+            "heading": "Availability & Confidentiality Scoping",
+            "bodyMarkdown": "Include Confidentiality & Availability cleanly alongside Security baseline when enterprise buyers mandate documented uptime SLAs and encryption disposal guarantees.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:GRC:SEC-AWARENESS-CULTURE",
+      "slug": "security-culture-champions-and-human-centric-controls",
+      "name": "Security Champions Programs & Blameless Security Culture",
+      "parentSlug": "security-policies-standards-and-data-classification",
+      "shortDescription": "Scaling engineering impact cleanly via embedded Security Champions per squad, no-shame early breach/phish reporting rewards, and eliminating fear-based employee blame cleanly.",
+      "secondaryDomainSlugs": ["application-security-engineering"],
+      "difficulty": "beginner",
+      "estimatedMinutes": 25,
+      "aliases": [{ "alias": "Security Champions", "aliasType": "common_term" }],
+      "revision": {
+        "title": "Security Champions Programs & Blameless Security Culture",
+        "summary": "Punishing employees who accidentally click simulations drives real compromises underground silently! Reward prompt self-reporting cleanly and pair embedded Security Champions inside engineering squads.",
+        "bodyMarkdown": "When employees fear public humiliation or reprimand after clicking a suspicious link cleanly, they quietly close browsers and keep silent for weeks—turning salvageable clicks into full ransomware! Foster **instant blame-free reporting**, celebrate every employee who flags a dubious email or secret leak inside 5 minutes cleanly, and grow **Security Champions** embedded natively inside product engineering squads.",
+        "learningObjectives": [
+          "Launch sustainable Security Champions cohorts receiving dedicated threat-modeling training and sprint capacity allocations.",
+          "Replace punitive phishing-test shaming cleanly with blame-free instant reporting buttons and technical FIDO2 defenses."
+        ],
+        "sections": [
+          {
+            "id": "blame-free",
+            "heading": "Psychological Safety Accelerates Incident Response",
+            "bodyMarkdown": "If a staffer admits 'I just accidentally entered credentials on a strange link' within 60 seconds cleanly, IAM kills the session harmlessly before impact begins!",
+            "order": 0
+          },
+          {
+            "id": "dev-champions",
+            "heading": "Embedding Security Champions Without Gatekeeping",
+            "bodyMarkdown": "Equip product engineers with streamlined design-review checklists and custom Semgrep support cleanly so AppSec scales collaboratively cleanly.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:GRC:RISK-EXCEPTIONS-WAIVERS",
+      "slug": "security-exception-governance-and-compensating-controls",
+      "name": "Security Exceptions, Waivers, & Compensating Controls Governance",
+      "parentSlug": "cybersecurity-risk-management-fair-and-nist-rmf",
+      "shortDescription": "Preventing permanent invisible technical debt cleanly when business constraints delay fixes: requiring executive risk sign-off, strict expiration dates (`<= 90d`), and verifiable compensating controls.",
+      "secondaryDomainSlugs": ["defensive-security-and-blue-teaming"],
+      "difficulty": "beginner",
+      "estimatedMinutes": 25,
+      "aliases": [{ "alias": "Risk Acceptance & Waivers", "aliasType": "common_term" }],
+      "revision": {
+        "title": "Security Exceptions, Waivers, & Compensating Controls Governance",
+        "summary": "Security teams never say permanent 'No' or silent 'Forever Ignore'—manage unavoidable delays strictly via time-bound expiring waivers backed by compensating controls and risk-owner signatures.",
+        "bodyMarkdown": "Uncounted breaches trace straight back to a \"temporary\" firewall `ANY/ANY` rule or waived missing MFA exemption granted quietly in 2021 cleanly with zero expiration date! Enforce explicit **Risk Waiver Governance**: bind every waiver to named business VP ownership (`CISO does NOT absorb business risk silently alone!`), layer concrete compensating monitoring, and hard-expire cleanly every 60–90 days.",
+        "learningObjectives": [
+          "Structure verifiable compensating controls (`WAF block + network isolation + daily log alert`) cleanly whenever critical patches need staged testing windows.",
+          "Eliminate eternal stale risk exceptions cleanly via mandatory quarterly executive re-acceptance workflows."
+        ],
+        "sections": [
+          {
+            "id": "auto-expiry",
+            "heading": "Mandatory Expiration Clocks (`90 Days Max`)",
+            "bodyMarkdown": "Waivers never auto-renew silently cleanly; business owners must justify renewal actively cleanly when clocks hit day 90.",
+            "order": 0
+          },
+          {
+            "id": "compensating-bar",
+            "heading": "What Makes a Real Compensating Control",
+            "bodyMarkdown": "Saying 'be careful' or 'we promise nobody uses it' isn't a control cleanly; network ACLs, FIDO2 proxy gates, and SIEM triggers provide measurable risk reduction.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:GRC:AI-EU-NIST-GOV",
+      "slug": "ai-governance-nist-ai-rmf-and-eu-ai-act",
+      "name": "AI Risk Governance (NIST AI RMF & EU AI Act)",
+      "parentSlug": "security-frameworks-nist-csf-2-0-and-iso-27001",
+      "shortDescription": "Operationalizing NIST AI Risk Management Framework (`Govern, Map, Measure, Manage`), EU AI Act Prohibited/High-Risk safety obligations, human-in-the-loop oversight, and training data provenance cleanly.",
+      "secondaryDomainSlugs": ["ai-and-machine-learning-security"],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 35,
+      "aliases": [{ "alias": "NIST AI RMF & EU AI Act", "aliasType": "common_term" }],
+      "revision": {
+        "title": "AI Risk Governance (NIST AI RMF & EU AI Act)",
+        "summary": "AI governance extends cybersecurity risk management cleanly onto training dataset bias/privacy, prompt-injection boundaries, model cards, and EU AI Act high-risk human oversight.",
+        "bodyMarkdown": "Deploying GenAI chatbots cleanly inside customer support, hiring, or healthcare enters strict accountability under **NIST AI RMF (`Govern -> Map -> Measure -> Manage`)** and the **EU AI Act** cleanly! Require vendor training-data zero-retention DPAs cleanly before employees paste sensitive source/PII into external LLMs (`Shadow AI`) and keep human-in-the-loop confirmation on automated consequential decisions.",
+        "learningObjectives": [
+          "Control employee Shadow AI data leaks cleanly via enterprise zero-data-retention AI gateways + acceptable use standards.",
+          "Classify EU AI Act risk tiers cleanly (`Unacceptable`, `High-Risk` credit/hiring/medical, `Transparency`, `Minimal`) with technical audit documentation."
+        ],
+        "sections": [
+          {
+            "id": "shadow-ai-policy",
+            "heading": "Stopping Shadow AI Source/PII Exfiltration",
+            "bodyMarkdown": "Provide vetted sanctioned Enterprise AI workspaces (`zero training retention`, SSO/audit logged) cleanly rather than expecting blanket bans alone to stop engineering shortcuts!",
+            "order": 0
+          },
+          {
+            "id": "model-cards",
+            "heading": "Model Cards & Dataset Provenance",
+            "bodyMarkdown": "Document intended scope, benchmark limitations, evaluation bias tests, and fallback triggers transparently before production rollout cleanly.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:GRC:DATA-DESTRUCTION",
+      "slug": "secure-media-sanitization-nist-sp-800-88",
+      "name": "Media Sanitization & Cryptographic Erasure (NIST SP 800-88)",
+      "parentSlug": "security-policies-standards-and-data-classification",
+      "shortDescription": "Selecting proper Clear, Purge (ATA Secure Erase / NVMe Sanitize / Cryptographic Erasure), and physical Destroy rules cleanly for modern SSD wear-leveling drives and decommissioned cloud storage.",
+      "secondaryDomainSlugs": [
+        "cryptography-and-post-quantum-cryptography",
+        "digital-forensics-and-incident-response"
+      ],
+      "difficulty": "beginner",
+      "estimatedMinutes": 25,
+      "aliases": [{ "alias": "NIST 800-88 Sanitization", "aliasType": "common_term" }],
+      "revision": {
+        "title": "Media Sanitization & Cryptographic Erasure (NIST SP 800-88)",
+        "summary": "Multi-pass overwriting fails on modern SSD wear-leveling cells (`bad blocks` survive silently); use NIST SP 800-88 NVMe/ATA Purge, Cryptographic Erasure, or physical shredding cleanly.",
+        "bodyMarkdown": "Outdated 7-pass magnetic DoD wipes wear out flash memory while still missing remapped SSD over-provisioned flash pages holding old secrets! Following **NIST SP 800-88 Rev. 1/2**: encrypt sensitive drives *from day one* (`XTS-AES`), then issue hardware **NVMe Sanitize / Crypto Erase** cleanly (purging all encryption keys cleanly in milliseconds!) + obtain serialized destruction certificates on off-lease disks.",
+        "learningObjectives": [
+          "Explain why legacy file deletes and standard overwrite loops miss SSD wear-leveled spare flash blocks cleanly.",
+          "Apply NIST 800-88 Clear vs Purge (`Crypto Erase`/`NVMe Format`) vs Destroy appropriately across endpoints and cloud media."
+        ],
+        "sections": [
+          {
+            "id": "crypto-erase",
+            "heading": "Cryptographic Erasure Speed & Reliability",
+            "bodyMarkdown": "Destroying strong random media-encryption keys safely leaves entire multi-terabyte NVMe arrays computationally unrecoverable instantaneously cleanly.",
+            "order": 0
+          },
+          {
+            "id": "itad-chains",
+            "heading": "Auditing IT Asset Disposition (`ITAD`) Transfers",
+            "bodyMarkdown": "Log device serials & wipe certificates before releasing laptops to lease-return couriers or third-party recyclers cleanly.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:GRC:DORA-NIS2-OPS",
+      "slug": "operational-resilience-nis2-and-eu-dora-controls",
+      "name": "Cyber Resilience & Statutory Reporting: EU NIS2 & DORA",
+      "parentSlug": "business-continuity-disaster-recovery-rto-and-rpo",
+      "shortDescription": "Translating EU NIS2 supply-chain/management accountability and DORA (`Digital Operational Resilience Act`) ICT risk testing, 24h incident early warnings, and critical ICT third-party oversight cleanly.",
+      "secondaryDomainSlugs": ["defensive-security-and-blue-teaming"],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 30,
+      "aliases": [{ "alias": "NIS2 & DORA", "aliasType": "common_term" }],
+      "revision": {
+        "title": "Cyber Resilience & Statutory Reporting: EU NIS2 & DORA",
+        "summary": "EU NIS2 & DORA elevate cyber resilience cleanly to board fiduciary duty, requiring 24-hour significant-incident early warnings cleanly alongside rigorous ICT vendor testing.",
+        "bodyMarkdown": "Under **DORA** (financial services) and **NIS2** (critical infrastructure & digital providers), cyber governance shifts sharply from optional guidelines onto mandatory statutory deadlines: **24-hour Early Warning -> 72-hour Initial Incident Assessment -> 1-month Final Report**, executive training & personal liability oversight, and continuous Threat-Led Penetration Testing (`TLPT`) on systemic tiers!",
+        "learningObjectives": [
+          "Embed 24h/72h EU incident notification decision gates cleanly inside SOC/Legal IR triage runbooks.",
+          "Maintain accurate live Registers of Information documenting critical ICT third-party cloud dependencies cleanly."
+        ],
+        "sections": [
+          {
+            "id": "clock-24h",
+            "heading": "Managing Tight 24h/72h Reporting Clocks",
+            "bodyMarkdown": "Establish pre-defined severity thresholds (`data breach / critical SLA outage`) triggering immediate legal/regulator notification evaluation cleanly at detection.",
+            "order": 0
+          },
+          {
+            "id": "exit-strategies",
+            "heading": "Cloud Concentration & Vendor Exit Plans",
+            "bodyMarkdown": "Document feasible disaster portability and data-retrieval exit playbooks for critical Tier-1 cloud/SaaS providers cleanly.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    }
+  ]
+}

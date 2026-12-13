@@ -1,0 +1,592 @@
+{
+  "relationships": [
+    {
+      "sourceSlug": "os-kernel-architecture-and-privilege-boundaries",
+      "targetSlug": "system-calls-and-privilege-rings",
+      "relationshipType": "prerequisite",
+      "description": "Understanding supervisor kernel architectures requires grasping ring-3 to ring-0 syscall transitions first.",
+      "wave": "m12.2"
+    },
+    {
+      "sourceSlug": "os-virtual-address-spaces-and-mmapped-files",
+      "targetSlug": "virtual-memory-and-paging",
+      "relationshipType": "prerequisite",
+      "description": "OS mmap and Copy-on-Write protections build directly on page tables and MMU translation hardware.",
+      "wave": "m12.2"
+    },
+    {
+      "sourceSlug": "linux-namespaces-and-cgroups",
+      "targetSlug": "processes-and-isolation",
+      "relationshipType": "prerequisite",
+      "description": "Linux namespaces and cgroups extend process scheduling and resource containment.",
+      "wave": "m12.2"
+    },
+    {
+      "sourceSlug": "container-runtime-security-and-isolation",
+      "targetSlug": "linux-namespaces-and-cgroups",
+      "relationshipType": "prerequisite",
+      "description": "OCI container runtime security depends directly on Linux namespaces, cgroups, and seccomp.",
+      "wave": "m12.2"
+    },
+    {
+      "sourceSlug": "container-runtime-security-and-isolation",
+      "targetSlug": "mandatory-access-control-selinux-and-apparmor",
+      "relationshipType": "depends_on",
+      "description": "Defense-in-depth container isolation relies on SELinux sVirt MCS or AppArmor LSM confinement.",
+      "wave": "m12.2"
+    },
+    {
+      "sourceSlug": "kubernetes-cluster-and-control-plane-security",
+      "targetSlug": "container-runtime-security-and-isolation",
+      "relationshipType": "prerequisite",
+      "description": "Hardening Kubernetes pods and kubelets assumes baseline OCI container runtime isolation principles.",
+      "wave": "m12.2"
+    },
+    {
+      "sourceSlug": "cloud-iam-policies-roles-and-imds",
+      "targetSlug": "server-side-request-forgery-ssrf",
+      "relationshipType": "related_to",
+      "description": "Web SSRF targeting cloud metadata endpoints pivots directly into stealing instance IAM credentials.",
+      "wave": "m12.2"
+    },
+    {
+      "sourceSlug": "ec2-imdsv2-and-cloud-metadata-protection",
+      "targetSlug": "cloud-metadata-ssrf-targets",
+      "relationshipType": "implements",
+      "description": "IMDSv2 session headers and hop limits mitigate cloud metadata SSRF targets operationally.",
+      "wave": "m12.2"
+    },
+    {
+      "sourceSlug": "cloud-vpc-segmentation-privatelink-and-egress",
+      "targetSlug": "network-segmentation-and-dmz",
+      "relationshipType": "extends",
+      "description": "Cloud VPC subnets, Security Groups, and PrivateLink adapt enterprise DMZ segmentation to cloud-native overlays.",
+      "wave": "m12.2"
+    },
+    {
+      "sourceSlug": "service-mesh-mtls-and-ebpf-cni-enforcement",
+      "targetSlug": "mutual-tls-mtls",
+      "relationshipType": "implements",
+      "description": "Cloud service meshes enforce automated workload-to-workload mTLS identity at cluster scale.",
+      "wave": "m12.2"
+    },
+    {
+      "sourceSlug": "schema-driven-input-validation-and-allowlisting",
+      "targetSlug": "utf-8-security-normalization-risks",
+      "relationshipType": "prerequisite",
+      "description": "Safe canonicalization prior to allowlist checks accounts for Unicode normalization and overlong UTF-8 risks.",
+      "wave": "m12.2"
+    },
+    {
+      "sourceSlug": "path-traversal-and-canonical-filesystem-bounds",
+      "targetSlug": "file-systems-and-permissions",
+      "relationshipType": "prerequisite",
+      "description": "Preventing path traversal and symlink escapes builds on understanding OS directory inodes and VFS resolution.",
+      "wave": "m12.2"
+    },
+    {
+      "sourceSlug": "spatial-and-temporal-memory-safety",
+      "targetSlug": "stack-memory-architecture",
+      "relationshipType": "prerequisite",
+      "description": "Diagnosing spatial overflows and stack corruption requires familiarity with stack frames and heap layouts.",
+      "wave": "m12.2"
+    },
+    {
+      "sourceSlug": "spatial-and-temporal-memory-safety",
+      "targetSlug": "heap-allocation-and-fragmentation",
+      "relationshipType": "prerequisite",
+      "description": "Temporal Use-After-Free and chunk corruption stem directly from dynamic heap allocator lifecycles.",
+      "wave": "m12.2"
+    },
+    {
+      "sourceSlug": "binary-bug-classes-integers-uaf-and-type-confusion",
+      "targetSlug": "integer-overflow-and-underflow",
+      "relationshipType": "prerequisite",
+      "description": "Memory allocation wraparound CVEs build directly on arithmetic overflow and signed/unsigned promotion semantics.",
+      "wave": "m12.2"
+    },
+    {
+      "sourceSlug": "integer-truncation-signedness-and-promotion-audits",
+      "targetSlug": "signed-twos-complement-arithmetic",
+      "relationshipType": "prerequisite",
+      "description": "Understanding negative-length bypasses requires mastering two's-complement representation and integer casting.",
+      "wave": "m12.2"
+    },
+    {
+      "sourceSlug": "catastrophic-backtracking-and-redos-prevention",
+      "targetSlug": "regular-expressions-and-automata",
+      "relationshipType": "prerequisite",
+      "description": "Preventing exponential ReDoS exploits relies directly on understanding NFA backtracking vs linear DFA automata.",
+      "wave": "m12.2"
+    },
+    {
+      "sourceSlug": "multi-tenant-isolation-and-rls-architecture",
+      "targetSlug": "broken-object-level-authorization-bola-idor",
+      "relationshipType": "implements",
+      "description": "PostgreSQL RLS prevents missed handler-level ownership checks from causing cross-tenant BOLA exposure.",
+      "wave": "m12.2"
+    },
+    {
+      "sourceSlug": "business-logic-race-conditions-and-limit-overruns",
+      "targetSlug": "race-conditions-and-deadlocks",
+      "relationshipType": "prerequisite",
+      "description": "Web single-packet limit-overrun races manifest concurrent scheduling and atomicity hazards across distributed transactions.",
+      "wave": "m12.2"
+    },
+    {
+      "sourceSlug": "business-logic-race-conditions-and-limit-overruns",
+      "targetSlug": "http-2-multiplexing-and-hpack",
+      "relationshipType": "related_to",
+      "description": "Single-packet concurrency attacks synchronize parallel requests cleanly inside HTTP/2 multiplexed TCP streams.",
+      "wave": "m12.2"
+    },
+    {
+      "sourceSlug": "fido2-webauthn-and-phishing-resistant-mfa",
+      "targetSlug": "multi-factor-authentication-integration",
+      "relationshipType": "extends",
+      "description": "FIDO2/WebAuthn advances general MFA by binding asymmetric signatures strictly to TLS origins.",
+      "wave": "m12.2"
+    },
+    {
+      "sourceSlug": "oauth-2-1-and-oidc-enterprise-hardening",
+      "targetSlug": "oauth-2-0-authorization-framework",
+      "relationshipType": "extends",
+      "description": "OAuth 2.1 consolidates RFC 6749 security best practices including mandatory PKCE and BFF/DPoP hardening.",
+      "wave": "m12.2"
+    },
+    {
+      "sourceSlug": "oauth-2-1-and-oidc-enterprise-hardening",
+      "targetSlug": "authorization-code-flow-with-pkce",
+      "relationshipType": "depends_on",
+      "description": "OAuth 2.1 makes S256 PKCE mandatory across both public SPAs and confidential OAuth clients.",
+      "wave": "m12.2"
+    },
+    {
+      "sourceSlug": "oidc-account-linking-and-email-spoofing-risks",
+      "targetSlug": "openid-connect-oidc",
+      "relationshipType": "prerequisite",
+      "description": "Understanding (iss, sub) identity binding builds on core OIDC ID Token specifications.",
+      "wave": "m12.2"
+    },
+    {
+      "sourceSlug": "bff-session-proxies-and-zero-token-browsers",
+      "targetSlug": "cookie-flags-httponly-secure-samesite",
+      "relationshipType": "depends_on",
+      "description": "BFF proxies protect browser sessions cleanly using hardened HttpOnly Secure SameSite cookies instead of localStorage JWTs.",
+      "wave": "m12.2"
+    },
+    {
+      "sourceSlug": "saml-2-0-sso-assertions-and-signature-wrapping",
+      "targetSlug": "xml-and-dtd-risks",
+      "relationshipType": "prerequisite",
+      "description": "Safe SAML XML processing builds directly on understanding XML entity, schema, and DOM parsing traps.",
+      "wave": "m12.2"
+    },
+    {
+      "sourceSlug": "active-directory-kerberos-and-ntlm-internals",
+      "targetSlug": "network-time-protocol-ntp",
+      "relationshipType": "depends_on",
+      "description": "Kerberos ticket validation rejects skew beyond 5 minutes cleanly, requiring resilient synchronized domain NTP clocks.",
+      "wave": "m12.2"
+    },
+    {
+      "sourceSlug": "modern-password-policy-breached-lists-and-lockouts",
+      "targetSlug": "password-storage-and-verification",
+      "relationshipType": "prerequisite",
+      "description": "NIST 800-63B password lifecycle policies rely on memory-hard password hashing on storage servers.",
+      "wave": "m12.2"
+    },
+    {
+      "sourceSlug": "symmetric-ciphers-modes-and-aead-primitives",
+      "targetSlug": "boolean-logic-and-bitwise-operations",
+      "relationshipType": "prerequisite",
+      "description": "Block cipher modes, XOR streams, and bitwise Galois field auth tags build on binary bit operations.",
+      "wave": "m12.2"
+    },
+    {
+      "sourceSlug": "tls-1-3-record-layer-0rtt-and-ech",
+      "targetSlug": "tls-1-3-handshake",
+      "relationshipType": "prerequisite",
+      "description": "Understanding 0-RTT replay nuances and Encrypted ClientHello requires grasping core TLS 1.3 handshake key schedules.",
+      "wave": "m12.2"
+    },
+    {
+      "sourceSlug": "pki-x509-certificates-ct-logs-and-revocation",
+      "targetSlug": "transport-layer-security-tls",
+      "relationshipType": "related_to",
+      "description": "WebPKI X.509 trust chains and SAN checks directly anchor browser TLS server authentication.",
+      "wave": "m12.2"
+    },
+    {
+      "sourceSlug": "jose-standards-jws-jwe-jwk-and-eddsa",
+      "targetSlug": "json-web-tokens-jwt",
+      "relationshipType": "extends",
+      "description": "JWE and JWK expand compact JSON Web Token formats with authenticated encryption and formal key sets.",
+      "wave": "m12.2"
+    },
+    {
+      "sourceSlug": "password-hashing-argon2id-scrypt-bcrypt-pbkdf2",
+      "targetSlug": "cryptographic-hashes-hmac-hkdf-and-password-kdfs",
+      "relationshipType": "prerequisite",
+      "description": "Selecting Argon2id parameters relies on distinguishing memory-hard KDFs from plain cryptographic digests.",
+      "wave": "m12.2"
+    },
+    {
+      "sourceSlug": "post-quantum-cryptography-ml-kem-and-ml-dsa",
+      "targetSlug": "asymmetric-cryptography-ecc-x25519-and-ed25519",
+      "relationshipType": "prerequisite",
+      "description": "PQC ML-KEM and ML-DSA supplement or replace classical ECDH/RSA/ECDSA against quantum cryptanalysis.",
+      "wave": "m12.2"
+    },
+    {
+      "sourceSlug": "end-to-end-encryption-x3dh-and-double-ratchet",
+      "targetSlug": "asymmetric-cryptography-ecc-x25519-and-ed25519",
+      "relationshipType": "prerequisite",
+      "description": "Signal X3DH/Double Ratchet builds ephemeral forward secrecy atop Curve25519 DH exchanges.",
+      "wave": "m12.2"
+    },
+    {
+      "sourceSlug": "siem-log-architecture-and-telemetry-engineering",
+      "targetSlug": "structured-logging-principles",
+      "relationshipType": "prerequisite",
+      "description": "Effective centralized SIEM ingestion requires normalized, structured application/security event formatting.",
+      "wave": "m12.2"
+    },
+    {
+      "sourceSlug": "siem-log-architecture-and-telemetry-engineering",
+      "targetSlug": "syslog-network-event-collection",
+      "relationshipType": "prerequisite",
+      "description": "Enterprise log shipping relies on reliable syslog, TLS forwarders, and network event timestamps.",
+      "wave": "m12.2"
+    },
+    {
+      "sourceSlug": "network-security-monitoring-nsm-zeek-and-suricata",
+      "targetSlug": "pcap-capture-architecture",
+      "relationshipType": "prerequisite",
+      "description": "NSM transaction logs (`Zeek`) and IDS signatures (`Suricata`) operate on high-speed packet capture pipelines.",
+      "wave": "m12.2"
+    },
+    {
+      "sourceSlug": "network-packet-and-flow-incident-reconstruction",
+      "targetSlug": "deep-packet-inspection-and-triage",
+      "relationshipType": "extends",
+      "description": "Incident network reconstruction applies deep packet inspection and flow ratios to prove/disprove exfiltration.",
+      "wave": "m12.2"
+    },
+    {
+      "sourceSlug": "protective-dns-rpz-and-dns-sinkholing",
+      "targetSlug": "domain-name-system-dns",
+      "relationshipType": "prerequisite",
+      "description": "DNS Response Policy Zones block C2 and DGA resolution cleanly at recursive resolvers.",
+      "wave": "m12.2"
+    },
+    {
+      "sourceSlug": "dangling-dns-and-subdomain-takeover-mechanics",
+      "targetSlug": "dns-resource-records",
+      "relationshipType": "prerequisite",
+      "description": "Subdomain takeovers abuse abandoned CNAME, NS, or A DNS resource records pointing at deprovisioned targets.",
+      "wave": "m12.2"
+    },
+    {
+      "sourceSlug": "zero-trust-architecture-nist-800-207",
+      "targetSlug": "microsegmentation-and-zero-trust-zones",
+      "relationshipType": "extends",
+      "description": "NIST SP 800-207 formalizes continuous identity-aware verification over fine-grained microsegmented zones.",
+      "wave": "m12.2"
+    },
+    {
+      "sourceSlug": "cloud-edge-waf-ddos-and-egress-filtering",
+      "targetSlug": "forward-vs-reverse-proxies",
+      "relationshipType": "prerequisite",
+      "description": "Securing cloud origins behind WAFs and egress controls relies on mastering reverse vs forward proxy hops.",
+      "wave": "m12.2"
+    },
+    {
+      "sourceSlug": "email-authentication-spf-dkim-and-dmarc",
+      "targetSlug": "dns-resource-records",
+      "relationshipType": "depends_on",
+      "description": "SPF, DKIM, DMARC, and MTA-STS publish cryptographic policies via DNS TXT records.",
+      "wave": "m12.2"
+    },
+    {
+      "sourceSlug": "disassembly-and-decompilation-ghidra-x86-x64",
+      "targetSlug": "executable-binary-formats-elf-and-pe",
+      "relationshipType": "prerequisite",
+      "description": "Disassembling native programs in Ghidra starts by understanding PE/ELF headers, sections, and imports.",
+      "wave": "m12.2"
+    },
+    {
+      "sourceSlug": "disassembly-and-decompilation-ghidra-x86-x64",
+      "targetSlug": "endianness-big-vs-little-endian",
+      "relationshipType": "prerequisite",
+      "description": "Reading hex memory dumps and instruction immediates accurately requires knowing CPU byte-order endianness.",
+      "wave": "m12.2"
+    },
+    {
+      "sourceSlug": "memory-forensics-with-volatility-3",
+      "targetSlug": "os-virtual-address-spaces-and-mmapped-files",
+      "relationshipType": "prerequisite",
+      "description": "Interpreting Volatility VAD trees and kernel process structures builds directly on OS virtual memory paging.",
+      "wave": "m12.2"
+    },
+    {
+      "sourceSlug": "memory-forensics-with-volatility-3",
+      "targetSlug": "process-injection-hollowing-and-apc-techniques",
+      "relationshipType": "related_to",
+      "description": "RAM forensics exposes unbacked executable pages and hollowed process mappings hidden by injection.",
+      "wave": "m12.2"
+    },
+    {
+      "sourceSlug": "windows-endpoint-forensic-artifacts-and-execution-proof",
+      "targetSlug": "windows-registry-hives-and-permissions",
+      "relationshipType": "prerequisite",
+      "description": "Parsing Windows Amcache, ShimCache, BAM/DAM, and autoruns depends directly on understanding Registry hive formats.",
+      "wave": "m12.2"
+    },
+    {
+      "sourceSlug": "linux-and-cloud-forensics-super-timeline",
+      "targetSlug": "posix-permissions-and-inodes",
+      "relationshipType": "prerequisite",
+      "description": "Linux forensic file recovery and MACB timeline analysis build on ext4 inode internals.",
+      "wave": "m12.2"
+    },
+    {
+      "sourceSlug": "coverage-guided-greybox-fuzzing-aflpp-libfuzzer",
+      "targetSlug": "runtime-memory-sanitizers-asan-ubsan-msan",
+      "relationshipType": "depends_on",
+      "description": "High-yield fuzzing relies on AddressSanitizer/UBSan to trap subtle non-crashing out-of-bounds memory errors.",
+      "wave": "m12.2"
+    },
+    {
+      "sourceSlug": "manual-source-auditing-and-variant-analysis",
+      "targetSlug": "abstract-syntax-trees",
+      "relationshipType": "prerequisite",
+      "description": "Semantic CodeQL and Semgrep variant queries inspect compiler Abstract Syntax Trees directly.",
+      "wave": "m12.2"
+    },
+    {
+      "sourceSlug": "langsec-parser-safety-and-shotgun-parsers",
+      "targetSlug": "finite-state-machines",
+      "relationshipType": "prerequisite",
+      "description": "LangSec principles formalize safe non-ambiguous input validation via formal grammar/automata bounds.",
+      "wave": "m12.2"
+    },
+    {
+      "sourceSlug": "langsec-parser-safety-and-shotgun-parsers",
+      "targetSlug": "json-schema-and-serialization",
+      "relationshipType": "related_to",
+      "description": "Parsing external payloads cleanly via strict schema definitions operationalizes LangSec design safely.",
+      "wave": "m12.2"
+    },
+    {
+      "sourceSlug": "data-minimization-pseudonymization-and-retention-ttl",
+      "targetSlug": "privacy-engineering",
+      "relationshipType": "part_of",
+      "description": "Schema-level minimization and automated erasure TTL pipelines implement Privacy Engineering.",
+      "wave": "m12.2"
+    },
+    {
+      "sourceSlug": "privacy-threat-modeling-with-linddun",
+      "targetSlug": "application-threat-modeling-and-stride",
+      "relationshipType": "extends",
+      "description": "LINDDUN extends classical STRIDE architectural threat modeling to address linkability, detectability, and privacy.",
+      "wave": "m12.2"
+    },
+    {
+      "sourceSlug": "privacy-engineering",
+      "targetSlug": "application-threat-modeling-and-stride",
+      "relationshipType": "related_to",
+      "description": "Engineering teams integrate Privacy by Design reviews directly alongside application threat modeling.",
+      "wave": "m12.2"
+    },
+    {
+      "sourceSlug": "privacy-engineering",
+      "targetSlug": "multi-tenant-isolation-and-rls-architecture",
+      "relationshipType": "related_to",
+      "description": "Strict database isolation enforces purpose-scoped access and prevents unauthorized cross-user PII exposure.",
+      "wave": "m12.2"
+    },
+    {
+      "sourceSlug": "global-privacy-and-cyber-regulations-gdpr-nis2-dora-hipaa",
+      "targetSlug": "privacy-engineering",
+      "relationshipType": "depends_on",
+      "description": "Statutory data protection by design and DSAR rules depend cleanly on technical Privacy Engineering architectures.",
+      "wave": "m12.2"
+    },
+    {
+      "sourceSlug": "ransomware-resilience-immutable-backups-3-2-1-1-0",
+      "targetSlug": "business-continuity-disaster-recovery-rto-and-rpo",
+      "relationshipType": "implements",
+      "description": "Offline WORM immutable backups operationalize organizational DRP/BCP targets against destructive cyber attacks.",
+      "wave": "m12.2"
+    },
+    {
+      "sourceSlug": "incident-response-lifecycle-nist-sp-800-61r3",
+      "targetSlug": "security-frameworks-nist-csf-2-0-and-iso-27001",
+      "relationshipType": "implements",
+      "description": "NIST SP 800-61 Rev. 3 operationalizes the Respond & Recover core capabilities of NIST CSF 2.0.",
+      "wave": "m12.2"
+    },
+    {
+      "sourceSlug": "yara-pattern-matching-and-hunting-rules",
+      "targetSlug": "sigma-generic-detection-signatures",
+      "relationshipType": "related_to",
+      "description": "YARA binary patterns and Sigma SIEM behavioral rules complement each other cleanly across detection layers.",
+      "wave": "m12.2"
+    },
+    {
+      "sourceSlug": "cyber-threat-intelligence-lifecycle-and-levels",
+      "targetSlug": "security-operations-center-and-detection-engineering",
+      "relationshipType": "related_to",
+      "description": "Threat intelligence guides SOC detection prioritization using observed adversary TTPs.",
+      "wave": "m12.2"
+    },
+    {
+      "sourceSlug": "brand-impersonation-ct-monitoring-and-takedowns",
+      "targetSlug": "pki-x509-certificates-ct-logs-and-revocation",
+      "relationshipType": "depends_on",
+      "description": "Lookalike domain detection monitors real-time public Certificate Transparency SCT append logs.",
+      "wave": "m12.2"
+    },
+    {
+      "sourceSlug": "infostealer-credential-leak-monitoring-and-response",
+      "targetSlug": "session-cookie-theft-aitm-and-token-binding",
+      "relationshipType": "related_to",
+      "description": "Infostealer malware fuels enterprise compromises primarily by hijacking live browser session tokens/cookies.",
+      "wave": "m12.2"
+    },
+    {
+      "sourceSlug": "risk-based-vulnerability-management-cvss-epss-kev",
+      "targetSlug": "vulnerability-intelligence-darkweb-poc-and-epss",
+      "relationshipType": "depends_on",
+      "description": "Risk-based remediation relies directly on EPSS exploitation probabilities and CISA KEV threat signals.",
+      "wave": "m12.2"
+    },
+    {
+      "sourceSlug": "software-supply-chain-and-sca-security",
+      "targetSlug": "cicd-pipeline-hardening-and-oidc-federation",
+      "relationshipType": "depends_on",
+      "description": "Verifiable SLSA provenance and SBOM security depend directly on hardened isolated CI/CD build pipelines.",
+      "wave": "m12.2"
+    },
+    {
+      "sourceSlug": "application-secrets-management-and-rotation",
+      "targetSlug": "envelope-encryption-dek-and-kek-architecture",
+      "relationshipType": "related_to",
+      "description": "Secret managers and KMS platforms protect stored credentials via DEK/KEK envelope encryption.",
+      "wave": "m12.2"
+    },
+    {
+      "sourceSlug": "rust-ownership-borrow-checker-and-systems-safety",
+      "targetSlug": "memory-safe-languages-and-unsafe-ffi-auditing",
+      "relationshipType": "implements",
+      "description": "Rust affine ownership achieves compile-time spatial and temporal memory safety without garbage collection.",
+      "wave": "m12.2"
+    },
+    {
+      "sourceSlug": "database-transactions-isolation-levels-and-race-safety",
+      "targetSlug": "time-of-check-to-time-of-use-toctou",
+      "relationshipType": "implements",
+      "description": "Atomic conditional SQL updates and SERIALIZABLE isolation defeat distributed check-then-act TOCTOU races.",
+      "wave": "m12.2"
+    },
+    {
+      "sourceSlug": "webhooks-hmac-signatures-and-replay-protection",
+      "targetSlug": "cryptographic-constant-time-and-timing-side-channels",
+      "relationshipType": "depends_on",
+      "description": "Webhook HMAC verification requires constant-time tag comparison cleanly preventing forgery timing leaks.",
+      "wave": "m12.2"
+    },
+    {
+      "sourceSlug": "cryptographic-constant-time-and-timing-side-channels",
+      "targetSlug": "cryptographic-hashes-hmac-hkdf-and-password-kdfs",
+      "relationshipType": "prerequisite",
+      "description": "Safe HMAC tag verification builds on understanding symmetric MAC verification invariants.",
+      "wave": "m12.2"
+    },
+    {
+      "sourceSlug": "secure-by-design-paved-roads-and-type-safety",
+      "targetSlug": "trust-boundaries-and-data-flow-analysis",
+      "relationshipType": "implements",
+      "description": "Branded domain types and safe SQL/HTML wrappers operationalize boundary parsing invariants cleanly.",
+      "wave": "m12.2"
+    },
+    {
+      "sourceSlug": "kubernetes-pod-security-and-network-policies",
+      "targetSlug": "seccomp-bpf-system-call-filtering",
+      "relationshipType": "depends_on",
+      "description": "Kubernetes Restricted Pod Security Admission enforces RuntimeDefault/explicit seccomp syscall filtering.",
+      "wave": "m12.2"
+    },
+    {
+      "sourceSlug": "cloud-iam-privilege-escalation-paths",
+      "targetSlug": "windows-token-privileges-and-impersonation",
+      "relationshipType": "related_to",
+      "description": "Both OS privilege tokens and cloud `iam:PassRole` permissions enable privilege escalation when scoped too broadly.",
+      "wave": "m12.2"
+    },
+    {
+      "sourceSlug": "active-directory-certificate-services-adcs-security",
+      "targetSlug": "pki-x509-certificates-ct-logs-and-revocation",
+      "relationshipType": "prerequisite",
+      "description": "Securing AD CS certificate templates builds on understanding X.509 SAN, EKU, and CA issuance trust.",
+      "wave": "m12.2"
+    },
+    {
+      "sourceSlug": "adversary-emulation-and-mitre-attack-mapping",
+      "targetSlug": "operationalizing-mitre-attack-navigator-heatmaps",
+      "relationshipType": "related_to",
+      "description": "Red Team adversary emulation validates gaps tracked inside Blue Team MITRE ATT&CK coverage heatmaps.",
+      "wave": "m12.2"
+    },
+    {
+      "sourceSlug": "translating-malware-re-to-yara-sigma-and-edr-rules",
+      "targetSlug": "hypothesis-driven-threat-hunting",
+      "relationshipType": "related_to",
+      "description": "Behavioral invariants recovered via reversing feed directly into enterprise SOC hunting hypotheses.",
+      "wave": "m12.2"
+    },
+    {
+      "sourceSlug": "hardware-virtualization-kvm-and-hypervisors",
+      "targetSlug": "confidential-computing-tee-sev-snp-and-tdx",
+      "relationshipType": "related_to",
+      "description": "Cloud Confidential Computing extends hypervisor VM isolation with hardware-encrypted guest RAM enclaves.",
+      "wave": "m12.2"
+    },
+    {
+      "sourceSlug": "measured-boot-tpm-and-full-disk-encryption",
+      "targetSlug": "windows-vbs-and-credential-guard",
+      "relationshipType": "prerequisite",
+      "description": "Windows Credential Guard relies on UEFI Secure Boot, IOMMU DMA locks, and TPM integrity baselines.",
+      "wave": "m12.2"
+    },
+    {
+      "sourceSlug": "rich-text-sanitization-and-svg-safety",
+      "targetSlug": "context-aware-output-encoding",
+      "relationshipType": "prerequisite",
+      "description": "Designing DOM sanitization pipelines extends output-encoding awareness into nested HTML/SVG namespaces.",
+      "wave": "m12.2"
+    },
+    {
+      "sourceSlug": "strict-dompurify-and-trusted-types",
+      "targetSlug": "content-security-policy-csp",
+      "relationshipType": "depends_on",
+      "description": "W3C Trusted Types relies on Content-Security-Policy enforcement to block raw DOM injection sinks cleanly.",
+      "wave": "m12.2"
+    },
+    {
+      "sourceSlug": "binary-patch-diffing-and-1-day-rca",
+      "targetSlug": "disassembly-and-decompilation-ghidra-x86-x64",
+      "relationshipType": "prerequisite",
+      "description": "Control-flow binary diffing relies directly on disassembly, calling convention, and decompiler fluency.",
+      "wave": "m12.2"
+    },
+    {
+      "sourceSlug": "observability-correlation-ids-and-redaction-hygiene",
+      "targetSlug": "security-logging-and-log-injection-defense",
+      "relationshipType": "related_to",
+      "description": "Trace-correlated observability shares centralized secret scrubbing and structured JSON safety controls.",
+      "wave": "m12.2"
+    }
+  ]
+}

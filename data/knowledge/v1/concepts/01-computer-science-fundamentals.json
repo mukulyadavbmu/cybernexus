@@ -1,0 +1,2206 @@
+{
+  "domainSlug": "computer-science-fundamentals",
+  "wave": "m12.1",
+  "concepts": [
+    {
+      "canonicalId": "CNX:CSF:DATA-STRUCTURES",
+      "slug": "data-structures-fundamentals",
+      "name": "Data Structures Fundamentals",
+      "parentSlug": null,
+      "shortDescription": "Core in-memory organizations that determine access speed, memory overhead, mutation guarantees, and security boundaries of software systems.",
+      "secondaryDomainSlugs": ["programming-and-software-engineering"],
+      "difficulty": "beginner",
+      "estimatedMinutes": 45,
+      "aliases": [{ "alias": "Data Structures", "aliasType": "common_term" }],
+      "revision": {
+        "title": "Data Structures Fundamentals",
+        "summary": "Data structures organize values and relationships in memory to optimize lookup, insertion, traversal, and predictability under adversarial workloads.",
+        "bodyMarkdown": "Data structures govern both asymptotic performance and memory layout guarantees in modern software. Choosing between contiguous buffers, pointer-linked nodes, associative hash maps, or balanced trees changes CPU cache locality, bounds-checking obligations, and vulnerability to resource exhaustion.\n\nIn cybersecurity engineering, poorly bounded structures cause buffer overflows, algorithmic complexity denial of service (hash-flooding), and subtle reference corruption bugs when concurrency or untrusted sizes interact with allocator layouts.",
+        "learningObjectives": [
+          "Compare contiguous, node-based, and associative memory layouts across access and resize trade-offs.",
+          "Identify security failure modes including out-of-bounds indexing and algorithmic complexity DoS."
+        ],
+        "sections": [
+          {
+            "id": "taxonomy-overview",
+            "heading": "Linear, Associative, and Hierarchical Structures",
+            "bodyMarkdown": "Linear containers (arrays, linked lists, stacks, queues) order elements sequentially. Associative tables map keys directly via hashing, while trees and graphs model hierarchical or arbitrary many-to-many topologies.",
+            "order": 0
+          },
+          {
+            "id": "security-implications",
+            "heading": "Security Implications of Container Choice",
+            "bodyMarkdown": "Fixed-capacity buffers require explicit length checks on writes, whereas dynamically resizing containers must avoid integer overflows during capacity multiplication (`new_cap * element_size`) and mitigate hash collision attacks.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.1 Pilot dataset v1.0.0 baseline entry."
+      }
+    },
+    {
+      "canonicalId": "CNX:CSF:ARRAYS-DYNAMIC",
+      "slug": "arrays-and-dynamic-arrays",
+      "name": "Arrays and Dynamic Arrays",
+      "parentSlug": "data-structures-fundamentals",
+      "shortDescription": "Contiguous fixed-length and amortized resizable indexed sequences supporting constant-time random reads.",
+      "secondaryDomainSlugs": ["programming-and-software-engineering"],
+      "difficulty": "beginner",
+      "estimatedMinutes": 25,
+      "aliases": [{ "alias": "Vectors", "aliasType": "common_term" }],
+      "revision": {
+        "title": "Arrays and Dynamic Arrays",
+        "summary": "Arrays store homogeneous elements in contiguous memory offsets enabling O(1) index arithmetic, while dynamic arrays reallocate geometrically as capacity grows.",
+        "bodyMarkdown": "A static array allocates `n * sizeof(T)` contiguous bytes so element `i` resides at `base + i * sizeof(T)`. Dynamic arrays (`std::vector`, Rust `Vec`, Go slices) track both length and allocated capacity, doubling capacity upon exhaustion for amortized O(1) appends.\n\nContiguous indexing makes arrays extremely cache-friendly, yet raw pointer/index access without strict runtime or compile-time bounds validation remains the root cause of classic spatial memory corruption (stack/heap buffer overflows and out-of-bounds reads).",
+        "learningObjectives": [
+          "Compute element byte offsets and explain amortized doubling growth.",
+          "Prevent integer overflow and out-of-bounds memory corruption in resizable buffers."
+        ],
+        "sections": [
+          {
+            "id": "memory-layout",
+            "heading": "Contiguous Addressing and Reallocation",
+            "bodyMarkdown": "Because elements occupy adjacent cache lines, sequential array scans trigger hardware prefetching cleanly. Reallocation copies elements into a newly sized buffer, invalidating raw pointers or iterators held across mutation.",
+            "order": 0
+          },
+          {
+            "id": "bounds-safety",
+            "heading": "Bounds Validation and Capacity Arithmetic",
+            "bodyMarkdown": "Always check `index < length` using unsigned comparisons (`size_t`) and guard byte-size calculations with checked multiplication before allocating.",
+            "order": 1
+          }
+        ],
+        "examples": [
+          {
+            "title": "Checked allocation size calculation (C)",
+            "description": "Avoid wrap-around when multiplying user-supplied element count.",
+            "code": "if (count > SIZE_MAX / sizeof(item_t)) { return ERR_OVERFLOW; }\nvoid *buf = calloc(count, sizeof(item_t));",
+            "language": "c"
+          }
+        ],
+        "changeSummary": "M12.1 Pilot dataset v1.0.0 baseline entry."
+      }
+    },
+    {
+      "canonicalId": "CNX:CSF:LINKED-LISTS",
+      "slug": "linked-lists",
+      "name": "Linked Lists",
+      "parentSlug": "data-structures-fundamentals",
+      "shortDescription": "Heap-linked sequential node structures supporting O(1) splice mutations at known positions.",
+      "secondaryDomainSlugs": ["programming-and-software-engineering"],
+      "difficulty": "beginner",
+      "estimatedMinutes": 25,
+      "aliases": [{ "alias": "Doubly Linked List", "aliasType": "common_term" }],
+      "revision": {
+        "title": "Linked Lists",
+        "summary": "Singly and doubly linked lists chain separately allocated nodes with next/prev pointers, trading O(1) insertion at known cursors for O(n) traversal and poor cache locality.",
+        "bodyMarkdown": "Linked lists decouple logical element ordering from contiguous physical placement. Kernel subsystems (including Linux `list_head` queues and allocator free lists) rely heavily on intrusive doubly linked lists so objects require zero extra wrapper allocations.\n\nHistorically, unvalidated `unlink` macros on doubly linked allocator chunks (`prev->fd = next; next->bk = prev`) allowed classic arbitrary-write primitives in heap exploitation until safe-unlinking checks (`FD->bk == P && BK->fd == P`) became standard.",
+        "learningObjectives": [
+          "Contrast singly, doubly, and intrusive linked list pointer layouts.",
+          "Explain safe-unlink invariant verification in systems programming."
+        ],
+        "sections": [
+          {
+            "id": "node-chaining",
+            "heading": "Node Chaining and Intrusive Lists",
+            "bodyMarkdown": "Intrusive lists embed list pointers directly inside domain structs, allowing O(1) removal cleanly without dynamic memory allocation, provided pointer invariants remain consistent.",
+            "order": 0
+          },
+          {
+            "id": "pointer-integrity",
+            "heading": "Dangling Pointers and Unlink Hardening",
+            "bodyMarkdown": "Forgetting to clear removed nodes or unlink under mutual exclusion creates use-after-free bugs and corrupted circular chains.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.1 Pilot dataset v1.0.0 baseline entry."
+      }
+    },
+    {
+      "canonicalId": "CNX:CSF:HASH-TABLES",
+      "slug": "hash-tables-and-collision-handling",
+      "name": "Hash Tables and Collision Handling",
+      "parentSlug": "data-structures-fundamentals",
+      "shortDescription": "Associative key-value stores mapping arbitrary keys to bucket indices in average O(1) time.",
+      "secondaryDomainSlugs": [
+        "programming-and-software-engineering",
+        "application-security-engineering"
+      ],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 35,
+      "aliases": [
+        { "alias": "Hash Map", "aliasType": "synonym" },
+        { "alias": "Dictionary", "aliasType": "common_term" }
+      ],
+      "revision": {
+        "title": "Hash Tables and Collision Handling",
+        "summary": "Hash tables achieve expected O(1) lookup via keyed hash functions and collision strategies such as separate chaining or open addressing.",
+        "bodyMarkdown": "A hash table projects a large key space into an array of buckets using `index = hash(key) mod M`. Collisions occur inevitably whenever distinct keys share a bucket, resolved either through separate chaining (bucket lists/trees) or open addressing (linear/quadratic/Robin Hood probing).\n\nIf an application exposes hash table keys to untrusted HTTP parameters or JSON objects using an unkeyed deterministic hash, attackers can craft thousands of colliding keys to degrade O(n) insertion batch complexity into O(n^2) CPU starvation (HashDoS). Randomized keyed hashes such as SipHash-2-4 prevent predictable collision generation.",
+        "learningObjectives": [
+          "Compare open addressing and separate chaining load-factor behavior.",
+          "Explain why randomized keyed hash functions (SipHash) mitigate HashDoS."
+        ],
+        "sections": [
+          {
+            "id": "collision-strategies",
+            "heading": "Hashing Mechanics and Collision Resolution",
+            "bodyMarkdown": "Robin Hood probing and SwissTable/flat-hash probing keep metadata compact in L1 cache while resizing prior to critical load thresholds (~0.7–0.875).",
+            "order": 0
+          },
+          {
+            "id": "hashdos",
+            "heading": "Hash-Flooding Denial of Service (HashDoS)",
+            "bodyMarkdown": "Per-process random hash seeds ensure external attackers cannot precompute colliding HTTP form keys or query parameters offline.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.1 Pilot dataset v1.0.0 baseline entry."
+      }
+    },
+    {
+      "canonicalId": "CNX:CSF:TREES-BST",
+      "slug": "trees-and-binary-search-trees",
+      "name": "Trees and Binary Search Trees",
+      "parentSlug": "data-structures-fundamentals",
+      "shortDescription": "Hierarchical acyclic node structures powering ordered indexing, ASTs, and tries.",
+      "secondaryDomainSlugs": ["programming-and-software-engineering"],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 30,
+      "aliases": [{ "alias": "BST", "aliasType": "acronym" }],
+      "revision": {
+        "title": "Trees and Binary Search Trees",
+        "summary": "Trees represent parent-child acyclic hierarchies; balanced search trees (AVL, Red-Black, B-Trees) preserve O(log n) worst-case lookup and range queries.",
+        "bodyMarkdown": "A tree maintains a unique root and single-parent paths free of cycles. In Binary Search Trees (BSTs), left subtrees contain strictly smaller keys and right subtrees contain larger keys. Unbalanced BSTs degenerate to O(n) chains on sorted input, whereas Red-Black trees, AVL trees, and B+ trees rebalance structurally to maintain logarithmic height.\n\nSecurity and systems platforms rely on B-trees for database indexes, Red-Black trees for OS virtual memory areas (`vm_area_struct` / Linux CFS), and radix/prefix tries for IP longest-prefix CIDR routing lookups.",
+        "learningObjectives": [
+          "Differentiate unbalanced BST worst-case O(n) degeneration from balanced O(log n) trees.",
+          "Connect B-trees and radix tries to databases and IP routing tables."
+        ],
+        "sections": [
+          {
+            "id": "balancing",
+            "heading": "Self-Balancing Invariants and B-Trees",
+            "bodyMarkdown": "Tree rotations rebalance depth without violating in-order traversal sorting. Disk and page-oriented B+ trees optimize fan-out to minimize storage seeks.",
+            "order": 0
+          },
+          {
+            "id": "recursion-limits",
+            "heading": "Traversal Depth and Stack Exhaustion",
+            "bodyMarkdown": "Recursive traversal of user-constructed syntax trees or JSON objects must enforce maximum nesting depth limits to avoid stack-overflow crashes.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.1 Pilot dataset v1.0.0 baseline entry."
+      }
+    },
+    {
+      "canonicalId": "CNX:CSF:HEAPS-PQ",
+      "slug": "heaps-and-priority-queues",
+      "name": "Heaps and Priority Queues",
+      "parentSlug": "data-structures-fundamentals",
+      "shortDescription": "Complete binary tree structures preserving min/max root extrema for O(log n) scheduling.",
+      "secondaryDomainSlugs": ["programming-and-software-engineering"],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 25,
+      "aliases": [{ "alias": "Binary Heap", "aliasType": "common_term" }],
+      "revision": {
+        "title": "Heaps and Priority Queues",
+        "summary": "Priority queues backed by array-packed binary heaps support O(1) extrema inspection and O(log n) extract-min/insert operations.",
+        "bodyMarkdown": "A binary heap packs a complete tree into a flat array without pointer overhead: for element index `i`, children lie at `2i + 1` and `2i + 2` and parent at `floor((i - 1) / 2)`. Maintaining the heap property ensures the root always holds the minimum or maximum element.\n\nNotice that data-structure binary heaps are unrelated to the operating-system dynamic memory heap (`malloc` arena); priority queues power Dijkstra shortest-path routing, timer wheels, event schedulers, and SIEM alert prioritization pipelines.",
+        "learningObjectives": [
+          "Compute parent and child array indices in a packed binary heap.",
+          "Distinguish algorithmic binary heaps from OS process heap memory."
+        ],
+        "sections": [
+          {
+            "id": "heap-operations",
+            "heading": "Heapify, Sift-Up, and Sift-Down",
+            "bodyMarkdown": "Bottom-up heap construction (`Floyd buildHeap`) converts an arbitrary array into a valid heap in linear O(n) time.",
+            "order": 0
+          },
+          {
+            "id": "applications",
+            "heading": "Real-World Scheduling and Graph Applications",
+            "bodyMarkdown": "Timers, packet quality-of-service schedulers, and shortest-path algorithms rely on min-heaps to pop the earliest deadline or lowest cost next.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.1 Pilot dataset v1.0.0 baseline entry."
+      }
+    },
+    {
+      "canonicalId": "CNX:CSF:GRAPHS",
+      "slug": "graphs-and-adjacency-representations",
+      "name": "Graphs and Adjacency Representations",
+      "parentSlug": "data-structures-fundamentals",
+      "shortDescription": "Vertex-and-edge models representing network topologies, attack paths, and dependency DAGs.",
+      "secondaryDomainSlugs": [
+        "programming-and-software-engineering",
+        "offensive-security-and-red-teaming"
+      ],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 35,
+      "aliases": [{ "alias": "Directed Acyclic Graph", "aliasType": "common_term" }],
+      "revision": {
+        "title": "Graphs and Adjacency Representations",
+        "summary": "Graphs model arbitrary entities (vertices) and connections (edges) using adjacency lists for sparse networks or matrices for dense transitions.",
+        "bodyMarkdown": "Directed, undirected, weighted, and acyclic graphs (`DAGs`) represent computer networks, BGP autonomous system peering, identity privilege escalation paths (such as Active Directory BloodHound graphs), and CyberNexus concept prerequisites.\n\nSparse real-world networks store O(V + E) memory efficiently in adjacency lists, whereas O(V^2) adjacency matrices suit small dense graphs or constant-time edge existence tests.",
+        "learningObjectives": [
+          "Compare adjacency list and adjacency matrix space and lookup costs.",
+          "Model cybersecurity attack paths and dependency graphs as directed graphs."
+        ],
+        "sections": [
+          {
+            "id": "representations",
+            "heading": "Adjacency Lists vs Adjacency Matrices",
+            "bodyMarkdown": "For 10,000 nodes with average degree 5, adjacency lists take kilobytes while an adjacency matrix takes hundreds of megabytes.",
+            "order": 0
+          },
+          {
+            "id": "dag-properties",
+            "heading": "Directed Acyclic Graphs and Topological Order",
+            "bodyMarkdown": "DAGs permit linear topological ordering of dependencies (`Kahn's` or DFS post-order) and reject cycles prior to build or curriculum resolution.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.1 Pilot dataset v1.0.0 baseline entry."
+      }
+    },
+    {
+      "canonicalId": "CNX:CSF:GRAPH-TRAVERSAL",
+      "slug": "graph-traversal-bfs-and-dfs",
+      "name": "Graph Traversal (BFS and DFS)",
+      "parentSlug": "graphs-and-adjacency-representations",
+      "shortDescription": "Systematic vertex exploration strategies powering shortest-hop paths, cycle detection, and reachability checks.",
+      "secondaryDomainSlugs": ["programming-and-software-engineering"],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 30,
+      "aliases": [
+        { "alias": "BFS", "aliasType": "acronym" },
+        { "alias": "DFS", "aliasType": "acronym" }
+      ],
+      "revision": {
+        "title": "Graph Traversal (BFS and DFS)",
+        "summary": "Breadth-First Search explores graphs level-by-level via queues to find minimum-hop paths, while Depth-First Search explores paths completely using stacks to detect cycles.",
+        "bodyMarkdown": "Both BFS and DFS run in O(V + E) time when marking visited nodes. BFS expands outward concentrically using a FIFO queue, making it ideal for shortest unweighted lateral-movement paths or crawl depth bounds. DFS follows edges recursively or via explicit stack with three-color state (`unvisited`, `visiting`, `visited`) to detect back-edges proving cycles cleanly.\n\nIterative explicit queues/stacks avoid call-stack overflow crashes when traversing deep untrusted dependency or network graphs.",
+        "learningObjectives": [
+          "Select BFS for shortest-hop discovery and three-color DFS for cycle detection.",
+          "Guard against infinite loops on cyclic graphs using visited sets."
+        ],
+        "sections": [
+          {
+            "id": "bfs-mechanics",
+            "heading": "Breadth-First Search Level Expansion",
+            "bodyMarkdown": "Marking nodes visited upon enqueue rather than dequeue guarantees no vertex enters the queue multiple times.",
+            "order": 0
+          },
+          {
+            "id": "dfs-cycles",
+            "heading": "Depth-First Search and Back-Edge Cycle Detection",
+            "bodyMarkdown": "Encountering an edge toward an ancestor currently in the active recursion stack (`visiting` / gray state) proves a directed cycle exists.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.1 Pilot dataset v1.0.0 baseline entry."
+      }
+    },
+    {
+      "canonicalId": "CNX:CSF:ALGORITHMIC-COMPLEXITY",
+      "slug": "algorithmic-complexity-and-big-o",
+      "name": "Algorithmic Complexity and Big-O Notation",
+      "parentSlug": null,
+      "shortDescription": "Asymptotic framework quantifying how algorithm runtime and memory scale with input size.",
+      "secondaryDomainSlugs": [
+        "mathematics-for-cybersecurity",
+        "programming-and-software-engineering"
+      ],
+      "difficulty": "beginner",
+      "estimatedMinutes": 35,
+      "aliases": [
+        { "alias": "Big-O Notation", "aliasType": "common_term" },
+        { "alias": "Asymptotic Complexity", "aliasType": "synonym" }
+      ],
+      "revision": {
+        "title": "Algorithmic Complexity and Big-O Notation",
+        "summary": "Asymptotic notation characterizes upper, tight, and lower bounds on operations and memory growth as input sizes approach infinity.",
+        "bodyMarkdown": "Big-O (`O(f(n))`) describes worst-case upper scaling independent of hardware constants, letting engineers predict whether an operation remains responsive at N = 10,000,000 items. Recognizing O(1), O(log n), O(n), O(n log n), O(n^2), and O(2^n) scaling also underpins cryptographic hardness assumptions and defense against ReDoS or algorithmic complexity attacks.\n\nEqually important in constant-time cryptography is avoiding secret-dependent branches or table lookups whose actual wall-clock latency leaks key bits despite clean asymptotic bounds.",
+        "learningObjectives": [
+          "Classify common loop and recursive patterns into O(1), O(log n), O(n log n), and O(n^2).",
+          "Connect worst-case O(2^n) or O(n^2) blowups to denial-of-service risks."
+        ],
+        "sections": [
+          {
+            "id": "asymptotic-classes",
+            "heading": "Growth Classes and Practical Thresholds",
+            "bodyMarkdown": "An O(n^2) comparison loop on 1,000,000 elements performs roughly 10^12 operations, whereas O(n log n) performs ~2x10^7 operations.",
+            "order": 0
+          },
+          {
+            "id": "worst-case-security",
+            "heading": "Worst-Case vs Average-Case Guarantees",
+            "bodyMarkdown": "Attackers supply worst-case inputs deliberately; security-critical parsers and search engines must guarantee safe worst-case latency or explicit timeouts.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.1 Pilot dataset v1.0.0 baseline entry."
+      }
+    },
+    {
+      "canonicalId": "CNX:CSF:TIME-COMPLEXITY",
+      "slug": "time-complexity-analysis",
+      "name": "Time Complexity Analysis",
+      "parentSlug": "algorithmic-complexity-and-big-o",
+      "shortDescription": "Counting worst-case, average-case, and amortized instruction growth across loops and recurrences.",
+      "secondaryDomainSlugs": ["mathematics-for-cybersecurity"],
+      "difficulty": "beginner",
+      "estimatedMinutes": 25,
+      "aliases": [],
+      "revision": {
+        "title": "Time Complexity Analysis",
+        "summary": "Time complexity evaluates instruction count growth across iterative nesting, divide-and-conquer recurrences, and amortized dynamic operations.",
+        "bodyMarkdown": "Analyzing runtime cost requires identifying the dominant operation, tracking dependent inner loop bounds, and solving recurrences (e.g., `T(n) = 2T(n/2) + O(n) -> O(n log n)`). Amortized analysis averages occasional expensive resizes across cheap sequences to prove tight aggregate throughput.\n\nNotice also that real-world timings can leak secrets via side channels: constant-time password verification compares every byte cleanly in fixed time regardless of prefix mismatches.",
+        "learningObjectives": [
+          "Derive Big-O bounds for nested loops and recursive divide-and-conquer functions.",
+          "Explain why worst-case execution paths dictate denial-of-service exposure."
+        ],
+        "sections": [
+          {
+            "id": "recurrences",
+            "heading": "Nested Loops and Recurrence Trees",
+            "bodyMarkdown": "Halving problem size each step produces logarithmic O(log n) depth; branching cleanly into two half-problems yields O(n log n) or exponential O(2^n) if overlap is uncached.",
+            "order": 0
+          },
+          {
+            "id": "constant-time-caveat",
+            "heading": "Timing Side Channels vs Big-O",
+            "bodyMarkdown": "Early-exit string checks and secret-dependent memory indexing both run O(n) yet leak secret length/byte equality over nanosecond timing variance.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.1 Pilot dataset v1.0.0 baseline entry."
+      }
+    },
+    {
+      "canonicalId": "CNX:CSF:SPACE-COMPLEXITY",
+      "slug": "space-complexity-and-memory-tradeoffs",
+      "name": "Space Complexity and Memory Trade-offs",
+      "parentSlug": "algorithmic-complexity-and-big-o",
+      "shortDescription": "Evaluating auxiliary heap and call-stack consumption under bounded execution constraints.",
+      "secondaryDomainSlugs": ["programming-and-software-engineering"],
+      "difficulty": "beginner",
+      "estimatedMinutes": 20,
+      "aliases": [{ "alias": "Auxiliary Space", "aliasType": "synonym" }],
+      "revision": {
+        "title": "Space Complexity and Memory Trade-offs",
+        "summary": "Space complexity measures total auxiliary RAM and recursion stack depth required beyond input storage.",
+        "bodyMarkdown": "An algorithm sorting data in-place (O(1) or O(log n) stack) differs sharply from algorithms allocating auxiliary O(n) copies or deep O(n) recursion frames. Parsing streaming network packets or multi-gigabyte logs demands O(1) or fixed-window bounded space to resist out-of-memory crashes (`OOM kills`).\n\nCryptographic primitives such as Argon2 explicitly exploit memory-hardness—requiring megabytes of RAM per guess—to frustrate parallel GPU/ASIC brute-force password cracking.",
+        "learningObjectives": [
+          "Distinguish auxiliary working memory from input size and call-stack depth.",
+          "Relate streaming O(1)-space buffering and memory-hard KDFs to security resilience."
+        ],
+        "sections": [
+          {
+            "id": "stack-vs-heap-space",
+            "heading": "Call Stack Frames and Streaming Bounds",
+            "bodyMarkdown": "Unbounded recursion uses O(n) stack frames and risks stack overflow; streaming decoders enforce hard chunk caps.",
+            "order": 0
+          },
+          {
+            "id": "memory-hardness",
+            "heading": "Time-Memory Trade-offs in Security",
+            "bodyMarkdown": "Caching precomputed tables speeds lookups at RAM expense, whereas password KDFs deliberately raise RAM cost against attackers.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.1 Pilot dataset v1.0.0 baseline entry."
+      }
+    },
+    {
+      "canonicalId": "CNX:CSF:SORTING-SEARCHING",
+      "slug": "sorting-and-searching-algorithms",
+      "name": "Sorting and Searching Algorithms",
+      "parentSlug": "algorithmic-complexity-and-big-o",
+      "shortDescription": "Ordering and lookup algorithms underpinning database indexes, deduplication, and binary analysis.",
+      "secondaryDomainSlugs": ["programming-and-software-engineering"],
+      "difficulty": "beginner",
+      "estimatedMinutes": 25,
+      "aliases": [],
+      "revision": {
+        "title": "Sorting and Searching Algorithms",
+        "summary": "Comparison-based sorting requires at least Omega(n log n) steps in the worst case, enabling fast O(log n) lookups, set intersections, and deterministic outputs.",
+        "bodyMarkdown": "Ordered collections permit logarithmic searching, duplicate merging, deterministic canonicalization (e.g., sorting URL query parameters before hashing/verification), and range scans. Timsort, Introsort, and Radix Sort balance adaptive real-world speed with strict worst-case protections against pathological adversarial orderings.\n\nCrucially, custom comparison predicates must maintain strict weak ordering (`a < b => !(b < a)` and transitivity) to prevent out-of-bounds memory corruption in low-level sort implementations.",
+        "learningObjectives": [
+          "Explain the comparison sorting Omega(n log n) lower bound.",
+          "Use canonical sorting cleanly before signatures, URL comparison, or binary search."
+        ],
+        "sections": [
+          {
+            "id": "stability-order",
+            "heading": "Sort Stability and Worst-Case Protection",
+            "bodyMarkdown": "Stable sorts preserve relative tie ordering, essential in multi-column table sorting and log timeline reconstruction.",
+            "order": 0
+          },
+          {
+            "id": "comparator-safety",
+            "heading": "Comparator Correctness in Systems Code",
+            "bodyMarkdown": "Broken transitive comparators can step past sentinel array bounds inside C/C++ partitioning loops.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.1 Pilot dataset v1.0.0 baseline entry."
+      }
+    },
+    {
+      "canonicalId": "CNX:CSF:BINARY-SEARCH",
+      "slug": "binary-search",
+      "name": "Binary Search",
+      "parentSlug": "sorting-and-searching-algorithms",
+      "shortDescription": "Divide-and-conquer O(log n) lookup over monotonically ordered ranges.",
+      "secondaryDomainSlugs": ["programming-and-software-engineering"],
+      "difficulty": "beginner",
+      "estimatedMinutes": 20,
+      "aliases": [{ "alias": "Bisection Search", "aliasType": "synonym" }],
+      "revision": {
+        "title": "Binary Search",
+        "summary": "Binary search locates keys or boundary conditions in sorted sequences in O(log n) steps by halving the search interval per comparison.",
+        "bodyMarkdown": "Beyond sorted arrays, binary search (`lower_bound`/`upper_bound`) drives prefix range lookups in GeoIP tables, TLS certificate revocation CRL checks, and git bisect root-cause vulnerability isolation.\n\nA classic subtle bug occurs when computing the midpoint as `(low + high) / 2`: for large arrays (>2^30 elements in signed 32-bit integers), `low + high` overflows negative. Writing `low + (high - low) / 2` eliminates signed overflow cleanly.",
+        "learningObjectives": [
+          "Write loop-invariant boundary conditions avoiding off-by-one infinite loops.",
+          "Prevent midpoint signed integer overflow via `low + (high - low) / 2`."
+        ],
+        "sections": [
+          {
+            "id": "midpoint-overflow",
+            "heading": "Midpoint Overflow Prevention",
+            "bodyMarkdown": "Even textbook implementations failed when arrays exceeded 2 billion entries; safe midpoint arithmetic computes the half-width difference.",
+            "order": 0
+          },
+          {
+            "id": "monotonic-predicates",
+            "heading": "Binary Searching Monotonic Predicates",
+            "bodyMarkdown": "Any boolean condition switching monotonically from `false` to `true` across an ordered search domain can be bisected in O(log N).",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.1 Pilot dataset v1.0.0 baseline entry."
+      }
+    },
+    {
+      "canonicalId": "CNX:CSF:QUICKSORT-MERGESORT",
+      "slug": "quicksort-and-mergesort",
+      "name": "Quicksort and Mergesort",
+      "parentSlug": "sorting-and-searching-algorithms",
+      "shortDescription": "Canonical divide-and-conquer sorting algorithms illustrating randomized/hybrid pivot defenses and stability.",
+      "secondaryDomainSlugs": ["programming-and-software-engineering"],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 25,
+      "aliases": [],
+      "revision": {
+        "title": "Quicksort and Mergesort",
+        "summary": "Quicksort partitions arrays in-place using pivots (guarded by Introsort depth caps), while Mergesort guarantees stable O(n log n) runtime cleanly at O(n) space.",
+        "bodyMarkdown": "Naive Quicksort choosing first or last elements degrades to O(n^2) on already-sorted or crafted pivot inputs—a classic algorithmic complexity vulnerability ('Quicksort killer' inputs). Modern standard libraries combine randomized/median-of-three pivot choice with Introsort, falling back cleanly to Heapsort whenever recursion depth exceeds `2 * log2(n)`.\n\nMergesort guarantees strict O(n log n) stability regardless of input distribution and adapts naturally to external disk sorting of huge telemetry files.",
+        "learningObjectives": [
+          "Contrast Quicksort in-place cache locality with Mergesort worst-case O(n log n) stability.",
+          "Explain how Introsort prevents adversarial O(n^2) Quicksort killer payloads."
+        ],
+        "sections": [
+          {
+            "id": "pivot-defenses",
+            "heading": "Adversarial Pivot Inputs and Introsort",
+            "bodyMarkdown": "Tracking recursion depth bounds worst-case partitioning cleanly without sacrificing fast typical partitioning performance.",
+            "order": 0
+          },
+          {
+            "id": "external-mergesort",
+            "heading": "External Sorting for Large Logs",
+            "bodyMarkdown": "Multi-way k-merges sort multi-gigabyte forensics/PCAP datasets streaming cleanly from disk chunks.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.1 Pilot dataset v1.0.0 baseline entry."
+      }
+    },
+    {
+      "canonicalId": "CNX:CSF:MEMORY-REPRESENTATION",
+      "slug": "memory-representation-and-addressing",
+      "name": "Memory Representation and Addressing",
+      "parentSlug": null,
+      "shortDescription": "Virtual address space segmentation, stack frames, heap chunks, byte ordering, and hardware paging.",
+      "secondaryDomainSlugs": [
+        "operating-systems-internals",
+        "computer-architecture",
+        "exploit-development"
+      ],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 45,
+      "aliases": [{ "alias": "Process Memory Layout", "aliasType": "common_term" }],
+      "revision": {
+        "title": "Memory Representation and Addressing",
+        "summary": "Every running program operates within a virtual address space divided into code, data, heap, shared libraries, and stack segments protected by hardware page flags.",
+        "bodyMarkdown": "A process's virtual address space separates read-execute code (`.text`), initialized globals (`.data`), uninitialized globals (`.bss`), dynamically allocated regions (`heap`), shared library mappings (`mmap`), and LIFO function frames (`stack`).\n\nHardware Memory Management Units (MMUs) enforce `Read/Write/Execute` (`R/W/X` and `NX/XD`) permissions at 4 KB page granularity, while ASLR randomizes segment base addresses to complicate memory corruption exploits.",
+        "learningObjectives": [
+          "Map standard ELF/PE process memory segments and their default R/W/X permissions.",
+          "Explain how W^X (Write XOR Execute) and ASLR defend process memory."
+        ],
+        "sections": [
+          {
+            "id": "segments",
+            "heading": "Virtual Segments and W^X Protections",
+            "bodyMarkdown": "Enforcing Write-XOR-Execute ensures writable heap and stack pages cannot simultaneously be executed directly as shellcode.",
+            "order": 0
+          },
+          {
+            "id": "address-layout",
+            "heading": "ASLR and Memory Disclosure Interaction",
+            "bodyMarkdown": "ASLR hides randomized segment base addresses, meaning attackers often chain an information-leak bug before hijacking control flow.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.1 Pilot dataset v1.0.0 baseline entry."
+      }
+    },
+    {
+      "canonicalId": "CNX:CSF:STACK-MEMORY",
+      "slug": "stack-memory-architecture",
+      "name": "Stack Memory Architecture",
+      "parentSlug": "memory-representation-and-addressing",
+      "shortDescription": "LIFO call frames storing local variables, saved registers, and function return addresses.",
+      "secondaryDomainSlugs": ["exploit-development", "computer-architecture"],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 30,
+      "aliases": [{ "alias": "Call Stack", "aliasType": "synonym" }],
+      "revision": {
+        "title": "Stack Memory Architecture",
+        "summary": "The call stack allocates deterministic LIFO frames per function invocation, holding local buffers, frame pointers, and saved return instruction pointers.",
+        "bodyMarkdown": "On x86-64 and ARM64 architectures, stacks typically grow downward toward lower memory addresses while array writes increment upward toward higher addresses—closer to saved frame pointers and return addresses. Unbounded writes (`strcpy`, `gets`, `sprintf` without bounds) overwrite adjacent stack locals or redirect execution upon `ret`.\n\nModern compilers emit stack canaries (`-fstack-protector-strong`) just before saved return pointers so unexpected overwrites trigger immediate controlled termination.",
+        "learningObjectives": [
+          "Trace stack frame push/pop lifecycle across function call and return instructions.",
+          "Explain how stack canaries and bounds checks detect stack buffer overflows."
+        ],
+        "sections": [
+          {
+            "id": "frame-layout",
+            "heading": "Call Frame Anatomy and Calling Conventions",
+            "bodyMarkdown": "Registers (`RSP`/`ESP` or `SP`) track stack tops cleanly across caller-saved and callee-saved register spills.",
+            "order": 0
+          },
+          {
+            "id": "stack-protections",
+            "heading": "Stack Canaries, Guard Pages, and SafeStack",
+            "bodyMarkdown": "Hardware unmapped guard pages catch unbounded recursive stack growth cleanly with a deterministic segmentation fault before overwriting neighboring regions.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.1 Pilot dataset v1.0.0 baseline entry."
+      }
+    },
+    {
+      "canonicalId": "CNX:CSF:HEAP-ALLOCATION",
+      "slug": "heap-allocation-and-fragmentation",
+      "name": "Heap Allocation and Fragmentation",
+      "parentSlug": "memory-representation-and-addressing",
+      "shortDescription": "Dynamic lifetime allocator management, metadata chunks, use-after-free, and double-free hazards.",
+      "secondaryDomainSlugs": ["operating-systems-internals", "exploit-development"],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 35,
+      "aliases": [{ "alias": "Dynamic Memory Allocation", "aliasType": "synonym" }],
+      "revision": {
+        "title": "Heap Allocation and Fragmentation",
+        "summary": "Heap allocators manage arbitrarily sized long-lived allocations via free lists, size classes, and bins, requiring strict ownership discipline to prevent UAF and heap corruption.",
+        "bodyMarkdown": "Unlike stack frames scoped cleanly to function returns, heap allocations (`malloc`/`free`, `new`/`delete`) persist until explicitly freed or garbage-collected. Allocators such as `ptmalloc2`, `jemalloc`, and `mimalloc` group allocations by size bins to reduce fragmentation and lock contention.\n\nBecause freed memory chunks are quickly reused for subsequent objects, dereferencing stale pointers (`Use-After-Free`) or freeing chunks twice (`Double Free`) corrupts object vtables, function pointers, or allocator freelists.",
+        "learningObjectives": [
+          "Explain size-class binning and internal vs external heap fragmentation.",
+          "Diagnose Use-After-Free, Double Free, and heap metadata corruption mechanisms."
+        ],
+        "sections": [
+          {
+            "id": "allocator-design",
+            "heading": "Arenas, Size Classes, and Thread Caches",
+            "bodyMarkdown": "Per-thread caches (`tcache` / thread arenas) satisfy small allocations without global mutex contention.",
+            "order": 0
+          },
+          {
+            "id": "uaf-mitigations",
+            "heading": "Use-After-Free and Safe Pointer Hygiene",
+            "bodyMarkdown": "Pointer zeroing after `free()`, hardened allocator pointer mangling (`safe-linking`), or ownership type systems (Rust borrow checker) eliminate UAF vulnerabilities.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.1 Pilot dataset v1.0.0 baseline entry."
+      }
+    },
+    {
+      "canonicalId": "CNX:CSF:ENDIANNESS",
+      "slug": "endianness-big-vs-little-endian",
+      "name": "Endianness (Big vs Little Endian)",
+      "parentSlug": "memory-representation-and-addressing",
+      "shortDescription": "Byte-significance ordering across CPU memory and standard network protocol headers.",
+      "secondaryDomainSlugs": ["networking-and-network-security", "computer-architecture"],
+      "difficulty": "beginner",
+      "estimatedMinutes": 20,
+      "aliases": [
+        { "alias": "Byte Order", "aliasType": "synonym" },
+        { "alias": "Network Byte Order", "aliasType": "common_term" }
+      ],
+      "revision": {
+        "title": "Endianness (Big vs Little Endian)",
+        "summary": "Endianness defines whether multi-byte integers store the most significant byte first (big endian / network byte order) or least significant byte first (little endian).",
+        "bodyMarkdown": "Most modern CPUs (x86-64, standard ARM64 configurations) store multi-byte integers in **little endian** order in memory (e.g., `0x12345678` sits in ascending bytes as `78 56 34 12`). By contrast, IETF network protocols (IPv4, TCP, UDP, DNS) define **network byte order** as **big endian** (`12 34 56 78`).\n\nForgetting `htonl()` / `ntohl()` conversions when serializing IP addresses, port numbers, or binary file headers leads to garbled ports (e.g., reading port `80` / `0x0050` backwards as `0x5000` / `20480`), faulty IPv4 masks, or bypassable packet filters.",
+        "learningObjectives": [
+          "Convert 16-bit and 32-bit integers accurately between little-endian host memory and big-endian network order.",
+          "Explain the purpose of `htons`, `ntohs`, `htonl`, and `ntohl` in socket/packet code."
+        ],
+        "sections": [
+          {
+            "id": "byte-layouts",
+            "heading": "Little-Endian Memory vs Network Byte Order",
+            "bodyMarkdown": "When inspecting raw hex dumps (`xxd` or Wireshark payloads), knowing host vs protocol endianness is essential for interpreting multi-byte fields.",
+            "order": 0
+          },
+          {
+            "id": "parser-bugs",
+            "heading": "Mixed-Endian Parser Bugs",
+            "bodyMarkdown": "Disagreements between big-endian firewall rules and little-endian host integer conversions can invert length prefixes or port checks.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.1 Pilot dataset v1.0.0 baseline entry."
+      }
+    },
+    {
+      "canonicalId": "CNX:CSF:VIRTUAL-MEMORY",
+      "slug": "virtual-memory-and-paging",
+      "name": "Virtual Memory and Paging",
+      "parentSlug": "memory-representation-and-addressing",
+      "shortDescription": "Hardware-assisted abstraction isolating per-process memory spaces and enforcing page permissions.",
+      "secondaryDomainSlugs": ["operating-systems-internals", "computer-architecture"],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 35,
+      "aliases": [],
+      "revision": {
+        "title": "Virtual Memory and Paging",
+        "summary": "Virtual memory maps isolated private virtual address ranges onto physical RAM frames via fixed-size pages, preventing arbitrary cross-process reads and writes.",
+        "bodyMarkdown": "Without virtual memory, any user program could read kernel secrets or alter sibling processes directly in physical DRAM. Dividing memory into fixed pages (commonly 4 KiB) lets the operating system map only required pages on demand, share read-only library code safely via Copy-on-Write (`fork()`), and enforce strict user vs supervisor (`U/S`) isolation.\n\nEach page-table entry carries hardware flags governing accessibility, dirty state, caching, and non-executability (`NX`).",
+        "learningObjectives": [
+          "Explain how process address-space isolation stops direct physical DRAM tampering.",
+          "Describe Copy-on-Write page sharing and demand paging page faults."
+        ],
+        "sections": [
+          {
+            "id": "isolation-mechanism",
+            "heading": "Process Address-Space Isolation",
+            "bodyMarkdown": "Two processes can inspect identical virtual addresses (`0x400000`) yet access completely distinct physical RAM frames managed exclusively by the OS kernel.",
+            "order": 0
+          },
+          {
+            "id": "tlb-and-cow",
+            "heading": "TLB Acceleration and Copy-on-Write",
+            "bodyMarkdown": "Hardware Translation Lookaside Buffers (`TLB`) cache recent virtual-to-physical translations so paging adds minimal runtime overhead.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.1 Pilot dataset v1.0.0 baseline entry."
+      }
+    },
+    {
+      "canonicalId": "CNX:CSF:PAGE-TABLES-MMU",
+      "slug": "page-tables-and-mmu",
+      "name": "Page Tables and MMU",
+      "parentSlug": "virtual-memory-and-paging",
+      "shortDescription": "Multi-level radix translation structures walked by CPU hardware to enforce virtual memory security.",
+      "secondaryDomainSlugs": ["operating-systems-internals", "computer-architecture"],
+      "difficulty": "advanced",
+      "estimatedMinutes": 30,
+      "aliases": [
+        { "alias": "MMU", "aliasType": "acronym" },
+        { "alias": "PTE", "aliasType": "acronym" }
+      ],
+      "revision": {
+        "title": "Page Tables and MMU",
+        "summary": "The CPU Memory Management Unit (MMU) walks 4- or 5-level page tables on TLB misses to resolve physical frames and raise faults on permission violations.",
+        "bodyMarkdown": "Modern 64-bit CPUs organize sparse address spaces using hierarchical radix page tables (e.g., PML4 -> PDPT -> PD -> PT on x86-64). Only populated regions require lower-level tables, saving huge amounts of kernel RAM.\n\nKernel mitigations such as KPTI (Kernel Page-Table Isolation, created after Meltdown) maintain split user-mode page tables unmapping most kernel memory while running untrusted user code, preventing speculative microarchitectural leakage across page boundaries.",
+        "learningObjectives": [
+          "Trace how 48-bit virtual addresses slice cleanly into multi-level page-table indices and page offsets.",
+          "Explain why KPTI separates user and kernel page tables to defend against Meltdown-style leaks."
+        ],
+        "sections": [
+          {
+            "id": "multi-level-walk",
+            "heading": "Multi-Level Page Walks and Permission Bits",
+            "bodyMarkdown": "Permission bits (`R/W`, `NX/XD`, `User/Supervisor`) in any ancestor directory entry constrain all descendant leaf translations.",
+            "order": 0
+          },
+          {
+            "id": "kpti-smap",
+            "heading": "SMEP, SMAP, and Kernel Page-Table Isolation",
+            "bodyMarkdown": "CPU extensions SMEP and SMAP prevent kernel mode from accidentally executing or dereferencing user-space memory pages cleanly unless explicitly wrapped.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.1 Pilot dataset v1.0.0 baseline entry."
+      }
+    },
+    {
+      "canonicalId": "CNX:CSF:OS-EXECUTION",
+      "slug": "operating-system-execution-primitives",
+      "name": "Operating System Execution Primitives",
+      "parentSlug": null,
+      "shortDescription": "Kernel abstractions isolating execution, scheduling, privilege separation, and persistent storage.",
+      "secondaryDomainSlugs": ["operating-systems-internals"],
+      "difficulty": "beginner",
+      "estimatedMinutes": 40,
+      "aliases": [],
+      "revision": {
+        "title": "Operating System Execution Primitives",
+        "summary": "Operating systems multiplex CPU hardware, memory, devices, and files safely across untrusted workloads via processes, threads, system calls, and permissions.",
+        "bodyMarkdown": "Every higher-level security guarantee in web servers, databases, and containers rests upon operating-system primitives. The kernel arbitrates privileged CPU state (`Ring 0` / `EL1`) and enforces isolation boundaries between user processes (`Ring 3` / `EL0`), managing scheduling fairness, IPC, and access control.\n\nUnderstanding these foundational abstractions clarifies why running web services as unprivileged users, constraining syscalls (`seccomp`), and separating processes limits post-exploitation blast radius.",
+        "learningObjectives": [
+          "Describe user-space vs kernel-space execution separation.",
+          "Explain why least-privilege process isolation limits post-exploitation impact."
+        ],
+        "sections": [
+          {
+            "id": "abstractions",
+            "heading": "CPU Virtualization, Memory Isolation, and Persistence",
+            "bodyMarkdown": "OSTEP organizes OS design around three core pillars: CPU virtualization (processes/threads), memory virtualization (virtual memory), and persistence (filesystems).",
+            "order": 0
+          },
+          {
+            "id": "trust-boundary",
+            "heading": "User-Kernel Trust Boundary",
+            "bodyMarkdown": "All user input passed across syscall, ioctl, or device interfaces is untrusted by the kernel and must undergo explicit pointer/size validation.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.1 Pilot dataset v1.0.0 baseline entry."
+      }
+    },
+    {
+      "canonicalId": "CNX:CSF:PROCESSES",
+      "slug": "processes-and-isolation",
+      "name": "Processes and Isolation",
+      "parentSlug": "operating-system-execution-primitives",
+      "shortDescription": "Independent execution units owning private virtual memory, file descriptors, credentials, and environment state.",
+      "secondaryDomainSlugs": ["operating-systems-internals", "cloud-and-container-security"],
+      "difficulty": "beginner",
+      "estimatedMinutes": 25,
+      "aliases": [{ "alias": "Process Sandbox", "aliasType": "common_term" }],
+      "revision": {
+        "title": "Processes and Isolation",
+        "summary": "A process encapsulates a dedicated virtual address space, file descriptor table, credential vector (`uid`/`gid`), and execution state isolated by the kernel.",
+        "bodyMarkdown": "OS processes are the primary hardware-enforced fault and security boundary on general-purpose machines. Crashing or compromising one browser renderer process does not expose another origin tab's memory when each tab sits in a distinct sandboxed process.\n\nOn POSIX systems, `fork()` / `clone()` duplicates process context and `execve()` replaces the program image completely, while Linux namespaces (`PID`, `NET`, `MNT`, `USER`) extend process isolation into container sandboxes.",
+        "learningObjectives": [
+          "List resources owned exclusively per process vs shared explicitly via IPC.",
+          "Explain the roles of `fork()`/`clone()` and `execve()` in process creation."
+        ],
+        "sections": [
+          {
+            "id": "process-pcb",
+            "heading": "Process Control Block and Descriptors",
+            "bodyMarkdown": "Open files, sockets, credentials, and signal handlers reside in kernel-protected PCB tables rather than user-writable memory.",
+            "order": 0
+          },
+          {
+            "id": "sandboxing",
+            "heading": "Multi-Process Sandboxing",
+            "bodyMarkdown": "Modern browsers, OpenSSH, and Postfix decompose privileged authentication logic from network-facing parser processes.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.1 Pilot dataset v1.0.0 baseline entry."
+      }
+    },
+    {
+      "canonicalId": "CNX:CSF:THREADS",
+      "slug": "threads-and-concurrency",
+      "name": "Threads and Concurrency",
+      "parentSlug": "operating-system-execution-primitives",
+      "shortDescription": "Lightweight execution streams sharing process address space while maintaining private stacks and registers.",
+      "secondaryDomainSlugs": [
+        "operating-systems-internals",
+        "programming-and-software-engineering"
+      ],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 25,
+      "aliases": [],
+      "revision": {
+        "title": "Threads and Concurrency",
+        "summary": "Threads run concurrently within a single process, sharing heap and globals while keeping independent registers and call stacks.",
+        "bodyMarkdown": "Because peer threads inside a process share one virtual address space, context switches avoid TLB flushes and inter-thread communication runs cleanly via shared memory without kernel IPC serialization.\n\nHowever, shared writable memory provides **zero security isolation** between threads and exposes data races, torn reads, and memory ordering bugs across multi-core CPU caches unless protected by proper synchronization primitives or immutable message passing.",
+        "learningObjectives": [
+          "Identify state shared across threads (heap, globals, FDs) vs private per thread (stack, PC, registers).",
+          "Explain why threads do not provide security isolation against memory corruption."
+        ],
+        "sections": [
+          {
+            "id": "shared-state",
+            "heading": "Shared Address Space and Cache Coherency",
+            "bodyMarkdown": "Multi-core CPUs reorder instructions and buffer store writes; atomics and memory barriers establish visible happens-before ordering.",
+            "order": 0
+          },
+          {
+            "id": "isolation-absence",
+            "heading": "Security Implications of Shared Memory Threads",
+            "bodyMarkdown": "A memory disclosure or corruption bug on one worker thread can read secrets held by every sibling thread inside the same process.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.1 Pilot dataset v1.0.0 baseline entry."
+      }
+    },
+    {
+      "canonicalId": "CNX:CSF:SYSCALLS-RINGS",
+      "slug": "system-calls-and-privilege-rings",
+      "name": "System Calls and Privilege Rings",
+      "parentSlug": "operating-system-execution-primitives",
+      "shortDescription": "Controlled CPU trap gates transitioning safely from unprivileged user execution to OS kernel services.",
+      "secondaryDomainSlugs": ["operating-systems-internals", "computer-architecture"],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 30,
+      "aliases": [
+        { "alias": "Syscalls", "aliasType": "abbreviation" },
+        { "alias": "User-Kernel Mode Switch", "aliasType": "common_term" }
+      ],
+      "revision": {
+        "title": "System Calls and Privilege Rings",
+        "summary": "System calls (`read`, `openat`, `execve`, `socket`) execute trap instructions (`syscall`/`svc`) to invoke audited kernel handlers safely on behalf of user processes.",
+        "bodyMarkdown": "User applications cannot access disk controllers, network cards, or page tables directly; CPU hardware restricts those instructions strictly to kernel privilege (`Ring 0` / `EL1`). When user code requests OS I/O or process creation, it populates ABI registers with a syscall number and invokes `syscall`/`svc`, transitioning CPU privilege into kernel-entry trampolines.\n\nSeccomp-BPF filters inspect syscall numbers and scalar arguments cleanly before kernel execution, blocking unnecessary kernel attack surface inside containers and sandboxed daemons.",
+        "learningObjectives": [
+          "Trace the transition from C library wrappers (`libc`) through hardware traps into the kernel syscall table.",
+          "Explain how syscall allowlisting (`seccomp-bpf`) reduces kernel exploit surface."
+        ],
+        "sections": [
+          {
+            "id": "abi-gate",
+            "heading": "Hardware Mode Switching and Copy Helpers",
+            "bodyMarkdown": "Kernels validate user pointers strictly using `copy_from_user`/`copy_to_user` helpers rather than dereferencing arbitrary raw user pointers directly.",
+            "order": 0
+          },
+          {
+            "id": "seccomp",
+            "heading": "Syscall Surface Reduction",
+            "bodyMarkdown": "Blocking seldom-used syscalls (`ptrace`, `kexec_load`, `userfaultfd`, legacy IPC) blocks high-value kernel privilege escalation primitives.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.1 Pilot dataset v1.0.0 baseline entry."
+      }
+    },
+    {
+      "canonicalId": "CNX:CSF:FILESYSTEMS",
+      "slug": "file-systems-and-permissions",
+      "name": "File Systems and Permissions",
+      "parentSlug": "operating-system-execution-primitives",
+      "shortDescription": "Persistent directory hierarchies, access control metadata, and path resolution boundaries.",
+      "secondaryDomainSlugs": ["operating-systems-internals"],
+      "difficulty": "beginner",
+      "estimatedMinutes": 25,
+      "aliases": [{ "alias": "File Permissions", "aliasType": "common_term" }],
+      "revision": {
+        "title": "File Systems and Permissions",
+        "summary": "File systems organize storage blocks into named paths, metadata descriptors, and discretionary/mandatory access policies.",
+        "bodyMarkdown": "File systems separate human-readable path names from on-disk metadata blocks (`inodes` on UNIX, MFT records on NTFS), supporting links, mount points, and permission verification. Improper validation during path lookup causes path traversal (`../`), symlink following races, and arbitrary file overwrites.\n\nAlways canonicalize paths carefully, enforce least-privilege filesystem ACLs, and prefer file-descriptor-relative calls (`openat` + `O_NOFOLLOW`) in privileged code.",
+        "learningObjectives": [
+          "Separate directory entry names from underlying inode/metadata objects.",
+          "Identify symlink races and directory traversal (`../`) prevention controls."
+        ],
+        "sections": [
+          {
+            "id": "lookup-path",
+            "heading": "Path Traversal and Symlink Resolution",
+            "bodyMarkdown": "Untrusted filename inputs concatenated into paths allow attackers to escape root folders unless normalized cleanly and anchored.",
+            "order": 0
+          },
+          {
+            "id": "fd-relative",
+            "heading": "Descriptor-Based File Safety",
+            "bodyMarkdown": "Using open directory handles (`openat`, `fchmod`, `fstat`) avoids TOCTOU path rebinding swaps mid-operation.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.1 Pilot dataset v1.0.0 baseline entry."
+      }
+    },
+    {
+      "canonicalId": "CNX:CSF:POSIX-PERMISSIONS",
+      "slug": "posix-permissions-and-inodes",
+      "name": "POSIX Permissions and Inodes",
+      "parentSlug": "file-systems-and-permissions",
+      "shortDescription": "Owner/group/other rwx bits, SUID/SGID/sticky flags, and inode-level metadata enforcement.",
+      "secondaryDomainSlugs": ["operating-systems-internals"],
+      "difficulty": "beginner",
+      "estimatedMinutes": 25,
+      "aliases": [{ "alias": "SUID Bit", "aliasType": "common_term" }],
+      "revision": {
+        "title": "POSIX Permissions and Inodes",
+        "summary": "POSIX models access cleanly via inode UID/GID ownership, 9 rwx mode bits, and special privilege bits (`SUID`, `SGID`, sticky).",
+        "bodyMarkdown": "Each UNIX inode tracks UID/GID owners, timestamps, link counts, and mode bits: Owner (`u`), Group (`g`), Other (`o`), plus `SUID` (04000), `SGID` (02000), and Sticky (`01000`). On directories, `x` permits traversing inside, while `w` permits adding/removing names (requiring sticky bit `1777` on `/tmp` so users cannot delete neighbors' temp files).\n\nOverly permissive world-writable directories or misconfigured `SUID` binaries frequently enable local privilege escalation.",
+        "learningObjectives": [
+          "Decode octal mode permissions (`0755`, `0600`, `1777`, `4755`) and directory semantics accurately.",
+          "Audit SUID/SGID and sticky bit usage for local privilege escalation risks."
+        ],
+        "sections": [
+          {
+            "id": "octal-bits",
+            "heading": "File vs Directory rwx Semantics and Special Bits",
+            "bodyMarkdown": "Writing a file requires `w` on the file inode, whereas deleting or renaming a file depends on `w` permission on its parent directory.",
+            "order": 0
+          },
+          {
+            "id": "suid-risks",
+            "heading": "SUID Hardening vs Fine-Grained Capabilities",
+            "bodyMarkdown": "Modern Linux replaces blanket SUID root binaries cleanly with narrower file capabilities (e.g., `cap_net_bind_service`) wherever possible.",
+            "order": 1
+          }
+        ],
+        "examples": [
+          {
+            "title": "Restricting secret configuration permissions",
+            "description": "Grant owner read/write exclusively; drop group and world access.",
+            "code": "chmod 0600 /etc/cybernexus/service.env",
+            "language": "bash"
+          }
+        ],
+        "changeSummary": "M12.1 Pilot dataset v1.0.0 baseline entry."
+      }
+    },
+    {
+      "canonicalId": "CNX:CSF:BOOLEAN-BITWISE",
+      "slug": "boolean-logic-and-bitwise-operations",
+      "name": "Boolean Logic and Bitwise Operations",
+      "parentSlug": null,
+      "shortDescription": "Bit-level masks, shifts, and logical gates driving CIDR subnetting, flags, and block ciphers.",
+      "secondaryDomainSlugs": ["mathematics-for-cybersecurity", "computer-architecture"],
+      "difficulty": "beginner",
+      "estimatedMinutes": 25,
+      "aliases": [{ "alias": "Bit Manipulation", "aliasType": "synonym" }],
+      "revision": {
+        "title": "Boolean Logic and Bitwise Operations",
+        "summary": "Bitwise operators (`AND`, `OR`, `XOR`, `NOT`, shifts) manipulate raw register bits directly for hardware flags, network masks, and cryptographic primitives.",
+        "bodyMarkdown": "Every digital value reduces to bit vectors operated on cleanly in parallel by CPU ALUs via bitwise logic. Security domains use bitwise math relentlessly: `IP & SubnetMask` determines network prefix membership, permission flags pack cleanly into 32-bit bitfields, and reversible `XOR` operations power stream ciphers, CBC chaining, and checksums.\n\nNotice that bitwise shifts on signed negative integers constitute undefined behavior in C/C++, motivating unsigned types (`uint32_t`, `uint64_t`) whenever manipulating raw bits.",
+        "learningObjectives": [
+          "Evaluate bitwise AND, OR, XOR, and shift expressions cleanly.",
+          "Apply bitwise masking to IP subnet calculation and permission bitfields."
+        ],
+        "sections": [
+          {
+            "id": "truth-tables",
+            "heading": "Truth Tables and Reversible XOR",
+            "bodyMarkdown": "Because `(A XOR K) XOR K = A`, XOR provides an indispensable invertible mixing primitive when combined with pseudorandom keys.",
+            "order": 0
+          },
+          {
+            "id": "unsigned-shifts",
+            "heading": "Safe Unsigned Bit Shifts",
+            "bodyMarkdown": "Use fixed-width unsigned integers (`uint32_t`, `uint64_t`) and ensure shift counts stay strictly within `0 <= s < bit_width`.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.1 Pilot dataset v1.0.0 baseline entry."
+      }
+    },
+    {
+      "canonicalId": "CNX:CSF:BINARY-HEX",
+      "slug": "binary-and-hexadecimal-encoding",
+      "name": "Binary and Hexadecimal Encoding",
+      "parentSlug": "boolean-logic-and-bitwise-operations",
+      "shortDescription": "Base-2 and compact Base-16 nibble notation for interpreting raw bytes, addresses, and digests.",
+      "secondaryDomainSlugs": ["mathematics-for-cybersecurity"],
+      "difficulty": "beginner",
+      "estimatedMinutes": 20,
+      "aliases": [{ "alias": "Hex", "aliasType": "abbreviation" }],
+      "revision": {
+        "title": "Binary and Hexadecimal Encoding",
+        "summary": "Hexadecimal maps every 4-bit nibble cleanly to one symbol (`0–9`, `A–F`), allowing concise human inspection of binary octets, IPv6 addresses, and cryptographic hashes.",
+        "bodyMarkdown": "One 8-bit byte spans `0x00` to `0xFF` (0–255), splitting seamlessly into two 4-bit hexadecimal nibbles without decimal misalignment. Network analysts read IPv6 hextets, Ethernet MAC addresses, SHA-256 digests, and file magic bytes directly in hexadecimal.\n\nNote clearly that hex-encoding raw bytes does NOT encrypt or protect data—it is strictly an invertible base representation widening payload length 2x.",
+        "learningObjectives": [
+          "Convert fluently between binary bit patterns, decimal octets, and hexadecimal byte pairs.",
+          "Explain why encoding (hex/Base64) provides transport formatting rather than confidentiality."
+        ],
+        "sections": [
+          {
+            "id": "nibble-mapping",
+            "heading": "Nibble Alignment and Prefix Notation",
+            "bodyMarkdown": "Group binary bits by fours (`1100 1010` = `0xCA`) to decode masks and register flags rapidly without full base division.",
+            "order": 0
+          },
+          {
+            "id": "encoding-not-crypto",
+            "heading": "Encoding vs Hashing vs Encryption",
+            "bodyMarkdown": "Hex and Base64 reversibly encode binary into ASCII text with zero secret key.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.1 Pilot dataset v1.0.0 baseline entry."
+      }
+    },
+    {
+      "canonicalId": "CNX:CSF:BITWISE-MASKS",
+      "slug": "bitwise-masks-and-shifts",
+      "name": "Bitwise Masks and Shifts",
+      "parentSlug": "boolean-logic-and-bitwise-operations",
+      "shortDescription": "Extracting, setting, clearing, and testing targeted bit ranges inside packed protocol headers.",
+      "secondaryDomainSlugs": ["networking-and-network-security"],
+      "difficulty": "beginner",
+      "estimatedMinutes": 20,
+      "aliases": [{ "alias": "Bitmask", "aliasType": "common_term" }],
+      "revision": {
+        "title": "Bitwise Masks and Shifts",
+        "summary": "Bitmasks isolate targeted bit ranges cleanly using `val & mask`, `val | flag`, and right/left shifts across TCP headers, IPv4 prefixes, and file modes.",
+        "bodyMarkdown": "Packed binary headers store sub-byte fields inside single 8-bit or 16-bit words (for example, IPv4 `Version` in top 4 bits and `IHL` in bottom 4 bits, or TCP control flags). Masking `(word & 0x0F)` isolates the lower nibble cleanly, while `(word >> 4) & 0x0F` aligns upper fields.\n\nWhen generating subnet masks such as `/24` (`0xFFFFFF00`), beware signed 32-bit shifts or `<< 32` shifts that invoke undefined behavior.",
+        "learningObjectives": [
+          "Write bit-set, bit-clear, bit-toggle, and multi-bit field extraction expressions.",
+          "Extract Version/IHL/Flags cleanly from binary packet headers."
+        ],
+        "sections": [
+          {
+            "id": "mask-idioms",
+            "heading": "Set, Clear, Toggle, and Extract Idioms",
+            "bodyMarkdown": "Testing `((flags & FLAG_SYN) != 0)` checks specific TCP bits reliably without clobbering sibling flags.",
+            "order": 0
+          },
+          {
+            "id": "network-masks",
+            "heading": "CIDR Prefix Mask Generation",
+            "bodyMarkdown": "Generating `/prefix` bitmasks in unsigned 32-bit (`0xFFFFFFFFu << (32 - prefix)`) requires explicitly guarding `/0` shift widths.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.1 Pilot dataset v1.0.0 baseline entry."
+      }
+    },
+    {
+      "canonicalId": "CNX:CSF:CHAR-ENCODINGS",
+      "slug": "character-encodings-and-text-representation",
+      "name": "Character Encodings and Text Representation",
+      "parentSlug": null,
+      "shortDescription": "Mapping abstract character sets onto byte sequences while preventing encoding-confusion and homograph attacks.",
+      "secondaryDomainSlugs": ["web-and-api-security", "application-security-engineering"],
+      "difficulty": "beginner",
+      "estimatedMinutes": 30,
+      "aliases": [],
+      "revision": {
+        "title": "Character Encodings and Text Representation",
+        "summary": "Character encodings define deterministic byte-to-character rules; mismatches or non-canonical representations frequently bypass input filters and allow phishing homographs.",
+        "bodyMarkdown": "Digital text is never abstract 'letters'—every string on disk or wire relies on an explicit encoding contract such as US-ASCII, ISO-8859-1, UTF-8, or UTF-16. When security filters inspect input using one encoding assumption while databases, file systems, or browsers decode using another, malicious characters slip safely past denylists.\n\nStandardizing end-to-end on validated UTF-8 with early canonical normalization prevents subtle cross-layer bypasses.",
+        "learningObjectives": [
+          "Distinguish code points from byte encodings cleanly.",
+          "Explain why encoding mismatches across proxies, apps, and databases create filter bypasses."
+        ],
+        "sections": [
+          {
+            "id": "codepoints-bytes",
+            "heading": "Code Points vs Encoded Bytes",
+            "bodyMarkdown": "A Unicode code point (`U+0041`) is a numerical abstraction; UTF-8 and UTF-16 encode that exact number into distinct byte patterns.",
+            "order": 0
+          },
+          {
+            "id": "cross-layer-confusion",
+            "heading": "Encoding Mismatch Bypass Risks",
+            "bodyMarkdown": "Validating strings prior to decoding or specifying mismatched HTTP `Content-Type; charset=` headers creates parser smuggling bugs.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.1 Pilot dataset v1.0.0 baseline entry."
+      }
+    },
+    {
+      "canonicalId": "CNX:CSF:ASCII",
+      "slug": "ascii-encoding",
+      "name": "ASCII Encoding",
+      "parentSlug": "character-encodings-and-text-representation",
+      "shortDescription": "7-bit American Standard Code mapping control codes (`0x00–0x1F`) and printable text (`0x20–0x7E`).",
+      "secondaryDomainSlugs": [],
+      "difficulty": "beginner",
+      "estimatedMinutes": 15,
+      "aliases": [{ "alias": "US-ASCII", "aliasType": "synonym" }],
+      "revision": {
+        "title": "ASCII Encoding",
+        "summary": "ASCII encodes 128 values (`0–127`), separating non-printable control characters (`NUL`, `LF`, `CR`, `ESC`) from printable English letters, digits, and delimiters.",
+        "bodyMarkdown": "US-ASCII forms the strict backward-compatible core of HTTP/1.1 headers, SMTP, DNS labels, and UTF-8. Printable characters span `0x20` (space) through `0x7E` (`~`), while `0x00–0x1F` and `0x7F` represent control codes.\n\nMany historic security vulnerabilities center directly on control bytes: C-string truncation via `0x00` (`NUL` byte injection), CRLF (`0x0D 0x0A`) HTTP header splitting, and ANSI `ESC` (`0x1B`) terminal injection.",
+        "learningObjectives": [
+          "Identify printable vs control ASCII ranges cleanly.",
+          "Connect `NUL`, `CR`, `LF`, and `ESC` control codes to injection vulnerabilities."
+        ],
+        "sections": [
+          {
+            "id": "control-vs-printable",
+            "heading": "Control Characters vs Printable Glyphs",
+            "bodyMarkdown": "`0x0A` (`\\n`) and `0x0D` (`\\r`) terminate lines across protocols; failing to strip them from header values enables HTTP response splitting.",
+            "order": 0
+          },
+          {
+            "id": "case-math",
+            "heading": "ASCII Layout and Bit-5 Case Mapping",
+            "bodyMarkdown": "Uppercase `A` (`0x41`) and lowercase `a` (`0x61`) differ strictly by bit 5 (`0x20`).",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.1 Pilot dataset v1.0.0 baseline entry."
+      }
+    },
+    {
+      "canonicalId": "CNX:CSF:UNICODE-UTF8",
+      "slug": "unicode-and-utf-8",
+      "name": "Unicode and UTF-8",
+      "parentSlug": "character-encodings-and-text-representation",
+      "shortDescription": "Universal multi-plane character repertoire encoded compactly in variable-width 1-to-4-byte ASCII-compatible sequences.",
+      "secondaryDomainSlugs": ["application-security-engineering"],
+      "difficulty": "beginner",
+      "estimatedMinutes": 25,
+      "aliases": [{ "alias": "UTF-8", "aliasType": "common_term" }],
+      "revision": {
+        "title": "Unicode and UTF-8",
+        "summary": "Unicode assigns unique code points (`U+0000`–`U+10FFFF`) globally, while UTF-8 encodes them safely in 1–4 self-synchronizing bytes compatible with ASCII.",
+        "bodyMarkdown": "UTF-8 dominates modern internet protocols, JSON, databases, and Linux path names because every ASCII byte encodes unchanged as 1 byte (`0xxxxxxx`) while non-ASCII characters use multi-byte prefixes (`110xxxxx`, `1110xxxx`, `11110xxx`) with continuation bytes (`10xxxxxx`)—never embedding spurious `0x00` or ASCII slash bytes mid-sequence.\n\nCrucially, `string.length` differs across byte counts, UTF-16 code units (JavaScript), and user-perceived grapheme clusters.",
+        "learningObjectives": [
+          "Describe UTF-8 variable-length byte encoding and self-synchronizing properties.",
+          "Distinguish byte length, UTF-16 code units, and Unicode code points."
+        ],
+        "sections": [
+          {
+            "id": "utf8-structure",
+            "heading": "Self-Synchronizing Multi-Byte Prefix Structure",
+            "bodyMarkdown": "Continuation bytes always carry high bits `10`, ensuring ASCII delimiter checks cannot mistakenly match inside valid multi-byte characters.",
+            "order": 0
+          },
+          {
+            "id": "length-validation",
+            "heading": "Validation and Buffer Allocation Sizing",
+            "bodyMarkdown": "Counting characters rather than UTF-8 bytes can under-allocate fixed byte buffers up to 4x.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.1 Pilot dataset v1.0.0 baseline entry."
+      }
+    },
+    {
+      "canonicalId": "CNX:CSF:UTF8-SECURITY",
+      "slug": "utf-8-security-normalization-risks",
+      "name": "UTF-8 Security Normalization Risks",
+      "parentSlug": "unicode-and-utf-8",
+      "shortDescription": "Overlong encodings, canonical/compatibility normalization bypasses (NFC/NFKC), and IDN confusables.",
+      "secondaryDomainSlugs": ["web-and-api-security", "application-security-engineering"],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 25,
+      "aliases": [
+        { "alias": "Unicode Normalization", "aliasType": "common_term" },
+        { "alias": "Homograph Attack", "aliasType": "common_term" }
+      ],
+      "revision": {
+        "title": "UTF-8 Security Normalization Risks",
+        "summary": "Overlong UTF-8 byte sequences, late NFKC normalization, and visually identical homographs (UTS #39) can bypass filters and enable phishing.",
+        "bodyMarkdown": "RFC 3629 strictly forbids non-minimal 'overlong' UTF-8 forms (e.g., encoding `'/'` as `0xC0 0xAF`) that previously fooled naive `../` path filters. Similarly, Unicode Equivalence (`NFKC`/`NFKD`) maps fullwidth characters (`＜script＞`) or ligatures into ASCII brackets *after* security validation if normalization happens too late.\n\nFor identifiers, URLs, and usernames, apply canonical normalization **before** validation and enforce Unicode Security Mechanisms (UTS #39) mixed-script confusable protections.",
+        "learningObjectives": [
+          "Explain why overlong UTF-8 must be rejected cleanly by decoders.",
+          "Apply NFC/NFKC normalization strictly before security validation and explain IDN homograph risks."
+        ],
+        "sections": [
+          {
+            "id": "overlong-rejection",
+            "heading": "Overlong Sequences and Strict Decoders",
+            "bodyMarkdown": "Decoders must reject overlong encodings, lone surrogates, and out-of-range sequences cleanly with errors rather than silent stripping.",
+            "order": 0
+          },
+          {
+            "id": "nfkc-timing",
+            "heading": "Normalize Before Validating (Not After)",
+            "bodyMarkdown": "Validating user handles prior to database NFKC canonicalization allows account-impersonation collisions and XSS payload smuggling.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.1 Pilot dataset v1.0.0 baseline entry."
+      }
+    },
+    {
+      "canonicalId": "CNX:CSF:LOGIC-AUTOMATA",
+      "slug": "discrete-logic-and-state-machines",
+      "name": "Discrete Logic and State Machines",
+      "parentSlug": null,
+      "shortDescription": "Formal transition systems modeling protocol safety invariants, authorization states, and pattern matchers.",
+      "secondaryDomainSlugs": ["mathematics-for-cybersecurity"],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 30,
+      "aliases": [{ "alias": "Automata Theory", "aliasType": "common_term" }],
+      "revision": {
+        "title": "Discrete Logic and State Machines",
+        "summary": "State machines formalize valid protocol states and allowed transitions, preventing out-of-order state-bypass bugs in authentication and TLS handshakes.",
+        "bodyMarkdown": "Complex software workflows—TCP handshakes, TLS state machines, OAuth token exchanges, and CyberNexus revision publication workflows—rely on explicit finite states and legal transition edges. When state transitions are checked implicitly through scattered boolean flags (`isLoggedIn`, `isVerified`) rather than explicit state-machine guards, edge-case paths often grant unauthorized transitions ('state-machine flaws').\n\nFail-closed transition tables reject invalid jumps deterministically.",
+        "learningObjectives": [
+          "Model protocol lifecycles using states, inputs, and explicit valid transition guards.",
+          "Recognize state-machine bypass vulnerabilities caused by inconsistent boolean flags."
+        ],
+        "sections": [
+          {
+            "id": "fail-closed",
+            "heading": "Explicit Transition Tables and Fail-Closed Design",
+            "bodyMarkdown": "Enforcing transition invariants centrally at database/service boundaries prevents attackers from skipping intermediate review or auth states.",
+            "order": 0
+          },
+          {
+            "id": "protocol-example",
+            "heading": "Real-World Security State Flaws",
+            "bodyMarkdown": "Historical TLS ChangeCipherSpec injection bugs arose when parsers accepted late-handshake messages before prerequisite messages completed.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.1 Pilot dataset v1.0.0 baseline entry."
+      }
+    },
+    {
+      "canonicalId": "CNX:CSF:FSM",
+      "slug": "finite-state-machines",
+      "name": "Finite State Machines",
+      "parentSlug": "discrete-logic-and-state-machines",
+      "shortDescription": "Deterministic (DFA) and nondeterministic (NFA) finite state transition models.",
+      "secondaryDomainSlugs": ["mathematics-for-cybersecurity"],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 25,
+      "aliases": [
+        { "alias": "FSM", "aliasType": "acronym" },
+        { "alias": "DFA", "aliasType": "acronym" }
+      ],
+      "revision": {
+        "title": "Finite State Machines",
+        "summary": "DFAs step deterministically in O(1) per character using fixed memory, while backtracking NFAs trade simplicity for worst-case exponential backtracking.",
+        "bodyMarkdown": "A Deterministic Finite Automaton (DFA) transitions cleanly to exactly one next state per input symbol, guaranteeing linear O(n) scanning time with zero recursion. Nondeterministic engines (NFAs) allow multiple choices per transition and epsilon jumps.\n\nDFAs power network IDS signature scanners (Aho-Corasick / Hyperscan) and safe lexers capable of matching gigabits per second without adversarial slowdown.",
+        "learningObjectives": [
+          "Contrast DFA guaranteed linear runtime with backtracking NFA execution.",
+          "Sketch a small DFA matching protocol tokens or workflow states."
+        ],
+        "sections": [
+          {
+            "id": "dfa-determinism",
+            "heading": "Deterministic O(n) Scanning",
+            "bodyMarkdown": "Because DFAs never backtrack, worst-case execution time strictly equals input length times table lookup.",
+            "order": 0
+          },
+          {
+            "id": "state-explosion",
+            "heading": "NFA-to-DFA Trade-offs",
+            "bodyMarkdown": "Certain counting patterns explode DFA state tables; practical engines (RE2, Rust regex) execute parallel NFA simulation safely in O(n*m).",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.1 Pilot dataset v1.0.0 baseline entry."
+      }
+    },
+    {
+      "canonicalId": "CNX:CSF:REGEX-AUTOMATA",
+      "slug": "regular-expressions-and-automata",
+      "name": "Regular Expressions and Automata",
+      "parentSlug": "discrete-logic-and-state-machines",
+      "shortDescription": "Pattern syntax backed by NFA/DFA engines and prevention of catastrophic backtracking (ReDoS).",
+      "secondaryDomainSlugs": ["web-and-api-security", "application-security-engineering"],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 25,
+      "aliases": [
+        { "alias": "Regex", "aliasType": "abbreviation" },
+        { "alias": "ReDoS", "aliasType": "common_term" }
+      ],
+      "revision": {
+        "title": "Regular Expressions and Automata",
+        "summary": "Regular expressions provide declarative pattern matching, yet nested quantifiers on backtracking NFA engines expose applications to Regular Expression Denial of Service (ReDoS).",
+        "bodyMarkdown": "Many runtimes (JavaScript `RegExp`, Python `re`, PCRE) implement regular expressions using backtracking NFAs to support backreferences and lookarounds. Patterns with ambiguous nested quantifiers like `(a+)+$` or `([a-zA-Z0-9]+)*$` perform up to O(2^n) backtracking retries on near-matching strings, freezing single-threaded Node.js event loops.\n\nPrevent ReDoS by simplifying non-overlapping quantifiers, limiting input lengths prior to regex checks, using anchors cleanly, or choosing linear-time engines (`RE2`).",
+        "learningObjectives": [
+          "Recognize nested ambiguous quantifiers causing catastrophic NFA backtracking.",
+          "Harden input validators with length caps, safe patterns, or linear engines."
+        ],
+        "sections": [
+          {
+            "id": "redos-mechanics",
+            "heading": "Catastrophic Backtracking (ReDoS)",
+            "bodyMarkdown": "A 30-character mismatch against `(a+)+$` triggers over a billion recursive backtracking checks.",
+            "order": 0
+          },
+          {
+            "id": "regex-hardening",
+            "heading": "Anchors, Length Caps, and Non-Backtracking Engines",
+            "bodyMarkdown": "Note also regex pitfalls such as `.` excluding newlines or `$` matching before trailing `\\n` unless multiline semantics are accounted for.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.1 Pilot dataset v1.0.0 baseline entry."
+      }
+    },
+    {
+      "canonicalId": "CNX:CSF:CONCURRENCY-SYNC",
+      "slug": "concurrency-synchronization-primitives",
+      "name": "Concurrency Synchronization Primitives",
+      "parentSlug": null,
+      "shortDescription": "Locks, condition variables, atomics, and transaction isolation preventing shared-state races.",
+      "secondaryDomainSlugs": [
+        "operating-systems-internals",
+        "programming-and-software-engineering"
+      ],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 35,
+      "aliases": [],
+      "revision": {
+        "title": "Concurrency Synchronization Primitives",
+        "summary": "Synchronization primitives coordinate concurrent threads and database transactions to maintain invariants without data corruption or race exploits.",
+        "bodyMarkdown": "Multi-core applications and distributed APIs interleave requests concurrently across shared memory and database rows. Unsynchronized check-then-act sequences let parallel requests pass balance checks, rate limits, or role verifications simultaneously ('race condition vulnerabilities').\n\nEffective concurrency control combines mutually exclusive locks, lock-free hardware atomics (`CAS`), and database row locks (`SELECT ... FOR UPDATE` or `SERIALIZABLE` isolation).",
+        "learningObjectives": [
+          "Explain mutual exclusion, atomicity, and database row-locking invariants.",
+          "Identify check-then-act race vulnerabilities across concurrent API requests."
+        ],
+        "sections": [
+          {
+            "id": "critical-sections",
+            "heading": "Critical Sections and Atomicity",
+            "bodyMarkdown": "An atomic transaction executes all-or-nothing without exposing intermediate partial state to concurrent readers.",
+            "order": 0
+          },
+          {
+            "id": "api-races",
+            "heading": "Database-Layer Concurrency Integrity",
+            "bodyMarkdown": "Checking a quota balance in application memory before updating a DB row allows parallel bursts to exceed limits; atomic SQL constraints and `FOR UPDATE` locks enforce invariants safely.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.1 Pilot dataset v1.0.0 baseline entry."
+      }
+    },
+    {
+      "canonicalId": "CNX:CSF:MUTEX-SEMAPHORE",
+      "slug": "mutexes-and-semaphores",
+      "name": "Mutexes and Semaphores",
+      "parentSlug": "concurrency-synchronization-primitives",
+      "shortDescription": "Ownership-bound mutual exclusion locks vs counting signaling semaphores.",
+      "secondaryDomainSlugs": ["operating-systems-internals"],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 25,
+      "aliases": [{ "alias": "Mutex", "aliasType": "abbreviation" }],
+      "revision": {
+        "title": "Mutexes and Semaphores",
+        "summary": "Mutexes enforce strict single-thread ownership around critical sections, while counting semaphores manage N concurrent permits and cross-thread signaling.",
+        "bodyMarkdown": "A mutex tracks thread ownership: only the thread acquiring the lock may safely release it, preventing cross-thread accidental unlocks and supporting priority inheritance in real-time kernels. A semaphore maintains an atomic integer counter supporting `wait()` (`P`) and `post()` (`V`) signaling without ownership tracking.\n\nUsing scoped RAII guards (`std::lock_guard` or Rust `MutexGuard`) avoids leaking locks along early error-return paths.",
+        "learningObjectives": [
+          "Distinguish ownership-bound mutexes from counting signaling semaphores.",
+          "Prevent lock leaks cleanly using RAII lock guards or try/finally blocks."
+        ],
+        "sections": [
+          {
+            "id": "mutex-rwlock",
+            "heading": "Mutexes vs Reader-Writer Locks",
+            "bodyMarkdown": "Reader-writer locks (`RwLock`) allow concurrent shared reads while preserving exclusive write access, watching closely for writer starvation.",
+            "order": 0
+          },
+          {
+            "id": "signaling",
+            "heading": "Bounded Pools with Counting Semaphores",
+            "bodyMarkdown": "Counting semaphores naturally bound connection pools, worker queues, and parallel subprocess execution.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.1 Pilot dataset v1.0.0 baseline entry."
+      }
+    },
+    {
+      "canonicalId": "CNX:CSF:RACES-DEADLOCKS",
+      "slug": "race-conditions-and-deadlocks",
+      "name": "Race Conditions and Deadlocks",
+      "parentSlug": "concurrency-synchronization-primitives",
+      "shortDescription": "Timing-dependent state corruption bugs and circular lock-wait liveliness failures.",
+      "secondaryDomainSlugs": ["operating-systems-internals", "vulnerability-research"],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 30,
+      "aliases": [{ "alias": "Data Race", "aliasType": "common_term" }],
+      "revision": {
+        "title": "Race Conditions and Deadlocks",
+        "summary": "Race conditions arise when correctness depends on non-deterministic timing across concurrent operations, while deadlocks freeze threads waiting cyclically on held locks.",
+        "bodyMarkdown": "Data races occur when two threads access identical memory concurrently with at least one unsynchronized write—triggering undefined behavior in C/C++ and arbitrary pointer corruption in kernels. Deadlocks occur when four Coffman conditions hold simultaneously: mutual exclusion, hold-and-wait, no preemption, and circular wait.\n\nEstablishing a strict global lock acquisition ordering eliminates circular wait deadlocks cleanly.",
+        "learningObjectives": [
+          "Explain the four Coffman conditions required for deadlock and break them via lock ordering.",
+          "Differentiate low-level data races from higher-level business logic race conditions."
+        ],
+        "sections": [
+          {
+            "id": "deadlock-prevention",
+            "heading": "Breaking Deadlock Cycles",
+            "bodyMarkdown": "Always acquiring multi-table or multi-mutex locks in a canonical deterministic order makes circular waits impossible.",
+            "order": 0
+          },
+          {
+            "id": "race-exploits",
+            "heading": "Security Impact of Timing Races",
+            "bodyMarkdown": "Dirty COW and parallel coupon/transfer exploits leverage narrow kernel or database race windows with tight request bursts.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.1 Pilot dataset v1.0.0 baseline entry."
+      }
+    },
+    {
+      "canonicalId": "CNX:CSF:TOCTOU",
+      "slug": "time-of-check-to-time-of-use-toctou",
+      "name": "Time-of-Check to Time-of-Use (TOCTOU)",
+      "parentSlug": "race-conditions-and-deadlocks",
+      "shortDescription": "File system or memory state mutation occurring in the window between authorization check and privileged action.",
+      "secondaryDomainSlugs": ["vulnerability-research", "application-security-engineering"],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 25,
+      "aliases": [{ "alias": "TOCTOU", "aliasType": "acronym" }],
+      "revision": {
+        "title": "Time-of-Check to Time-of-Use (TOCTOU)",
+        "summary": "TOCTOU vulnerabilities occur when an application validates a resource reference (like a filename) and uses it later after an attacker swaps the target underneath.",
+        "bodyMarkdown": "Consider checking `access(path, W_OK)` before opening `open(path, O_WRONLY)`. Between `access` and `open`, a local unprivileged user can swap `path` for a symlink pointing to `/etc/passwd`, causing a setuid binary to overwrite protected files cleanly.\n\nFix TOCTOU in filesystems via handle-based operations (`openat` -> `fstat` on the open FD) and in memory (`double-fetch` bugs) by copying untrusted user structs once into private kernel memory before checking.",
+        "learningObjectives": [
+          "Explain why `stat()/access()` followed by `open()` creates a symlink-swap TOCTOU window.",
+          "Eliminate TOCTOU using single-fetch copies and descriptor-anchored operations."
+        ],
+        "sections": [
+          {
+            "id": "filesystem-toctou",
+            "heading": "Symlink Replacement Races",
+            "bodyMarkdown": "Never re-resolve path strings between security validation and I/O mutation; operate on the validated file descriptor.",
+            "order": 0
+          },
+          {
+            "id": "kernel-double-fetch",
+            "heading": "Double-Fetch Kernel Vulnerabilities",
+            "bodyMarkdown": "Reading a struct size header twice directly from shared user memory permits user threads to enlarge the size after validation.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.1 Pilot dataset v1.0.0 baseline entry."
+      }
+    },
+    {
+      "canonicalId": "CNX:CSF:COMPILER-RUNTIME",
+      "slug": "compiler-and-runtime-execution-models",
+      "name": "Compiler and Runtime Execution Models",
+      "parentSlug": null,
+      "shortDescription": "How source code transforms into machine instructions through AOT compilation, bytecode VMs, and JIT tiers.",
+      "secondaryDomainSlugs": [
+        "programming-and-software-engineering",
+        "malware-analysis-and-reverse-engineering"
+      ],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 35,
+      "aliases": [],
+      "revision": {
+        "title": "Compiler and Runtime Execution Models",
+        "summary": "Execution toolchains lower human-readable code across lexers, ASTs, intermediate representations (IR), and native machine binaries or managed bytecode VMs.",
+        "bodyMarkdown": "Compilers optimize and emit architecture-specific native binaries ahead of time (C, Rust, Go), whereas interpreted/JIT runtimes execute bytecode across virtual machines (JVM, V8, CLR, CPython) enforcing memory safety and garbage collection.\n\nCrucially, aggressive C/C++ compiler optimizations can silently delete 'dead' security checks (`memset` zeroization or overflow checks relying on undefined behavior), making toolchain flags and security semantics critical.",
+        "learningObjectives": [
+          "Trace compiler pipeline stages cleanly from lexer and AST to IR optimization and codegen.",
+          "Explain how C/C++ undefined behavior optimizations can remove naive security checks."
+        ],
+        "sections": [
+          {
+            "id": "pipeline",
+            "heading": "Frontend, Optimizer IR, and Backend Stages",
+            "bodyMarkdown": "Shared intermediate representations like LLVM IR let multiple source languages target x86, ARM64, and RISC-V uniformly.",
+            "order": 0
+          },
+          {
+            "id": "dead-store-elim",
+            "heading": "Secret Scrubbing and Undefined Behavior Pitfalls",
+            "bodyMarkdown": "Use `explicit_bzero()` / `SecureZeroMemory()` rather than plain `memset()` before freeing secret buffers so optimizers cannot strip key clearing.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.1 Pilot dataset v1.0.0 baseline entry."
+      }
+    },
+    {
+      "canonicalId": "CNX:CSF:COMPILATION-INTERPRETATION",
+      "slug": "compilation-vs-interpretation",
+      "name": "Compilation vs Interpretation",
+      "parentSlug": "compiler-and-runtime-execution-models",
+      "shortDescription": "Contrasting ahead-of-time native binary generation with dynamic bytecode evaluation.",
+      "secondaryDomainSlugs": ["programming-and-software-engineering"],
+      "difficulty": "beginner",
+      "estimatedMinutes": 20,
+      "aliases": [],
+      "revision": {
+        "title": "Compilation vs Interpretation",
+        "summary": "Ahead-of-time compilation emits standalone CPU machine binaries, while interpreters evaluate source or bytecode directly with dynamic inspection flexibility.",
+        "bodyMarkdown": "AOT-compiled languages eliminate interpreter startup latency and ship compact native binaries (stripped ELF/PE/Mach-O files analyzed in reverse engineering via disassemblers/decompilers). Interpreted languages bundle runtime evaluators, reflection, and `eval()` primitives that require strict isolation so untrusted user strings never become executable expressions.\n\nHybrid VMs compile source to portable bytecode once and accelerate hot paths transparently.",
+        "learningObjectives": [
+          "Compare AOT binary execution, bytecode interpretation, and hybrid VM trade-offs.",
+          "Identify dynamic code-evaluation sinks (`eval`, `Function`) in interpreted runtimes."
+        ],
+        "sections": [
+          {
+            "id": "aot-vs-vm",
+            "heading": "Performance, Portability, and Binary Artifacts",
+            "bodyMarkdown": "Bytecode languages trade native runtime predictability for portability and dynamic memory safety checks.",
+            "order": 0
+          },
+          {
+            "id": "code-injection-risk",
+            "heading": "Dynamic Evaluation Attack Surfaces",
+            "bodyMarkdown": "Interpreters executing untrusted template or expression strings directly expose Remote Code Execution unless safely AST-sandboxed or disabled.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.1 Pilot dataset v1.0.0 baseline entry."
+      }
+    },
+    {
+      "canonicalId": "CNX:CSF:AST",
+      "slug": "abstract-syntax-trees",
+      "name": "Abstract Syntax Trees",
+      "parentSlug": "compiler-and-runtime-execution-models",
+      "shortDescription": "Hierarchical syntactic tree representations powering compilers, SAST scanners, and safe parsers.",
+      "secondaryDomainSlugs": [
+        "programming-and-software-engineering",
+        "application-security-engineering"
+      ],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 25,
+      "aliases": [{ "alias": "AST", "aliasType": "acronym" }],
+      "revision": {
+        "title": "Abstract Syntax Trees",
+        "summary": "Abstract Syntax Trees capture grammatical program structure cleanly without concrete punctuation, driving type checking, SAST security rules, and code transformations.",
+        "bodyMarkdown": "Instead of scanning raw regular expressions over source code (which easily misses multi-line constructs and comments), Static Application Security Testing (SAST) tools such as Semgrep and CodeQL parse source into ASTs and data-flow graphs.\n\nIn security-critical web parsers, converting untrusted Markdown or rich text into explicit ASTs rather than concatenated HTML strings prevents XSS completely.",
+        "learningObjectives": [
+          "Explain how lexing and parsing construct an Abstract Syntax Tree cleanly.",
+          "Describe why AST-based SAST rules outperform fragile regex source scanning."
+        ],
+        "sections": [
+          {
+            "id": "parsing-ast",
+            "heading": "Tokens to Typed Syntax Trees",
+            "bodyMarkdown": "AST nodes represent declarations, expressions, and control edges ready for semantic symbol resolution.",
+            "order": 0
+          },
+          {
+            "id": "sast-and-sanitizers",
+            "heading": "SAST Querying and Safe Serialization",
+            "bodyMarkdown": "Inspecting AST sink-to-source edges detects unsanitized data entering SQL/command execution reliably.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.1 Pilot dataset v1.0.0 baseline entry."
+      }
+    },
+    {
+      "canonicalId": "CNX:CSF:JIT",
+      "slug": "just-in-time-compilation",
+      "name": "Just-In-Time Compilation",
+      "parentSlug": "compiler-and-runtime-execution-models",
+      "shortDescription": "Dynamic runtime translation of hot bytecode into native machine instructions, introducing W^X and JIT-spray challenges.",
+      "secondaryDomainSlugs": ["exploit-development", "vulnerability-research"],
+      "difficulty": "advanced",
+      "estimatedMinutes": 25,
+      "aliases": [{ "alias": "JIT", "aliasType": "acronym" }],
+      "revision": {
+        "title": "Just-In-Time Compilation",
+        "summary": "JIT compilers profile hot loops and compile optimized native machine code at runtime, balancing throughput with strict W^X memory protection hardening.",
+        "bodyMarkdown": "Engines like JavaScript V8, Java HotSpot, and eBPF JIT observe runtime types and compile specialized native code buffers on the fly. Because generating machine instructions requires emitting executable memory, naive RWX JIT heaps bypassed DEP/NX (`JIT spraying`) by encoding shellcode constants inside JavaScript arithmetic literals.\n\nHardened JIT runtimes enforce strict W^X page transitions (`mprotect` toggling or Apple MAP_JIT), pointer-authentication/CFI, and out-of-process compilation.",
+        "learningObjectives": [
+          "Explain speculative type specialization and deoptimization in JIT runtimes.",
+          "Describe JIT spraying and how split W^X JIT code generation mitigates RWX memory exposure."
+        ],
+        "sections": [
+          {
+            "id": "speculative-opts",
+            "heading": "Inline Caches and Type Confusion Risks",
+            "bodyMarkdown": "Speculative bounds-check elimination errors inside browser JIT optimizers are a primary source of modern renderer RCE exploits.",
+            "order": 0
+          },
+          {
+            "id": "wx-jit",
+            "heading": "Isolating Executable JIT Regions",
+            "bodyMarkdown": "Constant blinding XORs attacker-controlled immediate literals inside JIT emitted machine streams.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.1 Pilot dataset v1.0.0 baseline entry."
+      }
+    },
+    {
+      "canonicalId": "CNX:CSF:NUMBER-REPRESENTATION",
+      "slug": "number-representation-in-computing",
+      "name": "Number Representation in Computing",
+      "parentSlug": null,
+      "shortDescription": "Fixed-width modular integer arithmetic, sign conventions, and floating-point precision traps.",
+      "secondaryDomainSlugs": ["mathematics-for-cybersecurity", "computer-architecture"],
+      "difficulty": "beginner",
+      "estimatedMinutes": 25,
+      "aliases": [],
+      "revision": {
+        "title": "Number Representation in Computing",
+        "summary": "Computers represent integers in finite fixed-bit registers modular `2^w`, introducing sign extension, truncation, and overflow bugs across numeric boundaries.",
+        "bodyMarkdown": "Unlike unbounded mathematical integers, 8-, 16-, 32-, and 64-bit hardware registers wrap around modularly (`mod 2^w`) or trigger signed overflow traps. Mixing signed (`int32_t`) and unsigned (`size_t`) numbers implicitly converts negative numbers into multi-gigabyte positive bounds.\n\nFinancial systems and precision security code avoid IEEE 754 binary floats (`0.1 + 0.2 != 0.3`), relying instead on integer minor units (`cents`) or exact decimals.",
+        "learningObjectives": [
+          "Predict results of mixed signed/unsigned conversions and width truncation.",
+          "Explain why IEEE 754 floating point cannot cleanly represent exact decimal currency."
+        ],
+        "sections": [
+          {
+            "id": "width-promotion",
+            "heading": "Implicit Integer Promotions and Truncation",
+            "bodyMarkdown": "Casting an `uint64_t` length to `int32_t` drops upper bits cleanly, turning huge sizes small or negative.",
+            "order": 0
+          },
+          {
+            "id": "ieee754",
+            "heading": "Floating-Point Rounding and NaN Edge Cases",
+            "bodyMarkdown": "Unchecked `NaN` comparisons break inequality checks because `NaN < x` and `NaN >= x` both evaluate false.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.1 Pilot dataset v1.0.0 baseline entry."
+      }
+    },
+    {
+      "canonicalId": "CNX:CSF:TWOS-COMPLEMENT",
+      "slug": "signed-twos-complement-arithmetic",
+      "name": "Signed Two's Complement Arithmetic",
+      "parentSlug": "number-representation-in-computing",
+      "shortDescription": "Universal binary signed-integer encoding supporting uniform addition/subtraction hardware.",
+      "secondaryDomainSlugs": ["computer-architecture"],
+      "difficulty": "beginner",
+      "estimatedMinutes": 20,
+      "aliases": [{ "alias": "Two's Complement", "aliasType": "common_term" }],
+      "revision": {
+        "title": "Signed Two's Complement Arithmetic",
+        "summary": "Two's complement encodes negative w-bit integers by inverting bits and adding one (`-x = ~x + 1`), avoiding negative zero and unifying adder circuits.",
+        "bodyMarkdown": "An n-bit two's complement integer spans `-2^(n-1)` through `2^(n-1) - 1` (for example, `int8_t` spans `-128` to `+127`). The sign bit holds weight `-2^(n-1)`, making `-1` representable cleanly as all-ones (`0xFF...FF`).\n\nBecause range is asymmetric, negating `INT_MIN` (`-128` in 8-bit) overflows back cleanly to `INT_MIN`, catching naive `abs(x) >= 0` assertions off guard.",
+        "learningObjectives": [
+          "Compute two's complement encodings and explain asymmetric `[ -2^(n-1), 2^(n-1)-1 ]` range.",
+          "Explain the `INT_MIN` negation wrap-around hazard."
+        ],
+        "sections": [
+          {
+            "id": "asymmetry",
+            "heading": "Asymmetric Bounds and INT_MIN",
+            "bodyMarkdown": "Computing `abs(INT_MIN)` yields overflow rather than a positive value in C/C++ fixed-width signed types.",
+            "order": 0
+          },
+          {
+            "id": "sign-extension",
+            "heading": "Sign Extension Traps",
+            "bodyMarkdown": "Expanding a signed `char` (`0xFF` = `-1`) into a 64-bit `size_t` extends the sign bit cleanly to `0xFFFFFFFFFFFFFFFF` (18 exabytes!).",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.1 Pilot dataset v1.0.0 baseline entry."
+      }
+    },
+    {
+      "canonicalId": "CNX:CSF:INTEGER-OVERFLOW",
+      "slug": "integer-overflow-and-underflow",
+      "name": "Integer Overflow and Underflow",
+      "parentSlug": "number-representation-in-computing",
+      "shortDescription": "Numeric wrap-around bugs turning tiny allocation or offset checks into heap/stack memory corruption.",
+      "secondaryDomainSlugs": ["vulnerability-research", "exploit-development"],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 25,
+      "aliases": [{ "alias": "Integer Wraparound", "aliasType": "synonym" }],
+      "revision": {
+        "title": "Integer Overflow and Underflow",
+        "summary": "Integer overflows/underflows arise when arithmetic exceeds register bounds, wrapping huge positive allocation totals into small buffers that subsequent copies overflow.",
+        "bodyMarkdown": "Classic integer-to-heap vulnerabilities occur when parsing untrusted headers: `alloc_size = count * entry_size + header_len`. If `count` multiplies modulo `2^32` into `16` bytes, `malloc(16)` succeeds, yet the subsequent loop writes `count` records straight past heap bounds.\n\nNotice also unsigned subtraction underflow (`len - 1` when `len == 0` wraps to `SIZE_MAX`). Modern languages and compilers provide checked arithmetic (`__builtin_mul_overflow`, Rust `checked_mul`, `saturating_sub`).",
+        "learningObjectives": [
+          "Trace how allocation arithmetic wrap-around chains into heap buffer overflows.",
+          "Use pre-condition overflow bounds checks or compiler checked-arithmetic intrinsics."
+        ],
+        "sections": [
+          {
+            "id": "wrap-to-overflow",
+            "heading": "Allocation Size Wrap-Around Pattern",
+            "bodyMarkdown": "Always check bounds cleanly *before* performing multiplication or addition rather than checking the wrapped result afterward.",
+            "order": 0
+          },
+          {
+            "id": "safe-math",
+            "heading": "Checked and Saturating Arithmetic APIs",
+            "bodyMarkdown": "Prefer `checked_*` intrinsics over ad-hoc signed arithmetic (`a + b < a` fails under C signed-overflow optimization).",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.1 Pilot dataset v1.0.0 baseline entry."
+      }
+    },
+    {
+      "canonicalId": "CNX:CSF:LINUX-SHELL",
+      "slug": "linux-shell-and-cli-fundamentals",
+      "name": "Linux Shell and CLI Fundamentals",
+      "parentSlug": null,
+      "shortDescription": "Command parsing, process composition pipelines, I/O redirection, and shell-injection hygiene.",
+      "secondaryDomainSlugs": ["operating-systems-internals"],
+      "difficulty": "beginner",
+      "estimatedMinutes": 35,
+      "aliases": [{ "alias": "POSIX Shell", "aliasType": "common_term" }],
+      "revision": {
+        "title": "Linux Shell and CLI Fundamentals",
+        "summary": "UNIX shells parse pipelines, environment variables, globs, and I/O streams to compose standalone tools safely and cleanly.",
+        "bodyMarkdown": "Understanding shell argument splitting, quoting rules, pipelines, and `$PATH` resolution is foundational both for cybersecurity administration (DFIR log triage, server hardening) and for preventing OS Command Injection vulnerabilities.\n\nWhen invoking external commands programmatically (`execve`, `execFile`), passing argument arrays directly without spawning `/bin/sh -c` completely eliminates shell metacharacter interpretation.",
+        "learningObjectives": [
+          "Compose text-processing pipelines cleanly while quoting variable expansions safely.",
+          "Explain why direct `execve`/`execFile` argument arrays resist shell injection."
+        ],
+        "sections": [
+          {
+            "id": "quoting",
+            "heading": "Word Splitting and Quoting Rules",
+            "bodyMarkdown": "Single quotes suppress all expansions literally; double quotes preserve variable expansion while blocking word splitting and globbing.",
+            "order": 0
+          },
+          {
+            "id": "no-shell-invocation",
+            "heading": "Avoiding Unnecessary Shell Wrapping",
+            "bodyMarkdown": "Never pass user-controlled strings to `system()` or `sh -c`; invoke binaries directly via `argv[]`.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.1 Pilot dataset v1.0.0 baseline entry."
+      }
+    },
+    {
+      "canonicalId": "CNX:CSF:SHELL-PIPELINES",
+      "slug": "shell-pipelines-and-redirection",
+      "name": "Shell Pipelines and Redirection",
+      "parentSlug": "linux-shell-and-cli-fundamentals",
+      "shortDescription": "Connecting OS pipe descriptors (`|`), input/output redirects (`>`, `2>&1`), and stream filters cleanly.",
+      "secondaryDomainSlugs": ["operating-systems-internals"],
+      "difficulty": "beginner",
+      "estimatedMinutes": 20,
+      "aliases": [{ "alias": "UNIX Pipes", "aliasType": "common_term" }],
+      "revision": {
+        "title": "Shell Pipelines and Redirection",
+        "summary": "Shell pipelines wire stdout from one process into stdin of the next via kernel `pipe()` ring buffers without temporary files.",
+        "bodyMarkdown": "Using `|`, shells link independent utilities (`grep`, `awk`, `jq`, `sort`, `uniq`) cleanly in parallel via OS anonymous pipes. Output redirection (`>`, `>>`, `2>/dev/null`, `2>&1`) manipulates file descriptors `0`, `1`, and `2` prior to `execve` inside the child process.\n\nIn shell automation, enabling `set -o pipefail` catches failures in earlier pipeline stages that otherwise return success from downstream filters.",
+        "learningObjectives": [
+          "Trace left-to-right redirection evaluation order (`>out.log 2>&1` vs `2>&1 >out.log`).",
+          "Detect upstream failures cleanly using `set -o pipefail`."
+        ],
+        "sections": [
+          {
+            "id": "fd-duplication",
+            "heading": "Kernel Pipe Descriptors and Ordering",
+            "bodyMarkdown": "`>file 2>&1` redirects fd 1 to `file` first, then duplicates fd 1 onto fd 2 cleanly.",
+            "order": 0
+          },
+          {
+            "id": "pipefail",
+            "heading": "Safe Scripting Under Pipes",
+            "bodyMarkdown": "Default POSIX shells return only the rightmost command's exit status; `set -euo pipefail` fails fast.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.1 Pilot dataset v1.0.0 baseline entry."
+      }
+    },
+    {
+      "canonicalId": "CNX:CSF:STD-STREAMS",
+      "slug": "standard-streams-stdin-stdout-stderr",
+      "name": "Standard Streams (stdin, stdout, stderr)",
+      "parentSlug": "linux-shell-and-cli-fundamentals",
+      "shortDescription": "Standard file descriptors `0`, `1`, and `2` separating data output from diagnostics.",
+      "secondaryDomainSlugs": ["operating-systems-internals"],
+      "difficulty": "beginner",
+      "estimatedMinutes": 15,
+      "aliases": [
+        { "alias": "stdin", "aliasType": "common_term" },
+        { "alias": "stdout", "aliasType": "common_term" },
+        { "alias": "stderr", "aliasType": "common_term" }
+      ],
+      "revision": {
+        "title": "Standard Streams (stdin, stdout, stderr)",
+        "summary": "POSIX programs inherit three open streams—`stdin` (0), `stdout` (1), and `stderr` (2)—separating primary structured output from unbuffered errors.",
+        "bodyMarkdown": "Separating normal payload (`stdout`, buffered when piped) from warning/error messages (`stderr`, typically unbuffered) ensures machine-readable JSON or binary streams never get corrupted by human diagnostic notices.\n\nNever write API tokens, passwords, or private keys cleanly onto `stdout`/`stderr`, because container runtimes and CI logs automatically capture both streams persistently.",
+        "learningObjectives": [
+          "Direct primary machine data to `stdout` and errors/logs strictly to `stderr`.",
+          "Explain why secrets must never be written to standard output streams."
+        ],
+        "sections": [
+          {
+            "id": "fd-numbers",
+            "heading": "Descriptor Numbers 0, 1, and 2",
+            "bodyMarkdown": "Every UNIX process starts with FDs 0, 1, and 2 inherited from its parent or attached cleanly to `/dev/null` by daemon managers.",
+            "order": 0
+          },
+          {
+            "id": "log-hygiene",
+            "heading": "Stream Redaction Hygiene",
+            "bodyMarkdown": "Standard streams funnel cleanly into `journald`, CloudWatch, or CI build artifacts.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.1 Pilot dataset v1.0.0 baseline entry."
+      }
+    },
+    {
+      "canonicalId": "CNX:CSF:ENV-VARS-PATH",
+      "slug": "environment-variables-and-path",
+      "name": "Environment Variables and PATH",
+      "parentSlug": "linux-shell-and-cli-fundamentals",
+      "shortDescription": "Per-process `key=value` configuration inheritance, `$PATH` resolution order, and privilege hijacking defenses.",
+      "secondaryDomainSlugs": ["operating-systems-internals"],
+      "difficulty": "beginner",
+      "estimatedMinutes": 20,
+      "aliases": [{ "alias": "PATH Hijacking", "aliasType": "common_term" }],
+      "revision": {
+        "title": "Environment Variables and PATH",
+        "summary": "Processes inherit key-value environment vectors controlling `$PATH` command lookup, runtime loaders (`LD_PRELOAD`), and runtime configuration.",
+        "bodyMarkdown": "When resolving bare commands like `ls`, shells search `$PATH` directories left-to-right. Placing `.` (current working directory) or writable directories early inside `$PATH` lets local attackers hijack commands (`PATH hijacking`). Similarly, dangerous loader variables (`LD_PRELOAD`, `NODE_OPTIONS`, `PYTHONPATH`) alter library/code execution dynamically.\n\nFor security: dynamic linkers automatically scrub `LD_PRELOAD` and `LD_LIBRARY_PATH` across `SUID` transitions (`AT_SECURE`), and privileged scripts should execute explicit absolute binary paths cleanly.",
+        "learningObjectives": [
+          "Describe left-to-right `$PATH` resolution and why `.` must never appear in `$PATH`.",
+          "Explain environment scrubbing across privilege boundaries (`AT_SECURE`)."
+        ],
+        "sections": [
+          {
+            "id": "path-order",
+            "heading": "Path Resolution and Relative Path Hazards",
+            "bodyMarkdown": "Always specify immutable system binary directories first and clean environment inheritance inside `sudo`/cron wrappers.",
+            "order": 0
+          },
+          {
+            "id": "secret-leakage",
+            "heading": "Environment Secret Exposure Boundaries",
+            "bodyMarkdown": "Frontend build variables (`VITE_*`) bundle directly into client JavaScript—only server-side processes may hold secret keys.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.1 Pilot dataset v1.0.0 baseline entry."
+      }
+    },
+    {
+      "canonicalId": "CNX:CSF:BOOT-INIT",
+      "slug": "system-boot-and-initialization",
+      "name": "System Boot and Initialization",
+      "parentSlug": null,
+      "shortDescription": "Verified boot chain from firmware/UEFI hardware reset through OS kernel and service startup.",
+      "secondaryDomainSlugs": ["operating-systems-internals", "hardware-and-silicon-security"],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 30,
+      "aliases": [],
+      "revision": {
+        "title": "System Boot and Initialization",
+        "summary": "System initialization transitions a machine from immutable hardware ROM through UEFI firmware, signed bootloaders, kernel initramfs, and PID 1 service managers.",
+        "bodyMarkdown": "Every execution guarantee assumes the underlying boot chain was not tampered with offline. Modern platforms establish a Root of Trust in read-only silicon ROM, checking cryptographic signatures stage-by-stage (`UEFI Secure Boot` + TPM PCR measurements) before passing control cleanly to the OS kernel and `PID 1`.\n\nPersistence malware ('bootkits') specifically targets firmware, MBR/EFI partitions, and early init services to survive OS reinstalls.",
+        "learningObjectives": [
+          "Order hardware boot stages cleanly from ROM/UEFI through kernel mount and PID 1.",
+          "Explain the distinct goals of Secure Boot (signature enforcement) vs Measured Boot (TPM attestation)."
+        ],
+        "sections": [
+          {
+            "id": "boot-chain",
+            "heading": "Chain of Trust Across Boot Stages",
+            "bodyMarkdown": "Each verified stage checks the cryptographic signature of the next stage prior to jumping.",
+            "order": 0
+          },
+          {
+            "id": "persistence-surface",
+            "heading": "Pre-OS Bootkit Persistence Risks",
+            "bodyMarkdown": "Write-protecting SPI flash, locking UEFI setups, and binding disk encryption to TPM measurements detect pre-boot tampering.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.1 Pilot dataset v1.0.0 baseline entry."
+      }
+    },
+    {
+      "canonicalId": "CNX:CSF:UEFI-BOOTLOADERS",
+      "slug": "firmware-uefi-and-bootloaders",
+      "name": "Firmware, UEFI, and Bootloaders",
+      "parentSlug": "system-boot-and-initialization",
+      "shortDescription": "Pre-OS UEFI initialization, EFI System Partitions, GRUB/systemd-boot, and Secure Boot verification.",
+      "secondaryDomainSlugs": ["hardware-and-silicon-security", "operating-systems-internals"],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 25,
+      "aliases": [{ "alias": "UEFI Secure Boot", "aliasType": "common_term" }],
+      "revision": {
+        "title": "Firmware, UEFI, and Bootloaders",
+        "summary": "UEFI replaces legacy 16-bit BIOS with 64-bit modular firmware capable of parsing GPT partitions and enforcing X.509 cryptographic signatures on bootloaders.",
+        "bodyMarkdown": "Upon power-on, platform firmware initializes RAM controllers, discovers disks using GUID Partition Tables (`GPT`), and loads signed `.efi` binaries from the FAT32 EFI System Partition (`ESP`). Secure Boot validates signatures against trusted Platform Keys (`PK`), Key Exchange Keys (`KEK`), and Authorized DB entries while checking `dbx` revocations.\n\nUpdating `dbx` revocation lists prevents downgrade attacks reintroducing older vulnerable signed bootloaders ('BootHole').",
+        "learningObjectives": [
+          "Describe UEFI Secure Boot key hierarchy (`PK`, `KEK`, `db`, `dbx`).",
+          "Explain why bootloader revocation updates (`dbx`) prevent signed-binary downgrades."
+        ],
+        "sections": [
+          {
+            "id": "secure-boot-keys",
+            "heading": "Secure Boot Key Hierarchy",
+            "bodyMarkdown": "Enrolling `dbx` revocations blocks compromised shim/GRUB hashes globally without breaking legitimate kernels.",
+            "order": 0
+          },
+          {
+            "id": "esp-protection",
+            "heading": "Protecting Kernel Command Lines and Initramfs",
+            "bodyMarkdown": "Unified Kernel Images (`UKI`) bundle kernel, initramfs, and command line into a single signed `.efi` artifact.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.1 Pilot dataset v1.0.0 baseline entry."
+      }
+    },
+    {
+      "canonicalId": "CNX:CSF:INIT-DAEMONS",
+      "slug": "init-systems-and-daemons",
+      "name": "Init Systems and Daemons",
+      "parentSlug": "system-boot-and-initialization",
+      "shortDescription": "PID 1 service orchestration, background daemon isolation, and systemd unit hardening.",
+      "secondaryDomainSlugs": ["operating-systems-internals"],
+      "difficulty": "beginner",
+      "estimatedMinutes": 20,
+      "aliases": [
+        { "alias": "systemd", "aliasType": "common_term" },
+        { "alias": "PID 1", "aliasType": "common_term" }
+      ],
+      "revision": {
+        "title": "Init Systems and Daemons",
+        "summary": "PID 1 mounts core filesystems, reaps orphaned child processes, supervises background daemons, and applies sandbox directives cleanly.",
+        "bodyMarkdown": "The kernel launches a single user-space process (`PID 1`, e.g. `systemd` on modern Linux or `launchd` on macOS) responsible for bringing up services cleanly, managing socket activation, logging (`journald`), and restarting crashed units.\n\nModern service managers enforce declarative privilege reduction cleanly on every service: `DynamicUser=yes`, `NoNewPrivileges=yes`, `ProtectSystem=strict`, and `PrivateTmp=yes`.",
+        "learningObjectives": [
+          "Explain PID 1 responsibilities including orphan reaping and service dependency startup.",
+          "Apply declarative sandboxing directives (`NoNewPrivileges`, `ProtectSystem`) to service units."
+        ],
+        "sections": [
+          {
+            "id": "pid1-duties",
+            "heading": "PID 1 Supervision and Socket Activation",
+            "bodyMarkdown": "Opening privileged ports `<1024` in PID 1 allows daemons to run completely unprivileged from instruction zero.",
+            "order": 0
+          },
+          {
+            "id": "service-sandboxing",
+            "heading": "Unit Sandboxing Controls",
+            "bodyMarkdown": "Securing `ExecStart` units stops lateral file modification across `/etc` and `/home`.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.1 Pilot dataset v1.0.0 baseline entry."
+      }
+    },
+    {
+      "canonicalId": "CNX:CSF:STRUCTURED-DATA",
+      "slug": "structured-data-formats",
+      "name": "Structured Data Formats",
+      "parentSlug": null,
+      "shortDescription": "Textual and schema-driven interchange representations (`JSON`, `XML`) and parsing pitfalls.",
+      "secondaryDomainSlugs": ["web-and-api-security", "programming-and-software-engineering"],
+      "difficulty": "beginner",
+      "estimatedMinutes": 25,
+      "aliases": [],
+      "revision": {
+        "title": "Structured Data Formats",
+        "summary": "Structured interchange formats serialize nested data cleanly across service boundaries while exposing prototype pollution, entity expansion, and type confusion if parsed carelessly.",
+        "bodyMarkdown": "Microservices, configuration files, and APIs depend on text serialization formats like JSON, YAML, and XML. While JSON intentionally supports only simple primitives (`object`, `array`, `string`, `number`, `boolean`, `null`), YAML and XML include rich type tags, aliases, and external entities capable of RCE or SSRF when evaluated by unsafe default parsers.\n\nTreat all serialized payloads from external sources as untrusted input bounded cleanly by schemas.",
+        "learningObjectives": [
+          "Contrast minimal serialization (JSON) with feature-heavy formats (XML, YAML).",
+          "Apply schema-first parsing (e.g., Zod / JSON Schema) cleanly at module trust boundaries."
+        ],
+        "sections": [
+          {
+            "id": "schema-validation",
+            "heading": "Schema Validation vs Ad-Hoc Property Checks",
+            "bodyMarkdown": "Explicit schemas enforce strict types, string bounds, and unexpected-key rejection consistently.",
+            "order": 0
+          },
+          {
+            "id": "depth-size-limits",
+            "heading": "Recursion Depth and Duplicate Key Ambiguity",
+            "bodyMarkdown": "Parser disagreements on duplicate JSON keys (`first-wins` vs `last-wins`) can enable authorization bypasses across proxy-backend splits.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.1 Pilot dataset v1.0.0 baseline entry."
+      }
+    },
+    {
+      "canonicalId": "CNX:CSF:JSON-SCHEMA",
+      "slug": "json-schema-and-serialization",
+      "name": "JSON Schema and Serialization",
+      "parentSlug": "structured-data-formats",
+      "shortDescription": "Strict RFC 8259 JSON structure, runtime schema validation, and prototype-pollution defenses.",
+      "secondaryDomainSlugs": ["web-and-api-security"],
+      "difficulty": "beginner",
+      "estimatedMinutes": 20,
+      "aliases": [{ "alias": "JSON", "aliasType": "acronym" }],
+      "revision": {
+        "title": "JSON Schema and Serialization",
+        "summary": "JSON (RFC 8259) transmits lightweight typed objects cleanly, requiring strict runtime validation to stop mass-assignment, duplicate-key ambiguity, and prototype pollution.",
+        "bodyMarkdown": "RFC 8259 forbids comments and trailing commas while leaving duplicate key handling and numeric precision limits loosely specified. In JavaScript/TypeScript services, recursively merging parsed JSON directly into objects without blocking `__proto__`, `constructor`, and `prototype` keys exposes Prototype Pollution.\n\nAlways validate external JSON directly via strict schemas (Zod, Ajv) before using properties downstream.",
+        "learningObjectives": [
+          "Prevent prototype pollution and mass assignment when ingesting untrusted JSON objects.",
+          "Account for RFC 8259 duplicate-key and numeric IEEE-754 integer precision bounds (>2^53 - 1)."
+        ],
+        "sections": [
+          {
+            "id": "proto-pollution",
+            "heading": "Prototype Pollution and Deep Merge Guards",
+            "bodyMarkdown": "Strip/reject `__proto__`, `constructor`, and `prototype` keys and avoid assigning untrusted keys onto `Object.prototype`.",
+            "order": 0
+          },
+          {
+            "id": "duplicate-keys",
+            "heading": "Duplicate Key Consistency",
+            "bodyMarkdown": "Proxies and APIs parsing `{\"role\":\"user\",\"role\":\"admin\"}` differently create classic authorization bypass vulnerabilities.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.1 Pilot dataset v1.0.0 baseline entry."
+      }
+    },
+    {
+      "canonicalId": "CNX:CSF:XML-DTD",
+      "slug": "xml-and-dtd-risks",
+      "name": "XML and DTD Risks",
+      "parentSlug": "structured-data-formats",
+      "shortDescription": "Document Type Definitions, external entity resolution (`XXE`), and XML billion-laughs denial of service.",
+      "secondaryDomainSlugs": ["web-and-api-security", "application-security-engineering"],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 20,
+      "aliases": [{ "alias": "Billion Laughs Attack", "aliasType": "common_term" }],
+      "revision": {
+        "title": "XML and DTD Risks",
+        "summary": "XML parsers evaluating Document Type Definitions (`DOCTYPE` / `ENTITY`) expose systems to local file disclosure (XXE), SSRF, and exponential entity expansion.",
+        "bodyMarkdown": "Unlike JSON, XML allows inline Document Type Definitions (`DTDs`) defining custom entities expanded during parsing. Unless explicitly disabled, DTD entity expansion enables Billion Laughs memory exhaustion and external entity lookups (`SYSTEM \"file:///...\"` or `\"http://...\"`).\n\nConfigure XML parsers globally to disallow `DOCTYPE` declarations entirely (`disallow-doctype-decl = true`).",
+        "learningObjectives": [
+          "Explain how XML DTDs trigger exponential entity expansion and XXE file/SSRF reads.",
+          "Disable DOCTYPE declarations and external entities across XML parser libraries."
+        ],
+        "sections": [
+          {
+            "id": "entity-expansion",
+            "heading": "Internal vs External Entity Abuse",
+            "bodyMarkdown": "Even legacy DOCX, SVG, and SAML uploads process XML internally and require hardened DTD-disabled XML parsers.",
+            "order": 0
+          },
+          {
+            "id": "parser-config",
+            "heading": "Secure Parser Configuration",
+            "bodyMarkdown": "Disabling `DOCTYPE` altogether blocks both Billion Laughs and XXE cleanly without trying to block individual URI schemes.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.1 Pilot dataset v1.0.0 baseline entry."
+      }
+    },
+    {
+      "canonicalId": "CNX:CSF:LOGGING-OBSERVABILITY",
+      "slug": "logging-and-observability-basics",
+      "name": "Logging and Observability Basics",
+      "parentSlug": null,
+      "shortDescription": "Tamper-evident audit trails, structured logs, correlation IDs, and log injection/redaction hygiene.",
+      "secondaryDomainSlugs": [
+        "defensive-security-and-blue-teaming",
+        "application-security-engineering"
+      ],
+      "difficulty": "beginner",
+      "estimatedMinutes": 25,
+      "aliases": [],
+      "revision": {
+        "title": "Logging and Observability Basics",
+        "summary": "Structured security telemetry captures authenticated actors, timestamps, and outcomes cleanly while redacting secrets and escaping log injection newlines.",
+        "bodyMarkdown": "Effective incident response depends on high-signal logs linking events via request correlation IDs, UTC ISO-8601 timestamps, verified actor identities, and outcomes. Unstructured string logs allow Log Injection (`CRLF` spoofing fake entries), whereas unredacted debug logs frequently leak Bearer tokens, passwords, and PII.\n\nSecurity audit logs should be append-only and centralized cleanly off-host.",
+        "learningObjectives": [
+          "Structure audit logs cleanly with UTC timestamps, actors, targets, and outcomes.",
+          "Prevent credential leakage and CRLF log injection in application logging."
+        ],
+        "sections": [
+          {
+            "id": "structured-json",
+            "heading": "Structured JSON Telemetry vs Plain Text",
+            "bodyMarkdown": "JSON log fields eliminate regex fragility during SIEM ingestion and automatically escape embedded newlines.",
+            "order": 0
+          },
+          {
+            "id": "redaction",
+            "heading": "Mandatory Secret Redaction",
+            "bodyMarkdown": "Configure log serializers to mask `Authorization`, `Cookie`, passwords, API keys, and reset tokens before output.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.1 Pilot dataset v1.0.0 baseline entry."
+      }
+    },
+    {
+      "canonicalId": "CNX:CSF:STRUCTURED-LOGGING",
+      "slug": "structured-logging-principles",
+      "name": "Structured Logging Principles",
+      "parentSlug": "logging-and-observability-basics",
+      "shortDescription": "Consistent key-value event schemas supporting automated SIEM detection and forensic reconstruction.",
+      "secondaryDomainSlugs": ["defensive-security-and-blue-teaming"],
+      "difficulty": "beginner",
+      "estimatedMinutes": 20,
+      "aliases": [],
+      "revision": {
+        "title": "Structured Logging Principles",
+        "summary": "Structured logging records typed schema fields (`timestamp`, `actor_id`, `action`, `outcome`, `trace_id`) for fast querying and safe serialization.",
+        "bodyMarkdown": "Typed event objects prevent log injection (escaping `\\r\\n` inside JSON values cleanly) and let analysts correlate authentication failures, role assignments, and privilege errors accurately across distributed nodes.\n\nEnsure audit events never fail silently or rely on client-supplied `X-Forwarded-For` headers without validating trusted reverse proxies.",
+        "learningObjectives": [
+          "Design typed audit schemas aligned with OWASP Logging Vocabulary guidance.",
+          "Verify client IP provenance across reverse-proxy boundaries cleanly."
+        ],
+        "sections": [
+          {
+            "id": "schema-fields",
+            "heading": "Core Security Event Attributes",
+            "bodyMarkdown": "Always distinguish verified server `actor_id` from user-supplied identifiers cleanly.",
+            "order": 0
+          },
+          {
+            "id": "log-integrity",
+            "heading": "Append-Only Protection",
+            "bodyMarkdown": "Restrict database `DELETE`/`UPDATE` permissions cleanly on `audit_events` so even compromised apps cannot silently erase tracks.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.1 Pilot dataset v1.0.0 baseline entry."
+      }
+    }
+  ]
+}

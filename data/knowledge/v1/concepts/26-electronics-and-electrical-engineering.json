@@ -1,0 +1,1714 @@
+{
+  "domainSlug": "electronics-and-electrical-engineering",
+  "wave": "m12.3",
+  "concepts": [
+    {
+      "canonicalId": "CNX:ELEC:CIRCUITS-OHM-KVL-KCL",
+      "slug": "dc-ac-circuit-analysis-ohms-law-kvl-kcl-and-impedance",
+      "name": "Circuit Analysis Foundations: Ohm's Law, Kirchhoff (`KVL`/`KCL`), & Impedance",
+      "parentSlug": null,
+      "shortDescription": "Voltage, current, power dissipation, resistive dividers (`logic level shifting hazards`), RC time constants, reactive capacitive/inductive impedance (`Z`), and frequency filters.",
+      "secondaryDomainSlugs": [
+        "hardware-and-silicon-security",
+        "iot-and-embedded-systems-security"
+      ],
+      "difficulty": "beginner",
+      "estimatedMinutes": 35,
+      "aliases": [
+        {
+          "alias": "DC/AC Circuit Analysis",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "Circuit Analysis Foundations: Ohm's Law, Kirchhoff (`KVL`/`KCL`), & Impedance",
+        "summary": "Every hardware probe, glitch MOSFET, and decoupling network obeys Kirchhoff's voltage/current conservation and frequency-dependent RC/LC complex impedance.",
+        "bodyMarkdown": "Safe hardware security lab work begins strictly with physical circuit fundamentals: **Ohm's Law (`V = IR`)**, **Kirchhoff's Current (`KCL` node sum = 0)** and **Voltage (`KVL` loop sum = 0)** laws, power dissipation ratings (`P = I^2 R` keeping shunt resistors safely cool!), **RC Time Constants (`tau = RC`)** governing UART rise-times and physical glitch durations, and frequency-dependent complex impedance (`X_C = 1/(j omega C)`, `X_L = j omega L`) underlying board decoupling and EMI filters.",
+        "learningObjectives": [
+          "Compute shunt-resistor current sense voltages and safe wattage limits for power-analysis capture rigs accurately.",
+          "Analyze low-pass RC decoupling filters shaping nanosecond supply-rail transients and serial bus edge slew rates."
+        ],
+        "sections": [
+          {
+            "id": "sec-gnd",
+            "heading": "Ground Loop & ESD Bench Discipline",
+            "bodyMarkdown": "Remember USB oscilloscope/PC grounds clip straight onto Earth ground cleanly—connecting probe ground clips carelessly onto live off-ground potentials shorts target supplies instantly!",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Every hardware probe, glitch MOSFET, and decoupling network obeys Kirchhoff's voltage/current conservation and frequency-dependent RC/LC complex impedance.\n\n**Key engineering focus areas for Circuit Analysis Foundations: Ohm's Law, Kirchhoff (`KVL`/`KCL`), & Impedance:**\n- Compute shunt-resistor current sense voltages and safe wattage limits for power-analysis capture rigs accurately.\n- Analyze low-pass RC decoupling filters shaping nanosecond supply-rail transients and serial bus edge slew rates.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:ELEC:SEMICONDUCTOR-CMOS-FETS",
+      "slug": "semiconductors-diodes-mosfets-cmos-gates-and-latchup",
+      "name": "Semiconductor Physics (`P-N` Diodes, `MOSFET` Switching, `CMOS` Logic, & ESD)",
+      "parentSlug": null,
+      "shortDescription": "Schottky/Zener voltage clamps, N/P-MOSFET `V_GS`/`R_DS(on)` switching (`glitch crowbars`), dynamic `C V^2 f` CMOS switching leakage (`DPA` physics!), and latch-up.",
+      "secondaryDomainSlugs": ["hardware-and-silicon-security", "computer-architecture"],
+      "difficulty": "beginner",
+      "estimatedMinutes": 35,
+      "aliases": [
+        {
+          "alias": "MOSFETs & CMOS Logic Physics",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "Semiconductors (`P-N` Diodes, `MOSFET` Switching, `CMOS` Logic, & ESD)",
+        "summary": "Complementary `NMOS/PMOS` gate capacitance switching creates the exact physical `dI/dt` current pulses exploited by `DPA`/`CPA`, while fast N-MOSFETs drive crowbar glitching.",
+        "bodyMarkdown": "Modern microchips are billions of complementary N/P `MOSFET` switches (`CMOS`): steady-state inverters draw tiny static current (`I_leak`), yet every `0 <-> 1` flip charges parasitic gate/wire capacitance (`I = C dV/dt` cleanly creating data-dependent power signatures!), while discrete low-`R_DS(on)` fast N-MOSFETs triggered by low-inductance gate drivers shunt `VCC` toward `GND` cleanly during fault injection! Protective **`TVS`/`Zener` diodes** clamp transient ESD and over-voltage spikes while preventing parasitic CMOS SCR **Latch-Up**.",
+        "learningObjectives": [
+          "Connect CMOS gate capacitive `0 <-> 1` charging current directly to Side-Channel Power Analysis (`DPA/CPA`) signal models.",
+          "Evaluate `R_DS(on)`, gate charge `Q_g`, and turn-on slew speed cleanly when selecting glitch crowbar MOSFETs vs ESD clamps."
+        ],
+        "sections": [
+          {
+            "id": "sec-zener",
+            "heading": "Over-Voltage Glitch Clamping",
+            "bodyMarkdown": "Dedicated fast voltage supervisors and active clamp diodes on exposed board pins shrink external crowbar/EMFI glitch amplitudes safely.",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Complementary `NMOS/PMOS` gate capacitance switching creates the exact physical `dI/dt` current pulses exploited by `DPA`/`CPA`, while fast N-MOSFETs drive crowbar glitching.\n\n**Key engineering focus areas for Semiconductor Physics (`P-N` Diodes, `MOSFET` Switching, `CMOS` Logic, & ESD):**\n- Connect CMOS gate capacitive `0 <-> 1` charging current directly to Side-Channel Power Analysis (`DPA/CPA`) signal models.\n- Evaluate `R_DS(on)`, gate charge `Q_g`, and turn-on slew speed cleanly when selecting glitch crowbar MOSFETs vs ESD clamps.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:ELEC:DIGITAL-LOGIC-SEQ",
+      "slug": "digital-logic-combinational-flip-flops-timing-setup-hold-and-fsms",
+      "name": "Digital Logic Design: Combinational Gates, D Flip-Flops, & Setup/Hold Timing",
+      "parentSlug": null,
+      "shortDescription": "Propagation delay (`t_pd`), D-flip-flop `Setup` (`t_su`) & `Hold` (`t_h`) critical paths explaining glitch bit-flips, metastability in asynchronous clocks, and FSM encoding.",
+      "secondaryDomainSlugs": ["computer-architecture", "hardware-and-silicon-security"],
+      "difficulty": "beginner",
+      "estimatedMinutes": 35,
+      "aliases": [
+        {
+          "alias": "Digital Setup/Hold & FSM Timing",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "Digital Logic Design: Combinational Gates, D Flip-Flops, & Setup/Hold Timing",
+        "summary": "Violating synchronous D Flip-Flop `setup` and `hold` windows via supply droop or fast clock pulses causes predictable critical-path corruption cleanly exploited by Fault Injection.",
+        "bodyMarkdown": "Every synchronous digital CPU runs lockstep between combinational logic clouds (`ALU`, `branch comparisons`) bounded cleanly between rising edges of D Flip-Flops (`DFFs`)! To latch right values safely, inputs MUST stabilize **`t_setup`** nanoseconds before the clock edge and persist **`t_hold`** nanoseconds afterward (`T_clk >= t_clk2q + t_comb_max + t_setup`)! Lowering core VDD slows transistor mobility (`increasing t_comb`!), violating setup strictly along long critical paths (instruction fetch/branch verify) cleanly to skip instructions (`Glitching`)!",
+        "learningObjectives": [
+          "Draw synchronous timing paths showing `t_clk2q`, `t_comb`, `t_setup`, and `t_hold` cleanly predicting how VDD sag corrupts Flash/ALU paths.",
+          "Prevent asynchronous domain-crossing metastability (`two-flop synchronizers`) across external reset/button inputs cleanly."
+        ],
+        "sections": [
+          {
+            "id": "sec-fsm",
+            "heading": "Safe Security FSM Encoding",
+            "bodyMarkdown": "Encode security FSM states strictly with high Hamming distance (`>= 3` bits apart) cleanly so single-bit upsets jump straight into `LOCKED/ALERT`!",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Violating synchronous D Flip-Flop `setup` and `hold` windows via supply droop or fast clock pulses causes predictable critical-path corruption cleanly exploited by Fault Injection.\n\n**Key engineering focus areas for Digital Logic Design: Combinational Gates, D Flip-Flops, & Setup/Hold Timing:**\n- Draw synchronous timing paths showing `t_clk2q`, `t_comb`, `t_setup`, and `t_hold` cleanly predicting how VDD sag corrupts Flash/ALU paths.\n- Prevent asynchronous domain-crossing metastability (`two-flop synchronizers`) across external reset/button inputs cleanly.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:ELEC:PCB-LAYOUT-SIGNALS",
+      "slug": "pcb-engineering-stackups-traces-impedance-and-emi-integrity",
+      "name": "PCB Architecture (`Multi-Layer Stackups`, Ground Planes, Impedance, & Test Pads)",
+      "parentSlug": null,
+      "shortDescription": "Inspecting multi-layer internal traces vs top/bottom components (`KiCad` Gerbers), decoupling loops, differential pairs (`USB/Ethernet/PCIe`), and hidden via probing.",
+      "secondaryDomainSlugs": [
+        "hardware-and-silicon-security",
+        "iot-and-embedded-systems-security"
+      ],
+      "difficulty": "beginner",
+      "estimatedMinutes": 30,
+      "aliases": [
+        {
+          "alias": "PCB Layout & Signal Integrity",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "PCB Architecture (`Multi-Layer Stackups`, Ground Planes, Impedance, & Test Pads)",
+        "summary": "Understanding 4–12 layer PCB copper stackups, ground-return coupling, and controlled-impedance differential traces is essential both for EMI shielding and physical probing/implants.",
+        "bodyMarkdown": "Real embedded systems are rarely messy 2-layer hobby boards: commercial products run **4-to-12 layer PCBs** burying sensitive SPI/crypto traces straight onto inner layers sandwiched between solid Ground (`GND`) and Power (`VCC`) copper planes! Engineers design clean KiCad/Altium stackups keeping high-speed return currents short (`reducing EMI TEMPEST leakage`), match differential `90/100-ohm` USB/PCIe trace lengths, protect test pads (`TP`), and recognize buried BGA dog-bone vias cleanly during hardware teardowns.",
+        "learningObjectives": [
+          "Read commercial PCB schematic sheets, BOM part markings, and Gerber layer stacks cleanly inside KiCad.",
+          "Explain how contiguous reference `GND` planes suppress cross-talk EMI emanations cleanly around crypto and clock routing."
+        ],
+        "sections": [
+          {
+            "id": "sec-bga",
+            "heading": "Buried Traces & Blind Vias",
+            "bodyMarkdown": "Routing critical Keystore/Boot-Flash SPI traces exclusively across internal buried layers (`blind/buried vias`) raises physical probing cost appreciably!",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Understanding 4–12 layer PCB copper stackups, ground-return coupling, and controlled-impedance differential traces is essential both for EMI shielding and physical probing/implants.\n\n**Key engineering focus areas for PCB Architecture (`Multi-Layer Stackups`, Ground Planes, Impedance, & Test Pads):**\n- Read commercial PCB schematic sheets, BOM part markings, and Gerber layer stacks cleanly inside KiCad.\n- Explain how contiguous reference `GND` planes suppress cross-talk EMI emanations cleanly around crypto and clock routing.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:ELEC:POWER-SUPPLIES-PDN",
+      "slug": "power-delivery-networks-ldos-buck-regulators-and-shunt-measurements",
+      "name": "Power Delivery (`LDO` vs `Buck SMPS`), PDN Filtering, & Side-Channel Shunt Design",
+      "parentSlug": null,
+      "shortDescription": "Comparing linear LDOs vs switching Buck regulators (`SMPS noise masking DPA`), ferrite beads, Pi-filters, decoupling capacitors (`ESR`/`ESL`), and precision shunt amplifiers.",
+      "secondaryDomainSlugs": ["hardware-and-silicon-security"],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 35,
+      "aliases": [
+        {
+          "alias": "PDN & Shunt Amplifiers",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "Power Delivery (`LDO` vs `Buck SMPS`), PDN Filtering, & Side-Channel Shunt Design",
+        "summary": "Board Power Distribution Networks balance low-noise efficiency against side-channel observability—where integrated on-chip buck regulators and capacitors dampen external shunt current spikes.",
+        "bodyMarkdown": "Digital SoCs transition from high external `3.3V/5V/12V` rails down toward noisy core rails (`0.8V–1.8V`) via Linear `LDO`s (clean flat DC output, thermally dissipative) or high-efficiency Switching `Buck SMPS` regulators (emitting switching inductor ripples!). Side-channel analysts place small precision low-inductance shunt resistors (`1–20 ohm` past decoupling caps removed cleanly!) feeding wide-bandwidth AC-coupled low-noise amplifiers (`LNA`) cleanly—whereas defense designers add on-die LDO/IVR isolation + wide-band PDN bypass filters.",
+        "learningObjectives": [
+          "Contrast external linear `LDO` probing visibility against integrated internal switching `IVR`/capacitor-bypassed silicon cores.",
+          "Explain capacitor self-resonant frequency (`SRF` + parasitic `ESL`) determining why `100nF` + `1uF` parallel footprints shield fast switching clocks cleanly."
+        ],
+        "sections": [
+          {
+            "id": "sec-amp",
+            "heading": "AC-Coupled Differential Probing",
+            "bodyMarkdown": "AC-coupling removes large DC bias offsets safely so oscilloscope ADCs resolve tiny millivolt AES switching patterns at full dynamic bit depth.",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Board Power Distribution Networks balance low-noise efficiency against side-channel observability—where integrated on-chip buck regulators and capacitors dampen external shunt current spikes.\n\n**Key engineering focus areas for Power Delivery (`LDO` vs `Buck SMPS`), PDN Filtering, & Side-Channel Shunt Design:**\n- Contrast external linear `LDO` probing visibility against integrated internal switching `IVR`/capacitor-bypassed silicon cores.\n- Explain capacitor self-resonant frequency (`SRF` + parasitic `ESL`) determining why `100nF` + `1uF` parallel footprints shield fast switching clocks cleanly.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:ELEC:SERIAL-PHY-VOLTAGE",
+      "slug": "electrical-bus-signaling-uart-spi-i2c-rs485-and-can-differential",
+      "name": "Physical Signaling Levels (`TTL`/`CMOS 1.8V/3.3V`, Open-Drain `I2C`, & Differential `RS-485`/`CAN`)",
+      "parentSlug": null,
+      "shortDescription": "Single-ended push-pull `SPI`/`UART` voltage damage traps (`5V vs 1.8V`), pull-up `I2C` open-drain physics, and noise-immune balanced differential `RS-485`/`CAN` transceivers.",
+      "secondaryDomainSlugs": ["iot-and-embedded-systems-security", "industrial-and-ot-security"],
+      "difficulty": "beginner",
+      "estimatedMinutes": 30,
+      "aliases": [
+        {
+          "alias": "Hardware Electrical Bus Signaling",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "Physical Signaling Levels (`TTL`/`CMOS 1.8V/3.3V`, Open-Drain `I2C`, & Differential `RS-485`/`CAN`)",
+        "summary": "Distinguishing single-ended 1.8V/3.3V CMOS buses, open-drain I2C pull-ups, and common-mode balanced differential `RS-485`/`CAN` prevents burned boards and cleanly decodes captures.",
+        "bodyMarkdown": "Physical-layer security testing routinely connects instruments across heterogeneous buses: **Single-ended `UART`/`SPI`** push-pull lines run strict `1.8V`, `3.3V`, or `5V` tolerances (`driving 3.3V into unbuffered 1.8V eMMC ISP lines fries silicon I/O pins permanently!`); **`I2C` (`SDA/SCL`)** uses open-drain FETs pulled passively high (`4.7k`) allowing bidirectional clock-stretching arbitration; while industrial **`RS-485` & `CAN`** measure `V_diff = V_A - V_B` over twisted `120-ohm` terminated differential pairs cancelling long-cable electromagnetic interference.",
+        "learningObjectives": [
+          "Measure pin idle voltages safely with a multimeter (`1.8V`/`3.3V`/`5V`) and select safe bidirectional level-shifters BEFORE plugging USB-UART/JTAG adapters.",
+          "Explain differential common-mode rejection (`CMRR`) protecting `CAN`/`RS-485`/`100BASE-T1` cables across noisy factory/engine spaces."
+        ],
+        "sections": [
+          {
+            "id": "sec-curlim",
+            "heading": "Series Resistor Protection (100 Ohm)",
+            "bodyMarkdown": "Inserting current-limiting resistors and lab current-limited PSUs protects delicate target chips during experimental bus bring-ups.",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Distinguishing single-ended 1.8V/3.3V CMOS buses, open-drain I2C pull-ups, and common-mode balanced differential `RS-485`/`CAN` prevents burned boards and cleanly decodes captures.\n\n**Key engineering focus areas for Physical Signaling Levels (`TTL`/`CMOS 1.8V/3.3V`, Open-Drain `I2C`, & Differential `RS-485`/`CAN`):**\n- Measure pin idle voltages safely with a multimeter (`1.8V`/`3.3V`/`5V`) and select safe bidirectional level-shifters BEFORE plugging USB-UART/JTAG adapters.\n- Explain differential common-mode rejection (`CMRR`) protecting `CAN`/`RS-485`/`100BASE-T1` cables across noisy factory/engine spaces.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:ELEC:RF-ANTENNAS-IMPEDANCE",
+      "slug": "rf-frontends-transmission-lines-vswr-s-parameters-and-lna-mixers",
+      "name": "RF Analog Frontends (`S-Parameters`, `50-ohm` Matching, `LNAs`, & Quadrature Mixers)",
+      "parentSlug": null,
+      "shortDescription": "Why unmatched `VSWR` antennas burn TX power amplifiers, `S11/S21` VNA tuning (`NanoVNA`), low-noise amplification vs ADC overload (`blocking`), and IQ zero-IF DC spikes.",
+      "secondaryDomainSlugs": ["wireless-and-rf-security"],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 35,
+      "aliases": [
+        {
+          "alias": "RF Hardware Frontends & S-Parameters",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "RF Analog Frontends (`S-Parameters`, `50-ohm` Matching, `LNAs`, & Quadrature Mixers)",
+        "summary": "Practical RF diagnostics depend cleanly on `50-ohm` transmission lines (`VSWR`), `NanoVNA` antenna resonance matching (`S11`), bandpass pre-selection, and mixer intermodulation limits.",
+        "bodyMarkdown": "Radio hardware translates microscopic microvolt waves into digital ADC bitstreams: unmatched antennas reflect TX energy destructively (`high VSWR`/`poor S11` measured fast on cheap `NanoVNA` bridges!), out-of-band FM broadcast towers saturate sensitive wide-band `LNA` mixers unless filtered cleanly with **SAW/Bandpass Filters**, and **Quadrature Zero-IF Mixers** introduce central `LO leakage DC Spikes` cleanly skipped via offset tuning inside SDR captures!",
+        "learningObjectives": [
+          "Measure antenna tuning cleanly using `NanoVNA` `S11` Return Loss sweeps (`< -10 dB` good resonance matching) before active lab testing.",
+          "Identify `ADC Overload / Intermodulation (IMD3)` phantom spectral aliases cleanly vs genuine RF signals (`use Bandpass/Attenuator checks!`)."
+        ],
+        "sections": [
+          {
+            "id": "sec-clipping",
+            "heading": "Frontend Saturation Illusion",
+            "bodyMarkdown": "Cranking SDR LNA gain to max generates spurious ghost mixer harmonics (`IMD`) everywhere across waterfalls—always optimize gain strictly for SNR cleanly!",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Practical RF diagnostics depend cleanly on `50-ohm` transmission lines (`VSWR`), `NanoVNA` antenna resonance matching (`S11`), bandpass pre-selection, and mixer intermodulation limits.\n\n**Key engineering focus areas for RF Analog Frontends (`S-Parameters`, `50-ohm` Matching, `LNAs`, & Quadrature Mixers):**\n- Measure antenna tuning cleanly using `NanoVNA` `S11` Return Loss sweeps (`< -10 dB` good resonance matching) before active lab testing.\n- Identify `ADC Overload / Intermodulation (IMD3)` phantom spectral aliases cleanly vs genuine RF signals (`use Bandpass/Attenuator checks!`).",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:ELEC:SIGNAL-ADC-SAMPLING",
+      "slug": "analog-to-digital-conversion-nyquist-aliasing-and-oscilloscopes",
+      "name": "Analog-to-Digital Conversion (`ADCs`, Nyquist Aliasing, & Oscilloscope Probes)",
+      "parentSlug": null,
+      "shortDescription": "Choosing sample rates (`> 2x f_max` / `4–10x` for digital edges), avoiding high-frequency probe ground-lead inductance ringing (`spring ground`), and resolution bits (`ENOB`).",
+      "secondaryDomainSlugs": ["wireless-and-rf-security", "hardware-and-silicon-security"],
+      "difficulty": "beginner",
+      "estimatedMinutes": 30,
+      "aliases": [
+        {
+          "alias": "ADC Sampling & Oscilloscope Probing",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "Analog-to-Digital Conversion (`ADCs`, Nyquist Aliasing, & Oscilloscope Probes)",
+        "summary": "Accurate side-channel and glitch measurements demand high `ENOB` ADC bandwidth alongside ultra-short ground-spring probe tips free of `10x` alligator inductance ringing.",
+        "bodyMarkdown": "Every SDR receiver and side-channel power rig relies cleanly on `ADC` quantization: signals above half the sample rate (`f_s / 2` **Nyquist frequency**) fold back invisibly (`Aliasing`) unless filtered upfront via analog anti-aliasing low-pass filters! On hardware lab benches, long 15cm alligator ground clips act as `150nH` antennas resonating wildly across `20MHz–100MHz` digital edges—swapping straight onto coaxial **SMA shunts** or tiny **probe ground springs** eliminates ringing artifacts instantly cleanly!",
+        "learningObjectives": [
+          "Calculate minimum oscilloscope/logic-analyzer bandwidth (`0.35 / rise_time`) and anti-aliasing Nyquist cutoffs cleanly.",
+          "Eliminate ground-lead inductive overshoot cleanly using `1x/10x` coaxial spring tips and balanced differential probes."
+        ],
+        "sections": [
+          {
+            "id": "sec-1x10x",
+            "heading": "1x vs 10x Probe Traps",
+            "bodyMarkdown": "Switching passive oscilloscope probes cleanly to `10x` cuts parasitic probe capacitance (`15pF` vs `100pF+`), preventing probe tips from crashing sensitive crystal oscillators!",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Accurate side-channel and glitch measurements demand high `ENOB` ADC bandwidth alongside ultra-short ground-spring probe tips free of `10x` alligator inductance ringing.\n\n**Key engineering focus areas for Analog-to-Digital Conversion (`ADCs`, Nyquist Aliasing, & Oscilloscope Probes):**\n- Calculate minimum oscilloscope/logic-analyzer bandwidth (`0.35 / rise_time`) and anti-aliasing Nyquist cutoffs cleanly.\n- Eliminate ground-lead inductive overshoot cleanly using `1x/10x` coaxial spring tips and balanced differential probes.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:ELEC:LAB-INSTRUMENTATION",
+      "slug": "hardware-bench-tooling-multimeters-rework-microscopes-and-psus",
+      "name": "Hardware Security Lab Craft (`Multimeters`, Hot-Air Rework, Stereo Microscopes, & Current-Limited PSUs)",
+      "parentSlug": null,
+      "shortDescription": "Safe SMD soldering (`0402`/QFN chip-off), continuity probing powered-off PCBs cleanly, benchtop constant-current limits saving lifted pins, and binocular microscopy.",
+      "secondaryDomainSlugs": [
+        "iot-and-embedded-systems-security",
+        "hardware-and-silicon-security"
+      ],
+      "difficulty": "beginner",
+      "estimatedMinutes": 25,
+      "aliases": [
+        {
+          "alias": "Hardware Lab Bench Skills",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "Hardware Security Lab Craft (`Multimeters`, Hot-Air Rework, Stereo Microscopes, & Current-Limited PSUs)",
+        "summary": "Successful non-destructive chip-off forensics and micro-soldering depend strictly on low-temp solder flux, calibrated hot-air thermal profiles, binocular optics, and current-limited PSUs.",
+        "bodyMarkdown": "Physical security teardown skills rest solidly on safe bench habits: always verify `continuity-to-GND` and diode-mode pin tests (`powered off!`) before powering unknown boards cleanly; power experimental modifications cleanly behind **`Current-Limited Benchtop PSUs`** (`stopping smoky board-trace fires within milliseconds!`); use **`Binocular Stereo Microscopes`** + tacky flux + Kapton heat tape when running `Hot-Air BGA/SOIC` chip-off rescues (`keeping neighbors firmly untouched cleanly!`); and maintain ESD mats consistently.",
+        "learningObjectives": [
+          "Trace PCB net continuity cleanly (`beep mode` strictly powered-off) to locate unknown GND, VCC, UART, and SPI flash nets.",
+          "Lift SOIC-8 SPI flash or BGA eMMC cleanly with Kapton thermal masking, low-melt alloy/flux, and non-destructive temp ramps."
+        ],
+        "sections": [
+          {
+            "id": "sec-esd",
+            "heading": "Fume Extraction & Solder Hygiene",
+            "bodyMarkdown": "Use activated-carbon/HEPA fume extractors consistently during fluxed rework and switch cleanly to lead-free or proper handwashing hygiene.",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Successful non-destructive chip-off forensics and micro-soldering depend strictly on low-temp solder flux, calibrated hot-air thermal profiles, binocular optics, and current-limited PSUs.\n\n**Key engineering focus areas for Hardware Security Lab Craft (`Multimeters`, Hot-Air Rework, Stereo Microscopes, & Current-Limited PSUs):**\n- Trace PCB net continuity cleanly (`beep mode` strictly powered-off) to locate unknown GND, VCC, UART, and SPI flash nets.\n- Lift SOIC-8 SPI flash or BGA eMMC cleanly with Kapton thermal masking, low-melt alloy/flux, and non-destructive temp ramps.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:ELEC:USB-PD-POWER-RISKS",
+      "slug": "usb-power-delivery-usb-c-cc-negotiation-and-power-fault-hazards",
+      "name": "Power Electronics & `USB-C PD` Protocol Safety (`5V–48V` CC Negotiation & Isolation)",
+      "parentSlug": null,
+      "shortDescription": "Securing programmable USB-C Power Delivery (`BMC CC1/CC2` negotiation up to `240W`), blocking malicious `VBUS` over-voltage killer cables, and galvanic medical/industrial isolation.",
+      "secondaryDomainSlugs": ["iot-and-embedded-systems-security", "industrial-and-ot-security"],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 25,
+      "aliases": [
+        {
+          "alias": "USB-C PD & Galvanic Isolation",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "Power Electronics & `USB-C PD` Protocol Safety (`5V–48V` CC Negotiation & Isolation)",
+        "summary": "Programmable USB-C Power Delivery negotiates high-wattage profiles dynamically over raw CC wires unless Type-C authentication (`C-Auth`) and TVS protection clamps defend rails.",
+        "bodyMarkdown": "Legacy 5V USB ports evolved cleanly into `USB-C Power Delivery 3.1` negotiating up to **`48V / 240W`** directly over bi-phase-mark `CC1/CC2` protocols! Cheap ports or rogue `'USB Killer'` capacitor-discharge dongles pump rapid `+/-200V` transients directly up data pins unless devices isolate external I/O cleanly via **`TVS` suppression arrays**, optocoupler/digital **Galvanic Isolation** (`medical & industrial RS-485/PLC rails!`), and strict PD `Authentication` (`ECDSA`) firmware validation.",
+        "learningObjectives": [
+          "Inspect `USB-C CC` resistor pulling (`5.1k Rd`) and PD message handshakes safely without triggering over-voltage latch-ups.",
+          "Specify proper `Galvanic Isolation` (`optocouplers`/`capacitive digital isolators`) eliminating dangerous earth-ground faults across industrial test benches."
+        ],
+        "sections": [
+          {
+            "id": "sec-usbiso",
+            "heading": "USB Isolators in Hardware Labs",
+            "bodyMarkdown": "Placing an ADuM3160/4165 USB Galvanic Isolator safely protects laptops when probing target devices sharing unknown ground potentials!",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Programmable USB-C Power Delivery negotiates high-wattage profiles dynamically over raw CC wires unless Type-C authentication (`C-Auth`) and TVS protection clamps defend rails.\n\n**Key engineering focus areas for Power Electronics & `USB-C PD` Protocol Safety (`5V–48V` CC Negotiation & Isolation):**\n- Inspect `USB-C CC` resistor pulling (`5.1k Rd`) and PD message handshakes safely without triggering over-voltage latch-ups.\n- Specify proper `Galvanic Isolation` (`optocouplers`/`capacitive digital isolators`) eliminating dangerous earth-ground faults across industrial test benches.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:ELEC:EMI-EMC-SHIELDING",
+      "slug": "electromagnetic-compatibility-emc-shielding-ferrites-and-tempest-enclosures",
+      "name": "EMI/EMC Engineering, Faraday Enclosures, Ferrite Chokes, & `TEMPEST` Zoning",
+      "parentSlug": null,
+      "shortDescription": "Stopping unintended high-frequency clock/display radiation (`Van Eck Phreaking`, `HDMI` RF leakage) via Faraday gasketing, common-mode chokes, and spread-spectrum clocks.",
+      "secondaryDomainSlugs": ["hardware-and-silicon-security", "wireless-and-rf-security"],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 30,
+      "aliases": [
+        {
+          "alias": "EMI / EMC & TEMPEST Shielding",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "EMI/EMC Engineering, Faraday Enclosures, Ferrite Chokes, & `TEMPEST` Zoning",
+        "summary": "Unshielded HDMI cables and digital clocks radiate full display pixels cleanly as VHF/UHF radio waves (`TEMPEST`) unless enclosed by conductive gaskets, filters, and spread-spectrum modulation.",
+        "bodyMarkdown": "Every fast square-wave PCB wire acts as an unintended dipole/loop antenna emitting strong odd-order harmonics right up into GHz bands (`Van Eck Phreaking` / modern `Deep-TEMPEST` HDMI pixel recovery cleanly past concrete walls!). EMC engineers attenuate unintended emissions natively using **Skin-Depth RF Shield Cans**, conductive **EMC Gaskets** (`aperture slots << lambda/20!`), **Common-Mode Ferrite Chokes** around escaping USB/video cables, and **Spread-Spectrum Clocking (`SSC`)** smearing narrow carrier spikes cleanly across MHz bandwidths.",
+        "learningObjectives": [
+          "Compute critical enclosure seam/slot wavelengths (`lambda / 20`) showing why un-gasketed slots leak GHz RF cleanly out of sealed metal cases!",
+          "Separate `'Red'` plaintext internal buses cleanly away from `'Black'` filtered exterior cables (`RED/BLACK separation`)."
+        ],
+        "sections": [
+          {
+            "id": "sec-redblack",
+            "heading": "TEMPEST Red/Black Crosstalk",
+            "bodyMarkdown": "If unencrypted Red clock traces run physically adjacent to unshielded Black WAN cables, capacitive/inductive crosstalk bridges straight out across shielded walls!",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Unshielded HDMI cables and digital clocks radiate full display pixels cleanly as VHF/UHF radio waves (`TEMPEST`) unless enclosed by conductive gaskets, filters, and spread-spectrum modulation.\n\n**Key engineering focus areas for EMI/EMC Engineering, Faraday Enclosures, Ferrite Chokes, & `TEMPEST` Zoning:**\n- Compute critical enclosure seam/slot wavelengths (`lambda / 20`) showing why un-gasketed slots leak GHz RF cleanly out of sealed metal cases!\n- Separate `'Red'` plaintext internal buses cleanly away from `'Black'` filtered exterior cables (`RED/BLACK separation`).",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:ELEC:SENSING-MEMS-ACTUATE",
+      "slug": "sensors-mems-accelerometers-and-analog-spoofing-attacks",
+      "name": "Sensors (`MEMS Gyroscopes`, Photodiodes, Thermistors) & Analog Fault Injection",
+      "parentSlug": null,
+      "shortDescription": "Exploiting physical analog resonant sensitivities (`acoustic ultrasonic attacks on MEMS drones/phones`, `EMI voice injection onto ADC mic lines`) + analog anti-alias filtering.",
+      "secondaryDomainSlugs": ["automotive-security", "iot-and-embedded-systems-security"],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 25,
+      "aliases": [
+        {
+          "alias": "Analog Sensor Spoofing",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "Sensors (`MEMS Gyroscopes`, Photodiodes, Thermistors) & Analog Fault Injection",
+        "summary": "Physical transducers convert acoustic resonance, modulated lasers (`Light Commands`), and out-of-band RF directly into spoofed digital sensor/voice commands unless hardware-filtered.",
+        "bodyMarkdown": "Physical sensors sit entirely *below* digital authentication boundaries! Researchers compromised drone `MEMS gyroscopes` cleanly using directional `ultrasonic resonant sound` forcing wild roll instability, injected silent voice assistant commands across locked glass doors via amplitude-modulated lasers (`Light Commands` hitting MEMS microphone diaphragms!), and coupled AM radio tones (`DolphinAttack`) directly onto non-linear mic amplifiers! Defense pairs mechanical acoustic dampeners, analog **`RC` hardware low-pass filters directly ahead of ADC sampling**, and redundant sensor plausibility.",
+        "learningObjectives": [
+          "Explain physical out-of-band analog aliasing (`non-linear rectifier demodulation` inside mic op-amps before ADC anti-alias stages).",
+          "Insert passive front-end analog RF/ultrasonic bandpass filtering strictly *upstream* of sensor ADC amplification stages cleanly."
+        ],
+        "sections": [
+          {
+            "id": "sec-nonlin",
+            "heading": "Out-of-Band Pre-Amp Demodulation",
+            "bodyMarkdown": "Once RF/ultrasonic interference hits a non-linear op-amp input and rectifies down into baseband audio, digital filters downstream cannot separate it from legitimate speech!",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Physical transducers convert acoustic resonance, modulated lasers (`Light Commands`), and out-of-band RF directly into spoofed digital sensor/voice commands unless hardware-filtered.\n\n**Key engineering focus areas for Sensors (`MEMS Gyroscopes`, Photodiodes, Thermistors) & Analog Fault Injection:**\n- Explain physical out-of-band analog aliasing (`non-linear rectifier demodulation` inside mic op-amps before ADC anti-alias stages).\n- Insert passive front-end analog RF/ultrasonic bandpass filtering strictly *upstream* of sensor ADC amplification stages cleanly.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:ELEC:FPGA-VERILOG-BASICS",
+      "slug": "programmable-logic-fpgas-luts-clocks-and-hardware-tooling",
+      "name": "Programmable Hardware Foundations (`FPGA` LUTs, `CPLD` Glue Logic, & Verilog)",
+      "parentSlug": null,
+      "shortDescription": "Synthesizing parallel nanosecond glitch/EMFI triggers, PCIe DMA bridges, and custom SPI logic sniffers inside `FPGA` fabrics (`Artix-7`, `iCE40`) with `Verilog`.",
+      "secondaryDomainSlugs": ["hardware-and-silicon-security", "computer-architecture"],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 30,
+      "aliases": [
+        {
+          "alias": "FPGA Logic & Verilog Basics",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "Programmable Hardware Foundations (`FPGA` LUTs, `CPLD` Glue Logic, & Verilog)",
+        "summary": "FPGAs map parallel Verilog hardware blocks straight onto programmable `LUT + Flip-Flop` slices enabling cycle-accurate bus sniffing and nanosecond fault triggers.",
+        "bodyMarkdown": "Whereas software microcontrollers execute sequential instructions bounded by microseconds of ISR interrupt jitter, `FPGAs` configure parallel arrays of Look-Up Tables (`LUTs`), Flip-Flops, Block RAM, and `SerDes` transceivers directly in hardware (`nanosecond phase resolution`)! Hardware researchers write Verilog for `iCE40`/`ECP5`/`Artix-7` FPGAs to sniff multi-hundred-MHz SPI/LPC/PCIe traffic in real time, fire repeatable sub-nanosecond MOSFET crowbar triggers, or verify custom SoC security cores cleanly.",
+        "learningObjectives": [
+          "Contrast sequential microcontroller firmware execution cleanly against truly parallel FPGA RTL state machines.",
+          "Configure phase-shifted FPGA PLL clock primitives cleanly to generate variable nanosecond pulse triggers."
+        ],
+        "sections": [
+          {
+            "id": "sec-serdes",
+            "heading": "High-Speed SerDes Transceivers",
+            "bodyMarkdown": "Integrated multi-gigabit FPGA `SerDes` lanes interface straight onto PCIe, HDMI, and SATA physical links beyond GPIO toggle limits.",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "FPGAs map parallel Verilog hardware blocks straight onto programmable `LUT + Flip-Flop` slices enabling cycle-accurate bus sniffing and nanosecond fault triggers.\n\n**Key engineering focus areas for Programmable Hardware Foundations (`FPGA` LUTs, `CPLD` Glue Logic, & Verilog):**\n- Contrast sequential microcontroller firmware execution cleanly against truly parallel FPGA RTL state machines.\n- Configure phase-shifted FPGA PLL clock primitives cleanly to generate variable nanosecond pulse triggers.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:ELEC:SUB-ELEC-RC-DECOUPLING",
+      "slug": "decoupling-capacitor-physics-esr-esl-and-glitch-suppression",
+      "name": "Capacitor `ESR`/`ESL`, Self-Resonant Curves, & Power-Rail Decoupling Behavior",
+      "parentSlug": "dc-ac-circuit-analysis-ohms-law-kvl-kcl-and-impedance",
+      "shortDescription": "Why real ceramic capacitors turn inductive past Self-Resonant Frequency (`SRF`), how parallel value arrays smooth MHz CMOS bursts, and glitch-rig tuning cleanly.",
+      "secondaryDomainSlugs": ["hardware-and-silicon-security"],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 25,
+      "aliases": [
+        {
+          "alias": "Decoupling Capacitors (ESR/ESL)",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "Capacitor `ESR`/`ESL`, Self-Resonant Curves, & Power-Rail Decoupling Behavior",
+        "summary": "Equivalent Series Inductance (`ESL`) governs how effectively ceramic bypass caps absorb nanosecond CMOS power transients and external MOSFET crowbar glitches.",
+        "bodyMarkdown": "Ideal textbooks depict `Z_C = 1/(j omega C)` dropping forever at high frequencies—yet real MLCC capacitors harbor package parasitic resistance (`ESR`) and lead inductance (`ESL`), turning purely inductive past their `Self-Resonant Frequency (SRF)`! Designers stack compact low-ESL `0201`/`0402` capacitors directly beneath BGA balls to suppress GHz noise, whereas voltage-glitch attackers strip ONLY local bypass caps closest to `VCORE` pins cleanly to steepen crowbar droop edges!",
+        "learningObjectives": [
+          "Interpret capacitor impedance `|Z|` vs frequency curves cleanly around SRF valleys.",
+          "Distinguish bulk aluminum/tantalum reservoir capacitors (`ms droop`) cleanly from high-frequency `MLCC` bypass arrays (`ns switching`)."
+        ],
+        "sections": [
+          {
+            "id": "sec-via",
+            "heading": "Loop Inductance Discipline",
+            "bodyMarkdown": "Short wide `via-in-pad` placement cuts mounting inductance noticeably better than long skinny traces reaching distant bypass caps.",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Equivalent Series Inductance (`ESL`) governs how effectively ceramic bypass caps absorb nanosecond CMOS power transients and external MOSFET crowbar glitches.\n\n**Key engineering focus areas for Capacitor `ESR`/`ESL`, Self-Resonant Curves, & Power-Rail Decoupling Behavior:**\n- Interpret capacitor impedance `|Z|` vs frequency curves cleanly around SRF valleys.\n- Distinguish bulk aluminum/tantalum reservoir capacitors (`ms droop`) cleanly from high-frequency `MLCC` bypass arrays (`ns switching`).",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:ELEC:SUB-ELEC-OSC-JITTER",
+      "slug": "crystal-oscillators-plls-phase-noise-and-clock-integrity",
+      "name": "Oscillators (`Quartz Crystals`, `MEMS`, `RC`), `PLL` Multipliers, & Phase Jitter",
+      "parentSlug": "digital-logic-combinational-flip-flops-timing-setup-hold-and-fsms",
+      "shortDescription": "Comparing external crystal stability (`ppm` frequency drift utilized by CAN-IDS!) cleanly against internal `RC`/`PLL` security clocks impervious to external pin tampering.",
+      "secondaryDomainSlugs": ["automotive-security", "wireless-and-rf-security"],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 25,
+      "aliases": [
+        {
+          "alias": "Crystal Clocks & PLL Jitter",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "Oscillators (`Quartz Crystals`, `MEMS`, `RC`), `PLL` Multipliers, & Phase Jitter",
+        "summary": "Quartz crystal manufacturing tolerances drive RF/CAN device fingerprinting (`ppm`), whereas internal SoC RC/PLL oscillators isolate cryptographic timing away from exposed clock pins.",
+        "bodyMarkdown": "Every CPU, CAN controller, and RF transceiver derives timing from oscillators: external **`Quartz Crystals`** (`10–50 ppm` precision yet exposing physical pins straight to external clock-glitchers + revealing unique micro-Hz `Clock Skew` fingerprints!), **`Internal RC Oscillators`** (`cheap`, drifts wildly with temperature, ideal as isolated glitch-proof watchdogs!), and **`Phase-Locked Loops (PLLs)`** filtering slow references upward cleanly into GHz CPU clocks (`which reject ultra-short clock glitches automatically!`).",
+        "learningObjectives": [
+          "Explain how `ppm` quartz crystal drift produces unique physical signatures in CAN-bus IDS and Wi-Fi `CFO` RF fingerprinting.",
+          "Recognize why capacitive oscilloscope probe loading (`1x` probes) stalls fragile high-impedance 32.768kHz crystals cleanly."
+        ],
+        "sections": [
+          {
+            "id": "sec-xtal",
+            "heading": "Safe Clock Probing",
+            "bodyMarkdown": "Measure external CPU clock pins strictly via `CLKOUT` buffered pins or `10x`/active low-capacitance probes cleanly so targets don't crash.",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Quartz crystal manufacturing tolerances drive RF/CAN device fingerprinting (`ppm`), whereas internal SoC RC/PLL oscillators isolate cryptographic timing away from exposed clock pins.\n\n**Key engineering focus areas for Oscillators (`Quartz Crystals`, `MEMS`, `RC`), `PLL` Multipliers, & Phase Jitter:**\n- Explain how `ppm` quartz crystal drift produces unique physical signatures in CAN-bus IDS and Wi-Fi `CFO` RF fingerprinting.\n- Recognize why capacitive oscilloscope probe loading (`1x` probes) stalls fragile high-impedance 32.768kHz crystals cleanly.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:ELEC:SUB-ELEC-OPAMPS-ADC",
+      "slug": "operational-amplifiers-shunt-amplifiers-and-differential-probes",
+      "name": "Precision Current-Shunt Amplifiers (`TIA`/`LNA`), Op-Amps, & Bandwidth Noise Budgets",
+      "parentSlug": "analog-to-digital-conversion-nyquist-aliasing-and-oscilloscopes",
+      "shortDescription": "Sizing wide-bandwidth gain-bandwidth products (`GBWP`), noise-figure stages ahead of ADCs, and balanced differential current measurement for CPA/EMA captures.",
+      "secondaryDomainSlugs": ["hardware-and-silicon-security"],
+      "difficulty": "advanced",
+      "estimatedMinutes": 25,
+      "aliases": [
+        {
+          "alias": "Shunt & LNA Amplifiers",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "Precision Current-Shunt Amplifiers (`TIA`/`LNA`), Op-Amps, & Bandwidth Noise Budgets",
+        "summary": "Resolving tiny CMOS side-channel ripples safely requires balancing `GBWP` amplifier bandwidth against thermal `kTB` noise and common-mode voltage offsets.",
+        "bodyMarkdown": "Measuring single-gate millivolt dips atop a `1.8V` core supply across a `5-ohm` shunt pushes oscilloscope `8-bit` vertical resolution past its floor unless fronted cleanly by wide-band **`Low-Noise Amplifiers (LNA)`** (`>= 200MHz–1GHz GBWP`) or differential instrumentation frontends! Selecting low `e_n` (`nV/sqrt(Hz)`) op-amps alongside high-pass DC-blocking (`1–100kHz`) prevents large DC/low-freq supply drift cleanly from saturating high-gain output stages.",
+        "learningObjectives": [
+          "Verify Gain-Bandwidth Product (`GBWP = Gain * BW`) limits before deploying amplifiers onto MHz clock target captures.",
+          "Combine AC-coupling (`high-pass`) safely with clean `50-ohm` coaxial matching toward high-speed ADC channels cleanly."
+        ],
+        "sections": [
+          {
+            "id": "sec-50ohm",
+            "heading": "50-Ohm Coax Matching",
+            "bodyMarkdown": "Driving long BNC cables cleanly with matched `50-ohm` sources/terminations stops pulse reflections blurring fast sharp CPA clock edges cleanly.",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Resolving tiny CMOS side-channel ripples safely requires balancing `GBWP` amplifier bandwidth against thermal `kTB` noise and common-mode voltage offsets.\n\n**Key engineering focus areas for Precision Current-Shunt Amplifiers (`TIA`/`LNA`), Op-Amps, & Bandwidth Noise Budgets:**\n- Verify Gain-Bandwidth Product (`GBWP = Gain * BW`) limits before deploying amplifiers onto MHz clock target captures.\n- Combine AC-coupling (`high-pass`) safely with clean `50-ohm` coaxial matching toward high-speed ADC channels cleanly.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:ELEC:SUB-ELEC-ESD-TVS",
+      "slug": "esd-protection-tvs-diodes-and-surge-hardware-resilience",
+      "name": "ESD, `TVS` Clamping Arrays, & Protecting Exposed Field Interfaces from Surges",
+      "parentSlug": "semiconductors-diodes-mosfets-cmos-gates-and-latchup",
+      "shortDescription": "Stopping 15kV human-body ESD zaps and rogue high-voltage dongle probes via ultra-low-capacitance TVS diodes on Ethernet/USB/CAN interfaces.",
+      "secondaryDomainSlugs": ["iot-and-embedded-systems-security", "automotive-security"],
+      "difficulty": "beginner",
+      "estimatedMinutes": 20,
+      "aliases": [
+        {
+          "alias": "ESD & TVS Protection",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "ESD, `TVS` Clamping Arrays, & Protecting Exposed Field Interfaces from Surges",
+        "summary": "Exposed connectors require ultra-fast sub-nanosecond Transient Voltage Suppression (`TVS`) diodes clamping hostile surges safely straight into chassis ground before frying PHY chips.",
+        "bodyMarkdown": "Unprotected public kiosks, EV chargers, and industrial field cables suffer both accidental static (`15kV IEC 61000-4-2`) and intentional `USB Killer`/taser physical sabotage! Robust PCB designs plant low-capacitance (`<1pF` for USB3/Ethernet!) **bidirectional `TVS` arrays** right adjacent to port pins backed by current-limiting Polyfuses/PTCs + chassis-GND drain paths—preventing voltage spikes cleanly from latching internal SoC junctions.",
+        "learningObjectives": [
+          "Select low-capacitance high-speed `TVS` protection (`USB 3.x`, `CAN`, `Ethernet`) cleanly without degrading high-speed eye diagrams.",
+          "Explain chassis/shield ground segregation vs sensitive clean internal digital signal return planes cleanly."
+        ],
+        "sections": [
+          {
+            "id": "sec-ptc",
+            "heading": "Self-Resetting PTCs",
+            "bodyMarkdown": "Pairing fast TVS shunt clamping with polymer PTC current limiters lets exposed ports survive continuous rogue DC shorting cleanly without burnt fuses!",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Exposed connectors require ultra-fast sub-nanosecond Transient Voltage Suppression (`TVS`) diodes clamping hostile surges safely straight into chassis ground before frying PHY chips.\n\n**Key engineering focus areas for ESD, `TVS` Clamping Arrays, & Protecting Exposed Field Interfaces from Surges:**\n- Select low-capacitance high-speed `TVS` protection (`USB 3.x`, `CAN`, `Ethernet`) cleanly without degrading high-speed eye diagrams.\n- Explain chassis/shield ground segregation vs sensitive clean internal digital signal return planes cleanly.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:ELEC:SUB-ELEC-SOLDER-BGA",
+      "slug": "smd-soldering-bga-reballing-chip-off-and-trace-repair",
+      "name": "Advanced Bench Rework: Micro-Trace Jumper Repair (`0.1mm`), QFN, & Safe Chip-Off",
+      "parentSlug": "hardware-bench-tooling-multimeters-rework-microscopes-and-psus",
+      "shortDescription": "Soldering hairline enameled wire onto exposed `eMMC ISP` test vias, lifting underfilled chips carefully without ripping flash pads, and solder-mask UV recovery.",
+      "secondaryDomainSlugs": [
+        "digital-forensics-and-incident-response",
+        "iot-and-embedded-systems-security"
+      ],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 25,
+      "aliases": [
+        {
+          "alias": "Micro-Soldering & Chip-Off",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "Advanced Bench Rework: Micro-Trace Jumper Repair (`0.1mm`), QFN, & Safe Chip-Off",
+        "summary": "Micro-soldering `38-AWG` enamel wires onto tiny PCB resistors/vias enables live ISP dumps without destroying target hardware cleanly when practiced with temperature-controlled heat.",
+        "bodyMarkdown": "Forensic hardware extraction often requires tapping `CMD`, `CLK`, and `DAT0` off cramped mobile/router PCBs via `0.1mm` (`38 AWG`) magnet jumper wires! Safe execution scraps tiny trace solder masks gently under `20x` microscope optics, adds rosin/no-clean gel flux (`lowering oxidation cleanly`), wets pre-tinned tips swiftly at `320–350 C` (`avoid ripping delicate 0201 pads with mechanical tug!`), stabilizes joints cleanly under UV-curable solder mask (`tack`), and keeps hot-air `Chip-Off` strictly below destructive `260 C` NAND package limits.",
+        "learningObjectives": [
+          "Avoid lifting fragile copper PCB pads cleanly (`never pull hot pads before solder melts 100%!`).",
+          "Practice sacrificial scrap-board `eMMC`/QFN removal before ever touching live forensic/client evidence!"
+        ],
+        "sections": [
+          {
+            "id": "sec-underfill",
+            "heading": "Underfill Epoxy Hazards",
+            "bodyMarkdown": "Black epoxy underfill gluing mobile flash BGAs tears raw silicon pads unless softened patiently at controlled thermal temps (`~180–210 C` preheat) first.",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Micro-soldering `38-AWG` enamel wires onto tiny PCB resistors/vias enables live ISP dumps without destroying target hardware cleanly when practiced with temperature-controlled heat.\n\n**Key engineering focus areas for Advanced Bench Rework: Micro-Trace Jumper Repair (`0.1mm`), QFN, & Safe Chip-Off:**\n- Avoid lifting fragile copper PCB pads cleanly (`never pull hot pads before solder melts 100%!`).\n- Practice sacrificial scrap-board `eMMC`/QFN removal before ever touching live forensic/client evidence!",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:ELEC:SUB-ELEC-RF-MIXER-LO",
+      "slug": "superheterodyne-vs-zero-if-sdr-architectures-and-aliasing-spurs",
+      "name": "Superheterodyne vs Zero-IF (`Direct Conversion`) SDR Frontends & Image Rejection",
+      "parentSlug": "rf-frontends-transmission-lines-vswr-s-parameters-and-lna-mixers",
+      "shortDescription": "Understanding LO mixing (`f_RF +/- f_LO`), image-frequency aliases in HackRF/Pluto Zero-IF receivers vs superheterodyne IF SAW filtering cleanly.",
+      "secondaryDomainSlugs": ["wireless-and-rf-security"],
+      "difficulty": "advanced",
+      "estimatedMinutes": 25,
+      "aliases": [
+        {
+          "alias": "Zero-IF & Superhet Frontends",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "Superheterodyne vs Zero-IF (`Direct Conversion`) SDR Frontends & Image Rejection",
+        "summary": "Budget wideband SDRs favor cheap Zero-IF direct conversion—creating center DC/LO spikes and I/Q image ghosts cleanly worked around via offset tuning cleanly.",
+        "bodyMarkdown": "Low-cost wideband SDRs (`HackRF`, `PlutoSDR`, `BladeRF`) skip bulky analog filters cleanly by mixing RF frequencies directly down onto DC (`0 Hz` **Zero-IF Direct Conversion**) using paired sine/cosine `I/Q` mixers! Because real-world analog `90-degree` phase splitters exhibit slight mismatch (`I/Q Imbalance`), strong off-frequency stations project mirror **`Image Ghosts`** symmetrically across `0 Hz` alongside a permanent **`DC Spike`** right at tuned center frequency—easily avoided by offset-tuning `100–500kHz` cleanly off center!",
+        "learningObjectives": [
+          "Distinguish genuine transmitted carriers cleanly from `DC LO spikes` and symmetric `I/Q Image Ghosts` by shifting center frequency smoothly!",
+          "Compare selectivity advantages of dual-conversion Superheterodyne receivers vs cheap flexible Zero-IF SDRs."
+        ],
+        "sections": [
+          {
+            "id": "sec-offset",
+            "heading": "Offset-Tuning Workflow",
+            "bodyMarkdown": "Always tune SDR center frequency slightly off target carrier frequency (`e.g. tune 433.8MHz when recording 433.92MHz`) to keep signals completely clear of center DC leakage!",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Budget wideband SDRs favor cheap Zero-IF direct conversion—creating center DC/LO spikes and I/Q image ghosts cleanly worked around via offset tuning cleanly.\n\n**Key engineering focus areas for Superheterodyne vs Zero-IF (`Direct Conversion`) SDR Frontends & Image Rejection:**\n- Distinguish genuine transmitted carriers cleanly from `DC LO spikes` and symmetric `I/Q Image Ghosts` by shifting center frequency smoothly!\n- Compare selectivity advantages of dual-conversion Superheterodyne receivers vs cheap flexible Zero-IF SDRs.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:ELEC:SUB-ELEC-BATTERY-LI-SAFETY",
+      "slug": "lithium-battery-bms-safety-overcurrent-charging-and-field-hazards",
+      "name": "Hardware Power Safety: Lithium-Ion `BMS` Protections, Thermal Runaway, & Lab Hazards",
+      "parentSlug": "usb-power-delivery-usb-c-cc-negotiation-and-power-fault-hazards",
+      "shortDescription": "Safe physical handling of Li-Po/18650 IoT batteries during hardware teardowns (`never puncture/short pouches!`), BMS protection FETs (`DW01`), and NTC thermal guards.",
+      "secondaryDomainSlugs": ["iot-and-embedded-systems-security", "automotive-security"],
+      "difficulty": "beginner",
+      "estimatedMinutes": 20,
+      "aliases": [
+        {
+          "alias": "Lithium Battery Hardware Safety",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "Hardware Power Safety: Lithium-Ion `BMS` Protections, Thermal Runaway, & Lab Hazards",
+        "summary": "Embedded hardware teardowns regularly encounter glued Lithium pouches—making plastic spudgers, battery disconnection first, and BMS thermal validation critical physical safety rules.",
+        "bodyMarkdown": "Virtually every wireless IoT tracker, phone, and portable badge tool packs high-energy-density Lithium-Ion/Li-Po cells right behind glued displays (`warning: metal pry blades puncturing foil pouches cause instant violent lithium venting fires!`). Always power down cleanly, slice/soften adhesive safely using IPA + **non-conductive plastic spudgers**, disconnect battery connectors strictly *ahead* of soldering, keep Class-D/sand buckets ready, and verify embedded firmware honors `NTC` thermistor safety limits cleanly during custom charger hacks.",
+        "learningObjectives": [
+          "Execute safe non-conductive battery disconnection steps cleanly *prior* to any hot-air rework or soldering on mobile/IoT boards.",
+          "Inspect hardware protection ICs (`over-charge`, `over-discharge`, `short-circuit FETs`, `NTC` thermistors) independently from application MCU control cleanly."
+        ],
+        "sections": [
+          {
+            "id": "sec-no-heat",
+            "heading": "Zero Hot-Air Near Batteries",
+            "bodyMarkdown": "NEVER aim hot-air rework guns anywhere near attached Lithium cells (`even shielded`)—unplug and remove batteries safely away from benches first!",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Embedded hardware teardowns regularly encounter glued Lithium pouches—making plastic spudgers, battery disconnection first, and BMS thermal validation critical physical safety rules.\n\n**Key engineering focus areas for Hardware Power Safety: Lithium-Ion `BMS` Protections, Thermal Runaway, & Lab Hazards:**\n- Execute safe non-conductive battery disconnection steps cleanly *prior* to any hot-air rework or soldering on mobile/IoT boards.\n- Inspect hardware protection ICs (`over-charge`, `over-discharge`, `short-circuit FETs`, `NTC` thermistors) independently from application MCU control cleanly.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:ELEC:SUB-ELEC-MEMS-EM-SENSOR",
+      "slug": "physical-layer-sensor-integrity-differential-sensing-and-diagnostics",
+      "name": "Analog Sensor Integrity: Current-Loop `4–20mA` Diagnostics, Differential Wiring, & Clipping",
+      "parentSlug": "sensors-mems-accelerometers-and-analog-spoofing-attacks",
+      "shortDescription": "Why industrial automation prefers `4–20mA` live current loops (`0mA = cut/tampered wire fault!`) alongside analog saturation/jamming flags cleanly.",
+      "secondaryDomainSlugs": ["industrial-and-ot-security"],
+      "difficulty": "beginner",
+      "estimatedMinutes": 20,
+      "aliases": [
+        {
+          "alias": "4-20mA Analog Sensor Integrity",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "Analog Sensor Integrity: Current-Loop `4–20mA` Diagnostics, Differential Wiring, & Clipping",
+        "summary": "Industrial `4–20mA` current loops preserve accuracy over kilometer cable voltage drops while automatically distinguishing `0mA` severed/shorted wires cleanly from valid `4mA` zero readings!",
+        "bodyMarkdown": "Instead of fragile `0–5V` voltage sensors susceptible to cable-resistance sag and severed-wire `0V` ambiguity (`is pressure 0 PSI or was the cable cut?`), critical OT plants standardize around **`4–20 mA` Current Loops**: `4mA` denotes live `0%` zero scale, `20mA` equals `100%`, and **`<3.8mA` or `>20.5mA` triggers an immediate NAMUR `NE43` fault/tamper alarm**! Coupling analog loops with shielded twisted pairs + optical isolation preserves plant integrity cleanly.",
+        "learningObjectives": [
+          "Explain `4–20mA` live-zero `NAMUR NE43` open-wire/short-circuit fault detection versus `0–5V` ambiguity.",
+          "Configure PLC analog input modules properly to raise hardware fault alarms on out-of-range loop currents (`<3.6mA`/`>21mA`)."
+        ],
+        "sections": [
+          {
+            "id": "sec-hart",
+            "heading": "HART FSK Security Caveats",
+            "bodyMarkdown": "Overlaying `HART` `1200/2200Hz` FSK digital maintenance telemetry atop `4–20mA` analog wires introduces unauthenticated calibration commands (`require HART loop write-locks!`)",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Industrial `4–20mA` current loops preserve accuracy over kilometer cable voltage drops while automatically distinguishing `0mA` severed/shorted wires cleanly from valid `4mA` zero readings!\n\n**Key engineering focus areas for Analog Sensor Integrity: Current-Loop `4–20mA` Diagnostics, Differential Wiring, & Clipping:**\n- Explain `4–20mA` live-zero `NAMUR NE43` open-wire/short-circuit fault detection versus `0–5V` ambiguity.\n- Configure PLC analog input modules properly to raise hardware fault alarms on out-of-range loop currents (`<3.6mA`/`>21mA`).",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:ELEC:SUB-ELEC-TDR-IMPEDANCE",
+      "slug": "pcb-transmission-lines-impedance-matching-and-tdr-testing",
+      "name": "Transmission Line Reflections (`Terminators`), Stubs, & `TDR` Fault Localization",
+      "parentSlug": "pcb-engineering-stackups-traces-impedance-and-emi-integrity",
+      "shortDescription": "Why high-speed edges (`CAN`, `PCIe`, `Ethernet`) reflect destructively off un-terminated open wire stubs—helping defenders detect rogue spliced physical wire taps via `TDR` echoes.",
+      "secondaryDomainSlugs": ["hardware-and-silicon-security", "networking-and-network-security"],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 25,
+      "aliases": [
+        {
+          "alias": "Transmission Line Reflections & TDR",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "Transmission Line Reflections (`Terminators`), Stubs, & `TDR` Fault Localization",
+        "summary": "Impedance mismatches along cables or traces generate backward step reflections (`Gamma = (Z_L - Z_0)/(Z_L + Z_0)`), both degrading un-terminated signals and revealing physical splice taps under `TDR`.",
+        "bodyMarkdown": "Once trace lengths exceed roughly `1/6th` of a signal's rising-edge wavelength, copper tracks behave as distributed **Transmission Lines** (`Z_0 ~ 50 ohm` single-ended / `100 ohm` diff): terminating cleanly (`Z_L = Z_0`) absorbs pulses completely, whereas spliced T-taps or broken connectors reflect proportional step echoes (`Time-Domain Reflectometry TDR`!) revealing exact centimeter distance and impedance shifts—allowing physical security sweeps to spot inline tap hardware cleanly along sensitive cables!",
+        "learningObjectives": [
+          "Calculate voltage reflection coefficients (`Gamma`) cleanly at open circuits (`+1`), shorts (`-1`), and matched loads (`0`).",
+          "Explain why long stub branches degrade high-speed `CAN-FD`, `SPI`, and `PCIe` signals cleanly while exposing passive wiretaps to `TDR` pulses."
+        ],
+        "sections": [
+          {
+            "id": "sec-seriesterm",
+            "heading": "Source Series Termination",
+            "bodyMarkdown": "Adding tiny `22–33 ohm` series damping resistors right at microcontroller SPI/SDIO TX outputs matches trace impedance cleanly and lowers ringing EMI dramatically!",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Impedance mismatches along cables or traces generate backward step reflections (`Gamma = (Z_L - Z_0)/(Z_L + Z_0)`), both degrading un-terminated signals and revealing physical splice taps under `TDR`.\n\n**Key engineering focus areas for Transmission Line Reflections (`Terminators`), Stubs, & `TDR` Fault Localization:**\n- Calculate voltage reflection coefficients (`Gamma`) cleanly at open circuits (`+1`), shorts (`-1`), and matched loads (`0`).\n- Explain why long stub branches degrade high-speed `CAN-FD`, `SPI`, and `PCIe` signals cleanly while exposing passive wiretaps to `TDR` pulses.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:ELEC:SUB-ELEC-ADC-NOISE-DITHER",
+      "slug": "quantization-noise-fft-windowing-and-spectrum-analyzer-basics",
+      "name": "DSP Foundations for RF & Power Traces (`FFT`, Windowing, SNR, & Noise Floor)",
+      "parentSlug": "analog-to-digital-conversion-nyquist-aliasing-and-oscilloscopes",
+      "shortDescription": "Resolving subtle carrier frequencies via Hann/Blackman `FFT` spectral windowing, Resolution Bandwidth (`RBW`), Processing Gain (`FFT averages`), and dynamic range.",
+      "secondaryDomainSlugs": ["mathematics-for-cybersecurity", "wireless-and-rf-security"],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 25,
+      "aliases": [
+        {
+          "alias": "FFT & Spectrum Analysis Basics",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "DSP Foundations for RF & Power Traces (`FFT`, Windowing, SNR, & Noise Floor)",
+        "summary": "Applying proper `FFT` window functions, narrowing `RBW`, and synchronous time-domain averaging pull weak side-channel and hidden RF signals neatly right out of ambient noise.",
+        "bodyMarkdown": "Inspecting captured side-channel traces or wideband SDR sweeps relies on Discrete Fourier analysis (`FFT`): truncating non-integer signal cycles smears sharp tones cleanly across wide skirts (`Spectral Leakage`) unless smoothed by **Hann / Blackman-Harris windows**; narrowing Resolution Bandwidth (`RBW`) lowers visible broadband noise floors cleanly while synchronous multi-trace averaging scales deterministic crypto spikes by `sqrt(N)` cleanly over Gaussian thermal hiss!",
+        "learningObjectives": [
+          "Select proper `FFT` sizes and Windowing curves cleanly when spotting narrow RF carriers vs wide transient clock glitches.",
+          "Explain `sqrt(N)` SNR improvement across coherent side-channel power-trace averaging cleanly."
+        ],
+        "sections": [
+          {
+            "id": "sec-iqtap",
+            "heading": "Decimation & FIR Bandpass Cleanup",
+            "bodyMarkdown": "Digital FIR bandpass filters running inside Python (`scipy.signal`) strip low-freq 60Hz hum and out-of-band switching harmonics cleanly ahead of `CPA`.",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Applying proper `FFT` window functions, narrowing `RBW`, and synchronous time-domain averaging pull weak side-channel and hidden RF signals neatly right out of ambient noise.\n\n**Key engineering focus areas for DSP Foundations for RF & Power Traces (`FFT`, Windowing, SNR, & Noise Floor):**\n- Select proper `FFT` sizes and Windowing curves cleanly when spotting narrow RF carriers vs wide transient clock glitches.\n- Explain `sqrt(N)` SNR improvement across coherent side-channel power-trace averaging cleanly.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:ELEC:SUB-ELEC-LDO-VS-SMPS",
+      "slug": "linear-ldo-regulators-vs-buck-smps-ripple-and-efficiency",
+      "name": "Linear `LDO` Dropout Physics vs High-Efficiency Buck Switching Noise",
+      "parentSlug": "power-delivery-networks-ldos-buck-regulators-and-shunt-measurements",
+      "shortDescription": "Thermal efficiency math (`(V_in - V_out) * I`), PSRR power rejection curves across MHz digital noise, and why switching inductor ripples obscure casual shunt captures.",
+      "secondaryDomainSlugs": ["hardware-and-silicon-security"],
+      "difficulty": "beginner",
+      "estimatedMinutes": 20,
+      "aliases": [
+        {
+          "alias": "LDO vs SMPS Switching Noise",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "Linear `LDO` Dropout Physics vs High-Efficiency Buck Switching Noise",
+        "summary": "Linear LDOs provide clean ripple-free references (`dissipating heat`), whereas Buck switching converters conserve battery at high kHz/MHz ripple noise that modulates power analysis.",
+        "bodyMarkdown": "Modern embedded PCBs cascade noisy high-efficiency **`Buck Switch-Mode Regulators`** (`3.3V -> 1.2V` with PWM inductor bursts cleanly masking subtle sub-mW crypto activity initially!) and quiet **`Low-Dropout (LDO)` regulators** cleanly across sensitive RF oscillators and ADCs. During hardware characterization, analysts inspect regulator inductors directly and remember switching `dI/dt` currents can often be filtered digitally cleanly when centered above/below crypto clock frequencies cleanly!",
+        "learningObjectives": [
+          "Calculate LDO thermal dissipation margins (`P_heat = (Vin - Vout) * Iload`) cleanly when stepping board rails in test rigs.",
+          "Contrast switching PWM ripple harmonics against crystal/CPU clock harmonics across PDN spectral sweeps."
+        ],
+        "sections": [
+          {
+            "id": "sec-psrr",
+            "heading": "Power Supply Rejection Ratio (PSRR)",
+            "bodyMarkdown": "Even LDO regulators lose high-frequency rejection (`PSRR`) cleanly above `~1 MHz`—making compact ceramic decoupling close to load pins vital.",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Linear LDOs provide clean ripple-free references (`dissipating heat`), whereas Buck switching converters conserve battery at high kHz/MHz ripple noise that modulates power analysis.\n\n**Key engineering focus areas for Linear `LDO` Dropout Physics vs High-Efficiency Buck Switching Noise:**\n- Calculate LDO thermal dissipation margins (`P_heat = (Vin - Vout) * Iload`) cleanly when stepping board rails in test rigs.\n- Contrast switching PWM ripple harmonics against crystal/CPU clock harmonics across PDN spectral sweeps.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:ELEC:SUB-ELEC-LEVEL-SHIFT",
+      "slug": "voltage-level-translators-resistor-dividers-and-1v8-3v3-safety",
+      "name": "Logic Level Shifting (`1.2V`/`1.8V`/`3.3V`/`5V`): Bidirectional `TXB`/`NVT` vs Dividers",
+      "parentSlug": "electrical-bus-signaling-uart-spi-i2c-rs485-and-can-differential",
+      "shortDescription": "Choosing active open-drain (`BSS138` I2C) vs direction-controlled dual-supply (`SN74AXC` high-speed SPI) translators safely without frying 1.8V SoC eMMC/UART pins cleanly.",
+      "secondaryDomainSlugs": ["iot-and-embedded-systems-security"],
+      "difficulty": "beginner",
+      "estimatedMinutes": 20,
+      "aliases": [
+        {
+          "alias": "Logic Voltage Level Translators",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "Logic Level Shifting (`1.2V`/`1.8V`/`3.3V`/`5V`): Bidirectional `TXB`/`NVT` vs Dividers",
+        "summary": "Modern eMMC, UFS, and mobile UART buses run strict `1.8V`/`1.2V` tolerances where plugging standard 3.3V/5V USB programmers straight in blows ESD clamping diodes irreversibly.",
+        "bodyMarkdown": "Applying even brief `3.3V` UART TX signals onto a modern smartphone/router SoC pin spec'd at `1.8V max` pushes current backwards straight through internal `VDDIO` clamping diodes—latching or permanently burning the pin! Use verified dual-supply level shifters cleanly: **`BSS138` N-FET** translators handle open-drain slow `I2C`/`UART` smoothly, whereas high-speed `10–50MHz SPI/eMMC` demands explicit direction-pinned translators (`SN74AXC8T245` rather than oscillation-prone auto-sensing `TXB0108`!).",
+        "learningObjectives": [
+          "Measure quiescent logic voltage (`1.2V`, `1.8V`, `3.3V`) reliably BEFORE attaching any USB UART/SPI/JTAG probe cleanly.",
+          "Contrast open-drain FET level shifters against high-speed push-pull directional translators cleanly."
+        ],
+        "sections": [
+          {
+            "id": "sec-txb",
+            "heading": "Auto-Sensing TXB Oscillation Warning",
+            "bodyMarkdown": "Auto-direction translators (`TXB0108`) fail weirdly across weak pull-ups or capacitive clip leads cleanly—prefer explicit DIR-controlled translators in SPI harnesses.",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Modern eMMC, UFS, and mobile UART buses run strict `1.8V`/`1.2V` tolerances where plugging standard 3.3V/5V USB programmers straight in blows ESD clamping diodes irreversibly.\n\n**Key engineering focus areas for Logic Level Shifting (`1.2V`/`1.8V`/`3.3V`/`5V`): Bidirectional `TXB`/`NVT` vs Dividers:**\n- Measure quiescent logic voltage (`1.2V`, `1.8V`, `3.3V`) reliably BEFORE attaching any USB UART/SPI/JTAG probe cleanly.\n- Contrast open-drain FET level shifters against high-speed push-pull directional translators cleanly.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:ELEC:SUB-ELEC-SCHEMATIC-RE",
+      "slug": "pcb-reverse-engineering-datasheets-multimeter-pinouts-and-gerbers",
+      "name": "Hardware PCB Teardown & Net Tracing: IC Markings, Diode-Mode Continuity, & Pinouts",
+      "parentSlug": "pcb-engineering-stackups-traces-impedance-and-emi-integrity",
+      "shortDescription": "Deciphering laser-etched SMD `Top-Markings` codes, probing blind `BGA` test vias via Diode-Mode voltage drops (`GND`/clamp signatures), and reconstructing block schematics.",
+      "secondaryDomainSlugs": [
+        "iot-and-embedded-systems-security",
+        "hardware-and-silicon-security"
+      ],
+      "difficulty": "beginner",
+      "estimatedMinutes": 25,
+      "aliases": [
+        {
+          "alias": "PCB Schematic Tracing",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "Hardware PCB Teardown & Net Tracing: IC Markings, Diode-Mode Continuity, & Pinouts",
+        "summary": "Systematically identifying unlabeled ICs (`package markings -> datasheets`), decoupling nets (`GND`/`VCC`), and `Diode-Mode` silicon junction drops reconstructs missing circuit topologies safely.",
+        "bodyMarkdown": "When auditing black-box electronics lacking public schematics, hardware engineers photograph both PCB sides under coaxial macro lighting cleanly, look up tiny SOT-23/QFN SMD shortcodes (`marking databases`), use a precision multimeter in **Continuity Mode (`< 1–5mA` safe current!)** cleanly tracking traces from SoC datasheets to test pads, and verify unknown interface pinouts rapidly via **Diode-Mode testing** (`positive red probe grounded -> checking characteristic ~0.4–0.7V internal IC ESD diode drops cleanly distinguishing live I/O pins from unconnected pads!`).",
+        "learningObjectives": [
+          "Identify `Ground Planes`, `VCC` rails (connecting smoothly onto decoupling capacitor pins!), and active I/O nets safely powered off.",
+          "Apply multimeter Diode-Mode checks cleanly to spot intact data lines vs NC unconnected pads or damaged ESD junctions cleanly."
+        ],
+        "sections": [
+          {
+            "id": "sec-xray-pcb",
+            "heading": "Optical Stripping & Solder-Mask Reveals",
+            "bodyMarkdown": "Strong backlighting shines straight through thin fiberglass boards revealing hidden internal traces effortlessly without scraping boards!",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Systematically identifying unlabeled ICs (`package markings -> datasheets`), decoupling nets (`GND`/`VCC`), and `Diode-Mode` silicon junction drops reconstructs missing circuit topologies safely.\n\n**Key engineering focus areas for Hardware PCB Teardown & Net Tracing: IC Markings, Diode-Mode Continuity, & Pinouts:**\n- Identify `Ground Planes`, `VCC` rails (connecting smoothly onto decoupling capacitor pins!), and active I/O nets safely powered off.\n- Apply multimeter Diode-Mode checks cleanly to spot intact data lines vs NC unconnected pads or damaged ESD junctions cleanly.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:ELEC:SUB-ELEC-VERILOG-TIMING",
+      "slug": "fpga-synthesis-timing-closure-pll-clocks-and-metastability-cdc",
+      "name": "FPGA Timing Closure, Cross-Domain Synchronizers (`CDC`), & Asynchronous Hazards",
+      "parentSlug": "programmable-logic-fpgas-luts-clocks-and-hardware-tooling",
+      "shortDescription": "Resolving Static Timing Analysis (`STA`) slack violations across glitch/sniffer designs alongside dual-flop `CDC` synchronizers preventing random asynchronous flip-flop failures.",
+      "secondaryDomainSlugs": ["computer-architecture", "hardware-and-silicon-security"],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 25,
+      "aliases": [
+        {
+          "alias": "FPGA Timing & CDC Synchronizers",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "FPGA Timing Closure, Cross-Domain Synchronizers (`CDC`), & Asynchronous Hazards",
+        "summary": "Ignoring Clock Domain Crossing (`CDC`) synchronizers in multi-clock FPGA logic invites rare nondeterministic bit flips cleanly indistinguishable from physical fault glitches!",
+        "bodyMarkdown": "Even structurally clean RTL designs malfunction unpredictably on real hardware when engineers forget **`Clock Domain Crossing (CDC)`** hygiene (`reading slow external SPI/button inputs directly into a fast 200MHz FPGA FSM!` cleanly creating flip-flop **metastability**!). Robust HDL architectures route every external asynchronous pin cleanly through a `2-to-3 stage DFF Synchronizer` (`(* ASYNC_REG = \"TRUE\" *)`), swap multi-bit counters across domains strictly using **Gray-Code / Async FIFOs**, and meet `Static Timing Analysis (STA)` setup/hold margins.",
+        "learningObjectives": [
+          "Design safe 2-stage DFF `CDC` synchronizers cleanly across external board signals and Gray-coded Async FIFOs across buses.",
+          "Interpret FPGA `WNS`/`TNS` Static Timing Analysis setup/hold reports cleanly before synthesizing bitstreams."
+        ],
+        "sections": [
+          {
+            "id": "sec-cdc-sec",
+            "heading": "Security Traps in CDC",
+            "bodyMarkdown": "Untamed asynchronous reset lines or un-synchronized external fault sensors create race bypass holes inside hardware security controllers cleanly!",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Ignoring Clock Domain Crossing (`CDC`) synchronizers in multi-clock FPGA logic invites rare nondeterministic bit flips cleanly indistinguishable from physical fault glitches!\n\n**Key engineering focus areas for FPGA Timing Closure, Cross-Domain Synchronizers (`CDC`), & Asynchronous Hazards:**\n- Design safe 2-stage DFF `CDC` synchronizers cleanly across external board signals and Gray-coded Async FIFOs across buses.\n- Interpret FPGA `WNS`/`TNS` Static Timing Analysis setup/hold reports cleanly before synthesizing bitstreams.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:ELEC:SUB-ELEC-BODE-FILTERS",
+      "slug": "passive-and-active-filters-rc-lc-saw-and-ferrite-impedance",
+      "name": "Analog Filter Design (`Low-Pass`, `Bandpass`, Ferrite Beads, & Pi Filters) in RF & Power",
+      "parentSlug": "dc-ac-circuit-analysis-ohms-law-kvl-kcl-and-impedance",
+      "shortDescription": "Calculating `-3dB` RC/LC cutoffs (`1/(2 pi RC)`), avoiding ferrite DC bias saturation, selecting SAW RF pre-select filters cleanly, and attenuating EMI edges.",
+      "secondaryDomainSlugs": ["wireless-and-rf-security"],
+      "difficulty": "beginner",
+      "estimatedMinutes": 25,
+      "aliases": [
+        {
+          "alias": "Analog RC/LC & RF Filters",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "Analog Filter Design (`Low-Pass`, `Bandpass`, Ferrite Beads, & Pi Filters) in RF & Power",
+        "summary": "Understanding `RC`/`LC` transfer poles and `Ferrite Bead` resistive losses blocks out-of-band SDR interference cleanly and isolates board supply noise cleanly from crypto rails.",
+        "bodyMarkdown": "Whether protecting an SDR LNA cleanly against nearby 100kW broadcast FM stations (`external 88–108 MHz Bandstop / SAW Bandpass`) OR keeping digital clock harmonics inside shielded enclosures (`Pi C-L-C / Ferrite power-line filters`), analog filters obey simple frequency rolloff laws (`20 dB/decade` per reactive pole)! Careful hardware notes avoid ferrite bead DC current saturation (losing inductance under high Amp load!) and check unwanted `LC` tank ringing resonances cleanly.",
+        "learningObjectives": [
+          "Calculate first-order `RC` `-3 dB` corner frequencies cleanly (`f_c = 1 / (2 pi R C)`) for both ADC anti-aliasing and power-rail filtering.",
+          "Prevent DC-bias saturation loss cleanly in ceramic caps (`Class II X7R` drops capacitance by 50%+ near rated DC voltage!) and ferrite beads."
+        ],
+        "sections": [
+          {
+            "id": "sec-dcrating",
+            "heading": "Voltage Derating on Ceramic Caps",
+            "bodyMarkdown": "Always spec MLCC decoupling capacitors cleanly at >= 2x–3x DC rail voltage (`use 16V+ caps on 5V rails`) avoiding severe capacitance droop!",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Understanding `RC`/`LC` transfer poles and `Ferrite Bead` resistive losses blocks out-of-band SDR interference cleanly and isolates board supply noise cleanly from crypto rails.\n\n**Key engineering focus areas for Analog Filter Design (`Low-Pass`, `Bandpass`, Ferrite Beads, & Pi Filters) in RF & Power:**\n- Calculate first-order `RC` `-3 dB` corner frequencies cleanly (`f_c = 1 / (2 pi R C)`) for both ADC anti-aliasing and power-rail filtering.\n- Prevent DC-bias saturation loss cleanly in ceramic caps (`Class II X7R` drops capacitance by 50%+ near rated DC voltage!) and ferrite beads.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:ELEC:SUB-ELEC-ANTENNA-TYPES",
+      "slug": "rf-antenna-physics-monopoles-yagi-nearfield-loops-and-gain",
+      "name": "Antenna Fundamentals (`Dipole`, `Yagi`, Near-Field `H-Loop` Probes, & Decibel Math)",
+      "parentSlug": "rf-frontends-transmission-lines-vswr-s-parameters-and-lna-mixers",
+      "shortDescription": "Understanding `dBm` / `dBi` link math, quarter-wave monopole ground planes (`lambda/4`), shielded near-field magnetic `H-probes` rejecting far-field room FM noise cleanly.",
+      "secondaryDomainSlugs": ["wireless-and-rf-security", "hardware-and-silicon-security"],
+      "difficulty": "beginner",
+      "estimatedMinutes": 25,
+      "aliases": [
+        {
+          "alias": "Antenna & Decibel Link Physics",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "Antenna Fundamentals (`Dipole`, `Yagi`, Near-Field `H-Loop` Probes, & Decibel Math)",
+        "summary": "Fluency in `dBm`/`dBi` log math alongside shielded near-field H-loop probes vs far-field directional Yagi antennas optimizes both side-channel capture and wireless assessments cleanly.",
+        "bodyMarkdown": "Decibel math turns vast multiplicative link gains into quick arithmetic (`+3 dB = 2x power`, `+10 dB = 10x power`, `0 dBm = 1 mW`). Crucially, security engineers select probes deliberately by field regime: far-field RF testing deploys tuned resonant `lambda/4` monopoles or directional `Yagi` arrays cleanly aligned by polarization (`vertical vs horizontal`), whereas millimeter on-die `CEMA` side-channel labs wind coaxially **electrostatically shielded `H-Field` magnetic loop probes** (`rejecting ambient capacitive E-field room interference cleanly!`).",
+        "learningObjectives": [
+          "Perform rapid mental `dBm`/`dB` link budgets (`Friis free-space path loss`, cable loss, LNA gain, RX noise floor).",
+          "Build or select electrostatically shielded miniature coax `H-loop` near-field probes cleanly suppressing room EMI."
+        ],
+        "sections": [
+          {
+            "id": "sec-polar",
+            "heading": "Polarization Loss (-20 dB)",
+            "bodyMarkdown": "Cross-polarizing vertical vs horizontal antennas cleanly attenuates signals sharply by `20+ dB` (`explaining sudden drops during handheld fox-hunts cleanly!`).",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Fluency in `dBm`/`dBi` log math alongside shielded near-field H-loop probes vs far-field directional Yagi antennas optimizes both side-channel capture and wireless assessments cleanly.\n\n**Key engineering focus areas for Antenna Fundamentals (`Dipole`, `Yagi`, Near-Field `H-Loop` Probes, & Decibel Math):**\n- Perform rapid mental `dBm`/`dB` link budgets (`Friis free-space path loss`, cable loss, LNA gain, RX noise floor).\n- Build or select electrostatically shielded miniature coax `H-loop` near-field probes cleanly suppressing room EMI.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:ELEC:SUB-ELEC-GALVANIC-ISOL",
+      "slug": "galvanic-isolation-optocouplers-isolated-dc-dc-and-safety-boundaries",
+      "name": "Galvanic Isolation Design (`Optocouplers`, Capacitive Isolators, & Medical/OT Creepage)",
+      "parentSlug": "usb-power-delivery-usb-c-cc-negotiation-and-power-fault-hazards",
+      "shortDescription": "Preventing destructive ground-potential arcs and high-voltage leakage between mains/industrial loops (`480V`/grid) and debug laptops via physical PCB creepage + digital isolators cleanly.",
+      "secondaryDomainSlugs": [
+        "industrial-and-ot-security",
+        "emerging-technology-and-specialised-security"
+      ],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 25,
+      "aliases": [
+        {
+          "alias": "Galvanic Isolation & Creepage Safety",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "Galvanic Isolation Design (`Optocouplers`, Capacitive Isolators, & Medical/OT Creepage)",
+        "summary": "Breaking galvanic copper continuity between high-energy/industrial buses and USB/Ethernet user hosts protects hardware AND human safety across ground faults cleanly.",
+        "bodyMarkdown": "Never attach grounded USB oscilloscopes or JTAG adapters directly onto live AC-mains smart plugs (`non-isolated capacitive dropper PSUs` float MCU `'GND'` directly at lethal AC Mains potentials!!)! True isolation deploys dedicated isolated DC-DC transformers alongside **Optocouplers / Capacitive Digital Isolators (`ADuM` / `ISO` families)** enforcing certified air **`Clearance`** and PCB surface **`Creepage`** slots (`6mm+` routed air gaps cleanly separating High/Low copper pours cleanly across industrial & medical boards!).",
+        "learningObjectives": [
+          "Inspect unknown appliances BEFORE clipping USB tools (`test mains-to-UART DC/AC isolation cleanly; never connect PC ground onto transformerless AC supplies!`).",
+          "Distinguish basic functional vs reinforced medical/industrial safety PCB isolation barriers cleanly."
+        ],
+        "sections": [
+          {
+            "id": "sec-mainswarn",
+            "heading": "Transformerless Smart-Plug Hazard",
+            "bodyMarkdown": "Cheap Wi-Fi smart plugs frequently omit mains transformers—leaving internal ESP8266 GND pins live at `120V/230V AC` (`ALWAYS power via external safe bench DC 3.3V disconnected from AC mains cleanly during firmware probing!`).",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Breaking galvanic copper continuity between high-energy/industrial buses and USB/Ethernet user hosts protects hardware AND human safety across ground faults cleanly.\n\n**Key engineering focus areas for Galvanic Isolation Design (`Optocouplers`, Capacitive Isolators, & Medical/OT Creepage):**\n- Inspect unknown appliances BEFORE clipping USB tools (`test mains-to-UART DC/AC isolation cleanly; never connect PC ground onto transformerless AC supplies!`).\n- Distinguish basic functional vs reinforced medical/industrial safety PCB isolation barriers cleanly.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:ELEC:SUB-ELEC-EMI-CHOKES",
+      "slug": "common-mode-noise-differential-mode-and-ferrite-bead-suppression",
+      "name": "Common-Mode vs Differential-Mode Noise & Ferrite EMI Choke Placement",
+      "parentSlug": "electromagnetic-compatibility-emc-shielding-ferrites-and-tempest-enclosures",
+      "shortDescription": "Why asymmetric cable coupling turns benign internal differential data into radiant Common-Mode antennas—and cancelling Common-Mode currents safely via bifilar/ferrite chokes cleanly.",
+      "secondaryDomainSlugs": ["hardware-and-silicon-security"],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 20,
+      "aliases": [
+        {
+          "alias": "Common-Mode EMI & Chokes",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "Common-Mode vs Differential-Mode Noise & Ferrite EMI Choke Placement",
+        "summary": "Symmetric differential currents cancel external magnetic fields closely whereas common-mode imbalance radiates cables loudly unless blocked cleanly via Common-Mode Chokes (`CMCs`).",
+        "bodyMarkdown": "Differential signaling (`Ethernet`, `USB`, `HDMI`) intends equal-and-opposite currents cancelling radiation neatly across twisted pairs (`Differential Mode`). However, trace skew or poor chassis ground splits inject unbalanced **`Common-Mode`** current traveling identically down *both* wires and returning broadly across building cabling—turning ordinary Ethernet/HDMI cables into radiant FCC-failing / `TEMPEST` antennas! Placing matched **`Common-Mode Chokes` (`CMCs`)** cleanly near board jacks presents high impedance purely to Common-Mode emissions while passing wanted Differential data cleanly.",
+        "learningObjectives": [
+          "Contrast desired Differential-Mode signal paths cleanly against unintended radiating Common-Mode cable antennas cleanly.",
+          "Troubleshoot split ground plane routing errors (`never route high-speed lines straight across split ground slots!`)."
+        ],
+        "sections": [
+          {
+            "id": "sec-gndsplit",
+            "heading": "Never Route Across Ground Slots",
+            "bodyMarkdown": "Crossing a split plane gap forces return currents to detour around large inductive loops—turning the board into an instant EMI radiator cleanly!",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Symmetric differential currents cancel external magnetic fields closely whereas common-mode imbalance radiates cables loudly unless blocked cleanly via Common-Mode Chokes (`CMCs`).\n\n**Key engineering focus areas for Common-Mode vs Differential-Mode Noise & Ferrite EMI Choke Placement:**\n- Contrast desired Differential-Mode signal paths cleanly against unintended radiating Common-Mode cable antennas cleanly.\n- Troubleshoot split ground plane routing errors (`never route high-speed lines straight across split ground slots!`).",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:ELEC:SUB-ELEC-MEMS-TEMP-ATTACK",
+      "slug": "analog-front-end-conditioning-opamps-and-saturation-clipping",
+      "name": "Analog Signal Conditioning, Clipping Rail Saturation, & Pre-ADC Filtering",
+      "parentSlug": "sensors-mems-accelerometers-and-analog-spoofing-attacks",
+      "shortDescription": "Preventing intentional RF envelope demodulation inside unprotected op-amp/MEMS stages cleanly via EMI-hardened pre-amps (`EMIRR`), rail clamping, and anti-alias filters.",
+      "secondaryDomainSlugs": ["wireless-and-rf-security"],
+      "difficulty": "advanced",
+      "estimatedMinutes": 20,
+      "aliases": [
+        {
+          "alias": "Analog Conditioning & EMIRR",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "Analog Signal Conditioning, Clipping Rail Saturation, & Pre-ADC Filtering",
+        "summary": "Unfiltered op-amp inputs rectify intense out-of-band AM/RF tones directly down into false baseband signals—requiring passive RF filtering strictly ahead of active transistors (`EMIRR` amps).",
+        "bodyMarkdown": "Standard operational amplifiers contain tiny nonlinear BJT/CMOS input junctions cleanly capable of **RF Envelope Rectification** (`acting identically to crystal AM radio detectors!`): beaming modulated `1GHz` pulses at unshielded speaker cables or MEMS acoustic/telemetry lines shifts DC offset straight into voice/control bands (`IEMI`/`Ghost Talk`) cleanly past downstream ADC anti-aliasing! Specifying **`EMI-Hardened Op-Amps` (high `EMIRR` specs)** fronted cleanly by passive ceramic `C0G` RF shunts stops non-linear analog injection right at PCB entry.",
+        "learningObjectives": [
+          "Explain physical nonlinear op-amp junction rectification of out-of-band RF interference cleanly into baseband voltage offsets.",
+          "Specify passive `C0G` low-pass caps strictly *upstream* of active operational amplifiers and sensor ADCs cleanly."
+        ],
+        "sections": [
+          {
+            "id": "sec-c0g",
+            "heading": "Microphonic X7R Piezo Effect!",
+            "bodyMarkdown": "Use non-piezoelectric `C0G/NP0` ceramic capacitors inside sensitive analog sensor/audio inputs rather than `X7R` (`which converts physical PCB vibration into voltage spikes cleanly!`).",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Unfiltered op-amp inputs rectify intense out-of-band AM/RF tones directly down into false baseband signals—requiring passive RF filtering strictly ahead of active transistors (`EMIRR` amps).\n\n**Key engineering focus areas for Analog Signal Conditioning, Clipping Rail Saturation, & Pre-ADC Filtering:**\n- Explain physical nonlinear op-amp junction rectification of out-of-band RF interference cleanly into baseband voltage offsets.\n- Specify passive `C0G` low-pass caps strictly *upstream* of active operational amplifiers and sensor ADCs cleanly.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:ELEC:SUB-ELEC-PROBE-LOADING",
+      "slug": "oscilloscope-probe-loading-ground-leads-and-active-differential-probes",
+      "name": "Signal Measurement Fidelity (`10x` Passive Probes, Ground-Lead Inductance, & Differential)",
+      "parentSlug": "analog-to-digital-conversion-nyquist-aliasing-and-oscilloscopes",
+      "shortDescription": "Why sloppy 15cm alligator clips add false `80MHz` ringing overshoots onto power-glitch probes cleanly replaced by `Ground Springs` and isolated Active Differential probes.",
+      "secondaryDomainSlugs": ["hardware-and-silicon-security"],
+      "difficulty": "beginner",
+      "estimatedMinutes": 20,
+      "aliases": [
+        {
+          "alias": "Oscilloscope Probing Fidelity",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "Signal Measurement Fidelity (`10x` Passive Probes, Ground-Lead Inductance, & Differential)",
+        "summary": "True nanosecond hardware waveform accuracy replaces floating alligator ground wires cleanly with coaxial ground springs (`minimal loop area!`) or active differential probes.",
+        "bodyMarkdown": "Beginners capturing clean nanosecond SPI/PWM clocks or power glitches often panic seeing violent 3V overshoot spikes—only to discover their own **15cm black alligator ground wire formed a giant `~150 nH` inductive loop** ringing natively across fast edges! Keeping ground connections millimeters short via **`Coaxial Ground Springs`** (`or soldered U.FL/SMA coax pigtails directly across decoupling pads!`) and switching to **`Active Differential Probes`** across high-side shunt resistors restores exact microvolt waveform reality instantaneously cleanly.",
+        "learningObjectives": [
+          "Demonstrate minimizing probe loop area cleanly using ground springs vs noisy standard alligator clip leads on high-speed edges cleanly.",
+          "Explain why measuring across un-grounded floating shunt resistors requires True Differential Probes rather than dual single-ended `A - B` math (`common-mode range limits!`)."
+        ],
+        "sections": [
+          {
+            "id": "sec-comp",
+            "heading": "10x Probe Compensation Trim",
+            "bodyMarkdown": "Always calibrate `10x` probe square-wave trimmer capacitance cleanly against oscilloscope `1kHz` cal terminals before measuring amplitudes!",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "True nanosecond hardware waveform accuracy replaces floating alligator ground wires cleanly with coaxial ground springs (`minimal loop area!`) or active differential probes.\n\n**Key engineering focus areas for Signal Measurement Fidelity (`10x` Passive Probes, Ground-Lead Inductance, & Differential):**\n- Demonstrate minimizing probe loop area cleanly using ground springs vs noisy standard alligator clip leads on high-speed edges cleanly.\n- Explain why measuring across un-grounded floating shunt resistors requires True Differential Probes rather than dual single-ended `A - B` math (`common-mode range limits!`).",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:ELEC:SUB-ELEC-MEMS-GYRO-RES",
+      "slug": "mems-resonant-frequencies-and-sensor-saturation-mitigation",
+      "name": "MEMS Accelerometer/Gyroscope Resonance Physics & Mechanical/Electrical Damping",
+      "parentSlug": "sensors-mems-accelerometers-and-analog-spoofing-attacks",
+      "shortDescription": "Why matching microscopic MEMS cantilever mechanical resonant frequencies (`~20–30kHz` ultrasonic!) destabilizes drones cleanly unless acoustically damped or differentially dual-sampled cleanly.",
+      "secondaryDomainSlugs": [
+        "emerging-technology-and-specialised-security",
+        "automotive-security"
+      ],
+      "difficulty": "advanced",
+      "estimatedMinutes": 25,
+      "aliases": [
+        {
+          "alias": "MEMS Ultrasonic Resonance Defense",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "MEMS Accelerometer/Gyroscope Resonance Physics & Mechanical/Electrical Damping",
+        "summary": "Un-damped MEMS proof masses oscillate violently under matched ultrasonic acoustics—mitigated by elastomeric foam damping, shifted out-of-band MEMS resonance, and randomized ADC sampling.",
+        "bodyMarkdown": "Consumer and drone `MEMS` inertial chips etch tiny microscopic silicon spring-mass cantilevers exhibiting sharp physical mechanical resonance peaks (`often 18–35 kHz`, right in low ultrasonic speaker range!) whose large vibrations saturate analog amps and alias straight past fixed `kHz` ADC sampling clocks (`Son et al.` drone acoustic crash!) cleanly into bogus zero-Hz tilt drift! Modern safety-critical `IMU` modules add acoustic damping enclosures, shift proof-mass resonance far outside acoustic transducer bands cleanly, and implement randomized jittered sampling clocks (`preventing harmonic aliasing!`).",
+        "learningObjectives": [
+          "Explain physical acoustic aliasing converting `25kHz` MEMS resonance vibrations straight into static false `DC` angular-velocity tilt offsets.",
+          "Design mechanical foam damping + out-of-band high-Q sensor shielding cleanly across autonomous UAV/robotics IMU bays cleanly."
+        ],
+        "sections": [
+          {
+            "id": "sec-randadc",
+            "heading": "Randomized Sampling Anti-Alias",
+            "bodyMarkdown": "Non-uniform ADC phase dithering breaks narrowband ultrasonic aliasing cleanly without extra physical board area cleanly.",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Un-damped MEMS proof masses oscillate violently under matched ultrasonic acoustics—mitigated by elastomeric foam damping, shifted out-of-band MEMS resonance, and randomized ADC sampling.\n\n**Key engineering focus areas for MEMS Accelerometer/Gyroscope Resonance Physics & Mechanical/Electrical Damping:**\n- Explain physical acoustic aliasing converting `25kHz` MEMS resonance vibrations straight into static false `DC` angular-velocity tilt offsets.\n- Design mechanical foam damping + out-of-band high-Q sensor shielding cleanly across autonomous UAV/robotics IMU bays cleanly.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:ELEC:SUB-ELEC-THERMAL-IR",
+      "slug": "thermal-imaging-hardware-fault-diagnostics-and-power-bugs",
+      "name": "Thermal IR Camera Diagnostics (`PCB Short Finding`, Voltage Glitches, & Tamper Heat)",
+      "parentSlug": "hardware-bench-tooling-multimeters-rework-microscopes-and-psus",
+      "shortDescription": "Using non-contact LWIR thermal cameras (`FLIR`/`Infiray macro lenses`) to spot shorted MLCC bypass caps in seconds, locate active crypto silicon blocks, and inspect rework heat safely cleanly.",
+      "secondaryDomainSlugs": ["hardware-and-silicon-security"],
+      "difficulty": "beginner",
+      "estimatedMinutes": 20,
+      "aliases": [
+        {
+          "alias": "Thermal IR Hardware Diagnostics",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "Thermal IR Camera Diagnostics (`PCB Short Finding`, Voltage Glitches, & Tamper Heat)",
+        "summary": "Macro Long-Wave Infrared (`LWIR`) thermal cameras pinpoint dead power-rail shorts instantly under current-limited injection (`no blind chip guessing!`) cleanly.",
+        "bodyMarkdown": "When a complex multi-layer target board suffers an accidental power-to-ground short (`e.g. stray solder bridge or cracked ceramic cap`), finding WHICH of 80 tiny capacitors failed with ohmmeters proves nearly impossible (`every parallel pad reads 0.2 ohm!`)! Injecting strictly `0.8V` safely current-limited cleanly at `1A` under a macro **`LWIR Thermal Camera`** lights up the exact shorted component or hidden stealth hardware trace tap instantaneously like a beacon (`and tracks active high-power FPGA/crypto die islands during characterization!`).",
+        "learningObjectives": [
+          "Locate shorted board decoupling capacitors cleanly within seconds via safe low-voltage current injection + macro thermal imaging.",
+          "Account carefully for low emissivity reflections (`glossy aluminum/copper shields look artificially cool cleanly — apply matte Kapton tape spots when checking metal cans!`)."
+        ],
+        "sections": [
+          {
+            "id": "sec-emiss",
+            "heading": "IR Emissivity Calibration",
+            "bodyMarkdown": "Never trust bare shiny copper/solder readings under thermal cameras (`0.05 emissivity` reflects room lamps!)—coat or check dark matte plastic IC packages cleanly.",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Macro Long-Wave Infrared (`LWIR`) thermal cameras pinpoint dead power-rail shorts instantly under current-limited injection (`no blind chip guessing!`) cleanly.\n\n**Key engineering focus areas for Thermal IR Camera Diagnostics (`PCB Short Finding`, Voltage Glitches, & Tamper Heat):**\n- Locate shorted board decoupling capacitors cleanly within seconds via safe low-voltage current injection + macro thermal imaging.\n- Account carefully for low emissivity reflections (`glossy aluminum/copper shields look artificially cool cleanly — apply matte Kapton tape spots when checking metal cans!`).",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:ELEC:SUB-ELEC-OPEN-HARDWARE-TOOLS",
+      "slug": "open-hardware-tooling-kicad-sigrok-bus-pirate-glasgow-and-saleae",
+      "name": "Open Hardware Tooling Ecosystem (`KiCad`, `Glasgow`, `Bus Pirate`, & `sigrok` Decoders)",
+      "parentSlug": "hardware-bench-tooling-multimeters-rework-microscopes-and-psus",
+      "shortDescription": "Designing custom target adapters/interposers in `KiCad`, prototyping synchronous bus captures on open FPGA tools (`Glasgow Interface Explorer`), and custom Python decoders (`sigrok`).",
+      "secondaryDomainSlugs": [
+        "iot-and-embedded-systems-security",
+        "programming-and-software-engineering"
+      ],
+      "difficulty": "beginner",
+      "estimatedMinutes": 25,
+      "aliases": [
+        {
+          "alias": "KiCad, Glasgow & sigrok Tooling",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "Open Hardware Tooling Ecosystem (`KiCad`, `Glasgow`, `Bus Pirate`, & `sigrok` Decoders)",
+        "summary": "Open-source EDA (`KiCad`), FPGA bus bridges (`Glasgow`), and scriptable `sigrok`/Python protocol decoders let security engineers spin custom test adapters cleanly.",
+        "bodyMarkdown": "Hardware auditing thrives on flexible open tools: **`KiCad`** lets analysts design precision spring-pin `pogo-jig` programming adapters cleanly (`no shaky hand-held jumper wires!`) or custom BGA interposers cheaply; **`Glasgow Interface Explorer`** utilizes an open Lattice `iCE40` FPGA to synthesize cycle-exact `UART/SPI/I2C/JTAG/SWD` level-shifted (`1.2–5V` bidirectional programmable voltage!) bus analyzers natively; and **`sigrok PulseView`** parses custom proprietary wire protocols cleanly via lightweight Python protocol decoders.",
+        "learningObjectives": [
+          "Build a clean 4-layer `KiCad` pogo-pin test fixture adapter connecting target JTAG/UART pads reliably without fragile hand soldering.",
+          "Write custom Python `sigrok` (`libsigrokdecode`) decoders turning raw logic waveforms cleanly into structured command logs cleanly."
+        ],
+        "sections": [
+          {
+            "id": "sec-vreg",
+            "heading": "Programmable I/O Bank Protection",
+            "bodyMarkdown": "Tools featuring programmable voltage I/O translators + current-limited sense paths (`Glasgow`, `Bus Pirate 5+`) prevent accidental 5V/1.8V target pin frying.",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Open-source EDA (`KiCad`), FPGA bus bridges (`Glasgow`), and scriptable `sigrok`/Python protocol decoders let security engineers spin custom test adapters cleanly.\n\n**Key engineering focus areas for Open Hardware Tooling Ecosystem (`KiCad`, `Glasgow`, `Bus Pirate`, & `sigrok` Decoders):**\n- Build a clean 4-layer `KiCad` pogo-pin test fixture adapter connecting target JTAG/UART pads reliably without fragile hand soldering.\n- Write custom Python `sigrok` (`libsigrokdecode`) decoders turning raw logic waveforms cleanly into structured command logs cleanly.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:ELEC:SUB-ELEC-SPI-FLASH-TIMING",
+      "slug": "quad-spi-qspi-xip-timing-signal-integrity-and-clip-limits",
+      "name": "High-Speed `Quad-SPI` (`QSPI`) / Octal-SPI Signal Integrity & SOIC Test-Clip Limits",
+      "parentSlug": "electrical-bus-signaling-uart-spi-i2c-rs485-and-can-differential",
+      "shortDescription": "Why attaching bulky `SOIC-8` wire harnesses loads high-frequency `100MHz QSPI` lines (`pull-up contention` / ringing cleanly requiring Hold-In-Reset or chip-off reads cleanly).",
+      "secondaryDomainSlugs": [
+        "iot-and-embedded-systems-security",
+        "digital-forensics-and-incident-response"
+      ],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 20,
+      "aliases": [
+        {
+          "alias": "QSPI Clip & Hold-Reset Integrity",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "High-Speed `Quad-SPI` (`QSPI`) / Octal-SPI Signal Integrity & SOIC Test-Clip Limits",
+        "summary": "Long jumper leads add parasitic capacitance collapsing `80–133MHz QSPI` edges unless slowed (`<= 10MHz`), paired strictly with SoC `/RESET` holds avoiding back-powering shorts cleanly.",
+        "bodyMarkdown": "Extracting firmware in-circuit via `SOIC-8`/`WSON-8` clips fails mysteriously cleanly whenever engineers overlook basic transmission capacitance & power paths: plugging a `3.3V` programmer onto an unpowered target's Flash `VCC` attempts to power-up the *entire sleeping SoC* (`drooping voltage + causing SoC SPI pin bus contention`!). Hold the host SoC cleanly in **Reset** (or isolate `VCC`), keep programmer clock leads under `10cm`, and tune slow SPI speeds cleanly (`1–12 MHz`) verifying identical checksums cleanly across TWO consecutive reads!",
+        "learningObjectives": [
+          "Avoid in-circuit Flash programmer voltage-backfeed contention cleanly via `/RESET` grounding or diode/isolated rail checks cleanly.",
+          "Always verify `2x consecutive SHA-256 identical read checksums` before trusting any clipped SPI NOR extraction (`catching noisy bit flips immediately!`)."
+        ],
+        "sections": [
+          {
+            "id": "sec-twohash",
+            "heading": "Two-Pass SHA-256 Read Rule",
+            "bodyMarkdown": "Electrical clip noise flips silent Flash bits unpredictably—never flash or trust a single pass without confirming TWO bitwise-identical hashes cleanly!",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Long jumper leads add parasitic capacitance collapsing `80–133MHz QSPI` edges unless slowed (`<= 10MHz`), paired strictly with SoC `/RESET` holds avoiding back-powering shorts cleanly.\n\n**Key engineering focus areas for High-Speed `Quad-SPI` (`QSPI`) / Octal-SPI Signal Integrity & SOIC Test-Clip Limits:**\n- Avoid in-circuit Flash programmer voltage-backfeed contention cleanly via `/RESET` grounding or diode/isolated rail checks cleanly.\n- Always verify `2x consecutive SHA-256 identical read checksums` before trusting any clipped SPI NOR extraction (`catching noisy bit flips immediately!`).",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:ELEC:SUB-ELEC-MEM-DDR-BUS",
+      "slug": "high-speed-ddr4-ddr5-differential-signaling-and-pcb-probing-limits",
+      "name": "High-Speed `DDR4`/`DDR5` & `PCIe Gen4/5` Bus Signalling (`PAM4`, Differential Equalization)",
+      "parentSlug": "pcb-engineering-stackups-traces-impedance-and-emi-integrity",
+      "shortDescription": "Why passive GHz `DDR5`/`PCIe 5.0 PAM4` (`32 GT/s`) signals defeat crude clip wires (`closed eyes!`) cleanly forcing interposer boards & active equalization probes in labs.",
+      "secondaryDomainSlugs": ["computer-architecture", "hardware-and-silicon-security"],
+      "difficulty": "advanced",
+      "estimatedMinutes": 25,
+      "aliases": [
+        {
+          "alias": "High-Speed DDR5 & PCIe PAM4 Signal Integrity",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "High-Speed `DDR4`/`DDR5` & `PCIe Gen4/5` Bus Signalling (`PAM4`, Differential Equalization)",
+        "summary": "Multi-gigahertz `PCIe 5/6 PAM4` and `DDR5` links arrive at receivers with completely `'closed eyes'` requiring active silicon CTLE/DFE equalization rather than naive wire taps.",
+        "bodyMarkdown": "Gone are simple 1990s MHz square waves decipherable cleanly with flying copper probes! Modern **`DDR5`** (`6400+ MT/s`) and **`PCIe 5.0/6.0` (`32–64 GT/s PAM4` 4-level voltage modulation)** traces suffer high dielectric skin loss cleanly turning square pulses into closed eye diagrams *until reconstructed internally by silicon `CTLE`/`DFE` equalizers*! Attempting crude bare-wire probing collapses signals instantly—forcing both physical defense audits (`Rowhammer`/DRAM interposers) and legitimate debug probes strictly toward matched `RF`-impedance custom interposers!",
+        "learningObjectives": [
+          "Contrast 2-level NRZ (`PCIe 3/4`) vs tighter SNR 4-level **`PAM4`** signaling (`PCIe 6.0` `FEC`-dependent eyes!).",
+          "Understand why matched-impedance high-bandwidth interposers (`zero stubs!`) are mandatory even for authorized server DRAM bus inspection cleanly."
+        ],
+        "sections": [
+          {
+            "id": "sec-tme2",
+            "heading": "Physical Difficulty + TME Encryption",
+            "bodyMarkdown": "Combining natural GHz physical bus fragility cleanly with `Intel TME` / `AMD SME` DRAM encryption eliminates casual DIMM sniffing reliably!",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Multi-gigahertz `PCIe 5/6 PAM4` and `DDR5` links arrive at receivers with completely `'closed eyes'` requiring active silicon CTLE/DFE equalization rather than naive wire taps.\n\n**Key engineering focus areas for High-Speed `DDR4`/`DDR5` & `PCIe Gen4/5` Bus Signalling (`PAM4`, Differential Equalization):**\n- Contrast 2-level NRZ (`PCIe 3/4`) vs tighter SNR 4-level **`PAM4`** signaling (`PCIe 6.0` `FEC`-dependent eyes!).\n- Understand why matched-impedance high-bandwidth interposers (`zero stubs!`) are mandatory even for authorized server DRAM bus inspection cleanly.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:ELEC:SUB-ELEC-POWER-GLITCH-VREG",
+      "slug": "fast-voltage-crowbar-switches-gate-drivers-and-ringing-damping",
+      "name": "Fast Glitch Pulse Shaping (`GaN`/`MOSFET` Drivers, Inductive Wire Limits, & Glitch Filters)",
+      "parentSlug": "power-delivery-networks-ldos-buck-regulators-and-shunt-measurements",
+      "shortDescription": "Why long test cables turn clean square crowbar glitches into oscillatory inductive ringing (`L dI/dt`)—and inversely how analog RC/bandgap glitch monitors trap sharp edges cleanly.",
+      "secondaryDomainSlugs": ["hardware-and-silicon-security"],
+      "difficulty": "advanced",
+      "estimatedMinutes": 25,
+      "aliases": [
+        {
+          "alias": "Glitch Pulse Shaping & Filtering",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "Fast Glitch Pulse Shaping (`GaN`/`MOSFET` Drivers, Inductive Wire Limits, & Glitch Filters)",
+        "summary": "Coaxial low-inductance switching enables clean reproducible fault testing (`<5ns` edges), while hardware analog delay-line glitch detectors trap crisp undervoltage transients in silicon cleanly.",
+        "bodyMarkdown": "Building reproducible fault-injection testbeds for hardware assurance requires minimizing stray `L_wire` inductance between MOSFET crowbars and target `VCORE` pins cleanly (`mount tiny SOT-23 MOSFET directly onto PCB ground pads via short SMA/coax leads rather than long Dupont jumper wires causing erratic L*dI/dt oscillation spikes!`). Symmetrically, defensive ASICs embed matched fast analog RC/comparator **Brownout & Positive/Negative Glitch Sensors** calibrated specifically across `1ns–100ns` windows cleanly ahead of CPU setup faults!",
+        "learningObjectives": [
+          "Eliminate Dupont-wire inductive `dI/dt` ringing in authorized lab fault-resilience test fixtures via direct PCB MOSFET mounting cleanly.",
+          "Specify dual-polarity (`brownout + transient overvoltage spike!`) silicon detectors neutralizing voltage-crowbar edges cleanly."
+        ],
+        "sections": [
+          {
+            "id": "sec-dualgl",
+            "heading": "Guarding Reset & Overvoltage Too",
+            "bodyMarkdown": "Remember crowbar overshoot spikes returning from `0V -> +2.5V` cleanly induce secondary overvoltage timing errors unless clamped symmetrically!",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Coaxial low-inductance switching enables clean reproducible fault testing (`<5ns` edges), while hardware analog delay-line glitch detectors trap crisp undervoltage transients in silicon cleanly.\n\n**Key engineering focus areas for Fast Glitch Pulse Shaping (`GaN`/`MOSFET` Drivers, Inductive Wire Limits, & Glitch Filters):**\n- Eliminate Dupont-wire inductive `dI/dt` ringing in authorized lab fault-resilience test fixtures via direct PCB MOSFET mounting cleanly.\n- Specify dual-polarity (`brownout + transient overvoltage spike!`) silicon detectors neutralizing voltage-crowbar edges cleanly.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:ELEC:SUB-ELEC-AUDIO-ULTRASND",
+      "slug": "acoustic-coil-whine-piezo-and-ultrasonic-transducer-physics",
+      "name": "Electro-Mechanical Acoustics (`MLCC` Coil Whine, Ultrasonic Speakers, & Covert Leaks)",
+      "parentSlug": "sensors-mems-accelerometers-and-analog-spoofing-attacks",
+      "shortDescription": "Physical piezoelectric `MLCC` capacitor and inductor `magnetostriction` humming modulated by CPU power loops (`RSA/AES acoustic cryptanalysis`), plus ultrasonic shielding.",
+      "secondaryDomainSlugs": ["hardware-and-silicon-security"],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 20,
+      "aliases": [
+        {
+          "alias": "Acoustic & Ultrasonic Hardware Channels",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "Electro-Mechanical Acoustics (`MLCC` Coil Whine, Ultrasonic Speakers, & Covert Leaks)",
+        "summary": "Voltage-rail fluctuations induce audible/ultrasonic mechanical vibrations across VRM inductors and MLCCs (`RSA Acoustic Cryptanalysis` cleanly countered by sound insulation + constant-time power balancing).",
+        "bodyMarkdown": "Genkin, Shamir, and Tromer famously extracted 4096-bit RSA keys cleanly over `4 meters` via ordinary mobile microphones recording subtle high-frequency **`Coil Whine` (`10–150kHz`)** radiating physically from laptop VRM inductors and piezoelectric Class-II `MLCC` capacitors as constant-duration `GnuPG` operations modulated board current slowly! Acoustic countermeasures apply constant-time blinded exponents (`eliminating slow 1ms RSA pattern shifts!`), swap noisy ceramic caps with low-piezo mounts, and enforce chassis acoustic/power filtering cleanly.",
+        "learningObjectives": [
+          "Explain physical VRM magnetostriction & MLCC piezoelectric acoustic transduction cleanly translating digital currents into ultrasonic sound waves.",
+          "Combine cryptographic exponent/scalar blinding with constant-time execution cleanly so acoustic envelopes carry zero key correlation cleanly."
+        ],
+        "sections": [
+          {
+            "id": "sec-acous-blind",
+            "heading": "Why Time-Scale Matters in Acoustic Leaks",
+            "bodyMarkdown": "Microphones lack GHz bandwidth (`only kHz!`), meaning single constant-time fast cycles blur safely away whereas slow multi-millisecond unblinded `4096-bit` exponent loops leak directly!",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Voltage-rail fluctuations induce audible/ultrasonic mechanical vibrations across VRM inductors and MLCCs (`RSA Acoustic Cryptanalysis` cleanly countered by sound insulation + constant-time power balancing).\n\n**Key engineering focus areas for Electro-Mechanical Acoustics (`MLCC` Coil Whine, Ultrasonic Speakers, & Covert Leaks):**\n- Explain physical VRM magnetostriction & MLCC piezoelectric acoustic transduction cleanly translating digital currents into ultrasonic sound waves.\n- Combine cryptographic exponent/scalar blinding with constant-time execution cleanly so acoustic envelopes carry zero key correlation cleanly.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:ELEC:SUB-ELEC-OPTICS-LASER",
+      "slug": "photonics-optical-fibers-laser-diodes-and-optical-tap-risks",
+      "name": "Photonics & Fiber-Optic Security (`Bend-Coupler Taps`, `OTDR` Monitoring, & `LiDAR` Optics)",
+      "parentSlug": "rf-frontends-transmission-lines-vswr-s-parameters-and-lna-mixers",
+      "shortDescription": "Macro-bend passive optical fiber tapping extracting leaking light without cutting links, spotting bend attenuation cleanly via `OTDR`, and 1064nm vs 1550nm silicon absorption.",
+      "secondaryDomainSlugs": ["networking-and-network-security", "hardware-and-silicon-security"],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 25,
+      "aliases": [
+        {
+          "alias": "Fiber-Optic Tap Detection & Photonics",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "Photonics & Fiber-Optic Security (`Bend-Coupler Taps`, `OTDR` Monitoring, & `LiDAR` Optics)",
+        "summary": "Clamping unarmored optical fibers slightly bends critical internal reflection cleanly bleeding live photons—demanding end-to-end `MACsec`/IPsec encryption rather than relying on physical fiber obscurity!",
+        "bodyMarkdown": "Historically, administrators assumed optical fibers prevented wiretaps (`impossible without cutting!`) cleanly—until cheap clip-on **`Macro-Bend Optical Couplers`** flexed bare single-mode jackets tightly (`escaping fractional dB cladding light directly onto avalanche photodiodes without dropping link sync!`). While high-security conduits run **`OTDR` (`Optical Time-Domain Reflectometry`)** alarms inside pressurized armored ducts spotting sudden `0.5 dB` bend losses cleanly, universal defense mandates encrypting links cleanly via `MACsec`/`IPsec`/TLS!",
+        "learningObjectives": [
+          "Explain why fiber-optic links STILL require end-to-end cryptographic confidentiality (`MACsec`/`IPsec`/`TLS`) despite passive clip-on bend couplers.",
+          "Describe `OTDR` backscatter step anomalies identifying spliced couplers cleanly down to exact meter spans along trunk fibers."
+        ],
+        "sections": [
+          {
+            "id": "sec-si-nm",
+            "heading": "Silicon Photon Absorption Threshold (1100nm)",
+            "bodyMarkdown": "Notice standard `1310/1550nm` telecom lasers pass right through silicon wafers (`used intentionally inside backside LFI fault labs at 1064nm!`) whereas `<1100nm` light gets absorbed tightly at surfaces.",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Clamping unarmored optical fibers slightly bends critical internal reflection cleanly bleeding live photons—demanding end-to-end `MACsec`/IPsec encryption rather than relying on physical fiber obscurity!\n\n**Key engineering focus areas for Photonics & Fiber-Optic Security (`Bend-Coupler Taps`, `OTDR` Monitoring, & `LiDAR` Optics):**\n- Explain why fiber-optic links STILL require end-to-end cryptographic confidentiality (`MACsec`/`IPsec`/`TLS`) despite passive clip-on bend couplers.\n- Describe `OTDR` backscatter step anomalies identifying spliced couplers cleanly down to exact meter spans along trunk fibers.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    }
+  ]
+}

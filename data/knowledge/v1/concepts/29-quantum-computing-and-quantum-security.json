@@ -1,0 +1,2276 @@
+{
+  "domainSlug": "quantum-computing-and-quantum-security",
+  "wave": "m12.3",
+  "concepts": [
+    {
+      "canonicalId": "CNX:QSEC:QUBIT-SUPERPOS-ENTANG",
+      "slug": "quantum-computing-fundamentals-qubits-superposition-and-entanglement",
+      "name": "Quantum Computing Foundations: Qubits, Superposition, Measurement, & Entanglement",
+      "parentSlug": null,
+      "shortDescription": "Bloch sphere complex amplitudes (`alpha|0> + beta|1>`), projective wave-function collapse, no-cloning theorem, and multi-qubit Bell/GHZ entanglement.",
+      "secondaryDomainSlugs": ["mathematics-for-cybersecurity", "computer-architecture"],
+      "difficulty": "beginner",
+      "estimatedMinutes": 35,
+      "aliases": [
+        {
+          "alias": "Qubits & Entanglement Basics",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "Quantum Computing Foundations: Qubits, Superposition, Measurement, & Entanglement",
+        "summary": "Quantum algorithms exploit interference across complex Hilbert amplitudes and no-cloning physics—requiring careful error correction rather than naive brute-force parallelism.",
+        "bodyMarkdown": "Contrary to pop-science myths that quantum computers 'try every password at once instantaneously', measurement collapses a superposition cleanly into a SINGLE outcome `|x>` with probability `|alpha_x|^2`! Speedups arise strictly from carefully choreographed unitary quantum gates interfering wrong paths destructively toward right states cleanly—governed by fundamental physics laws including the **No-Cloning Theorem** (`impossible to copy unknown arbitrary quantum states cleanly`), anchoring Quantum Key Distribution and computational threat horizons.",
+        "learningObjectives": [
+          "Explain unitary reversibility, Hadamard/CNOT Bell entanglement, and why projective measurement destroys arbitrary superpositions.",
+          "Separate genuine quantum interference speedups cleanly from misconceptions about brute-forcing AES keys instantaneously."
+        ],
+        "sections": [
+          {
+            "id": "sec-noclone",
+            "heading": "The No-Cloning Invariant",
+            "bodyMarkdown": "Impossibility of copying arbitrary unknown quantum states forces active eavesdroppers in QKD channels to introduce measurable photon error disturbances.",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Quantum algorithms exploit interference across complex Hilbert amplitudes and no-cloning physics—requiring careful error correction rather than naive brute-force parallelism.\n\n**Key engineering focus areas for Quantum Computing Foundations: Qubits, Superposition, Measurement, & Entanglement:**\n- Explain unitary reversibility, Hadamard/CNOT Bell entanglement, and why projective measurement destroys arbitrary superpositions.\n- Separate genuine quantum interference speedups cleanly from misconceptions about brute-forcing AES keys instantaneously.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:QSEC:SHORS-ALGORITHM-THREAT",
+      "slug": "shors-algorithm-integer-factorization-and-ecc-breaking",
+      "name": "Shor's Algorithm (`Period Finding` + `QFT`): Breaking RSA, Diffie-Hellman, & ECC",
+      "parentSlug": null,
+      "shortDescription": "Reducing RSA factorization and ECDSA discrete logarithms to polynomial-time `Quantum Fourier Transform` period circuits—breaking 2048-bit RSA and 256-bit ECC completely.",
+      "secondaryDomainSlugs": [
+        "cryptography-and-post-quantum-cryptography",
+        "mathematics-for-cybersecurity"
+      ],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 40,
+      "aliases": [
+        {
+          "alias": "Shor's Algorithm Threat",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "Shor's Algorithm (`Period Finding` + `QFT`): Breaking RSA, Diffie-Hellman, & ECC",
+        "summary": "A fault-tolerant Cryptographically Relevant Quantum Computer (`CRQC`) running Shor's modular QFT breaks ALL classical RSA, finite-field DH, and ECDSA/Ed25519 keys in hours.",
+        "bodyMarkdown": "`Shor's Algorithm (1994)` leverages Quantum Modular Exponentiation cleanly paired with the **Quantum Fourier Transform (`QFT`)** and classical Continued Fractions to extract the period `r` of `a^x mod N` (`factoring RSA-2048 cleanly in ~20M noisy physical qubits / ~4,000 logical qubits!`) and generalizes identically to Elliptic Curve discrete logs (`actually requiring FEWER logical qubits cleanly to break ECC-256 than RSA-2048!`)—rendering every deployed classical TLS/PKI identity vulnerable once CRQCs arrive.",
+        "learningObjectives": [
+          "Explain why `ECC-256` actually breaks slightly *earlier* cleanly on logical-qubit budgets than `RSA-2048` despite higher classical bit strength!",
+          "Distinguish current NISQ noisy prototypes cleanly from millions-of-physical-qubit fault-tolerant `CRQC` thresholds (`Gidney-Ekerå`)."
+        ],
+        "sections": [
+          {
+            "id": "sec-logical",
+            "heading": "Logical vs Physical Qubit Scale",
+            "bodyMarkdown": "Surface-code error correction multiplies ~2,300 logical ECC qubits into ~10^6–10^7 physical superconducting/ion-trap qubits cleanly.",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "A fault-tolerant Cryptographically Relevant Quantum Computer (`CRQC`) running Shor's modular QFT breaks ALL classical RSA, finite-field DH, and ECDSA/Ed25519 keys in hours.\n\n**Key engineering focus areas for Shor's Algorithm (`Period Finding` + `QFT`): Breaking RSA, Diffie-Hellman, & ECC:**\n- Explain why `ECC-256` actually breaks slightly *earlier* cleanly on logical-qubit budgets than `RSA-2048` despite higher classical bit strength!\n- Distinguish current NISQ noisy prototypes cleanly from millions-of-physical-qubit fault-tolerant `CRQC` thresholds (`Gidney-Ekerå`).",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:QSEC:GROVERS-SYMMETRIC-BOUND",
+      "slug": "grovers-search-algorithm-and-symmetric-cipher-hash-resilience",
+      "name": "Grover's Algorithm (`O(sqrt(N))`) & Symmetric Cipher/Hash Security (`AES-256`, `SHA-256`)",
+      "parentSlug": null,
+      "shortDescription": "Why quadratic quantum amplitude amplification halves search exponents (`2^64` for AES-128) cleanly countered by 256-bit AES/ChaCha20 keys and `MAXDEPTH` serial circuit limits.",
+      "secondaryDomainSlugs": [
+        "cryptography-and-post-quantum-cryptography",
+        "mathematics-for-cybersecurity"
+      ],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 30,
+      "aliases": [
+        {
+          "alias": "Grover Symmetric Impact",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "Grover's Algorithm (`O(sqrt(N))`) & Symmetric Cipher/Hash Security (`AES-256`, `SHA-256`)",
+        "summary": "Unlike Shor's exponential collapse of public-key math, Grover's search offers at most a serial `sqrt(N)` speedup—leaving `AES-256` and `SHA-256`/`SHA-3` completely secure.",
+        "bodyMarkdown": "`Grover's Amplitude Amplification` searches unstructured `N`-item spaces in `O(sqrt(N))` sequential oracle queries (`reducing AES-128 exhaustively toward ~2^64 quantum sequential evaluations`). Crucially, unlike classical parallel farms, **Grover fails to parallelize cleanly** (`splitting across M parallel machines only saves sqrt(M)`!) constrained tightly by massive sequential gate latency (`NIST MAXDEPTH`), meaning **`AES-256`** and **`ChaCha20` (`256-bit` -> `>= 2^128` quantum work!)** plus **`SHA-256`/`SHA3-256`** stay thoroughly resilient.",
+        "learningObjectives": [
+          "Prove why doubling AES keys from 128 to 256 bits neutralizes Grover cleanly—while keeping classical `SHA-256` collision resistance resilient (`BHT` memory limits!).",
+          "Explain why symmetric key rotation (`AES-256`/`SHA-3`) avoids urgent replacement unlike RSA/ECDSA."
+        ],
+        "sections": [
+          {
+            "id": "sec-parallel",
+            "heading": "Serial Depth Limits",
+            "bodyMarkdown": "Running 2^64 sequential deep AES circuit layers in serial coherence time renders even Grover AES-128 practically astronomical yet upgrading to AES-256 remains zero-effort best practice.",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Unlike Shor's exponential collapse of public-key math, Grover's search offers at most a serial `sqrt(N)` speedup—leaving `AES-256` and `SHA-256`/`SHA-3` completely secure.\n\n**Key engineering focus areas for Grover's Algorithm (`O(sqrt(N))`) & Symmetric Cipher/Hash Security (`AES-256`, `SHA-256`):**\n- Prove why doubling AES keys from 128 to 256 bits neutralizes Grover cleanly—while keeping classical `SHA-256` collision resistance resilient (`BHT` memory limits!).\n- Explain why symmetric key rotation (`AES-256`/`SHA-3`) avoids urgent replacement unlike RSA/ECDSA.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:QSEC:SNDL-HARVEST-DECRYPT",
+      "slug": "harvest-now-decrypt-later-sndl-threat-modeling-and-timelines",
+      "name": "Harvest Now, Decrypt Later (`HNDL`/`SNDL`) Threat Modeling & Transition Urgency",
+      "parentSlug": null,
+      "shortDescription": "Evaluating `Mosca's Theorem` (`X + Y > Z`) across multi-decade healthcare/defense/state secrets stored encrypted over public WANs today before CRQCs mature.",
+      "secondaryDomainSlugs": [
+        "cryptography-and-post-quantum-cryptography",
+        "governance-risk-and-compliance"
+      ],
+      "difficulty": "beginner",
+      "estimatedMinutes": 30,
+      "aliases": [
+        {
+          "alias": "Harvest Now Decrypt Later",
+          "aliasType": "acronym"
+        }
+      ],
+      "revision": {
+        "title": "Harvest Now, Decrypt Later (`HNDL`/`SNDL`) Threat Modeling & Transition Urgency",
+        "summary": "Adversaries capturing classical TLS/IPsec key exchanges passively today can decrypt stored multi-decade secrets retroactively once future quantum machines arrive (`Mosca: X + Y > Z`).",
+        "bodyMarkdown": "**Mosca's Inequality (`X + Y > Z`)** captures quantum transition urgency immediately: if secrets must remain confidential for **`X` years** (`e.g. 20-year national security/health/IP data`), and enterprise cryptographic migration takes **`Y` years** (`5–10 years`), waiting until `Z` (`CRQC arrival`) is already decades too late—because passive adversaries record classical ECDHE/RSA TLS transcripts (`Harvest Now, Decrypt Later` / `HNDL`) today cleanly! Contrast **Confidentiality** (`urgent today -> Hybrid ML-KEM`) vs **Authentication/Signing** (`vulnerable only once live CRQC attacks real-time!`).",
+        "learningObjectives": [
+          "Compute Mosca's `X + Y > Z` threshold cleanly to prioritize Confidential Key-Exchange (`ML-KEM`) ahead of Authentication signatures (`ML-DSA`) where needed!",
+          "Identify highest-risk HNDL flows (`long-shelf-life WAN VPNs`, `TLS encrypted backups`, `healthcare/defense PII`) first inside organizational roadmaps."
+        ],
+        "sections": [
+          {
+            "id": "sec-sigtime",
+            "heading": "Urgency of KEM vs Signatures",
+            "bodyMarkdown": "Recording a valid classical ECDSA handshake today cannot forge a new signature tomorrow—prioritize **Post-Quantum Key Encapsulation (`ML-KEM`)** FIRST for confidentiality against HNDL!",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Adversaries capturing classical TLS/IPsec key exchanges passively today can decrypt stored multi-decade secrets retroactively once future quantum machines arrive (`Mosca: X + Y > Z`).\n\n**Key engineering focus areas for Harvest Now, Decrypt Later (`HNDL`/`SNDL`) Threat Modeling & Transition Urgency:**\n- Compute Mosca's `X + Y > Z` threshold cleanly to prioritize Confidential Key-Exchange (`ML-KEM`) ahead of Authentication signatures (`ML-DSA`) where needed!\n- Identify highest-risk HNDL flows (`long-shelf-life WAN VPNs`, `TLS encrypted backups`, `healthcare/defense PII`) first inside organizational roadmaps.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:QSEC:PQC-KEM-HYBRID-MIGRATE",
+      "slug": "post-quantum-hybrid-key-exchange-x25519-mlkem768-and-tls-mtu",
+      "name": "Hybrid PQC Deployment (`X25519MLKEM768` in TLS 1.3, QUIC, & `CNSA 2.0`)",
+      "parentSlug": null,
+      "shortDescription": "Combining trusted classical `X25519` cleanly alongside NIST `FIPS 203 ML-KEM-768` so communications break only if BOTH fail, plus handling 1KB+ ClientHello MTU packet fragmentation.",
+      "secondaryDomainSlugs": [
+        "cryptography-and-post-quantum-cryptography",
+        "networking-and-network-security"
+      ],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 35,
+      "aliases": [
+        {
+          "alias": "Hybrid PQC Key Exchange",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "Hybrid PQC Deployment (`X25519MLKEM768` in TLS 1.3, QUIC, & `CNSA 2.0`)",
+        "summary": "Hybrid TLS 1.3 key agreement (`X25519 + ML-KEM-768`) protects traffic instantaneously against HNDL quantum risk while retaining proven classical ECDHE resilience during lattice maturation.",
+        "bodyMarkdown": "Modern browsers (`Chrome`, `Firefox`), Cloudflare, and Apple deploy hybrid **`X25519MLKEM768`** inside standard TLS 1.3 `ClientHello` shares (`combining ECDH shared secret || ML-KEM shared secret cleanly through HKDF!`): an attacker breaking *only* ML-KEM lattices OR *only* Curve25519 still gains zero plaintext! Operational rollouts account carefully for **`~1.2KB` larger TLS ClientHello payloads** (`crossing single 1500B Ethernet frames cleanly -> auditing buggy legacy stateful DPI/middleboxes dropping multi-segment ClientHellos!`), alongside pure-PQC **`CNSA 2.0`** roadmaps.",
+        "learningObjectives": [
+          "Audit corporate enterprise middleboxes, WAFs, and DPI firewalls against `>1500-byte` fragmented TLS 1.3 ClientHello `ML-KEM` shares cleanly.",
+          "Configure Hybrid SSH (`mlkem768x25519-sha256` / OpenSSH `sntrup761`), TLS 1.3 (`OpenSSL 3.5+` / `BoringSSL`), and WireGuard PQC PSK (`Rosenpass`) cleanly."
+        ],
+        "sections": [
+          {
+            "id": "sec-cnsa2",
+            "heading": "NSA CNSA 2.0 vs NIST Hybrid",
+            "bodyMarkdown": "While general internet TLS prioritizes hybrid `X25519MLKEM768`, US national security `CNSA 2.0` mandates pure `ML-KEM-1024`, `ML-DSA-87`, and `LMS/XMSS` directly.",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Hybrid TLS 1.3 key agreement (`X25519 + ML-KEM-768`) protects traffic instantaneously against HNDL quantum risk while retaining proven classical ECDHE resilience during lattice maturation.\n\n**Key engineering focus areas for Hybrid PQC Deployment (`X25519MLKEM768` in TLS 1.3, QUIC, & `CNSA 2.0`):**\n- Audit corporate enterprise middleboxes, WAFs, and DPI firewalls against `>1500-byte` fragmented TLS 1.3 ClientHello `ML-KEM` shares cleanly.\n- Configure Hybrid SSH (`mlkem768x25519-sha256` / OpenSSH `sntrup761`), TLS 1.3 (`OpenSSL 3.5+` / `BoringSSL`), and WireGuard PQC PSK (`Rosenpass`) cleanly.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:QSEC:CRYPTO-AGILITY-INVENTORY",
+      "slug": "cryptographic-agility-cbom-discovery-and-enterprise-pqc-migration",
+      "name": "Enterprise PQC Migration: Cryptographic Agility, `CBOM` Inventory, & Protocol Constraints",
+      "parentSlug": null,
+      "shortDescription": "Building automated `CBOM` (Cryptography Bill of Materials) discovery pipelines (`OpenSSL`/TLS/HSM/Firmware), stripping hardcoded RSA assumptions, and managing multi-KB PKI chains cleanly.",
+      "secondaryDomainSlugs": [
+        "governance-risk-and-compliance",
+        "application-security-engineering"
+      ],
+      "difficulty": "beginner",
+      "estimatedMinutes": 35,
+      "aliases": [
+        {
+          "alias": "Crypto Agility & CBOM",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "Enterprise PQC Migration: Cryptographic Agility, `CBOM` Inventory, & Protocol Constraints",
+        "summary": "Successful PQC transition relies first on building an automated `CBOM` inventory across certificates, source code, HSMs, and vendor appliances rather than swapping primitives ad hoc.",
+        "bodyMarkdown": "Decades-hardcoded assumptions (`2048-bit RSA buffers`, tiny 64-byte JWT signatures, rigid UDP packet caps) break silently when `ML-DSA` signatures balloon 30–50x (`2.4–4.6 KB`!) and certificate chains expand cleanly past ~10 KB! Under NIST/CISA **Post-Quantum Migration** playbooks (`SP 1800-38`), organizations systematically run automated **`CBOM` Discovery** (`CycloneDX CBOM` mapping every TLS endpoint, source `libcrypto` call, HSM slot, SSH host, and IoT Boot ROM cleanly), eliminate hardcoded key sizes cleanly (`Crypto-Agility`), and upgrade vendor HSMs & CAs sequentially.",
+        "learningObjectives": [
+          "Generate and interpret a **`CycloneDX CBOM`** inventorying cipher suites, key algorithms, certificate roots, and hardcoded non-agile firmware anchors cleanly.",
+          "Evaluate UDP amplification/fragmentation hazards when swapping 64B ECDSA into multi-KB `ML-DSA`/`SLH-DSA` DNSSEC, QUIC, and IKEv2 packets cleanly."
+        ],
+        "sections": [
+          {
+            "id": "sec-dnssec",
+            "heading": "DNSSEC & UDP Amplification Limits",
+            "bodyMarkdown": "Multi-kilobyte PQC DNSSEC/IKEv2 signatures hit UDP MTU caps sharply—prompting compact stateful/stateless strategies (`IKEv2 RFC 9242 fragments`, `FN-DSA Falcon`).",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Successful PQC transition relies first on building an automated `CBOM` inventory across certificates, source code, HSMs, and vendor appliances rather than swapping primitives ad hoc.\n\n**Key engineering focus areas for Enterprise PQC Migration: Cryptographic Agility, `CBOM` Inventory, & Protocol Constraints:**\n- Generate and interpret a **`CycloneDX CBOM`** inventorying cipher suites, key algorithms, certificate roots, and hardcoded non-agile firmware anchors cleanly.\n- Evaluate UDP amplification/fragmentation hazards when swapping 64B ECDSA into multi-KB `ML-DSA`/`SLH-DSA` DNSSEC, QUIC, and IKEv2 packets cleanly.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:QSEC:QKD-PHYSICS-LIMITS",
+      "slug": "quantum-key-distribution-qkd-bb84-protocols-and-real-world-attacks",
+      "name": "Quantum Key Distribution (`QKD` `BB84`), Eavesdropper Disturbance, & Operational Limits",
+      "parentSlug": null,
+      "shortDescription": "Detecting fiber eavesdropping via polarized photon collapse (`BB84`/`E91`), trusted-repeater pitfalls, photon-number splitting (`PNS`), and why NIST favors mathematical `PQC` over `QKD`.",
+      "secondaryDomainSlugs": [
+        "cryptography-and-post-quantum-cryptography",
+        "networking-and-network-security"
+      ],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 35,
+      "aliases": [
+        {
+          "alias": "Quantum Key Distribution (QKD)",
+          "aliasType": "acronym"
+        }
+      ],
+      "revision": {
+        "title": "Quantum Key Distribution (`QKD` `BB84`), Eavesdropper Disturbance, & Operational Limits",
+        "summary": "BB84 exploits photon measurement collapse to flag physical optical fiber taps cleanly yet requires classical authentication upfront, fails over long fiber without trusted repeaters, and introduces hardware detector attacks.",
+        "bodyMarkdown": "`QKD` (`BB84` single-photon states, `E91` entanglement) measures quantum bit-error rates (`QBER`) across optical fiber so passive physical fiber splitters trigger immediate eavesdropping alarms (`Information-Theoretic` key secrecy)! However, **NSA/NCSC/ANSSI highlight severe operational constraints** cleanly making mathematical **`PQC` (`ML-KEM`)** preferred across networks: QKD still requires an **authenticated classical side-channel** (needing PQC/pre-shared auth against active MitM!), loses signal beyond ~100km fiber forcing **trusted plaintext intermediate nodes**, cannot prevent physical availability fiber-cuts, and suffers analog **`Detector Blinding`** hardware side channels (`cured partially by MDI-QKD`).",
+        "learningObjectives": [
+          "Trace `BB84` rectilinear vs diagonal polarization matching, sifting, privacy amplification, and `QBER` eavesdropper alarm physics cleanly.",
+          "Articulate why NSA/GCHQ/NIST reject QKD cleanly for broad internet authentication/IP traffic in favor of pure software-deployable PQC."
+        ],
+        "sections": [
+          {
+            "id": "sec-blinding",
+            "heading": "Bright-Illumination Detector Blinding",
+            "bodyMarkdown": "Shining continuous laser light straight onto Avalanche Photodiodes (`APD`) converts single-photon Geiger detectors into linear classical sensors silently bypassing `BB84` security proofs!",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "BB84 exploits photon measurement collapse to flag physical optical fiber taps cleanly yet requires classical authentication upfront, fails over long fiber without trusted repeaters, and introduces hardware detector attacks.\n\n**Key engineering focus areas for Quantum Key Distribution (`QKD` `BB84`), Eavesdropper Disturbance, & Operational Limits:**\n- Trace `BB84` rectilinear vs diagonal polarization matching, sifting, privacy amplification, and `QBER` eavesdropper alarm physics cleanly.\n- Articulate why NSA/GCHQ/NIST reject QKD cleanly for broad internet authentication/IP traffic in favor of pure software-deployable PQC.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:QSEC:QRNG-QUANTUM-RANDOM",
+      "slug": "quantum-random-number-generators-qrng-and-bell-certified-randomness",
+      "name": "Quantum Random Number Generators (`QRNG`) & Device-Independent Randomness",
+      "parentSlug": "quantum-computing-fundamentals-qubits-superposition-and-entanglement",
+      "shortDescription": "Quantum shot-noise / beam-splitter single-photon RNG hardware (`QRNG`), laser calibration traps, and loophole-free Bell-inequality Device-Independent Randomness Beacons.",
+      "secondaryDomainSlugs": [
+        "hardware-and-silicon-security",
+        "cryptography-and-post-quantum-cryptography"
+      ],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 25,
+      "aliases": [
+        {
+          "alias": "QRNG & Certified Randomness",
+          "aliasType": "acronym"
+        }
+      ],
+      "revision": {
+        "title": "Quantum Random Number Generators (`QRNG`) & Device-Independent Randomness",
+        "summary": "Optical QRNG chips harvest intrinsic quantum vacuum/beam-splitter indeterminacy (`50/50` photon reflection), requiring strict NIST SP 800-90B conditioning and live health tests against laser hardware decay.",
+        "bodyMarkdown": "While classical CMOS ring-oscillators harvest deterministic chaotic thermal noise, **`QRNGs`** measure fundamental quantum indeterminacy (`single photons hitting 50/50 optical beam splitters`, `LED shot noise`, or `quantum tunneling`)! Operational caveat: decaying lasers or mismatched detector deadtimes bias raw output silently unless fed continuously through **NIST SP 800-90B health tests + SHA/AES DRBGs**—whereas cutting-edge **`Device-Independent QRNG`** guarantees fresh randomness mathematically via `Bell-CHSH` violation proofs even against untrusted vendor chips!",
+        "learningObjectives": [
+          "Explain why raw optical `QRNG` chips still demand continuous hardware health checks + DRBG conditioning identical to silicon TRNGs.",
+          "Contrast commercial beam-splitter QRNG modules cleanly against certified public `NIST Randomness Beacon` / Bell-test outputs."
+        ],
+        "sections": [
+          {
+            "id": "sec-qrngbias",
+            "heading": "Laser Aging Bias Caveat",
+            "bodyMarkdown": "Zero physical hardware entropy chip stays pure forever without Von-Neumann / Toeplitz hashing extractors and online adaptive tests cleanly.",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Optical QRNG chips harvest intrinsic quantum vacuum/beam-splitter indeterminacy (`50/50` photon reflection), requiring strict NIST SP 800-90B conditioning and live health tests against laser hardware decay.\n\n**Key engineering focus areas for Quantum Random Number Generators (`QRNG`) & Device-Independent Randomness:**\n- Explain why raw optical `QRNG` chips still demand continuous hardware health checks + DRBG conditioning identical to silicon TRNGs.\n- Contrast commercial beam-splitter QRNG modules cleanly against certified public `NIST Randomness Beacon` / Bell-test outputs.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:QSEC:QUANTUM-CRYPTO-MODES",
+      "slug": "symmetric-cryptanalysis-in-quantum-q1-vs-q2-superposition-models",
+      "name": "Quantum Threat Models on Symmetric Crypto (`Q1` Classical Queries vs `Q2` Quantum Chosen-Plaintext)",
+      "parentSlug": "grovers-search-algorithm-and-symmetric-cipher-hash-resilience",
+      "shortDescription": "Distinguishing realistic `Q1` adversaries (`offline Grover against captured TLS ciphertexts`) from exotic `Q2` (`Simon's algorithm` breaking CBC-MAC/Even-Mansour via superposition queries!).",
+      "secondaryDomainSlugs": [
+        "cryptography-and-post-quantum-cryptography",
+        "mathematics-for-cybersecurity"
+      ],
+      "difficulty": "research",
+      "estimatedMinutes": 30,
+      "aliases": [
+        {
+          "alias": "Q1 vs Q2 Quantum Threat Model",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "Quantum Threat Models on Symmetric Crypto (`Q1` Classical Queries vs `Q2` Quantum Chosen-Plaintext)",
+        "summary": "Classical `Q1` attackers leave `Even–Mansour` and `CBC-MAC` secure offline, whereas hypothetical `Q2` superposition oracle queries collapse CBC-MAC/Poly/OCB via `Simon's Algorithm` in polynomial queries!",
+        "bodyMarkdown": "Quantum cryptanalysts distinguish two formal threat models carefully: **`Q1`** (realistic adversaries holding quantum hardware locally performing `Grover`/`Shor` over ordinary classically sniffed data cleanly!) vs **`Q2`** (extreme hypothetical adversaries querying victim encryption APIs coherently inside quantum superposition!). Strikingly, **`Simon's Algorithm`** finds XOR periods exponentially fast—shattering `CBC-MAC`, `Even–Mansour`, and `AES-GCM-OCB` completely under unrealistic `Q2` superposition queries (`while leaving AES-256 CTR/GCM completely rock-solid under realistic Q1 threats!`).",
+        "learningObjectives": [
+          "Separate realistic `Q1` network/endpoint threat modeling cleanly from theoretical `Q2` superposition oracle attacks (`Simon's period finding`).",
+          "Note how `QROM` (Quantum Random Oracle Model) proofs strengthen modern post-quantum KEM reductions safely under `Q2` hash queries."
+        ],
+        "sections": [
+          {
+            "id": "sec-bht",
+            "heading": "Quantum Collision Finding Limits",
+            "bodyMarkdown": "Even `BHT` `O(2^(n/3))` quantum hash-collision algorithms require infeasible `2^85` coherent quantum RAM (`QRAM`), keeping `SHA-256` / `SHA-3` practical collision margins strong cleanly!",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Classical `Q1` attackers leave `Even–Mansour` and `CBC-MAC` secure offline, whereas hypothetical `Q2` superposition oracle queries collapse CBC-MAC/Poly/OCB via `Simon's Algorithm` in polynomial queries!\n\n**Key engineering focus areas for Quantum Threat Models on Symmetric Crypto (`Q1` Classical Queries vs `Q2` Quantum Chosen-Plaintext):**\n- Separate realistic `Q1` network/endpoint threat modeling cleanly from theoretical `Q2` superposition oracle attacks (`Simon's period finding`).\n- Note how `QROM` (Quantum Random Oracle Model) proofs strengthen modern post-quantum KEM reductions safely under `Q2` hash queries.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:QSEC:Q-HARDWARE-ERROR-CORR",
+      "slug": "nisq-vs-fault-tolerant-quantum-computing-surface-codes-and-magic-states",
+      "name": "Quantum Hardware Reality (`NISQ` Noise, Surface Codes, `QEC` Thresholds, & `T`-Gate Factories)",
+      "parentSlug": "quantum-computing-fundamentals-qubits-superposition-and-entanglement",
+      "shortDescription": "Why noisy 100–1000 physical `NISQ` qubits cannot factor RSA yet—tracking logical error suppression (`d`-distance Surface Codes), Clifford + non-Clifford `T`-magic-state distillation costs.",
+      "secondaryDomainSlugs": ["computer-architecture", "mathematics-for-cybersecurity"],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 30,
+      "aliases": [
+        {
+          "alias": "Fault-Tolerant Surface Codes",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "Quantum Hardware Reality (`NISQ` Noise, Surface Codes, `QEC` Thresholds, & `T`-Gate Factories)",
+        "summary": "Evaluating realistic quantum CRQC timelines requires tracking below-threshold logical qubit demonstrations (`Surface Code` + `qLDPC`) and `T`-gate distillation overhead rather than raw NISQ qubit counts.",
+        "bodyMarkdown": "Press releases boasting `'1,000 noisy physical qubits'` confuse non-experts: un-corrected `NISQ` qubits decohere inside microseconds cleanly, making Shor's modular exponentiation completely impossible! True cryptographic scale demands **Fault-Tolerant Quantum Error Correction (`QEC` — `Surface Codes` / emerging high-rate `qLDPC` codes)** encoding one clean **`Logical Qubit`** across hundreds/thousands of physical qubits below `~1%` physical gate error thresholds, alongside expensive non-Clifford **`T`-state distillation factories** accounting cleanly for most of Shor's `~20M` physical-qubit estimate.",
+        "learningObjectives": [
+          "Evaluate vendor quantum roadmaps accurately by checking `2-qubit gate fidelity`, `below-threshold logical error scaling`, and `logical qubit connectivity` cleanly instead of raw qubit marketing.",
+          "Explain why `qLDPC` sparse codes potentially reduce physical overhead cleanly relative to 2D nearest-neighbor Surface Codes."
+        ],
+        "sections": [
+          {
+            "id": "sec-qec-watch",
+            "heading": "Tracking CRQC Milestone Signals",
+            "bodyMarkdown": "Security architects track verified below-threshold QEC memory cycles (`Google Willow`, trapped-ion `qLDPC` neutral-atom logical gates) cleanly to calibrate `Z` timeline bounds.",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Evaluating realistic quantum CRQC timelines requires tracking below-threshold logical qubit demonstrations (`Surface Code` + `qLDPC`) and `T`-gate distillation overhead rather than raw NISQ qubit counts.\n\n**Key engineering focus areas for Quantum Hardware Reality (`NISQ` Noise, Surface Codes, `QEC` Thresholds, & `T`-Gate Factories):**\n- Evaluate vendor quantum roadmaps accurately by checking `2-qubit gate fidelity`, `below-threshold logical error scaling`, and `logical qubit connectivity` cleanly instead of raw qubit marketing.\n- Explain why `qLDPC` sparse codes potentially reduce physical overhead cleanly relative to 2D nearest-neighbor Surface Codes.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:QSEC:QUANTUM-CLOUD-EXEC-SEC",
+      "slug": "cloud-quantum-compute-security-blind-quantum-computing-and-circuit-ip",
+      "name": "Cloud Quantum Security: Crosstalk Side Channels, Compiler/Pulse IP Theft, & Blind QC",
+      "parentSlug": "quantum-computing-fundamentals-qubits-superposition-and-entanglement",
+      "shortDescription": "Multi-tenant physical crosstalk / readout-bleed between adjacent QPU qubits on shared superconducting chips, hiding proprietary circuits, and `Blind Quantum Computing` (`UBQC`).",
+      "secondaryDomainSlugs": [
+        "cloud-and-container-security",
+        "cryptography-and-post-quantum-cryptography"
+      ],
+      "difficulty": "advanced",
+      "estimatedMinutes": 25,
+      "aliases": [
+        {
+          "alias": "Cloud QPU & Blind QC Security",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "Cloud Quantum Security: Crosstalk Side Channels, Compiler/Pulse IP Theft, & Blind QC",
+        "summary": "Multi-tenant superconducting cloud QPUs suffer microwave qubit-coupling crosstalk and shared readout resonators unless temporally isolated or masked via Universal Blind Quantum Computing (`UBQC`).",
+        "bodyMarkdown": "Because users submit OpenQASM / Qiskit pulse circuits across shared cloud `QPU` racks (`IBM Quantum`, `AWS Braket`), researchers demonstrated cross-qubit **ZZ Crosstalk & Readout Bleed** forcing co-resident circuits into elevated errors (`Quantum DoS/Side-Channel`) alongside untrusted cloud compilers stealing proprietary VQE/QAOA circuit IP! Countermeasures schedule exclusive per-user chip execution windows (`zero spatial qubit multi-tenancy`) and advance **`Blind Quantum Computing (UBQC)`** delegating single-qubit rotations cleanly without revealing circuit structure cleanly.",
+        "learningObjectives": [
+          "Identify risks of running simultaneous unrelated tenant circuits on one superconducting microwave transmon chip cleanly.",
+          "Explain conceptual Universal Blind Quantum Computing (`UBQC`) privacy against untrusted quantum cloud hardware providers."
+        ],
+        "sections": [
+          {
+            "id": "sec-transpile",
+            "heading": "Transpiler Circuit Poisoning",
+            "bodyMarkdown": "Verify third-party quantum transpiler SDK plugins cleanly against trojan CNOT cross-couplings or subtle gate distortion injection!",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Multi-tenant superconducting cloud QPUs suffer microwave qubit-coupling crosstalk and shared readout resonators unless temporally isolated or masked via Universal Blind Quantum Computing (`UBQC`).\n\n**Key engineering focus areas for Cloud Quantum Security: Crosstalk Side Channels, Compiler/Pulse IP Theft, & Blind QC:**\n- Identify risks of running simultaneous unrelated tenant circuits on one superconducting microwave transmon chip cleanly.\n- Explain conceptual Universal Blind Quantum Computing (`UBQC`) privacy against untrusted quantum cloud hardware providers.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:QSEC:PQC-STDFAMILIES-DEEP",
+      "slug": "pqc-algorithm-families-lattices-hash-codes-and-isogeny-lessons",
+      "name": "Comparing PQC Math Families: Lattices, Stateless/Stateful Hash (`SLH-DSA`/`LMS`), Codes, & `SIKE` Lessons",
+      "parentSlug": "post-quantum-hybrid-key-exchange-x25519-mlkem768-and-tls-mtu",
+      "shortDescription": "Balancing fast small-key Lattice PQC (`ML-KEM`/`ML-DSA`) against ultra-conservative Hash Signatures (`SLH-DSA`), gigantic Code keys (`Classic McEliece`), and `SIKE`/`Rainbow` failures.",
+      "secondaryDomainSlugs": [
+        "cryptography-and-post-quantum-cryptography",
+        "mathematics-for-cybersecurity"
+      ],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 35,
+      "aliases": [
+        {
+          "alias": "NIST PQC Algorithm Trade-Offs",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "Comparing PQC Math Families: Lattices, Stateless/Stateful Hash (`SLH-DSA`/`LMS`), Codes, & `SIKE` Lessons",
+        "summary": "Diversifying PQC beyond lattices cleanly preserves resilience—combining `ML-KEM`/`ML-DSA` speed cleanly alongside ultra-conservative Hash (`SLH-DSA`/`LMS`) & Code (`HQC`) backups after `SIKE` collapsed.",
+        "bodyMarkdown": "High-profile late NIST competition breaks—classic multivariate `Rainbow` falling within weekend classical attacks and supersingular isogeny **`SIKE` falling classically inside hours via Kani's gluing theorem** (`Castryck-Decru!`)—proved why **Mathematical Diversity + Hybrid Deployment** are paramount! Enterprises standardize default speed on Lattice **`ML-KEM`** + **`ML-DSA`** (or compact `FN-DSA Falcon`), adopt zero-extra-assumption Hash **`SLH-DSA (SPHINCS+)` / `LMS/XMSS`** for long-lived offline Root CAs & Boot ROMs cleanly, and diversify KEMs via **`HQC`** code crypto.",
+        "learningObjectives": [
+          "Match each NIST PQC family cleanly (`ML-KEM`/`ML-DSA` general TLS/apps, `SLH-DSA`/`LMS` conservative Root/Boot signing, `HQC` diverse backup KEM) cleanly!",
+          "Explain why stateful hash schemes (`LMS`/`XMSS`) require ironclad monotonic counter discipline (`reusing one OTS leaf leaks keys trivially!`)"
+        ],
+        "sections": [
+          {
+            "id": "sec-lms-state",
+            "heading": "Stateful LMS/XMSS Danger",
+            "bodyMarkdown": "VM cloning or VM snapshot rollbacks on `LMS`/`XMSS` servers break signatures instantly via one-time leaf reuse—reserve stateful schemes strictly for single-HSM firmware/root keys!",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Diversifying PQC beyond lattices cleanly preserves resilience—combining `ML-KEM`/`ML-DSA` speed cleanly alongside ultra-conservative Hash (`SLH-DSA`/`LMS`) & Code (`HQC`) backups after `SIKE` collapsed.\n\n**Key engineering focus areas for Comparing PQC Math Families: Lattices, Stateless/Stateful Hash (`SLH-DSA`/`LMS`), Codes, & `SIKE` Lessons:**\n- Match each NIST PQC family cleanly (`ML-KEM`/`ML-DSA` general TLS/apps, `SLH-DSA`/`LMS` conservative Root/Boot signing, `HQC` diverse backup KEM) cleanly!\n- Explain why stateful hash schemes (`LMS`/`XMSS`) require ironclad monotonic counter discipline (`reusing one OTS leaf leaks keys trivially!`)",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:QSEC:QUANTUM-MONEY-CRYPTO",
+      "slug": "quantum-internet-bell-state-networks-entanglement-routing-and-qcrypt",
+      "name": "Quantum Networks (`Quantum Internet`, Repeater Swapping, & Quantum Money / `CDT` Tokens)",
+      "parentSlug": "quantum-key-distribution-qkd-bb84-protocols-and-real-world-attacks",
+      "shortDescription": "Future entanglement distribution links (`Bell-state swapping`, `Quantum Memories`), uncloneable Quantum Lightning/Money protocols, and Quantum Certified Deletion.",
+      "secondaryDomainSlugs": ["networking-and-network-security", "mathematics-for-cybersecurity"],
+      "difficulty": "advanced",
+      "estimatedMinutes": 25,
+      "aliases": [
+        {
+          "alias": "Quantum Networking & Certified Deletion",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "Quantum Networks (`Quantum Internet`, Repeater Swapping, & Quantum Money / `CDT` Tokens)",
+        "summary": "Beyond simple point-to-point fiber QKD, entanglement-swapping quantum repeaters promise true end-to-end Bell links unlocking uncloneable quantum tokens and Certified Deletion.",
+        "bodyMarkdown": "While current metropolitan `QKD` trusts intermediate classical key-relay hops (`breaking end-to-end secrecy inside repeater rooms`), emerging **Quantum Repeaters** distribute entangled Bell pairs straight end-to-end across fiber via **`Entanglement Swapping` + Quantum Memories** without ever measuring plaintext keys! Beyond key agreement, quantum information theory unlocks capabilities classically impossible cleanly: unforgeable **`Quantum Money/Tokens`** guaranteed uncopyable by physics and **`Quantum Certified Deletion`** letting servers prove cryptographically that deleted ciphertexts are physically gone.",
+        "learningObjectives": [
+          "Contrast untrusted physical intermediate `QKD Trusted Nodes` vs genuine end-to-end `Entanglement-Swapping Quantum Repeaters` cleanly.",
+          "Describe classical impossibility vs quantum realization of provable `Certified Deletion` and uncloneable tokens."
+        ],
+        "sections": [
+          {
+            "id": "sec-cdel",
+            "heading": "Classical vs Quantum Primitives",
+            "bodyMarkdown": "Note practically deployed `Quantum Networks` stay niche/research R&D while `ML-KEM`/`ML-DSA` protect global IP networks immediately cleanly!",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Beyond simple point-to-point fiber QKD, entanglement-swapping quantum repeaters promise true end-to-end Bell links unlocking uncloneable quantum tokens and Certified Deletion.\n\n**Key engineering focus areas for Quantum Networks (`Quantum Internet`, Repeater Swapping, & Quantum Money / `CDT` Tokens):**\n- Contrast untrusted physical intermediate `QKD Trusted Nodes` vs genuine end-to-end `Entanglement-Swapping Quantum Repeaters` cleanly.\n- Describe classical impossibility vs quantum realization of provable `Certified Deletion` and uncloneable tokens.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:QSEC:SUB-QSEC-DETERM-SHOR-CIRC",
+      "slug": "shor-circuit-components-modular-exp-phase-estimation-and-qft",
+      "name": "Dissecting Shor's Circuit: Quantum Phase Estimation (`QPE`) & Modular Exponentiation",
+      "parentSlug": "shors-algorithm-integer-factorization-and-ecc-breaking",
+      "shortDescription": "Breaking down `QPE` + controlled modular multipliers `U_a |y> = |a y mod N>`, inverse QFT interference peaks, and Gidney modular-window resource optimizations.",
+      "secondaryDomainSlugs": ["mathematics-for-cybersecurity", "computer-architecture"],
+      "difficulty": "research",
+      "estimatedMinutes": 35,
+      "aliases": [
+        {
+          "alias": "Shor QPE Circuit Internals",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "Dissecting Shor's Circuit: Quantum Phase Estimation (`QPE`) & Modular Exponentiation",
+        "summary": "Over 99% of Shor's quantum runtime executes controlled reversible modular multiplication `a^(2^k) mod N`, making windowed arithmetic reductions drive hardware feasibility.",
+        "bodyMarkdown": "Inside Shor's circuit, the `Inverse QFT` takes trivial `O(n^2)` (or approximate `O(n log n)`) gates cleanly—almost ALL resource depth burns inside controlled reversible arithmetic evaluating **`f(x) = a^x mod N`** in superposition across un-garbage-collected ancilla registers (`uncomputing intermediate carry bits cleanly!`). Optimizations by Gidney–Ekerå (`2021`) using windowed lookup arithmetic + Regev's multi-dimensional period variants systematically cut qubit-hour estimates (`remaining cleanly in millions of physical fault-tolerant qubits!`).",
+        "learningObjectives": [
+          "Trace why reversible quantum circuits MUST uncompute temporary modular-adder ancillas so phase interference stays pure cleanly.",
+          "Explain how classical post-processing (`Continued Fractions`) extracts period `r` and computes factors `gcd(a^(r/2) +- 1, N)` cleanly."
+        ],
+        "sections": [
+          {
+            "id": "sec-regev",
+            "heading": "Regev Multi-Dimensional Circuit",
+            "bodyMarkdown": "Modern sub-quadratic gate-count trade-offs (`Regev 2023`) trim logical circuit gate depth cleanly at higher classical lattice post-processing space.",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Over 99% of Shor's quantum runtime executes controlled reversible modular multiplication `a^(2^k) mod N`, making windowed arithmetic reductions drive hardware feasibility.\n\n**Key engineering focus areas for Dissecting Shor's Circuit: Quantum Phase Estimation (`QPE`) & Modular Exponentiation:**\n- Trace why reversible quantum circuits MUST uncompute temporary modular-adder ancillas so phase interference stays pure cleanly.\n- Explain how classical post-processing (`Continued Fractions`) extracts period `r` and computes factors `gcd(a^(r/2) +- 1, N)` cleanly.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:QSEC:SUB-QSEC-PQC-IMPL-SIDE",
+      "slug": "post-quantum-implementation-hazards-kyber-slash-and-timing-leaks",
+      "name": "Implementing PQC Safely: `KyberSlash` Constant-Time Bugs & `FO` Re-Encryption Leaks",
+      "parentSlug": "post-quantum-hybrid-key-exchange-x25519-mlkem768-and-tls-mtu",
+      "shortDescription": "Why non-constant division ops inside naive ML-KEM decoding leaked secret keys remotely over timing (`KyberSlash`) and why PQC power/EM side channels demand masked decoders.",
+      "secondaryDomainSlugs": [
+        "cryptography-and-post-quantum-cryptography",
+        "hardware-and-silicon-security"
+      ],
+      "difficulty": "advanced",
+      "estimatedMinutes": 30,
+      "aliases": [
+        {
+          "alias": "KyberSlash & PQC Timing Bugs",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "Implementing PQC Safely: `KyberSlash` Constant-Time Bugs & `FO` Re-Encryption Leaks",
+        "summary": "Lattice math introduces sneaky compiler constant-time pitfalls (`variable-time integer division /` -> `KyberSlash`, sampling rejection leaks, and `ML-DSA` secret bounds leaks!).",
+        "bodyMarkdown": "Remember `KyberSlash` (`2023`)! Standard C message decoding computed `t / q` using variable-latency CPU hardware integer division (`DIV`), letting remote/local timing attackers recover full `ML-KEM` secret keys directly from message decoding cycles even inside famous reference codebases (`replace / with constant-time Montgomery/shift multiplies cleanly!`)! Equally, `ML-DSA` rejection-sampling loops must discard failed nonces strictly without leaking side-channel abort correlations (`run dudect + Valgrind ctgrind tests cleanly on EVERY PQC build`).",
+        "learningObjectives": [
+          "Inspect C/Rust lattice code strictly eliminating runtime `/` and `%` division operators on secret variables (`Barrett`/`Montgomery` constant-time arithmetic!).",
+          "Explain `Fujisaki-Okamoto (FO)` deterministic re-encryption implicit rejection inside `ML-KEM` protecting against active chosen-ciphertext oracle probing."
+        ],
+        "sections": [
+          {
+            "id": "sec-ctgrind",
+            "heading": "Automated Constant-Time CI",
+            "bodyMarkdown": "Running `Valgrind ctgrind`/`BINSEC` taint checks on CI guarantees future compiler versions don't silently turn branchless `ML-KEM` masks back into conditional branches!",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Lattice math introduces sneaky compiler constant-time pitfalls (`variable-time integer division /` -> `KyberSlash`, sampling rejection leaks, and `ML-DSA` secret bounds leaks!).\n\n**Key engineering focus areas for Implementing PQC Safely: `KyberSlash` Constant-Time Bugs & `FO` Re-Encryption Leaks:**\n- Inspect C/Rust lattice code strictly eliminating runtime `/` and `%` division operators on secret variables (`Barrett`/`Montgomery` constant-time arithmetic!).\n- Explain `Fujisaki-Okamoto (FO)` deterministic re-encryption implicit rejection inside `ML-KEM` protecting against active chosen-ciphertext oracle probing.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:QSEC:SUB-QSEC-CBOM-SPDX",
+      "slug": "generating-and-auditing-cryptographic-bills-of-materials-cbom",
+      "name": "Discovering Vulnerable Crypto at Scale: Static/Network Scanners & `CycloneDX CBOM`",
+      "parentSlug": "cryptographic-agility-cbom-discovery-and-enterprise-pqc-migration",
+      "shortDescription": "Automating enterprise discovery of embedded RSA/ECC keys across Git source (`cbomkit`/`Semgrep`), containers, PKI CAs, and live `TLS`/`SSH` endpoints inside CycloneDX `CBOM` JSON.",
+      "secondaryDomainSlugs": [
+        "application-security-engineering",
+        "governance-risk-and-compliance"
+      ],
+      "difficulty": "beginner",
+      "estimatedMinutes": 25,
+      "aliases": [
+        {
+          "alias": "CycloneDX CBOM Discovery",
+          "aliasType": "acronym"
+        }
+      ],
+      "revision": {
+        "title": "Discovering Vulnerable Crypto at Scale: Static/Network Scanners & `CycloneDX CBOM`",
+        "summary": "You cannot migrate quantum-vulnerable cryptography you cannot locate—making automated `CBOM` emission across repos, binaries, PKI, and API endpoints Step 1 of PQC migration.",
+        "bodyMarkdown": "Enterprise migrations stall cleanly when forgotten internal APIs, embedded appliance firmware, or ancient SSH keys carry hardcoded 1024-bit RSA! **`CycloneDX v1.6+ CBOM`** establishes a standardized JSON inventory recording every discovered algorithm (`AES-128-GCM`, `ECDSA-P256`, `RSA-2048`), OID, mode, padding, key size, activation status, and owner—populated continuously via Git AST scanners (`IBM cbomkit` / `Semgrep`), live network TLS/QUIC/SSH scanners, and CA certificate logs to drive prioritized risk roadmaps cleanly.",
+        "learningObjectives": [
+          "Populate standardized `CycloneDX CBOM` asset graphs cleanly combining static code detection with live network TLS/SSH handshake telemetry.",
+          "Prioritize High-Shelf-Life Confidentiality protocols cleanly ahead of low-sensitivity internal ephemeral links during phased PQC rollout."
+        ],
+        "sections": [
+          {
+            "id": "sec-agilcfg",
+            "heading": "Eliminate Hardcoded Algorithm Checks",
+            "bodyMarkdown": "Replace brittle `key.algorithm == 'RSA'` app logic and fixed 256-byte DB key columns cleanly with flexible algorithm-agnostic wrappers!",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "You cannot migrate quantum-vulnerable cryptography you cannot locate—making automated `CBOM` emission across repos, binaries, PKI, and API endpoints Step 1 of PQC migration.\n\n**Key engineering focus areas for Discovering Vulnerable Crypto at Scale: Static/Network Scanners & `CycloneDX CBOM`:**\n- Populate standardized `CycloneDX CBOM` asset graphs cleanly combining static code detection with live network TLS/SSH handshake telemetry.\n- Prioritize High-Shelf-Life Confidentiality protocols cleanly ahead of low-sensitivity internal ephemeral links during phased PQC rollout.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:QSEC:SUB-QSEC-QKD-MDI-SATELLITE",
+      "slug": "measurement-device-independent-qkd-and-leo-satellite-qkd-tradeoffs",
+      "name": "`MDI-QKD`, Twin-Field QKD, & LEO Satellite Optical QKD Trade-Offs",
+      "parentSlug": "quantum-key-distribution-qkd-bb84-protocols-and-real-world-attacks",
+      "shortDescription": "Closing bright-laser APD detector blinding via `MDI-QKD` Bell-measurement relays, extending fiber reach via `TF-QKD`, and weather/beam limits on space-based LEO QKD.",
+      "secondaryDomainSlugs": [
+        "wireless-and-rf-security",
+        "electronics-and-electrical-engineering"
+      ],
+      "difficulty": "advanced",
+      "estimatedMinutes": 25,
+      "aliases": [
+        {
+          "alias": "MDI-QKD & Satellite QKD",
+          "aliasType": "acronym"
+        }
+      ],
+      "revision": {
+        "title": "`MDI-QKD`, Twin-Field QKD, & LEO Satellite Optical QKD Trade-Offs",
+        "summary": "Measurement-Device-Independent (`MDI-QKD`) removes detector blinding flaws cleanly inside untrusted central nodes—yet still retains high cost, optical weather/loss limits, and classical authentication requirements.",
+        "bodyMarkdown": "To repair classical detector side-channel breaks in QKD receivers, **`MDI-QKD`** and **`Twin-Field (TF) QKD`** reverse the optical geometry cleanly: both Alice and Bob transmit weak pulses cleanly into an *completely untrusted* central Charlie Bell-state relay (`immune to detector blinding even if Eve builds Charlie cleanly!`), doubling metro optical fiber reach past ~500km! Even spaceborne LEO `Micius`-class satellite QKD trades ground-fiber relays away cleanly only at extreme orbital tracking, clear-sky weather windows, and low key bitrates.",
+        "learningObjectives": [
+          "Contrast standard trusted-relay QKD detector exposure cleanly against `MDI-QKD` untrusted measurement center security.",
+          "Assess practical cost, cloud-weather outage, and low-bitrate realities separating optical Satellite QKD from global software PQC (`ML-KEM`) deployment."
+        ],
+        "sections": [
+          {
+            "id": "sec-source",
+            "heading": "Source Trojan-Horse Side Channels",
+            "bodyMarkdown": "Remember `MDI-QKD` closes *detector* attacks cleanly yet Alice/Bob still guard *photon laser emitters* strictly against Trojan-horse reflective probing!",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Measurement-Device-Independent (`MDI-QKD`) removes detector blinding flaws cleanly inside untrusted central nodes—yet still retains high cost, optical weather/loss limits, and classical authentication requirements.\n\n**Key engineering focus areas for `MDI-QKD`, Twin-Field QKD, & LEO Satellite Optical QKD Trade-Offs:**\n- Contrast standard trusted-relay QKD detector exposure cleanly against `MDI-QKD` untrusted measurement center security.\n- Assess practical cost, cloud-weather outage, and low-bitrate realities separating optical Satellite QKD from global software PQC (`ML-KEM`) deployment.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:QSEC:SUB-QSEC-STATEFUL-LMS-XMSS",
+      "slug": "stateful-hash-signatures-lms-hss-xmss-and-hsm-state-sync-risks",
+      "name": "Hash-Based Signatures: Stateful (`LMS`/`XMSS`) One-Time Traps vs Stateless `SLH-DSA`",
+      "parentSlug": "pqc-algorithm-families-lattices-hash-codes-and-isogeny-lessons",
+      "shortDescription": "Why cloning an HSM/VM running `LMS`/`XMSS` destroys WOTS+ one-time security immediately (`CNSA 2.0` hardware signing rules) vs safe stateless `SLH-DSA (FIPS 205)`.",
+      "secondaryDomainSlugs": [
+        "hardware-and-silicon-security",
+        "cryptography-and-post-quantum-cryptography"
+      ],
+      "difficulty": "advanced",
+      "estimatedMinutes": 30,
+      "aliases": [
+        {
+          "alias": "LMS / XMSS vs SLH-DSA",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "Hash-Based Signatures: Stateful (`LMS`/`XMSS`) One-Time Traps vs Stateless `SLH-DSA`",
+        "summary": "Stateful Merkle trees (`LMS`/`XMSS`) achieve tiny ultra-fast post-quantum Boot ROM verification yet catastrophically fail if key-state counters ever roll back cleanly (`never clone stateful HSM keys!`).",
+        "bodyMarkdown": "`NIST SP 800-208` (`LMS`/`HSS` and `XMSS`) delivers ultra-compact (`~2.5 KB`!) blazing-fast verification ideal inside tiny immutable CPU/UEFI Boot ROMs (`anchored solely in SHA-256`!). However, every leaf relies on a **One-Time Winternitz (`WOTS+`) Key**—signing TWO distinct messages with identical state index (`VM snapshot restore`, `active-active backup cloning`, `filesystem rollback`) immediately leaks secret hash preimages letting attackers forge arbitrary valid signatures! Always confine `LMS`/`XMSS` cleanly inside single non-clonable FIPS HSMs or choose stateless **`FIPS 205 SLH-DSA`** cleanly for general software/CAs.",
+        "learningObjectives": [
+          "Prove why signing two distinct hashes under identical `WOTS+` One-Time Signature indices leaks hash chains cleanly.",
+          "Match tiny firmware verification (`LMS` strict hardware monotonic HSMs) cleanly against general PKI CAs (`SLH-DSA` / `ML-DSA`)."
+        ],
+        "sections": [
+          {
+            "id": "sec-hsmmon",
+            "heading": "Strict HSM Non-Cloning Guards",
+            "bodyMarkdown": "FIPS 140-3 Level 3 HSMs block export/restore of `LMS`/`XMSS` partitions natively or reserve disjoint tree sub-ranges cleanly across backup appliances.",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Stateful Merkle trees (`LMS`/`XMSS`) achieve tiny ultra-fast post-quantum Boot ROM verification yet catastrophically fail if key-state counters ever roll back cleanly (`never clone stateful HSM keys!`).\n\n**Key engineering focus areas for Hash-Based Signatures: Stateful (`LMS`/`XMSS`) One-Time Traps vs Stateless `SLH-DSA`:**\n- Prove why signing two distinct hashes under identical `WOTS+` One-Time Signature indices leaks hash chains cleanly.\n- Match tiny firmware verification (`LMS` strict hardware monotonic HSMs) cleanly against general PKI CAs (`SLH-DSA` / `ML-DSA`).",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:QSEC:SUB-QSEC-HYBRID-COMBINER",
+      "slug": "pqc-hybrid-kem-combiners-and-downgrade-resistance-in-ietf",
+      "name": "Secure Hybrid `KEM` Combiners (`X-Wing` / `IETF`), Binding Transcripts, & Downgrade Guards",
+      "parentSlug": "post-quantum-hybrid-key-exchange-x25519-mlkem768-and-tls-mtu",
+      "shortDescription": "Designing IND-CCA2-preserving Dual-KEM combiners cleanly hashing `(ss_pq || ss_ecdh || ct_pq || pk_pq || ct_ecdh)` (`X-Wing`), stopping cipher-suite downgrade tricks cleanly.",
+      "secondaryDomainSlugs": ["cryptography-and-post-quantum-cryptography"],
+      "difficulty": "research",
+      "estimatedMinutes": 25,
+      "aliases": [
+        {
+          "alias": "Hybrid KEM Combiners (X-Wing)",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "Secure Hybrid `KEM` Combiners (`X-Wing` / `IETF`), Binding Transcripts, & Downgrade Guards",
+        "summary": "Naive concatenation of hybrid secrets fails theoretical IND-CCA2 proofs unless KDF combiners explicitly bind public keys and ciphertexts (`X-Wing` / `TLS 1.3` transcript hashes).",
+        "bodyMarkdown": "When blending classical `X25519` cleanly with post-quantum `ML-KEM-768`, simply XORing shared secrets loses security cleanly if one KEM allows ciphertext malleability/re-randomization (`breaking IND-CCA2!`). Cryptographically verified combiners such as **`X-Wing`** (`SHA3-256(label || ss_mlkem || ss_x25519 || ct_x25519 || pk_x25519)`) and **TLS 1.3 Transcript Key Schedule** bind ciphertexts and ephemeral public keys directly into Key Derivation (`remaining IND-CCA2 secure cleanly as long as AT LEAST ONE component holds`), while explicit `SupportedGroups` transcript hashes stop classical downgrade MitMs.",
+        "learningObjectives": [
+          "Verify why KDF hybrid combiners MUST bind `ct` and `pk` transcripts alongside shared secrets (`preventing malleability-splitting`).",
+          "Enforce strict TLS 1.3 downgrade sentinel checks and server `SupportedGroups` policies cleanly."
+        ],
+        "sections": [
+          {
+            "id": "sec-indcca-comb",
+            "heading": "Dual-Signature Hybrid Caveats",
+            "bodyMarkdown": "Dual hybrid X.509 certificate chains must enforce strict `'Verify ALL'` semantics cleanly—never `'Accept if EITHER verifies'` (`which lowers security to the WEAKEST signature!`).",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Naive concatenation of hybrid secrets fails theoretical IND-CCA2 proofs unless KDF combiners explicitly bind public keys and ciphertexts (`X-Wing` / `TLS 1.3` transcript hashes).\n\n**Key engineering focus areas for Secure Hybrid `KEM` Combiners (`X-Wing` / `IETF`), Binding Transcripts, & Downgrade Guards:**\n- Verify why KDF hybrid combiners MUST bind `ct` and `pk` transcripts alongside shared secrets (`preventing malleability-splitting`).\n- Enforce strict TLS 1.3 downgrade sentinel checks and server `SupportedGroups` policies cleanly.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:QSEC:SUB-QSEC-ZKP-PQC-FUTURE",
+      "slug": "quantum-safe-zero-knowledge-starks-vs-broken-groth16-pairings",
+      "name": "Quantum Resilience of Privacy Tech & `Web3`: Pairing `SNARKs` (`Broken`) vs `STARKs` (`Safe`)",
+      "parentSlug": "shors-algorithm-integer-factorization-and-ecc-breaking",
+      "shortDescription": "Why elliptic-curve bilinear pairing SNARKs (`Groth16`/`KZG`) break under Shor cleanly (`allowing forged fake ZK proofs!`), unlike transparent hash/lattice `ZK-STARKs`.",
+      "secondaryDomainSlugs": [
+        "blockchain-and-web3-security",
+        "cryptography-and-post-quantum-cryptography"
+      ],
+      "difficulty": "advanced",
+      "estimatedMinutes": 25,
+      "aliases": [
+        {
+          "alias": "Post-Quantum Zero-Knowledge (STARKs)",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "Quantum Resilience of Privacy Tech & `Web3`: Pairing `SNARKs` (`Broken`) vs `STARKs` (`Safe`)",
+        "summary": "Shor's discrete-log quantum break shatters elliptic-curve commitments (`Pedersen`/`Groth16`/`KZG`)—demanding migration toward hash-only `ZK-STARKs` (`FRI`) and lattice ZKP for long-term chains.",
+        "bodyMarkdown": "While public blockchains worry urgently about quantum Shor attacks breaking exposed `ECDSA` user funds, **Zero-Knowledge privacy systems (`Zcash`, `Groth16` rollups, `KZG` blobs)** face a double hazard: **Soundness** collapses under discrete-log Shor (`CRQCs forge fake counterfeit mint proofs silently if setup points solve DL!`) AND **Zero-Knowledge Hiding** collapses retrospectively (`HNDL` against non-perfectly-hiding Pedersen/ElGamal commitments)! Migrating commitments strictly toward **Symmetric Hash `FRI` / `ZK-STARKs`** + **Lattice Proofs (`LaBRADOR`)** achieves post-quantum soundness.",
+        "learningObjectives": [
+          "Distinguish computational zero-knowledge commitments (`exposed to HNDL privacy unblinding!`) vs statistically hiding commitments paired with post-quantum hash STARKs.",
+          "Plan PQC migration strategies safely cleanly for dormant blockchain/Web3 smart-account architectures (`Account Abstraction ML-DSA`/`SLH-DSA`)."
+        ],
+        "sections": [
+          {
+            "id": "sec-web3pqc",
+            "heading": "Hash-Hidden Public Keys Save Legacy EOAs",
+            "bodyMarkdown": "Note hashed `Keccak256(pubkey)` addresses that have NEVER spent out (`never published raw ECDSA pubkey cleanly!`) remain safely quantum-resistant until revealed in mempools!",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Shor's discrete-log quantum break shatters elliptic-curve commitments (`Pedersen`/`Groth16`/`KZG`)—demanding migration toward hash-only `ZK-STARKs` (`FRI`) and lattice ZKP for long-term chains.\n\n**Key engineering focus areas for Quantum Resilience of Privacy Tech & `Web3`: Pairing `SNARKs` (`Broken`) vs `STARKs` (`Safe`):**\n- Distinguish computational zero-knowledge commitments (`exposed to HNDL privacy unblinding!`) vs statistically hiding commitments paired with post-quantum hash STARKs.\n- Plan PQC migration strategies safely cleanly for dormant blockchain/Web3 smart-account architectures (`Account Abstraction ML-DSA`/`SLH-DSA`).",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:QSEC:QEC-SURFACE-CODES",
+      "slug": "quantum-error-correction-surface-codes-and-fault-tolerant-thresholds",
+      "name": "Quantum Error Correction (`QEC`): Surface Codes, `qLDPC`, & Fault-Tolerant Thresholds",
+      "parentSlug": null,
+      "shortDescription": "Encoding fragile physical qubits into logical states via stabilizer parity measurements below the ~1% surface-code error threshold to enable deep Shor circuits.",
+      "secondaryDomainSlugs": ["mathematics-for-cybersecurity", "computer-science-fundamentals"],
+      "difficulty": "advanced",
+      "estimatedMinutes": 40,
+      "aliases": [
+        {
+          "alias": "Quantum Error Correction & Surface Codes",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "Quantum Error Correction (`QEC`): Surface Codes, `qLDPC`, & Fault-Tolerant Thresholds",
+        "summary": "Fault-tolerant quantum computation requires suppressing physical gate errors below the stabilizer threshold so larger code distances exponentially reduce logical error rates.",
+        "bodyMarkdown": "Because no-cloning forbids naive repetition copies, **Quantum Error Correction (`QEC`)** entangles physical qubits on 2D lattices (`Surface Codes`) or sparse Tanner graphs (`qLDPC` codes) and repeatedly measures multi-qubit `X`/`Z` parity stabilizers without collapsing the encoded logical qubit. Once physical two-qubit gate error rates sit cleanly below the code threshold (`~0.5%–1%` for surface codes), increasing code distance `d` suppresses logical errors exponentially, creating the architectural divide between current noisy `NISQ` devices and future fault-tolerant `CRQCs`.",
+        "learningObjectives": [
+          "Explain why measuring stabilizer syndromes detects bit-flip (`X`) and phase-flip (`Z`) errors without disturbing logical superpositions.",
+          "Compare surface-code physical qubit overhead against emerging higher-rate `qLDPC` memory architectures."
+        ],
+        "sections": [
+          {
+            "id": "sec-qec-scale",
+            "heading": "Why Qubit Count Alone Misleads",
+            "bodyMarkdown": "Ten thousand noisy physical qubits above threshold cannot execute Shor's algorithm, whereas a few thousand low-error logical qubits encoded cleanly below threshold can.",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Fault-tolerant quantum computation requires suppressing physical gate errors below the stabilizer threshold so larger code distances exponentially reduce logical error rates.\n\n**Key engineering focus areas for Quantum Error Correction (`QEC`): Surface Codes, `qLDPC`, & Fault-Tolerant Thresholds:**\n- Explain why measuring stabilizer syndromes detects bit-flip (`X`) and phase-flip (`Z`) errors without disturbing logical superpositions.\n- Compare surface-code physical qubit overhead against emerging higher-rate `qLDPC` memory architectures.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.1."
+      }
+    },
+    {
+      "canonicalId": "CNX:QSEC:SUB-QSEC-NISQ-LIMITS",
+      "slug": "nisq-decoherence-limits-and-variational-quantum-circuits",
+      "name": "`NISQ` Decoherence Limits (`T1`/`T2`), Gate Fidelity, & Variational Circuit Constraints",
+      "parentSlug": "quantum-error-correction-surface-codes-and-fault-tolerant-thresholds",
+      "shortDescription": "Understanding amplitude damping (`T1`), dephasing (`T2`), two-qubit gate error compounding, and why current `NISQ` devices cannot threaten RSA or ECC.",
+      "secondaryDomainSlugs": ["mathematics-for-cybersecurity"],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 25,
+      "aliases": [
+        {
+          "alias": "NISQ Decoherence & Noise",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "`NISQ` Decoherence Limits (`T1`/`T2`), Gate Fidelity, & Variational Circuit Constraints",
+        "summary": "Unprotected `NISQ` processors lose coherence exponentially with circuit depth and gate count, strictly bounding practical quantum cryptanalysis on current hardware.",
+        "bodyMarkdown": "In Noisy Intermediate-Scale Quantum (`NISQ`) systems, environmental coupling drives relaxation (`T1`) and phase decoherence (`T2`), while microwave or laser control imperfections accumulate across `CNOT`/two-qubit layers. Even with zero-noise extrapolation (`error mitigation`, not true fault tolerance), circuit volumes decay exponentially, preventing Shor-scale modular arithmetic without full `QEC`.",
+        "learningObjectives": [
+          "Distinguish error mitigation (post-processing biased expectation values) from scalable fault-tolerant quantum error correction.",
+          "Assess public vendor `qubit` announcements using two-qubit gate fidelity, connectivity topology, and `T1/T2` coherence ratios."
+        ],
+        "sections": [
+          {
+            "id": "sec-qv-clops",
+            "heading": "Benchmarks Beyond Raw Qubits",
+            "bodyMarkdown": "Track `Quantum Volume` and `CLOPS` (`Circuit Layer Operations Per Second`) alongside logical-qubit error-rate milestones rather than headline physical qubit counts.",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Unprotected `NISQ` processors lose coherence exponentially with circuit depth and gate count, strictly bounding practical quantum cryptanalysis on current hardware.\n\n**Key engineering focus areas for `NISQ` Decoherence Limits (`T1`/`T2`), Gate Fidelity, & Variational Circuit Constraints:**\n- Distinguish error mitigation (post-processing biased expectation values) from scalable fault-tolerant quantum error correction.\n- Assess public vendor `qubit` announcements using two-qubit gate fidelity, connectivity topology, and `T1/T2` coherence ratios.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.1."
+      }
+    },
+    {
+      "canonicalId": "CNX:QSEC:SUB-QSEC-MAGIC-DISTILL",
+      "slug": "magic-state-distillation-t-gates-and-resource-estimation",
+      "name": "Non-Clifford `T`-Gate Factories, Magic-State Distillation, & Fault-Tolerant Budgets",
+      "parentSlug": "quantum-error-correction-surface-codes-and-fault-tolerant-thresholds",
+      "shortDescription": "Why fault-tolerant universal computing requires expensive magic-state distillation factories for `T`/`Toffoli` gates that dominate CRQC physical footprint and runtime.",
+      "secondaryDomainSlugs": ["computer-architecture", "mathematics-for-cybersecurity"],
+      "difficulty": "advanced",
+      "estimatedMinutes": 30,
+      "aliases": [
+        {
+          "alias": "Magic-State Distillation",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "Non-Clifford `T`-Gate Factories, Magic-State Distillation, & Fault-Tolerant Budgets",
+        "summary": "Clifford operations execute cheaply via lattice surgery, whereas non-Clifford `T` and `Toffoli` gates needed for modular multiplication require dedicated magic-state factories.",
+        "bodyMarkdown": "By the Eastin-Knill theorem, no quantum error-correcting code supports a transversal universal gate set directly. Surface-code architectures implement Clifford gates (`H`, `S`, `CNOT`) via planar lattice surgery and inject noisy non-Clifford `|T>` states that must pass through `15-to-1` or `magic-state cultivation` factories. Minimizing `Toffoli` count (`T-depth`) in quantum adders is therefore the primary lever driving down CRQC runtime estimates for RSA and ECC.",
+        "learningObjectives": [
+          "Identify why Shor modular exponentiation requires massive non-Clifford `T`-gate synthesis budgets.",
+          "Evaluate how architectural advances such as magic-state cultivation shrink projected CRQC timelines."
+        ],
+        "sections": [
+          {
+            "id": "sec-toffoli-budget",
+            "heading": "Footprint Split: Memory vs Factories",
+            "bodyMarkdown": "Modern resource estimates allocate substantial planar footprint to distillation factories feeding `Toffoli` gates into modular-arithmetic registers.",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Clifford operations execute cheaply via lattice surgery, whereas non-Clifford `T` and `Toffoli` gates needed for modular multiplication require dedicated magic-state factories.\n\n**Key engineering focus areas for Non-Clifford `T`-Gate Factories, Magic-State Distillation, & Fault-Tolerant Budgets:**\n- Identify why Shor modular exponentiation requires massive non-Clifford `T`-gate synthesis budgets.\n- Evaluate how architectural advances such as magic-state cultivation shrink projected CRQC timelines.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.1."
+      }
+    },
+    {
+      "canonicalId": "CNX:QSEC:SUB-QSEC-CLOUD-CROSSTALK",
+      "slug": "quantum-computing-side-channels-crosstalk-and-pulse-faults",
+      "name": "Quantum Hardware Faults: Qubit Crosstalk, Thermal Drift, & Control-Plane Telemetry",
+      "parentSlug": "quantum-error-correction-surface-codes-and-fault-tolerant-thresholds",
+      "shortDescription": "Assessing physical crosstalk, frequency collisions, cryo-CMOS RF noise, and side-channel power signatures in cryogenic quantum control electronics.",
+      "secondaryDomainSlugs": [
+        "electronics-and-electrical-engineering",
+        "hardware-and-silicon-security"
+      ],
+      "difficulty": "advanced",
+      "estimatedMinutes": 25,
+      "aliases": [
+        {
+          "alias": "Quantum Crosstalk & Control Security",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "Quantum Hardware Faults: Qubit Crosstalk, Thermal Drift, & Control-Plane Telemetry",
+        "summary": "Superconducting and photonic QPUs depend on sensitive microwave pulses, FPGA sequencers, and room-temperature DACs susceptible to calibration drift and crosstalk.",
+        "bodyMarkdown": "Security boundaries of quantum processors extend into their classical control electronics: FPGA pulse sequencers, coaxial attenuator stacks inside dilution refrigerators, and shared coupler buses. Neighboring-qubit `ZZ` crosstalk can correlate readout distributions or inject calibrated calibration bias if multi-program execution shares physical frequency bands without protective buffer qubits.",
+        "learningObjectives": [
+          "Model microwave crosstalk vectors and classical FPGA control-plane integrity within cloud QPU designs.",
+          "Design physical qubit buffer rings and reset sequences between untrusted circuit batches."
+        ],
+        "sections": [
+          {
+            "id": "sec-qpu-reset",
+            "heading": "Active Qubit Reset & Buffer Rings",
+            "bodyMarkdown": "Enforce active ground-state reset plus physical spacing rings between partitioned quantum jobs to mitigate residual excitation and crosstalk.",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Superconducting and photonic QPUs depend on sensitive microwave pulses, FPGA sequencers, and room-temperature DACs susceptible to calibration drift and crosstalk.\n\n**Key engineering focus areas for Quantum Hardware Faults: Qubit Crosstalk, Thermal Drift, & Control-Plane Telemetry:**\n- Model microwave crosstalk vectors and classical FPGA control-plane integrity within cloud QPU designs.\n- Design physical qubit buffer rings and reset sequences between untrusted circuit batches.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.1."
+      }
+    },
+    {
+      "canonicalId": "CNX:QSEC:SUB-QSEC-MULTI-TENANT-QPU",
+      "slug": "multi-tenant-cloud-qpu-isolation-and-circuit-ip-security",
+      "name": "Multi-Tenant Cloud QPU Isolation, Compiler IP Protection, & Classical-Quantum APIs",
+      "parentSlug": "quantum-error-correction-surface-codes-and-fault-tolerant-thresholds",
+      "shortDescription": "Securing cloud QPU schedulers, OpenQASM transpilers, calibration data leaks, and proprietary variational quantum algorithm intellectual property.",
+      "secondaryDomainSlugs": ["cloud-and-container-security", "application-security-engineering"],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 25,
+      "aliases": [
+        {
+          "alias": "Cloud QPU Multi-Tenancy Security",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "Multi-Tenant Cloud QPU Isolation, Compiler IP Protection, & Classical-Quantum APIs",
+        "summary": "Cloud QPU access relies on conventional IAM, classical transpiler services, and OpenQASM job queues that require strict isolation and circuit confidentiality.",
+        "bodyMarkdown": "Because users submit quantum circuits over cloud APIs (`Qiskit`, `OpenQASM 3`), security depends heavily on classical cloud infrastructure: IAM authorization on job buckets, sandboxed transpilers (`mitigating serialized AST/parser flaws`), and preventing calibration-gate fingerprinting or unauthorized readout of proprietary variational ansatz structures via malicious compiler passes.",
+        "learningObjectives": [
+          "Isolate untrusted `OpenQASM` circuit submissions and classical post-processing jobs inside separate tenant sandboxes.",
+          "Apply standard API authentication, quota controls, and encrypted job storage to hybrid CPU-QPU pipelines."
+        ],
+        "sections": [
+          {
+            "id": "sec-hybrid-api",
+            "heading": "Protecting Classical Pre/Post Pipelines",
+            "bodyMarkdown": "Nearly all practical QPU exploits target the classical cloud scheduler, credential store, or transpiler host rather than quantum physics directly.",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Cloud QPU access relies on conventional IAM, classical transpiler services, and OpenQASM job queues that require strict isolation and circuit confidentiality.\n\n**Key engineering focus areas for Multi-Tenant Cloud QPU Isolation, Compiler IP Protection, & Classical-Quantum APIs:**\n- Isolate untrusted `OpenQASM` circuit submissions and classical post-processing jobs inside separate tenant sandboxes.\n- Apply standard API authentication, quota controls, and encrypted job storage to hybrid CPU-QPU pipelines.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.1."
+      }
+    },
+    {
+      "canonicalId": "CNX:QSEC:NIST-PQC-STANDARDS",
+      "slug": "nist-pqc-standards-ml-kem-ml-dsa-slh-dsa-and-hqc-architectures",
+      "name": "NIST Post-Quantum Cryptography Standards (`FIPS 203`, `204`, `205`, & `HQC`)",
+      "parentSlug": null,
+      "shortDescription": "Architectural overview of standardized lattice (`ML-KEM`, `ML-DSA`, `FN-DSA`), hash-based (`SLH-DSA`), and code-based (`HQC`) post-quantum algorithms.",
+      "secondaryDomainSlugs": [
+        "cryptography-and-post-quantum-cryptography",
+        "governance-risk-and-compliance"
+      ],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 40,
+      "aliases": [
+        {
+          "alias": "NIST PQC FIPS 203/204/205",
+          "aliasType": "common_term"
+        },
+        {
+          "alias": "PQC Standards Suite",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "NIST Post-Quantum Cryptography Standards (`FIPS 203`, `204`, `205`, & `HQC`)",
+        "summary": "NIST standardized module-lattice `ML-KEM`/`ML-DSA` and stateless hash `SLH-DSA` in August 2024, later selecting code-based `HQC` as a non-lattice KEM backup.",
+        "bodyMarkdown": "Following the multi-year Post-Quantum Cryptography Standardization process, NIST published **`FIPS 203` (`ML-KEM`)** for general key encapsulation, **`FIPS 204` (`ML-DSA`)** as the primary general-purpose digital signature, and **`FIPS 205` (`SLH-DSA`)** as a conservative hash-based signature fallback based solely on hash assumptions (`SHA-2`/`SHAKE`). To avoid monoculture around structured lattices, NIST also selected **`HQC`** (Hamming Quasi-Cyclic code-based KEM) for standardization alongside **`FN-DSA`** (Falcon) for compact lattice signatures.",
+        "learningObjectives": [
+          "Match each standardized NIST PQC family (`ML-KEM`, `ML-DSA`, `SLH-DSA`, `FN-DSA`, `HQC`) to its underlying hard problem and deployment niche.",
+          "Design cryptographic defense-in-depth using independent mathematical assumptions (`lattice` + `code` or `hash`)."
+        ],
+        "sections": [
+          {
+            "id": "sec-pqc-sizes",
+            "heading": "Bandwidth & Size Profiles",
+            "bodyMarkdown": "While `ML-KEM-768` adds ~1.1 KB keys/ciphertexts (`viable in 1–2 TCP packets`), `SLH-DSA` signatures range from ~7.8 KB (`fast/small variants`) up to ~49 KB (`trading size for pure hash assumptions`).",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "NIST standardized module-lattice `ML-KEM`/`ML-DSA` and stateless hash `SLH-DSA` in August 2024, later selecting code-based `HQC` as a non-lattice KEM backup.\n\n**Key engineering focus areas for NIST Post-Quantum Cryptography Standards (`FIPS 203`, `204`, `205`, & `HQC`):**\n- Match each standardized NIST PQC family (`ML-KEM`, `ML-DSA`, `SLH-DSA`, `FN-DSA`, `HQC`) to its underlying hard problem and deployment niche.\n- Design cryptographic defense-in-depth using independent mathematical assumptions (`lattice` + `code` or `hash`).",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.1."
+      }
+    },
+    {
+      "canonicalId": "CNX:QSEC:SUB-QSEC-FIPS203-MLKEM",
+      "slug": "fips-203-ml-kem-crystals-kyber-fujisaki-okamoto-internals",
+      "name": "`FIPS 203` (`ML-KEM`): Module-LWE, `NTT` Arithmetic, & Fujisaki-Okamoto Transform",
+      "parentSlug": "nist-pqc-standards-ml-kem-ml-dsa-slh-dsa-and-hqc-architectures",
+      "shortDescription": "Inside `ML-KEM-512/768/1024`: polynomial rings `Z_3329[X]/(X^256+1)`, Number Theoretic Transform speedups, implicit rejection, and key validation checks.",
+      "secondaryDomainSlugs": [
+        "cryptography-and-post-quantum-cryptography",
+        "mathematics-for-cybersecurity"
+      ],
+      "difficulty": "advanced",
+      "estimatedMinutes": 35,
+      "aliases": [
+        {
+          "alias": "ML-KEM (Kyber) Internals",
+          "aliasType": "acronym"
+        }
+      ],
+      "revision": {
+        "title": "`FIPS 203` (`ML-KEM`): Module-LWE, `NTT` Arithmetic, & Fujisaki-Okamoto Transform",
+        "summary": "`FIPS 203` achieves IND-CCA2 key encapsulation over `Module-LWE` using fast `NTT` multiplication, strict encapsulation-key modulus checks, and implicit rejection.",
+        "bodyMarkdown": "`ML-KEM` (`parameter sets 512, 768, 1024`) operates over polynomial vectors of degree 256 modulo `q = 3329`, accelerating matrix-vector multiplication in `O(n log n)` via the **Number Theoretic Transform (`NTT`)**. To convert noisy CPA public-key encryption into IND-CCA2 KEM security, `FIPS 203` applies a hardened **Fujisaki-Okamoto (`FO`)** transform that re-encrypts decrypted messages cleanly and performs **implicit rejection**—returning pseudorandom `PRF(z || c)` rather than an error oracle upon decapsulation mismatch.",
+        "learningObjectives": [
+          "Verify mandatory `FIPS 203` input validation (`encapsulation key modulus < 3329`, length checks) preventing invalid-ciphertext key leakage.",
+          "Explain why implicit rejection prevents chosen-ciphertext decapsulation timing and error oracles."
+        ],
+        "sections": [
+          {
+            "id": "sec-kyberslash",
+            "heading": "Constant-Time Division Discipline",
+            "bodyMarkdown": "Lessons from `KyberSlash` showed even minor compiler division instructions on secret polynomial coefficients can leak timing side channels—requiring constant-time Barrett/Montgomery reduction.",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "`FIPS 203` achieves IND-CCA2 key encapsulation over `Module-LWE` using fast `NTT` multiplication, strict encapsulation-key modulus checks, and implicit rejection.\n\n**Key engineering focus areas for `FIPS 203` (`ML-KEM`): Module-LWE, `NTT` Arithmetic, & Fujisaki-Okamoto Transform:**\n- Verify mandatory `FIPS 203` input validation (`encapsulation key modulus < 3329`, length checks) preventing invalid-ciphertext key leakage.\n- Explain why implicit rejection prevents chosen-ciphertext decapsulation timing and error oracles.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.1."
+      }
+    },
+    {
+      "canonicalId": "CNX:QSEC:SUB-QSEC-FIPS204-MLDSA",
+      "slug": "fips-204-ml-dsa-crystals-dilithium-fiat-shamir-with-aborts",
+      "name": "`FIPS 204` (`ML-DSA`): Fiat-Shamir with Aborts, `Module-SIS`, & Hedged Signing",
+      "parentSlug": "nist-pqc-standards-ml-kem-ml-dsa-slh-dsa-and-hqc-architectures",
+      "shortDescription": "Mechanics of `ML-DSA-44/65/87` (`Dilithium`), rejection-sampling loops preventing secret vector leaks, context strings, and deterministic vs hedged nonce modes.",
+      "secondaryDomainSlugs": [
+        "cryptography-and-post-quantum-cryptography",
+        "mathematics-for-cybersecurity"
+      ],
+      "difficulty": "advanced",
+      "estimatedMinutes": 35,
+      "aliases": [
+        {
+          "alias": "ML-DSA (Dilithium) Internals",
+          "aliasType": "acronym"
+        }
+      ],
+      "revision": {
+        "title": "`FIPS 204` (`ML-DSA`): Fiat-Shamir with Aborts, `Module-SIS`, & Hedged Signing",
+        "summary": "`ML-DSA` transforms zero-knowledge identification into signatures via Lyubashevsky's Fiat-Shamir with Aborts, discarding boundary commitments so signatures reveal zero bias about secret keys.",
+        "bodyMarkdown": "Unlike Schnorr signatures where additive nonces mask keys uniformly over a finite group, adding small lattice noise `y` directly to `c * s_1` leaks information about `s_1` at vector boundaries. **`ML-DSA` (`FIPS 204`)** solves this via **rejection sampling (`Fiat-Shamir with Aborts`)**: signing retries cleanly with incremented counters whenever `||z||_inf` or hint norms fall outside safe bounds, ensuring signature distributions are independent of secret key vectors `s_1, s_2`. `FIPS 204` uses **hedged randomized signing** by default (`mixing fresh entropy with secret key + message`) to resist fault attacks on deterministic loops.",
+        "learningObjectives": [
+          "Explain why rejection-sampling abort retries are mathematically vital to `ML-DSA` secret-key zero-knowledge.",
+          "Protect `ML-DSA` rejection loops in embedded firmware against timing/fault-injection side channels."
+        ],
+        "sections": [
+          {
+            "id": "sec-prehash-mldsa",
+            "heading": "Pure ML-DSA vs HashML-DSA",
+            "bodyMarkdown": "`FIPS 204` prefers pure `ML-DSA` (`streaming mu = H(tr || M')`) for stronger domain separation over `HashML-DSA` except when legacy HSM APIs require external pre-hashing.",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "`ML-DSA` transforms zero-knowledge identification into signatures via Lyubashevsky's Fiat-Shamir with Aborts, discarding boundary commitments so signatures reveal zero bias about secret keys.\n\n**Key engineering focus areas for `FIPS 204` (`ML-DSA`): Fiat-Shamir with Aborts, `Module-SIS`, & Hedged Signing:**\n- Explain why rejection-sampling abort retries are mathematically vital to `ML-DSA` secret-key zero-knowledge.\n- Protect `ML-DSA` rejection loops in embedded firmware against timing/fault-injection side channels.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.1."
+      }
+    },
+    {
+      "canonicalId": "CNX:QSEC:SUB-QSEC-FIPS205-SLHDSA",
+      "slug": "fips-205-slh-dsa-sphincs-stateless-hash-signatures",
+      "name": "`FIPS 205` (`SLH-DSA`): `FORS`, `WOTS+`, Hypertrees, & Conservative Hash Security",
+      "parentSlug": "nist-pqc-standards-ml-kem-ml-dsa-slh-dsa-and-hqc-architectures",
+      "shortDescription": "Stateless post-quantum signatures resting strictly on symmetric hash collision/preimage resistance via few-time `FORS` leaves and multi-layer `XMSS` hypertrees.",
+      "secondaryDomainSlugs": ["cryptography-and-post-quantum-cryptography"],
+      "difficulty": "advanced",
+      "estimatedMinutes": 35,
+      "aliases": [
+        {
+          "alias": "SLH-DSA (SPHINCS+) Internals",
+          "aliasType": "acronym"
+        }
+      ],
+      "revision": {
+        "title": "`FIPS 205` (`SLH-DSA`): `FORS`, `WOTS+`, Hypertrees, & Conservative Hash Security",
+        "summary": "`SLH-DSA` eliminates fragile signer state synchronization (`XMSS`/`LMS`) while requiring zero lattice assumptions, serving as NIST's ultra-conservative signature anchor.",
+        "bodyMarkdown": "`FIPS 205` (`SLH-DSA`, standardized `SPHINCS+`) authenticates messages using a **few-time signature scheme (`FORS`)** indexed pseudo-randomly by message digest and signed under a deep **Merkle hypertree** built from **`WOTS+` Winternitz One-Time Signatures**. Unlike `XMSS/LMS`, a signing device never maintains mutable monotonic leaf counters (`preventing catastrophic state-reuse key breaks upon VM snapshots or HSM restores!`) while accepting larger signatures (`~7.8 KB–49.8 KB`) and slower signing CPU cost (`128s` vs `128f` profiles).",
+        "learningObjectives": [
+          "Compare `SLH-DSA` small-signature (`-s`) vs fast-signing (`-f`) parameter trade-offs under `SHA2` and `SHAKE` instantiations.",
+          "Explain how `FORS` randomness prevents catastrophic multi-time collisions without mutable signer state."
+        ],
+        "sections": [
+          {
+            "id": "sec-slhdsa-niche",
+            "heading": "Optimal Use Cases for SLH-DSA",
+            "bodyMarkdown": "Ideal for long-lived Root CAs, CRL signing, firmware verification keys, and defense-in-depth scenarios where signature verification speed matters more than minimal signature bytes.",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "`SLH-DSA` eliminates fragile signer state synchronization (`XMSS`/`LMS`) while requiring zero lattice assumptions, serving as NIST's ultra-conservative signature anchor.\n\n**Key engineering focus areas for `FIPS 205` (`SLH-DSA`): `FORS`, `WOTS+`, Hypertrees, & Conservative Hash Security:**\n- Compare `SLH-DSA` small-signature (`-s`) vs fast-signing (`-f`) parameter trade-offs under `SHA2` and `SHAKE` instantiations.\n- Explain how `FORS` randomness prevents catastrophic multi-time collisions without mutable signer state.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.1."
+      }
+    },
+    {
+      "canonicalId": "CNX:QSEC:SUB-QSEC-FNDSA-FALCON",
+      "slug": "fn-dsa-falcon-ntru-lattices-and-floating-point-pitfalls",
+      "name": "`FN-DSA` (`Falcon`): `NTRU` Lattices, Compact Bandwidth (`~666B`), & Discrete Gaussian Sampling",
+      "parentSlug": "nist-pqc-standards-ml-kem-ml-dsa-slh-dsa-and-hqc-architectures",
+      "shortDescription": "Balancing Falcon's smallest-in-class lattice signatures (`666–1,280 bytes`) against complex `FFT` tree Gaussian sampling and IEEE-754 floating-point side channels.",
+      "secondaryDomainSlugs": [
+        "cryptography-and-post-quantum-cryptography",
+        "hardware-and-silicon-security"
+      ],
+      "difficulty": "research",
+      "estimatedMinutes": 35,
+      "aliases": [
+        {
+          "alias": "FN-DSA / Falcon Signatures",
+          "aliasType": "acronym"
+        }
+      ],
+      "revision": {
+        "title": "`FN-DSA` (`Falcon`): `NTRU` Lattices, Compact Bandwidth (`~666B`), & Discrete Gaussian Sampling",
+        "summary": "`FN-DSA` (`Falcon`) delivers combined public-key + signature sizes small enough for DNSSEC and constrained UDP packets, at the cost of intricate signing arithmetic.",
+        "bodyMarkdown": "`FN-DSA` (`draft FIPS 206` / `Falcon`) uses the **Gentry-Peikert-Vaikuntanathan (`GPV`)** hash-and-sign trapdoor framework over **`NTRU` lattices** (`Falcon-512` signatures `~666 bytes`, far smaller than `ML-DSA`'s `2,420 bytes`). While signature **verification** uses clean integer `NTT` arithmetic only, **signing** relies on fast Fourier lattice orthogonalization (`Falcon tree`) and discrete Gaussian sampling that historically required careful constant-time IEEE-754 double-precision emulation (`or fixed-point alternatives`) to avoid embedded timing leaks and `FPU` availability constraints.",
+        "learningObjectives": [
+          "Identify protocols (`DNSSEC UDP MTU`, `IoT/constrained CoAP`, `certificate chains`) where `FN-DSA`'s compact signature footprint excels.",
+          "Explain why `FN-DSA` signing is far more sensitive to target architecture (`no-FPU microcontrollers`) than `FN-DSA` verification."
+        ],
+        "sections": [
+          {
+            "id": "sec-verify-asym",
+            "heading": "Asymmetric Simplicity",
+            "bodyMarkdown": "Verification of `FN-DSA` needs zero floating point and takes microseconds—making it attractive when trusted HSMs sign offline and tiny embedded verifiers check online.",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "`FN-DSA` (`Falcon`) delivers combined public-key + signature sizes small enough for DNSSEC and constrained UDP packets, at the cost of intricate signing arithmetic.\n\n**Key engineering focus areas for `FN-DSA` (`Falcon`): `NTRU` Lattices, Compact Bandwidth (`~666B`), & Discrete Gaussian Sampling:**\n- Identify protocols (`DNSSEC UDP MTU`, `IoT/constrained CoAP`, `certificate chains`) where `FN-DSA`'s compact signature footprint excels.\n- Explain why `FN-DSA` signing is far more sensitive to target architecture (`no-FPU microcontrollers`) than `FN-DSA` verification.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.1."
+      }
+    },
+    {
+      "canonicalId": "CNX:QSEC:SUB-QSEC-HQC-MCELIECE",
+      "slug": "code-based-hqc-and-classic-mceliece-kem-diversity",
+      "name": "Code-Based Post-Quantum `KEMs`: `HQC` Standardization & `Classic McEliece` Conservation",
+      "parentSlug": "nist-pqc-standards-ml-kem-ml-dsa-slh-dsa-and-hqc-architectures",
+      "shortDescription": "Providing mathematical problem diversity beyond lattices via Quasi-Cyclic syndrome decoding (`HQC`) and half-century-studied Goppa-code `Classic McEliece`.",
+      "secondaryDomainSlugs": [
+        "cryptography-and-post-quantum-cryptography",
+        "mathematics-for-cybersecurity"
+      ],
+      "difficulty": "advanced",
+      "estimatedMinutes": 30,
+      "aliases": [
+        {
+          "alias": "HQC & Classic McEliece KEMs",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "Code-Based Post-Quantum `KEMs`: `HQC` Standardization & `Classic McEliece` Conservation",
+        "summary": "Code-based `HQC` mitigates single-family lattice risk for general `KEM`s (`small keys, moderate ciphertexts`), while `Classic McEliece` trades huge static keys for compact ciphertexts.",
+        "bodyMarkdown": "Relying exclusively on structured lattices (`ML-KEM`) across global infrastructure creates systemic monoculture risk if algebraic lattice breakthroughs emerge. NIST therefore selected **`HQC`** (Hamming Quasi-Cyclic codes using `Reed-Muller` + `Reed-Solomon` decoding, `~2.2 KB` public keys / `~4.4 KB` ciphertexts at Level 1) for general key establishment, while **`Classic McEliece`** (studied since `1978` with tiny `~96B–208B` ciphertexts and huge `~261 KB–1.3 MB` static public keys) remains suited to static VPN/archival key wrapping.",
+        "learningObjectives": [
+          "Explain how syndrome-decoding (`HQC`/`McEliece`) provides mathematical assumption independence from `Module-LWE`.",
+          "Address `Classic McEliece` key-distribution constraints (`static caching vs ephemeral TLS handshakes`) compared with `HQC`."
+        ],
+        "sections": [
+          {
+            "id": "sec-hqc-timing",
+            "heading": "Decapsulation Decoder Safety",
+            "bodyMarkdown": "Code-based `FO` KEMs (`HQC`) require strictly constant-time error-correcting decoders (`RMRS`) to eliminate rejection/decoding timing side channels.",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Code-based `HQC` mitigates single-family lattice risk for general `KEM`s (`small keys, moderate ciphertexts`), while `Classic McEliece` trades huge static keys for compact ciphertexts.\n\n**Key engineering focus areas for Code-Based Post-Quantum `KEMs`: `HQC` Standardization & `Classic McEliece` Conservation:**\n- Explain how syndrome-decoding (`HQC`/`McEliece`) provides mathematical assumption independence from `Module-LWE`.\n- Address `Classic McEliece` key-distribution constraints (`static caching vs ephemeral TLS handshakes`) compared with `HQC`.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.1."
+      }
+    },
+    {
+      "canonicalId": "CNX:QSEC:SUB-QSEC-LMS-XMSS",
+      "slug": "stateful-hash-signatures-lms-xmss-for-firmware-boot",
+      "name": "Stateful Hash-Based Signatures (`LMS` / `XMSS` — `NIST SP 800-208`) for Firmware & Boot",
+      "parentSlug": "nist-pqc-standards-ml-kem-ml-dsa-slh-dsa-and-hqc-architectures",
+      "shortDescription": "Deploying minimal, ultra-fast hash-only `LMS` and `XMSS` verification inside hardware ROMs (`Root of Trust`) while enforcing strict monotonic state guarantees.",
+      "secondaryDomainSlugs": [
+        "hardware-and-silicon-security",
+        "cryptography-and-post-quantum-cryptography"
+      ],
+      "difficulty": "advanced",
+      "estimatedMinutes": 30,
+      "aliases": [
+        {
+          "alias": "LMS & XMSS (SP 800-208)",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "Stateful Hash-Based Signatures (`LMS` / `XMSS` — `NIST SP 800-208`) for Firmware & Boot",
+        "summary": "`NIST SP 800-208` authorizes `LMS` and `XMSS` strictly inside dedicated HSMs enforcing non-reusable One-Time Signature (`OTS`) index state for low-volume firmware signing.",
+        "bodyMarkdown": "For immutable silicon boot ROMs (`UEFI`, `BMC`, `NIC firmware`) manufactured years before `CRQCs`, verification simplicity and pure hash assumptions make **`LMS`/`HSS` (`RFC 8554`)** and **`XMSS` (`RFC 8391`)** ideal (`tiny verification C code reusing SHA-256 already present in ROM!`). Because reusing a single `WOTS+/LM-OTS` leaf index destroys private key security, **`NIST SP 800-208`** mandates strict hardware-enforced state management inside certified HSMs (`never cloning VM images or exporting raw unpartitioned signer keys`).",
+        "learningObjectives": [
+          "Specify when `LMS/XMSS` stateful signing beats `SLH-DSA` (`controlled offline HSM firmware build signing`) vs when stateless `SLH-DSA/ML-DSA` is mandatory.",
+          "Enforce hardware key-state monotonicity (`partitioned leaf ranges`, backup lockouts) preventing catastrophic `OTS` reuse."
+        ],
+        "sections": [
+          {
+            "id": "sec-cnsa-boot",
+            "heading": "CNSA 2.0 Firmware Adoption",
+            "bodyMarkdown": "CNSA 2.0 prioritized `LMS/XMSS` early for software and firmware code signing because hardware ROM verifiers ship with multi-decade deployment lifetimes.",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "`NIST SP 800-208` authorizes `LMS` and `XMSS` strictly inside dedicated HSMs enforcing non-reusable One-Time Signature (`OTS`) index state for low-volume firmware signing.\n\n**Key engineering focus areas for Stateful Hash-Based Signatures (`LMS` / `XMSS` — `NIST SP 800-208`) for Firmware & Boot:**\n- Specify when `LMS/XMSS` stateful signing beats `SLH-DSA` (`controlled offline HSM firmware build signing`) vs when stateless `SLH-DSA/ML-DSA` is mandatory.\n- Enforce hardware key-state monotonicity (`partitioned leaf ranges`, backup lockouts) preventing catastrophic `OTS` reuse.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.1."
+      }
+    },
+    {
+      "canonicalId": "CNX:QSEC:LATTICE-CRYPTANALYSIS-BKZ",
+      "slug": "lattice-cryptanalysis-lll-bkz-and-core-svp-parameter-security",
+      "name": "Lattice Cryptanalysis Foundations: `SVP`, `LLL`, `BKZ`, & `Core-SVP` Parameter Security",
+      "parentSlug": null,
+      "shortDescription": "Understanding how lattice reduction (`LLL` -> `BKZ-beta`) solves Shortest Vector problems to calibrate `ML-KEM`/`ML-DSA` NIST security levels (`1, 3, 5`).",
+      "secondaryDomainSlugs": [
+        "mathematics-for-cybersecurity",
+        "cryptography-and-post-quantum-cryptography"
+      ],
+      "difficulty": "research",
+      "estimatedMinutes": 40,
+      "aliases": [
+        {
+          "alias": "Lattice BKZ Cryptanalysis",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "Lattice Cryptanalysis Foundations: `SVP`, `LLL`, `BKZ`, & `Core-SVP` Parameter Security",
+        "summary": "Evaluating `ML-KEM` and `ML-DSA` concrete bit-security relies on modeling primal/dual `BKZ-beta` lattice reduction cost using conservative `Core-SVP` sieving exponents.",
+        "bodyMarkdown": "Unlike integer factorization (`Subexponential GNFS`) or ECDLP (`Pollard rho sqrt(p)`), concrete security margins for `Module-LWE` and `Module-SIS` depend on estimating the minimum blocksize `beta` required by **Block Korkine-Zolotarev (`BKZ`)** lattice reduction—which repeatedly calls exact/sieve `SVP` oracles on `beta`-dimensional projected sublattices to recover secret noise vectors `s, e` via Kannan embedding (`primal attack`). Cryptographers track `Core-SVP` (`2^(0.292*beta)` classical / `2^(0.265*beta)` quantum sieving) and `MATZOV` refinements with lattice estimator tools before deploying parameter sets.",
+        "learningObjectives": [
+          "Relate NIST PQC Categories `1`, `3`, and `5` (`AES-128/192/256` equivalents) to lattice dimension `k*n`, modulus `q`, and error width `eta`.",
+          "Explain why overstretched `NTRU` or overly small noise choices trigger specialized algebraic or dual lattice attacks."
+        ],
+        "sections": [
+          {
+            "id": "sec-estimator",
+            "heading": "Empirical Lattice Estimators",
+            "bodyMarkdown": "Practitioners benchmark scheme resilience continuously via open `lattice-estimator` suites tracking both classical RAM-heavy sieving and hybrid BDD attacks.",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Evaluating `ML-KEM` and `ML-DSA` concrete bit-security relies on modeling primal/dual `BKZ-beta` lattice reduction cost using conservative `Core-SVP` sieving exponents.\n\n**Key engineering focus areas for Lattice Cryptanalysis Foundations: `SVP`, `LLL`, `BKZ`, & `Core-SVP` Parameter Security:**\n- Relate NIST PQC Categories `1`, `3`, and `5` (`AES-128/192/256` equivalents) to lattice dimension `k*n`, modulus `q`, and error width `eta`.\n- Explain why overstretched `NTRU` or overly small noise choices trigger specialized algebraic or dual lattice attacks.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.1."
+      }
+    },
+    {
+      "canonicalId": "CNX:QSEC:SUB-QSEC-BKZ-SIEVING",
+      "slug": "bkz-blocksize-cost-models-and-classical-quantum-svp-sieving",
+      "name": "`BKZ-beta` Cost Modeling, Memory-Bound Sieving, & Quantum Grover Sieve Limits",
+      "parentSlug": "lattice-cryptanalysis-lll-bkz-and-core-svp-parameter-security",
+      "shortDescription": "Analyzing why massive exponential memory bandwidth (`~2^(0.2075*beta)`) limits asymptotic sieving speedups under both classical ASIC clusters and Grover quantum RAM.",
+      "secondaryDomainSlugs": ["mathematics-for-cybersecurity"],
+      "difficulty": "research",
+      "estimatedMinutes": 30,
+      "aliases": [
+        {
+          "alias": "Classical & Quantum Lattice Sieving",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "`BKZ-beta` Cost Modeling, Memory-Bound Sieving, & Quantum Grover Sieve Limits",
+        "summary": "Lattice sieving pays exponential RAM requirements alongside exponential CPU time—and quantum speedups over `BKZ` remain far weaker than Shor's exponential break against RSA.",
+        "bodyMarkdown": "Even with optimistic quantum amplitude amplification (`Laarhoven` `2^(0.265*beta)`), quantum algorithms currently achieve only a modest polynomial improvement over classical `BGJ1` sieving (`2^(0.292*beta)`), while requiring massive `qRAM` or coherent multi-qubit memory rarely cheap in fault-tolerant hardware. Realistic non-asymptotic `GE19`/`MATZOV` circuit gate estimates incorporate circuit depth, `T`-count, and memory-access latency when sizing `ML-KEM-768` vs `ML-KEM-1024`.",
+        "learningObjectives": [
+          "Contrast Shor's exponential break on factoring against merely quadratic/mild quantum improvements on high-dimensional lattice `SVP`.",
+          "Factor non-asymptotic memory access and `QRAM` realism into long-term `128-bit` vs `256-bit` PQC strength planning."
+        ],
+        "sections": [
+          {
+            "id": "sec-levels-135",
+            "heading": "Choosing Level 3 vs Level 5",
+            "bodyMarkdown": "`ML-KEM-768` (`Category 3`) offers generous safety margin with minimal overhead; national-security guidance (`CNSA 2.0`) specifies Category 5 (`ML-KEM-1024` / `ML-DSA-87`).",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Lattice sieving pays exponential RAM requirements alongside exponential CPU time—and quantum speedups over `BKZ` remain far weaker than Shor's exponential break against RSA.\n\n**Key engineering focus areas for `BKZ-beta` Cost Modeling, Memory-Bound Sieving, & Quantum Grover Sieve Limits:**\n- Contrast Shor's exponential break on factoring against merely quadratic/mild quantum improvements on high-dimensional lattice `SVP`.\n- Factor non-asymptotic memory access and `QRAM` realism into long-term `128-bit` vs `256-bit` PQC strength planning.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.1."
+      }
+    },
+    {
+      "canonicalId": "CNX:QSEC:SUB-QSEC-MASKED-PQC-SCA",
+      "slug": "algebraic-side-channel-and-masked-pqc-hardware-implementations",
+      "name": "Masked PQC Hardware & Embedded Side-Channel Defenses (`Boolean`/`Arithmetic` Masking)",
+      "parentSlug": "lattice-cryptanalysis-lll-bkz-and-core-svp-parameter-security",
+      "shortDescription": "Defending lattice `NTT` multipliers and binomial samplers in smartcards/HSMs against power DPA, EM template attacks, and fault injection with Boolean/Arithmetic masking (`B2A`).",
+      "secondaryDomainSlugs": [
+        "hardware-and-silicon-security",
+        "cryptography-and-post-quantum-cryptography"
+      ],
+      "difficulty": "research",
+      "estimatedMinutes": 35,
+      "aliases": [
+        {
+          "alias": "Masked PQC Side-Channel Resistance",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "Masked PQC Hardware & Embedded Side-Channel Defenses (`Boolean`/`Arithmetic` Masking)",
+        "summary": "Implementing `ML-KEM` and `ML-DSA` on physical tokens exposes structured `NTT` butterflies and `FO` comparisons to single-trace power and EM extraction unless masked.",
+        "bodyMarkdown": "Even mathematically strong lattices crumble rapidly if smartcards leak secret coefficients during `NTT` butterflies, CBD sampling, or `Fujisaki-Okamoto` ciphertext comparisons. Embedded hardware uses hybrid **Arithmetic masking (`mod q`)** across linear `NTT` steps paired with **`A2B`/`B2A` conversions and Boolean masking** across Keccak `SHAKE` and `CBD` comparisons—plus **constant-time fault redundancy** preventing abort-skip tampering in `ML-DSA`.",
+        "learningObjectives": [
+          "Explain why `ML-KEM` decapsulation combines arithmetic masking (`NTT`) and Boolean masking (`SHAKE`/`compare`) securely.",
+          "Audit embedded PQC libraries (`pqm4`, hardware IP) using `TVLA` (`t-test`) electromagnetic leakage evaluations."
+        ],
+        "sections": [
+          {
+            "id": "sec-rng-mask",
+            "heading": "Masking Fresh Entropy Overhead",
+            "bodyMarkdown": "Higher-order masked lattice implementations consume substantial TRNG bits cleanly across `A2B/B2A` gadgets—making on-chip entropy rate a primary bottleneck.",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Implementing `ML-KEM` and `ML-DSA` on physical tokens exposes structured `NTT` butterflies and `FO` comparisons to single-trace power and EM extraction unless masked.\n\n**Key engineering focus areas for Masked PQC Hardware & Embedded Side-Channel Defenses (`Boolean`/`Arithmetic` Masking):**\n- Explain why `ML-KEM` decapsulation combines arithmetic masking (`NTT`) and Boolean masking (`SHAKE`/`compare`) securely.\n- Audit embedded PQC libraries (`pqm4`, hardware IP) using `TVLA` (`t-test`) electromagnetic leakage evaluations.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.1."
+      }
+    },
+    {
+      "canonicalId": "CNX:QSEC:CNSA-2-MIGRATION-PROTOCOLS",
+      "slug": "cnsa-2-0-nsm-10-and-pqc-migration-timelines-for-pki-ssh-ipsec",
+      "name": "`CNSA 2.0`, `NSM-10`, & PQC Protocol Integration (`TLS 1.3`, `X.509`, `SSH`, `IKEv2`)",
+      "parentSlug": null,
+      "shortDescription": "Operational roadmaps and IETF protocol wire formats upgrading PKI certificates, OpenSSH, IKEv2 IPsec, and enterprise HSM trust chains to post-quantum readiness.",
+      "secondaryDomainSlugs": ["networking-and-network-security", "governance-risk-and-compliance"],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 35,
+      "aliases": [
+        {
+          "alias": "CNSA 2.0 & Protocol PQC",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "`CNSA 2.0`, `NSM-10`, & PQC Protocol Integration (`TLS 1.3`, `X.509`, `SSH`, `IKEv2`)",
+        "summary": "Government (`CNSA 2.0`, `NSM-10`) and `IETF` standards establish concrete transition milestones across web `TLS`, `X.509 PKI`, `SSH`, `IKEv2`, and firmware signing.",
+        "bodyMarkdown": "Enterprise quantum transition moves across distinct phases: migrating ephemeral **key establishment first** (`ML-KEM` / `X25519MLKEM768` in TLS 1.3, `sntrup761x25519` / `mlkem768x25519` in OpenSSH, `RFC 9370` multi-key exchange in `IKEv2`) to stop Harvest-Now-Decrypt-Later immediately, followed carefully by **identity signatures and PKI hierarchies** (`ML-DSA`, `SLH-DSA`, `LMS`) as `FIPS 204/205` HSM support, `CRL/OCSP`, and composite certificates mature toward the `2030–2035` deprecation window.",
+        "learningObjectives": [
+          "Prioritize ephemeral KEM deployment (`stopping HNDL confidentiality loss today`) ahead of complex Root CA signature cutovers.",
+          "Plan network `MTU`, UDP fragmentation (`IKEv2 over TCP` / `RFC 7383`), and certificate-chain byte budgets across middleboxes."
+        ],
+        "sections": [
+          {
+            "id": "sec-hndl-priority",
+            "heading": "Urgency Order: Confidentiality vs Authentication",
+            "bodyMarkdown": "A recorded TLS 1.3 ECDHE session today can be decrypted retroactively by a future CRQC; by contrast, a classical ECDSA identity signature cannot be forged *until* the CRQC actually exists.",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Government (`CNSA 2.0`, `NSM-10`) and `IETF` standards establish concrete transition milestones across web `TLS`, `X.509 PKI`, `SSH`, `IKEv2`, and firmware signing.\n\n**Key engineering focus areas for `CNSA 2.0`, `NSM-10`, & PQC Protocol Integration (`TLS 1.3`, `X.509`, `SSH`, `IKEv2`):**\n- Prioritize ephemeral KEM deployment (`stopping HNDL confidentiality loss today`) ahead of complex Root CA signature cutovers.\n- Plan network `MTU`, UDP fragmentation (`IKEv2 over TCP` / `RFC 7383`), and certificate-chain byte budgets across middleboxes.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.1."
+      }
+    },
+    {
+      "canonicalId": "CNX:QSEC:SUB-QSEC-X509-PKI-BUDGET",
+      "slug": "pqc-x509-certificate-chains-cms-ocsp-and-handshakesize-budgets",
+      "name": "PQC `X.509` PKI (`RFC 9881/Composite`), Certificate Chains, & TLS Handshake Budgets",
+      "parentSlug": "cnsa-2-0-nsm-10-and-pqc-migration-timelines-for-pki-ssh-ipsec",
+      "shortDescription": "Managing larger `ML-DSA` (`~2.4 KB–4.6 KB`) keys and signatures inside TLS chains, `SCTs`, `OCSP` stapling, `CMS/S/MIME`, and Merkle-tree certificate compression (`MTC`).",
+      "secondaryDomainSlugs": [
+        "networking-and-network-security",
+        "cryptography-and-post-quantum-cryptography"
+      ],
+      "difficulty": "advanced",
+      "estimatedMinutes": 30,
+      "aliases": [
+        {
+          "alias": "PQC X.509 & PKI Scaling",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "PQC `X.509` PKI (`RFC 9881/Composite`), Certificate Chains, & TLS Handshake Budgets",
+        "summary": "Replacing tiny 64-byte ECDSA signatures with kilobyte-scale `ML-DSA` or `SLH-DSA` chains expands TLS ServerHello flights—driving Certificate Compression and Merkle Tree Certificates.",
+        "bodyMarkdown": "Where an ECDSA certificate chain fits comfortably inside `1–2 KB`, a full PQC chain (`Leaf + Intermediate + SCTs + OCSP`) using `ML-DSA-65` (`~1.9 KB` pubkey, `~3.3 KB` sig) swells above `12–16 KB`, exceeding Linux initial congestion windows (`IW10`) and causing extra RTT stalls or broken stateful firewall inspection buffers. Standards responses include **`RFC 8879` TLS Certificate Compression**, compact **`Merkle Tree Certificates` (`MTC`)** avoiding intermediate signatures on wire, and **pure vs Composite `ML-DSA` OIDs** across internal CAs.",
+        "learningObjectives": [
+          "Measure handshake round-trip impact when leaf + intermediate `X.509` chains grow past `10–15 KB` across congested or cellular links.",
+          "Evaluate `Merkle Tree Certificates` and short-lived automated `ACME` PQC leaf issuance without `OCSP` bloat."
+        ],
+        "sections": [
+          {
+            "id": "sec-composite-oid",
+            "heading": "Composite Signatures Need Dual Verification",
+            "bodyMarkdown": "When adopting `IETF Composite ML-DSA + ECDSA` certificates during transition, both components must verify strictly cleanly with zero fallback downgrade.",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Replacing tiny 64-byte ECDSA signatures with kilobyte-scale `ML-DSA` or `SLH-DSA` chains expands TLS ServerHello flights—driving Certificate Compression and Merkle Tree Certificates.\n\n**Key engineering focus areas for PQC `X.509` PKI (`RFC 9881/Composite`), Certificate Chains, & TLS Handshake Budgets:**\n- Measure handshake round-trip impact when leaf + intermediate `X.509` chains grow past `10–15 KB` across congested or cellular links.\n- Evaluate `Merkle Tree Certificates` and short-lived automated `ACME` PQC leaf issuance without `OCSP` bloat.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.1."
+      }
+    },
+    {
+      "canonicalId": "CNX:QSEC:SUB-QSEC-SSH-IKEV2",
+      "slug": "pqc-ssh-and-ikev2-ipsec-hybrid-key-establishment",
+      "name": "Post-Quantum `SSH` (`mlkem768x25519` / `sntrup761`) & `IKEv2 IPsec` (`RFC 9370`)",
+      "parentSlug": "cnsa-2-0-nsm-10-and-pqc-migration-timelines-for-pki-ssh-ipsec",
+      "shortDescription": "Enabling OpenSSH hybrid key exchange by default, mitigating UDP fragmentation in `IKEv2` via `TCP` encapsulation (`RFC 8229`) or `IKE_INTERMEDIATE`, and PPK PSKs.",
+      "secondaryDomainSlugs": ["networking-and-network-security"],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 25,
+      "aliases": [
+        {
+          "alias": "PQC SSH & IKEv2 IPsec",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "Post-Quantum `SSH` (`mlkem768x25519` / `sntrup761`) & `IKEv2 IPsec` (`RFC 9370`)",
+        "summary": "`OpenSSH` ships post-quantum hybrid KEX enabled cleanly by default, while `IKEv2 VPNs` adopt `RFC 9242 IKE_INTERMEDIATE` and `RFC 9370` to bypass IPv4 UDP fragmentation drops.",
+        "bodyMarkdown": "`OpenSSH` already defaults toward **`mlkem768x25519-sha256`** (`and sntrup761x25519-sha512`) inside `SSH_MSG_KEXINIT` because TCP streams easily frame ~1.2 KB ephemeral ciphertexts. By contrast, `IPsec IKEv2` runs over `UDP/500`, where large PQC `KE` payloads trigger IP fragmentation dropped silently by NAT firewalls; **`RFC 9242` (`IKE_INTERMEDIATE`)**, **`RFC 9370` (`multiple key exchanges`)**, **`RFC 8229` (`TCP/4500`)**, and **`RFC 8784` (`Post-Quantum Preshared Keys — PPK`)** solve VPN quantum secrecy without breaking legacy paths.",
+        "learningObjectives": [
+          "Audit OpenSSH `KexAlgorithms` policies and verify server/client adoption of `mlkem768x25519-sha256` cleanly.",
+          "Configure `IKEv2` firewalls/gateways using `RFC 8784 PPKs` (`immediate interim quantum confidentiality`) alongside `RFC 9370`."
+        ],
+        "sections": [
+          {
+            "id": "sec-ppk-fast",
+            "heading": "Why RFC 8784 PPK Helps Immediately",
+            "bodyMarkdown": "Mixing a high-entropy out-of-band `256-bit` Post-Quantum Preshared Key (`PPK`) into `IKEv2 SK_d` grants quantum confidentiality over unmodified hardware immediately.",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "`OpenSSH` ships post-quantum hybrid KEX enabled cleanly by default, while `IKEv2 VPNs` adopt `RFC 9242 IKE_INTERMEDIATE` and `RFC 9370` to bypass IPv4 UDP fragmentation drops.\n\n**Key engineering focus areas for Post-Quantum `SSH` (`mlkem768x25519` / `sntrup761`) & `IKEv2 IPsec` (`RFC 9370`):**\n- Audit OpenSSH `KexAlgorithms` policies and verify server/client adoption of `mlkem768x25519-sha256` cleanly.\n- Configure `IKEv2` firewalls/gateways using `RFC 8784 PPKs` (`immediate interim quantum confidentiality`) alongside `RFC 9370`.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.1."
+      }
+    },
+    {
+      "canonicalId": "CNX:QSEC:SUB-QSEC-CODESIGN-TPM",
+      "slug": "quantum-safe-code-signing-tpm-roots-and-hardware-trust",
+      "name": "Quantum-Safe Code Signing, `TPM 2.0` / `DICE` Firmware Roots, & HSM Upgrades",
+      "parentSlug": "cnsa-2-0-nsm-10-and-pqc-migration-timelines-for-pki-ssh-ipsec",
+      "shortDescription": "Migrating long-lived hardware Roots of Trust (`UEFI Secure Boot`, `BMC`, `TPM` EK/AK, `Sigstore`) before immutable silicon devices reach field obsolescence.",
+      "secondaryDomainSlugs": ["hardware-and-silicon-security", "application-security-engineering"],
+      "difficulty": "advanced",
+      "estimatedMinutes": 30,
+      "aliases": [
+        {
+          "alias": "PQC Code Signing & Hardware RoT",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "Quantum-Safe Code Signing, `TPM 2.0` / `DICE` Firmware Roots, & HSM Upgrades",
+        "summary": "Hardware shipping with `15-year` lifespans (`autos`, `satellites`, `servers`) requires PQC verification keys burned cleanly into OTP/ROM Roots of Trust well ahead of CRQC timelines.",
+        "bodyMarkdown": "While web servers can update TLS certificates overnight, immutable OTP keys inside silicon Root-of-Trust (`UEFI PK/KEK`, `Caliptra`, `OpenTitan`, `TPM 2.0` Endorsement Keys) persist for `10–25 years` in the field. Ensuring future firmware updates remain unforgeable requires shipping ROMs capable of verifying **`LMS`/`XMSS`** or **`ML-DSA` / `SLH-DSA`** manifests today alongside crypto-agile `COSE`/`Sigstore` transparency logs and HSM firmware patches.",
+        "learningObjectives": [
+          "Identify silicon and OT devices whose service lifetime intersects CRQC migration dates and prioritize PQC boot-ROM readiness.",
+          "Plan HSM capacity (`memory per key handle`, `signing TPS`, `PKCS#11 v3.2` vendor mechanisms) before PKI cutovers."
+        ],
+        "sections": [
+          {
+            "id": "sec-pkcs11-32",
+            "heading": "PKCS#11 & KMIP Modernization",
+            "bodyMarkdown": "Verify vendor KMS/HSM firmware supports standardized `PKCS#11 v3.2` PQC object classes rather than fragile proprietary extensions.",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Hardware shipping with `15-year` lifespans (`autos`, `satellites`, `servers`) requires PQC verification keys burned cleanly into OTP/ROM Roots of Trust well ahead of CRQC timelines.\n\n**Key engineering focus areas for Quantum-Safe Code Signing, `TPM 2.0` / `DICE` Firmware Roots, & HSM Upgrades:**\n- Identify silicon and OT devices whose service lifetime intersects CRQC migration dates and prioritize PQC boot-ROM readiness.\n- Plan HSM capacity (`memory per key handle`, `signing TPS`, `PKCS#11 v3.2` vendor mechanisms) before PKI cutovers.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.1."
+      }
+    },
+    {
+      "canonicalId": "CNX:QSEC:QUANTUM-SENSING-NETWORK",
+      "slug": "quantum-sensing-inertial-navigation-and-entangled-networking-security",
+      "name": "Quantum Sensing (`GPS`-Denied Navigation) & Entangled Quantum Internet Security",
+      "parentSlug": null,
+      "shortDescription": "Applying quantum magnetometers and cold-atom accelerometers to anti-spoofing navigation (`PNT`) while securing future entanglement-swapping quantum repeaters.",
+      "secondaryDomainSlugs": [
+        "emerging-technology-and-specialised-security",
+        "wireless-and-rf-security"
+      ],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 30,
+      "aliases": [
+        {
+          "alias": "Quantum PNT & Quantum Internet",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "Quantum Sensing (`GPS`-Denied Navigation) & Entangled Quantum Internet Security",
+        "summary": "Quantum sensors enable passive jam-proof inertial/magnetic navigation (`PNT`), while distributed entangled quantum repeaters introduce new physical-layer link authentication needs.",
+        "bodyMarkdown": "Beyond computing and PQC cryptography, quantum mechanics underpins two major security frontiers: **Quantum Sensing (`NV-diamond magnetometers`, `cold-atom interferometers`, `optical clocks`)** that provide passive, unjammable Positioning, Navigation, and Timing (`PNT`) immune to RF `GPS` spoofing; and **Entangled Quantum Networks** where quantum repeaters store and swap Bell pairs across metropolitan fiber under authenticated classical control channels.",
+        "learningObjectives": [
+          "Explain why quantum crustal-magnetic-map matching and cold-atom accelerometers defeat RF `GPS` jamming/spoofing.",
+          "Analyze the dependence of entangled quantum repeater networks on authenticated classical control planes (`PQC`-protected)."
+        ],
+        "sections": [
+          {
+            "id": "sec-classical-ctrl",
+            "heading": "Classical Control Remains Mandatory",
+            "bodyMarkdown": "Quantum repeaters exchange Bell-measurement outcomes (`2 classical bits per teleportation/swapping hop`) that MUST be strongly integrity-authenticated using PQC.",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Quantum sensors enable passive jam-proof inertial/magnetic navigation (`PNT`), while distributed entangled quantum repeaters introduce new physical-layer link authentication needs.\n\n**Key engineering focus areas for Quantum Sensing (`GPS`-Denied Navigation) & Entangled Quantum Internet Security:**\n- Explain why quantum crustal-magnetic-map matching and cold-atom accelerometers defeat RF `GPS` jamming/spoofing.\n- Analyze the dependence of entangled quantum repeater networks on authenticated classical control planes (`PQC`-protected).",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.1."
+      }
+    },
+    {
+      "canonicalId": "CNX:QSEC:SUB-QSEC-QUANTUM-PNT",
+      "slug": "quantum-magnetometers-optical-clocks-and-gps-denied-pnt",
+      "name": "Quantum `PNT`: Magnetic Anomaly Navigation (`MagNav`), Atom Interferometers, & Optical Clocks",
+      "parentSlug": "quantum-sensing-inertial-navigation-and-entangled-networking-security",
+      "shortDescription": "Resisting GNSS RF jamming and spoofing in aviation, maritime, and autonomous systems through ultra-low-drift optical clocks and passive geomagnetic map matching.",
+      "secondaryDomainSlugs": [
+        "automotive-security",
+        "emerging-technology-and-specialised-security"
+      ],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 25,
+      "aliases": [
+        {
+          "alias": "Quantum Navigation & MagNav",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "Quantum `PNT`: Magnetic Anomaly Navigation (`MagNav`), Atom Interferometers, & Optical Clocks",
+        "summary": "Passive Earth magnetic/gravity anomaly navigation and compact optical atomic clocks harden critical infrastructure timing and transport against adversarial RF GNSS denial.",
+        "bodyMarkdown": "Because GNSS satellites broadcast ultra-weak RF signals easily drowned out or spoofed (`meaconing`), critical timing and navigation architectures seek passive resilience. Compact optical/CSAC atomic clocks maintain microsecond-level holdover stability across `5G`/power-grid substations, while NV-diamond/OPM magnetometers match passive geomagnetic crust anomalies against reference maps—offering immunity to external RF transmissions (`leaving only supply-chain map-integrity risks`).",
+        "learningObjectives": [
+          "Assess why passive quantum magnetic/inertial navigation cannot be spoofed remotely via RF transmitters.",
+          "Secure reference crustal-anomaly map databases and calibration coefficients against supply-chain tampering."
+        ],
+        "sections": [
+          {
+            "id": "sec-holdover",
+            "heading": "Grid & Telecom Timing Holdover",
+            "bodyMarkdown": "Pairing multi-constellation authenticated GNSS (`OSNMA`) with miniature atomic holdover clocks prevents coordinated substation synchrophasor desynchronization.",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Passive Earth magnetic/gravity anomaly navigation and compact optical atomic clocks harden critical infrastructure timing and transport against adversarial RF GNSS denial.\n\n**Key engineering focus areas for Quantum `PNT`: Magnetic Anomaly Navigation (`MagNav`), Atom Interferometers, & Optical Clocks:**\n- Assess why passive quantum magnetic/inertial navigation cannot be spoofed remotely via RF transmitters.\n- Secure reference crustal-anomaly map databases and calibration coefficients against supply-chain tampering.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.1."
+      }
+    },
+    {
+      "canonicalId": "CNX:QSEC:SUB-QSEC-REPEATER-NET",
+      "slug": "quantum-repeater-entanglement-swapping-and-memory-decoherence",
+      "name": "Quantum Repeaters, Entanglement Swapping, & Quantum Network Protocol Stacks",
+      "parentSlug": "quantum-sensing-inertial-navigation-and-entangled-networking-security",
+      "shortDescription": "Overcoming exponential fiber photon absorption past ~100 km without classical amplification via quantum memories, Bell-state swapping, and entanglement distillation.",
+      "secondaryDomainSlugs": ["networking-and-network-security"],
+      "difficulty": "advanced",
+      "estimatedMinutes": 30,
+      "aliases": [
+        {
+          "alias": "Quantum Repeaters & Entanglement Swapping",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "Quantum Repeaters, Entanglement Swapping, & Quantum Network Protocol Stacks",
+        "summary": "Because no-cloning bans optical `EDFA` amplifiers, long-distance quantum networking divides links into heralded memory segments linked via entanglement swapping and classical PQC control.",
+        "bodyMarkdown": "Classical optical repeaters amplify signals seamlessly (`EDFA`), which fails for quantum states because amplification adds uncontrollable spontaneous-emission noise (`no-cloning`). **Quantum Repeaters** instead create heralded short-link entanglement inside quantum memories, run entanglement purification to boost fidelity above noisy thresholds, and apply **Bell-State Measurements (`entanglement swapping`)** to stitch end-to-end Bell pairs—requiring tight nanosecond optical synchronization (`RFC 9340` architectural principles) over authenticated classical channels.",
+        "learningObjectives": [
+          "Contrast why trusted-node QKD breaks end-to-end secrecy vs genuine end-to-end entanglement swapping repeaters.",
+          "Identify timing-sync attacks (`PTP`/optical sync spoofing) against heralded quantum repeater networks."
+        ],
+        "sections": [
+          {
+            "id": "sec-bell-check",
+            "heading": "Device-Independent Verification Potential",
+            "bodyMarkdown": "True end-to-end Bell-inequality verification (`CHSH > 2`) lets endpoints validate quantum correlation integrity without trusting intermediate fiber hardware.",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Because no-cloning bans optical `EDFA` amplifiers, long-distance quantum networking divides links into heralded memory segments linked via entanglement swapping and classical PQC control.\n\n**Key engineering focus areas for Quantum Repeaters, Entanglement Swapping, & Quantum Network Protocol Stacks:**\n- Contrast why trusted-node QKD breaks end-to-end secrecy vs genuine end-to-end entanglement swapping repeaters.\n- Identify timing-sync attacks (`PTP`/optical sync spoofing) against heralded quantum repeater networks.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.1."
+      }
+    },
+    {
+      "canonicalId": "CNX:QSEC:SUB-QSEC-GATES-BELL",
+      "slug": "quantum-circuit-gates-hadamard-cnot-phase-and-bell-states",
+      "name": "Quantum Circuit Model: Single-Qubit Unitary Rotations, `CNOT`, & Bell State Circuits",
+      "parentSlug": "quantum-computing-fundamentals-qubits-superposition-and-entanglement",
+      "shortDescription": "Tracing Dirac state-vector evolution (`|0>`, `|1>`, `|+>`, `Phi+`) across Clifford (`H`, `S`, `CNOT`) and non-Clifford (`T`) quantum logic gates.",
+      "secondaryDomainSlugs": ["mathematics-for-cybersecurity"],
+      "difficulty": "beginner",
+      "estimatedMinutes": 25,
+      "aliases": [
+        {
+          "alias": "Quantum Gates & Bell States",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "Quantum Circuit Model: Single-Qubit Unitary Rotations, `CNOT`, & Bell State Circuits",
+        "summary": "Applying a Hadamard gate followed by `CNOT` turns two independent `|00>` qubits into a maximally entangled Bell pair whose measurement outcomes correlate perfectly.",
+        "bodyMarkdown": "Unlike irreversible classical `AND`/`OR` gates, quantum gates are strictly reversible **unitary matrices** (`U* U = I`) acting linearly on complex `2^n`-dimensional vectors. Combining single-qubit basis rotations (`Hadamard H`, `Pauli X/Z`, `Phase S/T`) with two-qubit **`CNOT`** builds non-separable **Bell states** `( |00> + |11> )/sqrt(2)` used directly across teleportation, `E91` cryptography, and syndrome extraction.",
+        "learningObjectives": [
+          "Compute final measurement probabilities cleanly across 2-qubit `H -> CNOT -> Measure` quantum circuits.",
+          "Verify why Clifford-only circuits (`H`, `S`, `CNOT`) remain classically simulable (`Gottesman-Knill`) until `T` gates enter."
+        ],
+        "sections": [
+          {
+            "id": "sec-gottesman",
+            "heading": "Gottesman-Knill Simulation Boundary",
+            "bodyMarkdown": "Polynomial classical simulation of Clifford circuits proves superposition and entanglement alone are insufficient for quantum speedup without non-Clifford magic.",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Applying a Hadamard gate followed by `CNOT` turns two independent `|00>` qubits into a maximally entangled Bell pair whose measurement outcomes correlate perfectly.\n\n**Key engineering focus areas for Quantum Circuit Model: Single-Qubit Unitary Rotations, `CNOT`, & Bell State Circuits:**\n- Compute final measurement probabilities cleanly across 2-qubit `H -> CNOT -> Measure` quantum circuits.\n- Verify why Clifford-only circuits (`H`, `S`, `CNOT`) remain classically simulable (`Gottesman-Knill`) until `T` gates enter.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.1."
+      }
+    },
+    {
+      "canonicalId": "CNX:QSEC:SUB-QSEC-HARDWARE-MODAL",
+      "slug": "quantum-hardware-modalities-superconducting-trapped-ion-neutral-atom",
+      "name": "Quantum Hardware Platforms: Superconducting Transmons, Trapped Ions, & Neutral Atoms",
+      "parentSlug": "quantum-computing-fundamentals-qubits-superposition-and-entanglement",
+      "shortDescription": "Comparing gate speeds (`ns` vs `us`), qubit connectivity (`nearest-neighbor` vs `all-to-all`), coherence lifetimes, and scaling engineering across QPU technologies.",
+      "secondaryDomainSlugs": ["computer-architecture", "electronics-and-electrical-engineering"],
+      "difficulty": "beginner",
+      "estimatedMinutes": 25,
+      "aliases": [
+        {
+          "alias": "Quantum QPU Modalities",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "Quantum Hardware Platforms: Superconducting Transmons, Trapped Ions, & Neutral Atoms",
+        "summary": "Every physical qubit modality trades gate clock speed, connectivity graph topology, fabrication yield, and cryogenic or vacuum overhead differently.",
+        "bodyMarkdown": "Cryptographic threat forecasters track multiple competing QPU architectures because clock speed and connectivity dramatically alter CRQC runtime estimates: **Superconducting transmons** achieve nanosecond gates with planar grid wiring inside dilution fridges; **Trapped ions** offer near-all-to-all connectivity and high gate fidelity at slower millisecond-microsecond scales; **Neutral atom arrays** scale rapidly to hundreds/thousands of reconfigurable optical-tweezer qubits ideal for `qLDPC` connectivity; and **Silicon spin / Photonic** platforms pursue CMOS wafer scaling.",
+        "learningObjectives": [
+          "Compare clock-rate (`kHz` vs `MHz`) and connectivity trade-offs affecting how fast a fault-tolerant QPU can execute Shor's algorithm.",
+          "Track multi-chip modular interconnects (`optical links`, `chip-to-chip resonators`) as the scaling hurdle past single-wafer cryostats."
+        ],
+        "sections": [
+          {
+            "id": "sec-clock-tradeoff",
+            "heading": "Speed vs Overhead",
+            "bodyMarkdown": "Even if an architecture boasts lower physical-to-logical ratio via all-to-all links, orders-of-magnitude slower gate cycle times directly elongate Shor runtime.",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Every physical qubit modality trades gate clock speed, connectivity graph topology, fabrication yield, and cryogenic or vacuum overhead differently.\n\n**Key engineering focus areas for Quantum Hardware Platforms: Superconducting Transmons, Trapped Ions, & Neutral Atoms:**\n- Compare clock-rate (`kHz` vs `MHz`) and connectivity trade-offs affecting how fast a fault-tolerant QPU can execute Shor's algorithm.\n- Track multi-chip modular interconnects (`optical links`, `chip-to-chip resonators`) as the scaling hurdle past single-wafer cryostats.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.1."
+      }
+    },
+    {
+      "canonicalId": "CNX:QSEC:SUB-QSEC-GIDNEY-EKERA",
+      "slug": "gidney-ekera-resource-estimates-modular-adders-and-toffoli-counts",
+      "name": "CRQC Resource Estimates (`Gidney-Ekerå`), Windowed Arithmetic, & Physical Qubit Budgets",
+      "parentSlug": "shors-algorithm-integer-factorization-and-ecc-breaking",
+      "shortDescription": "Tracing how windowed modular exponentiation and surface-code optimizations lowered RSA-2048 factoring requirements from billions down to millions of physical qubits.",
+      "secondaryDomainSlugs": ["mathematics-for-cybersecurity"],
+      "difficulty": "advanced",
+      "estimatedMinutes": 30,
+      "aliases": [
+        {
+          "alias": "Gidney-Ekera RSA Factoring Estimate",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "CRQC Resource Estimates (`Gidney-Ekerå`), Windowed Arithmetic, & Physical Qubit Budgets",
+        "summary": "Successive algorithmic and `QEC` compilation improvements (`Gidney-Ekerå`, `qLDPC`, `yoked surface codes`) dramatically compress physical qubit budgets needed to break `RSA-2048`.",
+        "bodyMarkdown": "Early estimates projected billions of physical qubits to factor `RSA-2048`. In `2019`, `Gidney` and `Ekerå` combined Ekerå's short-exponent discrete-log formulation with coset representations and windowed modular adders to estimate factoring **`RSA-2048` in ~8 hours using ~20 million noisy physical qubits (`10^-3` error, `1 us` surface-code cycles)**—and ongoing `qLDPC`/magic-state-cultivation refinements continue shrinking estimated footprints downward toward low-millions/sub-million targets under idealized hardware.",
+        "learningObjectives": [
+          "Read CRQC estimation papers critically (`assumed physical gate error p`, `cycle time`, `space-time volume`) without sensationalism.",
+          "Explain why ongoing `QEC` algorithmic optimizations can shrink target dates even before hardware leaps occur."
+        ],
+        "sections": [
+          {
+            "id": "sec-ecc-vs-rsa-cost",
+            "heading": "Why ECC-256 Uses Fewer Logical Qubits",
+            "bodyMarkdown": "Roetteler et al. (`2017`) showed 256-bit prime-field ECC takes ~2,330 logical qubits vs ~4,098 for RSA-2048 because field elements are `256 bits` instead of `2,048 bits`.",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Successive algorithmic and `QEC` compilation improvements (`Gidney-Ekerå`, `qLDPC`, `yoked surface codes`) dramatically compress physical qubit budgets needed to break `RSA-2048`.\n\n**Key engineering focus areas for CRQC Resource Estimates (`Gidney-Ekerå`), Windowed Arithmetic, & Physical Qubit Budgets:**\n- Read CRQC estimation papers critically (`assumed physical gate error p`, `cycle time`, `space-time volume`) without sensationalism.\n- Explain why ongoing `QEC` algorithmic optimizations can shrink target dates even before hardware leaps occur.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.1."
+      }
+    },
+    {
+      "canonicalId": "CNX:QSEC:SUB-QSEC-ASYM-VS-SYM",
+      "slug": "symmetric-vs-asymmetric-crqc-breakage-timelines-and-key-lifetimes",
+      "name": "Quantum Threat Asymmetry: Public-Key Deprecation vs Symmetric Key-Size Doubling",
+      "parentSlug": "shors-algorithm-integer-factorization-and-ecc-breaking",
+      "shortDescription": "Why organizations must prioritize replacing RSA/ECDSA (`Shor polynomial break`) years ahead of symmetric encryption (`AES-256`/`SHA-256` remain quantum-resilient).",
+      "secondaryDomainSlugs": [
+        "cryptography-and-post-quantum-cryptography",
+        "governance-risk-and-compliance"
+      ],
+      "difficulty": "beginner",
+      "estimatedMinutes": 20,
+      "aliases": [
+        {
+          "alias": "Asymmetric vs Symmetric Quantum Risk",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "Quantum Threat Asymmetry: Public-Key Deprecation vs Symmetric Key-Size Doubling",
+        "summary": "Public-key algorithms (`RSA`, `DH`, `ECDH`, `ECDSA`) collapse totally under Shor's algorithm, whereas `AES-256` and `SHA-256/SHA-3` retain full post-quantum operational safety.",
+        "bodyMarkdown": "Confusion between Shor's and Grover's algorithms routinely causes wasted engineering effort (`e.g. rewriting AES-256 storage blocks before fixing RSA/ECDH key exchange!`). In reality, Shor completely compromises classical public-key cryptography in polynomial circuits (`total break`), whereas Grover's quadratic search leaves `AES-256` (`2^128` quantum work, further throttled by `MAXDEPTH` serial circuit limits) and `SHA-256`/`SHA-384` cleanly intact.",
+        "learningObjectives": [
+          "Direct migration budgets toward asymmetric KEMs and signatures first rather than needlessly replacing `AES-256-GCM`.",
+          "Explain why `AES-128` (`marginally weakened to 2^64 Grover queries ignoring depth penalties`) transitions smoothly to `AES-256`."
+        ],
+        "sections": [
+          {
+            "id": "sec-kdf-hash",
+            "heading": "HMAC & HKDF Resilience",
+            "bodyMarkdown": "Symmetric `HMAC-SHA256`, `HKDF`, and `SHA-3` remain solid building blocks inside `ML-KEM`, `ML-DSA`, and `SLH-DSA` themselves.",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Public-key algorithms (`RSA`, `DH`, `ECDH`, `ECDSA`) collapse totally under Shor's algorithm, whereas `AES-256` and `SHA-256/SHA-3` retain full post-quantum operational safety.\n\n**Key engineering focus areas for Quantum Threat Asymmetry: Public-Key Deprecation vs Symmetric Key-Size Doubling:**\n- Direct migration budgets toward asymmetric KEMs and signatures first rather than needlessly replacing `AES-256-GCM`.\n- Explain why `AES-128` (`marginally weakened to 2^64 Grover queries ignoring depth penalties`) transitions smoothly to `AES-256`.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.1."
+      }
+    },
+    {
+      "canonicalId": "CNX:QSEC:SUB-QSEC-GROVER-MAXDEPTH",
+      "slug": "grover-oracle-cost-bht-collision-bounds-and-aes-256-margin",
+      "name": "`Grover` Parallelization Penalties (`MAXDEPTH`), `BHT` Collisions, & `AES-256` Margins",
+      "parentSlug": "grovers-search-algorithm-and-symmetric-cipher-hash-resilience",
+      "shortDescription": "Why parallelizing Grover's search across `S` quantum cores gains only `sqrt(S)` speedup (`making AES-128 harder in practice and AES-256 practically unbreakable`).",
+      "secondaryDomainSlugs": [
+        "cryptography-and-post-quantum-cryptography",
+        "mathematics-for-cybersecurity"
+      ],
+      "difficulty": "advanced",
+      "estimatedMinutes": 25,
+      "aliases": [
+        {
+          "alias": "Grover MAXDEPTH & BHT Bounds",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "`Grover` Parallelization Penalties (`MAXDEPTH`), `BHT` Collisions, & `AES-256` Margins",
+        "summary": "Unlike classical parallel brute force, Grover search scales sub-linearly with multi-core parallelism (`S * T^2 = N`)—making serial `MAXDEPTH` limits bind tightly on practical key searches.",
+        "bodyMarkdown": "If a classical attacker splits an exhaustive search across `S = 10^6` chips, wall-clock time drops by `10^6x`. With Grover's quantum algorithm, splitting across `S` independent QPUs only cuts runtime by `sqrt(S) = 10^3x` because each branch shrinks its own quadratic search space (`T ~ sqrt(N/S)`). Under NIST's `MAXDEPTH` (`2^40` to `2^96` sequential gates), even reversible quantum `AES` oracle circuits face enormous surface-code overhead (`Jaques et al.`), preserving high confidence in **`AES-256`** and **`SHA-256`/`SHA-384`** (`CNS` classic vs quantum collision `BHT` vs `CNS` space-time trade-offs).",
+        "learningObjectives": [
+          "Contrast classical vs Grover parallel scaling (`S*T=N` vs `S*T^2=N`) when estimating concrete symmetric security strength.",
+          "Explain why Chaikin/BHT `O(2^(n/3))` quantum collision finding costs astronomical quantum memory compared to classic `rho` bounds."
+        ],
+        "sections": [
+          {
+            "id": "sec-sha256-safe",
+            "heading": "SHA-256 Collision Margins",
+            "bodyMarkdown": "Classical `O(2^128)` collision work vs quantum `BHT` (`relying on unrealistic 2^85 qRAM!`) leaves `SHA-256` and `SHA-384` secure in practice.",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Unlike classical parallel brute force, Grover search scales sub-linearly with multi-core parallelism (`S * T^2 = N`)—making serial `MAXDEPTH` limits bind tightly on practical key searches.\n\n**Key engineering focus areas for `Grover` Parallelization Penalties (`MAXDEPTH`), `BHT` Collisions, & `AES-256` Margins:**\n- Contrast classical vs Grover parallel scaling (`S*T=N` vs `S*T^2=N`) when estimating concrete symmetric security strength.\n- Explain why Chaikin/BHT `O(2^(n/3))` quantum collision finding costs astronomical quantum memory compared to classic `rho` bounds.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.1."
+      }
+    },
+    {
+      "canonicalId": "CNX:QSEC:SUB-QSEC-MOSCA-THEOREM",
+      "slug": "mosca-theorem-migration-horizon-x-plus-y-greater-than-z",
+      "name": "Mosca's Theorem (`x + y > z`): Shelf-Life, Migration Lead Time, & CRQC Horizon",
+      "parentSlug": "harvest-now-decrypt-later-sndl-threat-modeling-and-timelines",
+      "shortDescription": "Using Michele Mosca's risk equation (`Data Shelf Life x + Migration Time y vs Quantum Arrival z`) to quantify urgent transition deficits.",
+      "secondaryDomainSlugs": ["governance-risk-and-compliance"],
+      "difficulty": "beginner",
+      "estimatedMinutes": 20,
+      "aliases": [
+        {
+          "alias": "Mosca Theorem (x+y>z)",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "Mosca's Theorem (`x + y > z`): Shelf-Life, Migration Lead Time, & CRQC Horizon",
+        "summary": "Whenever confidentiality lifespan `x` plus cryptographic migration duration `y` exceeds time `z` until CRQC emergence, encrypted secrets transmitted today are already exposed to retrospective compromise.",
+        "bodyMarkdown": "**Mosca's Inequality (`x + y > z`)** expresses quantum urgency concisely: if sensitive data must stay secret for **`x` years** (`e.g., 15 years for medical, defense, or trade-secret records`), and upgrading global enterprise protocols requires **`y` years** (`e.g., 7 years across embedded OT/vendors`), while a `CRQC` arrives within **`z` years** (`say 10–15 years`), then **`x + y > z`** implies waiting until CRQCs exist guarantees historical leakage via Harvest-Now-Decrypt-Later.",
+        "learningObjectives": [
+          "Compute `x + y > z` risk classifications across healthcare records, intellectual property, diplomatic traffic, and ephemeral web tokens.",
+          "Justify immediate hybrid KEM upgrades cleanly to executive risk boards using quantifiable data-shelf-life horizons."
+        ],
+        "sections": [
+          {
+            "id": "sec-zero-z",
+            "heading": "Why Ephemeral Data Differs",
+            "bodyMarkdown": "Public news or short-lived OAuth tokens (`x ~ minutes`) violate urgency strictly on confidentiality—though authentication migration (`y`) still determines `z` survival.",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Whenever confidentiality lifespan `x` plus cryptographic migration duration `y` exceeds time `z` until CRQC emergence, encrypted secrets transmitted today are already exposed to retrospective compromise.\n\n**Key engineering focus areas for Mosca's Theorem (`x + y > z`): Shelf-Life, Migration Lead Time, & CRQC Horizon:**\n- Compute `x + y > z` risk classifications across healthcare records, intellectual property, diplomatic traffic, and ephemeral web tokens.\n- Justify immediate hybrid KEM upgrades cleanly to executive risk boards using quantifiable data-shelf-life horizons.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.1."
+      }
+    },
+    {
+      "canonicalId": "CNX:QSEC:SUB-QSEC-SNDL-PRIORITIZE",
+      "slug": "prioritizing-long-lived-secrets-archives-and-root-pki-under-sndl",
+      "name": "HNDL Triage: Prioritizing Long-Lived Secrets, Backbones, & Root PKI Under SNDL",
+      "parentSlug": "harvest-now-decrypt-later-sndl-threat-modeling-and-timelines",
+      "shortDescription": "Systematically ranking fiber backbones, VPN tunnels, satellite links, encrypted S/MIME archives, and immutable IoT identities against Store-Now-Decrypt-Later.",
+      "secondaryDomainSlugs": ["governance-risk-and-compliance", "threat-intelligence-and-osint"],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 25,
+      "aliases": [
+        {
+          "alias": "HNDL / SNDL Triage",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "HNDL Triage: Prioritizing Long-Lived Secrets, Backbones, & Root PKI Under SNDL",
+        "summary": "Effective PQC roadmaps focus first on high-value WAN/VPN links carrying long-shelf-life traffic (`HNDL`), then immutable embedded roots, before short-lived edge web auth.",
+        "bodyMarkdown": "Resource-constrained security teams triage quantum exposure across three distinct risk buckets: **1) Active High-Shelf-Life Confidentiality Channels** (`site-to-site WAN IPsec`, `TLS 1.3 carrying PII/IP`, `encrypted genomic/financial cloud backups` wrapped under RSA/ECDH); **2) Immutable Hardware / Firmware Trust Anchors** (`with multi-decade service lifespans`); and **3) Short-Lived Authentication Leaf Certificates** (`replaceable cleanly once automated PQC ACME ecosystems stabilize`).",
+        "learningObjectives": [
+          "Map organizational traffic flows into HNDL-critical vs hardware-longevity-critical migration tiers.",
+          "Deploy link-layer `RFC 8784 PPK` or TLS hybrid `ML-KEM` on inter-datacenter trunks prior to full enterprise PKI replacement."
+        ],
+        "sections": [
+          {
+            "id": "sec-kms-wrap",
+            "heading": "Re-Wrapping Rest Archives",
+            "bodyMarkdown": "Check whether encrypted archival backups store DEKs wrapped under RSA-2048 master keys (`re-wrappable immediately with AES-256 key-wrapping or ML-KEM`).",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Effective PQC roadmaps focus first on high-value WAN/VPN links carrying long-shelf-life traffic (`HNDL`), then immutable embedded roots, before short-lived edge web auth.\n\n**Key engineering focus areas for HNDL Triage: Prioritizing Long-Lived Secrets, Backbones, & Root PKI Under SNDL:**\n- Map organizational traffic flows into HNDL-critical vs hardware-longevity-critical migration tiers.\n- Deploy link-layer `RFC 8784 PPK` or TLS hybrid `ML-KEM` on inter-datacenter trunks prior to full enterprise PKI replacement.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.1."
+      }
+    },
+    {
+      "canonicalId": "CNX:QSEC:SUB-QSEC-CBOM-CYCLONEDX",
+      "slug": "cryptographic-bill-of-materials-cbom-cyclonedx-inventory-discovery",
+      "name": "Cryptographic Bill of Materials (`CBOM` — `CycloneDX 1.6`) & Dependency Discovery",
+      "parentSlug": "cryptographic-agility-cbom-discovery-and-enterprise-pqc-migration",
+      "shortDescription": "Automating enterprise discovery of embedded certificates, OpenSSL/BoringSSL calls, hardcoded RSA primes, and TLS listeners into machine-readable CycloneDX CBOMs.",
+      "secondaryDomainSlugs": [
+        "application-security-engineering",
+        "governance-risk-and-compliance"
+      ],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 30,
+      "aliases": [
+        {
+          "alias": "CBOM / CycloneDX Crypto Inventory",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "Cryptographic Bill of Materials (`CBOM` — `CycloneDX 1.6`) & Dependency Discovery",
+        "summary": "Organizations cannot migrate algorithms they cannot locate; **`CBOM`** inventories compile source-code AST hits, binary symbol probes, and live TLS scans into unified governance ledgers.",
+        "bodyMarkdown": "Legacy software routinely hardcodes `RSA-1024/2048` key lengths, `PKCS#1 v1.5` padding, or static OpenSSL 1.1 libraries deep inside containers and vendor appliances. Extending SBOM pipelines via **`OWASP CycloneDX CBOM` (`v1.6+ cryptoProperties`)** links every discovered key, cipher suite, certificate OID, protocol profile, and file call-site directly to software artifacts (`Git repos`, `containers`, `HSM partitions`), exposing invisible cryptographic debt ahead of cutover deadlines.",
+        "learningObjectives": [
+          "Combine static AST scanners (`Semgrep/CodeQL crypto rules`), binary dependency inspection, and passive network TLS probes (`Zeek`/`Nmap`) into one `CBOM`.",
+          "Eliminate hardcoded key-size/algorithm assumptions inside CI build policies prior to PQC upgrades."
+        ],
+        "sections": [
+          {
+            "id": "sec-cbom-fields",
+            "heading": "Essential CBOM Metadata",
+            "bodyMarkdown": "Record algorithm OID, classical/quantum security bits (`NIST Level`), curve/padding mode, key origin (`HSM` vs hardcoded), and deprecation deadline.",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Organizations cannot migrate algorithms they cannot locate; **`CBOM`** inventories compile source-code AST hits, binary symbol probes, and live TLS scans into unified governance ledgers.\n\n**Key engineering focus areas for Cryptographic Bill of Materials (`CBOM` — `CycloneDX 1.6`) & Dependency Discovery:**\n- Combine static AST scanners (`Semgrep/CodeQL crypto rules`), binary dependency inspection, and passive network TLS probes (`Zeek`/`Nmap`) into one `CBOM`.\n- Eliminate hardcoded key-size/algorithm assumptions inside CI build policies prior to PQC upgrades.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.1."
+      }
+    },
+    {
+      "canonicalId": "CNX:QSEC:SUB-QSEC-CRYPTO-PROVIDERS",
+      "slug": "automated-pqc-remediation-policies-liboqs-providers-and-hsm-readiness",
+      "name": "Crypto-Agile Providers (`OpenSSL 3.5+` / `OQS` / `JCA`) & Staged Dual-Stack Rollout",
+      "parentSlug": "cryptographic-agility-cbom-discovery-and-enterprise-pqc-migration",
+      "shortDescription": "Decoupling application business logic from fixed RSA/ECDSA primitives via provider APIs (`OpenSSL EVP`, `liboqs-provider`), TLS canary groups, and rollback safeguards.",
+      "secondaryDomainSlugs": [
+        "application-security-engineering",
+        "programming-and-software-engineering"
+      ],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 25,
+      "aliases": [
+        {
+          "alias": "Crypto-Agile Provider Architecture",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "Crypto-Agile Providers (`OpenSSL 3.5+` / `OQS` / `JCA`) & Staged Dual-Stack Rollout",
+        "summary": "Replacing custom cryptographic glue with modern provider interfaces (`OpenSSL EVP`, `JCA`, `RustCrypto`) lets platforms swap hybrid PQC suites via policy without application rewrites.",
+        "bodyMarkdown": "True cryptographic agility replaces raw low-level primitive imports (`RSA_public_encrypt` / hardcoded ASN.1 parsers) with high-level algorithm-independent APIs (`OpenSSL 3+ EVP/providers` with native `ML-KEM`/`ML-DSA` support or `oqs-provider`, `BoringSSL`, `Java JCA`). Combining policy-driven algorithm preference lists with staged canary rollouts (`monitoring ClientHello extensions and middlebox drops`) preserves smooth fallback if enterprise DPI firewalls break on larger handshakes.",
+        "learningObjectives": [
+          "Refactor applications cleanly off deprecated OpenSSL `1.x` low-level calls onto `EVP` provider interfaces.",
+          "Monitor TLS handshake failure rates by `SupportedGroups` during progressive hybrid `X25519MLKEM768` rollouts."
+        ],
+        "sections": [
+          {
+            "id": "sec-tolerance",
+            "heading": "TLS Middlebox Intolerance Checks",
+            "bodyMarkdown": "Verify load balancers and legacy SSL-inspection proxies pass multi-kilobyte `ClientHello` / `ServerHello` segments cleanly without silent RST drops.",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Replacing custom cryptographic glue with modern provider interfaces (`OpenSSL EVP`, `JCA`, `RustCrypto`) lets platforms swap hybrid PQC suites via policy without application rewrites.\n\n**Key engineering focus areas for Crypto-Agile Providers (`OpenSSL 3.5+` / `OQS` / `JCA`) & Staged Dual-Stack Rollout:**\n- Refactor applications cleanly off deprecated OpenSSL `1.x` low-level calls onto `EVP` provider interfaces.\n- Monitor TLS handshake failure rates by `SupportedGroups` during progressive hybrid `X25519MLKEM768` rollouts.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.1."
+      }
+    },
+    {
+      "canonicalId": "CNX:QSEC:SUB-QSEC-DECOY-CVQKD",
+      "slug": "decoy-state-bb84-cv-qkd-and-e91-entanglement-protocols",
+      "name": "Practical `QKD` Protocols: Decoy-State `BB84`, `E91` Bell Pairs, & Continuous-Variable `QKD`",
+      "parentSlug": "quantum-key-distribution-qkd-bb84-protocols-and-real-world-attacks",
+      "shortDescription": "Defending real attenuated laser `BB84` against Photon-Number Splitting (`PNS`) via random decoy intensities (`mu/nu`) and contrasting Coherent `CV-QKD` detectors.",
+      "secondaryDomainSlugs": ["mathematics-for-cybersecurity", "wireless-and-rf-security"],
+      "difficulty": "advanced",
+      "estimatedMinutes": 30,
+      "aliases": [
+        {
+          "alias": "Decoy-State BB84 & CV-QKD",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "Practical `QKD` Protocols: Decoy-State `BB84`, `E91` Bell Pairs, & Continuous-Variable `QKD`",
+        "summary": "Real laser pulses occasionally emit multi-photon states vulnerable to beam-splitting—requiring decoy-state pulse modulation (`BB84`), Bell entanglement (`E91`), or homodyne `CV-QKD`.",
+        "bodyMarkdown": "Ideal `BB84` assumes true single-photon sources, whereas commercial systems use faint coherent laser pulses obeying Poisson photon statistics (`sometimes emitting >= 2 photons cleanly split off by Eve via Photon-Number Splitting without error!`). **Decoy-state `BB84`** randomly mixes signal and lower-intensity decoy pulses so Eve cannot selectively attenuate multi-photon pulses undetected. Alternative designs use entangled pairs (`E91` / `BBM92`) or **Continuous-Variable `QKD` (`CV-QKD`)** reusing telecom coherent homodyne receivers without single-photon cryo-detectors.",
+        "learningObjectives": [
+          "Explain why naive attenuated-laser `BB84` without decoy states succumbs to Photon-Number Splitting (`PNS`).",
+          "Evaluate `QKD` fiber attenuation limits (`~100 km` direct) and practical telecom deployment trade-offs vs software `ML-KEM`."
+        ],
+        "sections": [
+          {
+            "id": "sec-auth-needed",
+            "heading": "Classical Pre-Auth Still Required",
+            "bodyMarkdown": "Every QKD protocol still requires an authenticated classical channel (`using PQC signatures or pre-shared MAC keys`)—meaning QKD never replaces authentication entirely.",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Real laser pulses occasionally emit multi-photon states vulnerable to beam-splitting—requiring decoy-state pulse modulation (`BB84`), Bell entanglement (`E91`), or homodyne `CV-QKD`.\n\n**Key engineering focus areas for Practical `QKD` Protocols: Decoy-State `BB84`, `E91` Bell Pairs, & Continuous-Variable `QKD`:**\n- Explain why naive attenuated-laser `BB84` without decoy states succumbs to Photon-Number Splitting (`PNS`).\n- Evaluate `QKD` fiber attenuation limits (`~100 km` direct) and practical telecom deployment trade-offs vs software `ML-KEM`.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.1."
+      }
+    },
+    {
+      "canonicalId": "CNX:QSEC:SUB-QSEC-DETECTOR-SIDECHAN",
+      "slug": "detector-blinding-photon-number-splitting-and-trusted-node-risks",
+      "name": "`QKD` Implementation Threats: Detector Blinding, Trojan-Horse Probing, & Trusted-Node Exposure",
+      "parentSlug": "quantum-key-distribution-qkd-bb84-protocols-and-real-world-attacks",
+      "shortDescription": "Why NSA/NCSC guidance discourages `QKD` in favor of `PQC`: optical detector-blinding hardware exploits, DoS fragility, and unencrypted key exposure at intermediate trusted repeaters.",
+      "secondaryDomainSlugs": ["hardware-and-silicon-security", "governance-risk-and-compliance"],
+      "difficulty": "advanced",
+      "estimatedMinutes": 30,
+      "aliases": [
+        {
+          "alias": "QKD Physical Attacks & Trusted Node Risk",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "`QKD` Implementation Threats: Detector Blinding, Trojan-Horse Probing, & Trusted-Node Exposure",
+        "summary": "Real-world `QKD` deployments suffer physical side channels (`APD detector blinding`, `laser seeding`) and trusted intermediate node exposure—explaining government preference for `PQC`.",
+        "bodyMarkdown": "While idealized `QKD` offers information-theoretic bounds, physical optical hardware violates textbook assumptions: **APD Detector Blinding** shines bright continuous laser pulses to force Bob's Geiger-mode detectors into linear response controlled covertly by Eve (`intercept-resend with zero QBER jump`), while **Measurement-Device-Independent `MDI-QKD`** patches detector loopholes at complexity cost. Crucially, bridging links beyond `~100 km` without quantum repeaters relies on physically secured **Trusted Nodes** that reconstruct plaintext session keys in classical memory—negating end-to-end security compared to standard software **`PQC` (`NSA`/`NCSC`/`ANSSI` advisories)**.",
+        "learningObjectives": [
+          "Explain how `APD` detector blinding and optical Trojan-horse reflections bypass idealized `BB84` proofs in physical setups.",
+          "Articulate why `NSA`, `NCSC`, and `ANSSI` prioritize `FIPS 203/204/205 PQC` for operational enterprise networks over `QKD`."
+        ],
+        "sections": [
+          {
+            "id": "sec-dos-qkd",
+            "heading": "Availability Fragility",
+            "bodyMarkdown": "A trivial fiber tap or stray laser pulse raises `QBER` past abort thresholds (`trivial physical Denial-of-Service`).",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Real-world `QKD` deployments suffer physical side channels (`APD detector blinding`, `laser seeding`) and trusted intermediate node exposure—explaining government preference for `PQC`.\n\n**Key engineering focus areas for `QKD` Implementation Threats: Detector Blinding, Trojan-Horse Probing, & Trusted-Node Exposure:**\n- Explain how `APD` detector blinding and optical Trojan-horse reflections bypass idealized `BB84` proofs in physical setups.\n- Articulate why `NSA`, `NCSC`, and `ANSSI` prioritize `FIPS 203/204/205 PQC` for operational enterprise networks over `QKD`.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.1."
+      }
+    }
+  ]
+}

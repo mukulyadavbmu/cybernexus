@@ -1,0 +1,2307 @@
+{
+  "domainSlug": "web-and-api-security",
+  "wave": "m12.1",
+  "concepts": [
+    {
+      "canonicalId": "CNX:WEB:HTTP",
+      "slug": "hypertext-transfer-protocol-http",
+      "name": "Hypertext Transfer Protocol (HTTP)",
+      "parentSlug": null,
+      "shortDescription": "Stateless application-layer request/response protocol governed by RFC 9110 Semantics and RFC 9112/9113 transport.",
+      "secondaryDomainSlugs": ["networking-and-network-security"],
+      "difficulty": "beginner",
+      "estimatedMinutes": 35,
+      "aliases": [
+        { "alias": "HTTP", "aliasType": "acronym" },
+        { "alias": "RFC 9110", "aliasType": "common_term" }
+      ],
+      "revision": {
+        "title": "Hypertext Transfer Protocol (HTTP)",
+        "summary": "HTTP drives web applications and REST/GraphQL APIs via structured methods, URI targets, header fields, status codes, and optional message bodies.",
+        "bodyMarkdown": "Restructured cleanly across RFC 9110 (*HTTP Semantics*), RFC 9111 (*Caching*), RFC 9112 (*HTTP/1.1*), and RFC 9113 (*HTTP/2*), HTTP separates protocol semantics cleanly from wire framing versions.\n\nBecause HTTP is inherently stateless, web security relies entirely on explicit headers, cookies, cryptographic bearer tokens, and strict server-side authorization checks per request—plus exact agreement on message boundaries across proxies and backends.",
+        "learningObjectives": [
+          "Distinguish core HTTP semantics (methods, headers, status codes) from HTTP/1.1, HTTP/2, and HTTP/3 transport framing.",
+          "Explain caching security hazards on authenticated API responses (`Cache-Control: no-store`)."
+        ],
+        "sections": [
+          {
+            "id": "message-anatomy",
+            "heading": "Request/Response Semantics and Caching Controls",
+            "bodyMarkdown": "Never allow shared CDNs or intermediate proxies to cache authenticated personal responses; emit `Cache-Control: private, no-store` cleanly.",
+            "order": 0
+          },
+          {
+            "id": "tls-mandate",
+            "heading": "HTTPS Everywhere",
+            "bodyMarkdown": "Plaintext HTTP exposes session cookies, bearer tokens, and payloads trivially to on-path tampering—use HTTPS everywhere.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.1 Pilot dataset v1.0.0 baseline entry."
+      }
+    },
+    {
+      "canonicalId": "CNX:WEB:HTTP-METHODS",
+      "slug": "http-request-methods-and-idempotency",
+      "name": "HTTP Request Methods and Idempotency",
+      "parentSlug": "hypertext-transfer-protocol-http",
+      "shortDescription": "Safe read methods (`GET`, `HEAD`) vs state-mutating methods (`POST`, `PUT`, `PATCH`, `DELETE`) and CSRF/preflight coupling.",
+      "secondaryDomainSlugs": [],
+      "difficulty": "beginner",
+      "estimatedMinutes": 20,
+      "aliases": [{ "alias": "HTTP Verbs", "aliasType": "synonym" }],
+      "revision": {
+        "title": "HTTP Request Methods and Idempotency",
+        "summary": "RFC 9110 defines safe methods (`GET`, `HEAD`, `OPTIONS`) that must never alter server state, and idempotent vs non-idempotent mutating methods.",
+        "bodyMarkdown": "Violating method safety—for instance performing state changes like deleting records or approving roles on `GET /admin/delete?id=5`—breaks link prefetchers, bypasses CSRF patterns, and exposes actions cleanly via simple `<img>` tags!\n\nEvery state-changing operation must use `POST`, `PUT`, `PATCH`, or `DELETE` with proper authentication, CSRF/CORS controls, and strict server-side method routing.",
+        "learningObjectives": [
+          "Classify `GET`, `HEAD`, `OPTIONS`, `PUT`, `DELETE`, `POST`, and `PATCH` by safety and idempotency.",
+          "Eliminate dangerous state changes via `GET` requests completely."
+        ],
+        "sections": [
+          {
+            "id": "safety-idempotency",
+            "heading": "Safe vs Idempotent Method Guarantees",
+            "bodyMarkdown": "Safe methods are read-only; idempotent methods (`PUT`, `DELETE`) produce identical server state when retried safely.",
+            "order": 0
+          },
+          {
+            "id": "method-override",
+            "heading": "Verb Tampering and Method Override Risks",
+            "bodyMarkdown": "Disable unused `X-HTTP-Method-Override` headers or inspect post-override verbs strictly inside authorization middleware.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.1 Pilot dataset v1.0.0 baseline entry."
+      }
+    },
+    {
+      "canonicalId": "CNX:WEB:HTTP-STATUS-REDIRECTS",
+      "slug": "http-status-codes-and-redirects",
+      "name": "HTTP Status Codes and Redirects",
+      "parentSlug": "hypertext-transfer-protocol-http",
+      "shortDescription": "Semantic 1xx–5xx response classes, `307`/`308` method preservation, and Open Redirect / SSRF redirect hazards.",
+      "secondaryDomainSlugs": [],
+      "difficulty": "beginner",
+      "estimatedMinutes": 20,
+      "aliases": [{ "alias": "Open Redirect", "aliasType": "common_term" }],
+      "revision": {
+        "title": "HTTP Status Codes and Redirects",
+        "summary": "Status codes signal protocol outcomes (`2xx` success, `3xx` redirects, `4xx` client/auth errors, `5xx` server errors); unchecked `Location` redirects cause Open Redirects and SSRF bypasses.",
+        "bodyMarkdown": "Return accurate failure status (`401 Unauthorized`, `403 Forbidden`, `404`, `429`) without leaking stack traces inside `500` error bodies. Note `301`/`302` historically rewrote `POST` requests to `GET`, whereas `307`/`308` strictly preserve HTTP method and body.\n\n**Security Trap:** Allowing user-supplied `?redirect=https://evil.test` parameters blindly creates **Open Redirects** abused in phishing and OAuth token theft, while backend HTTP clients blindly following `3xx` redirects bypass URL-allowlist SSRF protections unless every hop is re-validated!",
+        "learningObjectives": [
+          "Distinguish `401` (unauthenticated) cleanly from `403` (unauthorized) and `302` vs `307`/`308`.",
+          "Prevent Open Redirects and re-validate `Location` headers across SSRF-checked fetchers."
+        ],
+        "sections": [
+          {
+            "id": "open-redirect",
+            "heading": "Validating Post-Login Redirect Targets",
+            "bodyMarkdown": "Constrain redirect parameters strictly to relative internal routes starting with `/` (rejecting `//evil.test` protocol-relative URLs and `\\evil.test`).",
+            "order": 0
+          },
+          {
+            "id": "ssrf-redirect",
+            "heading": "Re-Validating 3xx Hops Against SSRF",
+            "bodyMarkdown": "Public URLs redirecting cleanly to `http://169.254.169.254/` evade naive single-hop URL checks unless manual redirect re-checks run per hop.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.1 Pilot dataset v1.0.0 baseline entry."
+      }
+    },
+    {
+      "canonicalId": "CNX:WEB:HTTP2",
+      "slug": "http-2-multiplexing-and-hpack",
+      "name": "HTTP/2 Multiplexing and HPACK",
+      "parentSlug": "hypertext-transfer-protocol-http",
+      "shortDescription": "Binary frame multiplexing, stream prioritization, header compression (`HPACK`), and `Rapid Reset` / smuggling hazards.",
+      "secondaryDomainSlugs": ["networking-and-network-security"],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 25,
+      "aliases": [{ "alias": "HTTP/2", "aliasType": "common_term" }],
+      "revision": {
+        "title": "HTTP/2 Multiplexing and HPACK",
+        "summary": "HTTP/2 (RFC 9113) packs multiplexed binary streams over one TCP connection with HPACK dynamic header compression—introducing Rapid Reset DoS and H2-to-H1 smuggling risks.",
+        "bodyMarkdown": "Replacing error-prone HTTP/1.1 newline parsing with explicit length-prefixed binary frames cleanly eliminates HTTP/1.1 framing ambiguity directly at the edge—**yet downgrading HTTP/2 edge requests back into HTTP/1.1 toward backend origins re-opens H2.CL and H2.TE Request Smuggling** if forbidden headers or embedded newlines aren't rejected cleanly!\n\nAdditionally, HTTP/2 Rapid Reset (`CVE-2023-44487`) exploited immediate `HEADERS + RST_STREAM` bursts forcing servers to allocate work before stream limits triggered.",
+        "learningObjectives": [
+          "Describe HTTP/2 binary frames, stream multiplexing, and HPACK header compression.",
+          "Explain H2.CL/H2.TE downgrade request smuggling and `RST_STREAM` flood mitigations."
+        ],
+        "sections": [
+          {
+            "id": "h2-smuggling",
+            "heading": "HTTP/2-to-HTTP/1.1 Downgrade Smuggling",
+            "bodyMarkdown": "Validate strict header syntax (no `\\r\\n` inside names/values, consistent `content-length`, strip illegal `transfer-encoding`) before forwarding H2 to H1 backends.",
+            "order": 0
+          },
+          {
+            "id": "rapid-reset",
+            "heading": "Stream Reset Flood Limits",
+            "bodyMarkdown": "Modern edge proxies enforce rapid-reset rate limits per connection alongside `MAX_CONCURRENT_STREAMS`.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.1 Pilot dataset v1.0.0 baseline entry."
+      }
+    },
+    {
+      "canonicalId": "CNX:WEB:HTTP-HEADERS",
+      "slug": "http-header-security",
+      "name": "HTTP Header Security",
+      "parentSlug": "hypertext-transfer-protocol-http",
+      "shortDescription": "Browser-enforced HTTP response directives hardening transport, framing, MIME parsing, and isolation.",
+      "secondaryDomainSlugs": ["application-security-engineering"],
+      "difficulty": "beginner",
+      "estimatedMinutes": 25,
+      "aliases": [{ "alias": "Security Headers", "aliasType": "common_term" }],
+      "revision": {
+        "title": "HTTP Header Security",
+        "summary": "HTTP security response headers instruct browsers to upgrade to HTTPS, reject MIME sniffing, deny unauthorized framing, and isolate cross-origin windows.",
+        "bodyMarkdown": "Every web application deployment (such as CyberNexus's Cloudflare `public/_headers`) pairs server hardening with explicit response headers instructing browsers to fail safely. Core baseline headers include `Strict-Transport-Security`, `Content-Security-Policy`, `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy`, and `Permissions-Policy`.\n\nEnsure headers match consistently across static error pages, redirects, and dynamic API routes—not just homepages!",
+        "learningObjectives": [
+          "Audit a site's HTTP response headers and map each directive cleanly to the browser threat it mitigates.",
+          "Avoid serving weak defaults on 4xx/5xx error pages or static asset routes."
+        ],
+        "sections": [
+          {
+            "id": "baseline-headers",
+            "heading": "Defense-in-Depth Browser Baseline",
+            "bodyMarkdown": "Combine `Referrer-Policy: strict-origin-when-cross-origin` cleanly with restrictive `Permissions-Policy` (`camera=(), microphone=()`).",
+            "order": 0
+          },
+          {
+            "id": "crlf-injection",
+            "heading": "Header Injection Prevention",
+            "bodyMarkdown": "Never reflect raw user inputs into HTTP headers without stripping CR/LF (`\\r`, `\\n`) bytes.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.1 Pilot dataset v1.0.0 baseline entry."
+      }
+    },
+    {
+      "canonicalId": "CNX:WEB:HSTS",
+      "slug": "strict-transport-security-hsts",
+      "name": "Strict-Transport-Security (HSTS)",
+      "parentSlug": "http-header-security",
+      "shortDescription": "RFC 6797 HTTPS-only pin forcing browsers to upgrade plaintext `http://` navigations internally and reject bad certs.",
+      "secondaryDomainSlugs": ["networking-and-network-security"],
+      "difficulty": "beginner",
+      "estimatedMinutes": 20,
+      "aliases": [
+        { "alias": "HSTS", "aliasType": "acronym" },
+        { "alias": "RFC 6797", "aliasType": "common_term" }
+      ],
+      "revision": {
+        "title": "Strict-Transport-Security (HSTS)",
+        "summary": "`Strict-Transport-Security` instructs compliant browsers to auto-rewrite any plaintext `http://` domain requests straight to `https://` cleanly and block click-through cert warnings.",
+        "bodyMarkdown": "Without HSTS (`RFC 6797`), an on-path Wi-Fi attacker intercepts a user's initial `http://bank.example` navigation before the server's `301 https://` redirect ever runs (`SSL stripping`). HSTS fixes this: once seen over valid HTTPS (`max-age=31536000; includeSubDomains`), the browser enforces HTTPS locally before emitting any socket.\n\n**Caution:** Only emit HSTS strictly over valid HTTPS responses—and test carefully before adding `includeSubDomains; preload`, because broken certs on any subdomain become completely inaccessible!",
+        "learningObjectives": [
+          "Explain how HSTS defeats on-path SSL-stripping attacks after initial trust.",
+          "Configure `max-age`, `includeSubDomains`, and `preload` safely without locking out subdomains."
+        ],
+        "sections": [
+          {
+            "id": "ssl-strip-defense",
+            "heading": "Stopping SSL Stripping",
+            "bodyMarkdown": "Unlike manual 301 redirects, HSTS forbids users from clicking past invalid certificate warnings.",
+            "order": 0
+          },
+          {
+            "id": "preload",
+            "heading": "Closing First-Visit TOFU via HSTS Preload",
+            "bodyMarkdown": "Preload lists bake high-trust domains directly into browser binaries so even the very first visit uses HTTPS automatically.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.1 Pilot dataset v1.0.0 baseline entry."
+      }
+    },
+    {
+      "canonicalId": "CNX:WEB:NOSNIFF-FRAMING",
+      "slug": "x-content-type-options-and-framing",
+      "name": "X-Content-Type-Options and Framing",
+      "parentSlug": "http-header-security",
+      "shortDescription": "Disabling browser MIME-type sniffing (`nosniff`) and blocking Clickjacking UI redressing (`frame-ancestors`).",
+      "secondaryDomainSlugs": [],
+      "difficulty": "beginner",
+      "estimatedMinutes": 20,
+      "aliases": [
+        { "alias": "Clickjacking", "aliasType": "common_term" },
+        { "alias": "nosniff", "aliasType": "common_term" }
+      ],
+      "revision": {
+        "title": "X-Content-Type-Options and Framing",
+        "summary": "`X-Content-Type-Options: nosniff` prevents browsers from executing text/upload payloads as scripts, while `X-Frame-Options` and CSP `frame-ancestors` defend against Clickjacking.",
+        "bodyMarkdown": "Historically, browsers guessed Content-Types via magic payload sniffing—turning uploaded `.txt` or `.jpg` user payloads containing embedded HTML/JS directly into executable XSS! Sending `X-Content-Type-Options: nosniff` paired with accurate `Content-Type` (`application/json`, `text/plain`) disables sniffing cleanly.\n\nFor **Clickjacking** (tricking authenticated victims into clicking transparent `<iframe>` overlays), emit CSP `frame-ancestors 'none'` (or `'self'`) alongside legacy `X-Frame-Options: DENY`.",
+        "learningObjectives": [
+          "Mitigate MIME-confusion script execution using `nosniff` and strict Content-Types.",
+          "Compare `X-Frame-Options: DENY/SAMEORIGIN` and modern CSP `frame-ancestors`."
+        ],
+        "sections": [
+          {
+            "id": "mime-sniffing",
+            "heading": "Preventing MIME-Type Confusion",
+            "bodyMarkdown": "Serve untrusted uploaded user downloads cleanly from isolated sandbox origins with `Content-Disposition: attachment` + `nosniff`.",
+            "order": 0
+          },
+          {
+            "id": "clickjacking",
+            "heading": "Clickjacking Defense with `frame-ancestors`",
+            "bodyMarkdown": "Note `frame-ancestors` validates the whole ancestor frame chain rather than just top-frame hints.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.1 Pilot dataset v1.0.0 baseline entry."
+      }
+    },
+    {
+      "canonicalId": "CNX:WEB:BROWSER-MODEL",
+      "slug": "browser-security-model",
+      "name": "Browser Security Model",
+      "parentSlug": null,
+      "shortDescription": "Origin-based sandboxing isolating mutually untrusted web apps inside a shared browser process model.",
+      "secondaryDomainSlugs": ["application-security-engineering"],
+      "difficulty": "beginner",
+      "estimatedMinutes": 35,
+      "aliases": [{ "alias": "Web Origin Model", "aliasType": "synonym" }],
+      "revision": {
+        "title": "Browser Security Model",
+        "summary": "Web browsers run untrusted remote JavaScript continuously; security relies on strict Origin tuples (`scheme`, `host`, `port`) and Site Isolation per origin.",
+        "bodyMarkdown": "Every open browser tab runs arbitrary third-party HTML, CSS, WASM, and JavaScript downloaded over HTTP. To stop `evil.example` from reading your email tab or invoking bank APIs silently, browsers partition storage (`localStorage`, IndexedDB, caches), DOM access, and script permissions cleanly by **Origin** (`https://app.example:443`) paired with multi-process Site Isolation.\n\nAlmost every client-side vulnerability (XSS, CORS misconfiguration, DOM clobbering, Spectre) breaks or weakens origin boundaries.",
+        "learningObjectives": [
+          "Compute exact Web Origins cleanly (`scheme + host + port`) and distinguish Origin vs Same-Site.",
+          "Explain how Site Isolation protects cross-origin memory in modern browsers."
+        ],
+        "sections": [
+          {
+            "id": "origin-vs-site",
+            "heading": "Origin (`scheme:host:port`) vs Schemeful Site",
+            "bodyMarkdown": "Subdomains (`a.example.test` vs `b.example.test`) are **cross-origin** yet share one **registrable site** (important for `SameSite` cookies!).",
+            "order": 0
+          },
+          {
+            "id": "storage-partitioning",
+            "heading": "Cross-Origin Storage Partitioning",
+            "bodyMarkdown": "IndexedDB and Service Workers isolate strictly per Origin—meaning an XSS on one route owns every key inside that Origin's IndexedDB!",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.1 Pilot dataset v1.0.0 baseline entry."
+      }
+    },
+    {
+      "canonicalId": "CNX:WEB:SOP",
+      "slug": "same-origin-policy-sop",
+      "name": "Same-Origin Policy (SOP)",
+      "parentSlug": "browser-security-model",
+      "shortDescription": "Default browser security invariant blocking scripts in Origin A from reading responses or DOM of Origin B.",
+      "secondaryDomainSlugs": [],
+      "difficulty": "beginner",
+      "estimatedMinutes": 25,
+      "aliases": [{ "alias": "SOP", "aliasType": "acronym" }],
+      "revision": {
+        "title": "Same-Origin Policy (SOP)",
+        "summary": "The Same-Origin Policy permits cross-origin writes (`<form>`, links) by default while blocking cross-origin JavaScript DOM and HTTP response reads.",
+        "bodyMarkdown": "Two URLs share an Origin if and only if `(protocol, host, port)` match identically. Under SOP, a malicious site **can still send** simple cross-origin HTTP requests (`<form method='POST'>`, `<img src>`) carrying ambient browser cookies—this asymmetry is exactly why **CSRF** still exists despite SOP! What SOP *does* block is reading the resulting cross-origin response or inspecting sibling iframe DOMs.\n\nCross-Site Scripting bypasses SOP completely by injecting code directly inside the victim Origin.",
+        "learningObjectives": [
+          "Evaluate whether pairs of URLs share the exact same origin (scheme, host, port).",
+          "Explain why SOP blocks cross-origin reads yet still allows blind cross-origin writes (CSRF)."
+        ],
+        "sections": [
+          {
+            "id": "write-vs-read",
+            "heading": "Cross-Origin Writes Allowed vs Reads Blocked",
+            "bodyMarkdown": "Embedding images, scripts, and form submits cross-origin works seamlessly; reading response bytes requires explicit CORS opt-in.",
+            "order": 0
+          },
+          {
+            "id": "cookies-exception",
+            "heading": "Cookies Follow Domain/Path Rules, Not Strict Origin!",
+            "bodyMarkdown": "Crucially, cookies do NOT enforce port or full-subdomain origin boundaries strictly unless prefixed (`__Host-`) and flagged cleanly.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.1 Pilot dataset v1.0.0 baseline entry."
+      }
+    },
+    {
+      "canonicalId": "CNX:WEB:CORS",
+      "slug": "cross-origin-resource-sharing-cors",
+      "name": "Cross-Origin Resource Sharing (CORS)",
+      "parentSlug": "browser-security-model",
+      "shortDescription": "Explicit HTTP opt-in headers relaxing SOP reads safely across trusted partner origins.",
+      "secondaryDomainSlugs": [],
+      "difficulty": "beginner",
+      "estimatedMinutes": 25,
+      "aliases": [{ "alias": "CORS", "aliasType": "acronym" }],
+      "revision": {
+        "title": "Cross-Origin Resource Sharing (CORS)",
+        "summary": "CORS uses server-sent `Access-Control-Allow-Origin` and `Access-Control-Allow-Credentials` headers to tell browsers which external origins may read API responses.",
+        "bodyMarkdown": "Note carefully: **CORS is strictly a browser relaxation of SOP—NOT an authentication or access-control wall!** Non-browser tools (`curl`, Python scripts) ignore CORS completely. Servers validate an incoming `Origin` header against an exact trusted origin allowlist and emit exact matching origins.\n\n**Critical Misconfigurations:** Blindly echoing back any incoming `Origin` header alongside `Access-Control-Allow-Credentials: true` (or trusting `Origin: null`!) lets arbitrary websites steal authenticated user data via JS `fetch(..., { credentials: 'include' })`.",
+        "learningObjectives": [
+          "Explain why CORS controls browser response reading rather than non-browser API callers.",
+          "Configure exact origin allowlists cleanly without dynamic reflection or `null` trust."
+        ],
+        "sections": [
+          {
+            "id": "vary-origin",
+            "heading": "Exact Origin Matching and `Vary: Origin`",
+            "bodyMarkdown": "When dynamically echoing allowed origins from an allowlist, always set `Vary: Origin` so CDNs never cache Origin A's allow header for Origin B.",
+            "order": 0
+          },
+          {
+            "id": "credentials-rule",
+            "heading": "Wildcard `*` vs Authenticated Credentials",
+            "bodyMarkdown": "Browsers forbid `Access-Control-Allow-Origin: *` paired with `Access-Control-Allow-Credentials: true`—never work around it by echoing arbitrary `Origin` headers!",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.1 Pilot dataset v1.0.0 baseline entry."
+      }
+    },
+    {
+      "canonicalId": "CNX:WEB:CORS-PREFLIGHT-MISCONFIG",
+      "slug": "cors-preflight-and-wildcard-misconfigurations",
+      "name": "CORS Preflight and Wildcard Misconfigurations",
+      "parentSlug": "cross-origin-resource-sharing-cors",
+      "shortDescription": "`OPTIONS` preflight gating for custom headers/verbs and regex/origin-reflection bypass patterns.",
+      "secondaryDomainSlugs": ["offensive-security-and-red-teaming"],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 20,
+      "aliases": [{ "alias": "CORS Preflight", "aliasType": "common_term" }],
+      "revision": {
+        "title": "CORS Preflight and Wildcard Misconfigurations",
+        "summary": "Non-simple HTTP requests (`PUT`, `DELETE`, `application/json`, `Authorization` headers) trigger browser `OPTIONS` preflight checks before transmission.",
+        "bodyMarkdown": "Remember two classic CORS traps:\n1. **Prefix/suffix regex flaws:** Matching `/^https:\\/\\/app\\.example\\.com/` allows `https://app.example.com.attacker.test`, while checking `.endsWith('example.com')` allows `attackexample.com`.\n2. **Preflight is NOT universal CSRF defense:** Standard HTML forms (`application/x-www-form-urlencoded`, `POST`) skip preflight completely—APIs accepting cookies must still validate anti-CSRF tokens or `Authorization` headers regardless of CORS!",
+        "learningObjectives": [
+          "Predict exactly when browsers emit `OPTIONS` preflight checks vs simple direct requests.",
+          "Spot regex/substring `Origin` validation bypasses cleanly during code reviews."
+        ],
+        "sections": [
+          {
+            "id": "preflight-triggers",
+            "heading": "Simple Requests vs Preflighted Requests",
+            "bodyMarkdown": "Sending `Content-Type: application/json` or `Authorization: Bearer ...` triggers `OPTIONS` preflight cleanly across browsers.",
+            "order": 0
+          },
+          {
+            "id": "regex-bypasses",
+            "heading": "Why Exact Set Lookup Beats Substring Matching",
+            "bodyMarkdown": "Parse `new URL(origin).origin` cleanly and test exact equality against a static allowlist Set.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.1 Pilot dataset v1.0.0 baseline entry."
+      }
+    },
+    {
+      "canonicalId": "CNX:WEB:CSP",
+      "slug": "content-security-policy-csp",
+      "name": "Content Security Policy (CSP)",
+      "parentSlug": "browser-security-model",
+      "shortDescription": "Declarative browser allowlist mitigating XSS script execution, unsafe DOM sinks, and unauthorized data exfiltration.",
+      "secondaryDomainSlugs": ["application-security-engineering"],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 30,
+      "aliases": [{ "alias": "CSP", "aliasType": "acronym" }],
+      "revision": {
+        "title": "Content Security Policy (CSP)",
+        "summary": "Content-Security-Policy headers constrain script sources, stylesheets, connect destinations, object embeds, and ancestors cleanly at the browser runtime.",
+        "bodyMarkdown": "Acting as critical defense-in-depth behind output encoding, strict CSP (`script-src 'self'`, `object-src 'none'`, `base-uri 'none'`, `frame-ancestors 'none'`) neutralizes injected `<script>` tags, blocks inline event handlers (`onload`/`onerror`), and restricts outbound `fetch`/`connect-src` endpoints.\n\n**Pitfall:** Policies containing `'unsafe-inline'`, `'unsafe-eval'`, or broad host allowlists hosting JSONP/Angular endpoints (`*.googleapis.com`, wildcard `https:`) offer trivial XSS bypasses!",
+        "learningObjectives": [
+          "Audit CSP directives (`default-src`, `script-src`, `connect-src`, `object-src`, `base-uri`, `frame-ancestors`).",
+          "Identify `'unsafe-inline'`, `base-uri` omissions, and JSONP host allowlist bypasses."
+        ],
+        "sections": [
+          {
+            "id": "directives",
+            "heading": "Essential Directives Beyond `script-src`",
+            "bodyMarkdown": "Always lock `object-src 'none'` (disables legacy Flash/PDF plugin execution) and `base-uri 'none'` (stops `<base>` relative script hijacking).",
+            "order": 0
+          },
+          {
+            "id": "report-only",
+            "heading": "Safe Staged Rollout with `Report-Only`",
+            "bodyMarkdown": "Deploy `Content-Security-Policy-Report-Only` cleanly in staging/production telemetry before switching to blocking enforcement.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.1 Pilot dataset v1.0.0 baseline entry."
+      }
+    },
+    {
+      "canonicalId": "CNX:WEB:CSP-NONCES",
+      "slug": "csp-nonces-and-strict-dynamic",
+      "name": "CSP Nonces and Strict-Dynamic",
+      "parentSlug": "content-security-policy-csp",
+      "shortDescription": "Cryptographic per-response script nonces paired with `'strict-dynamic'` eliminating fragile host allowlists.",
+      "secondaryDomainSlugs": ["application-security-engineering"],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 20,
+      "aliases": [{ "alias": "strict-dynamic", "aliasType": "common_term" }],
+      "revision": {
+        "title": "CSP Nonces and Strict-Dynamic",
+        "summary": "Nonce-based CSP (`script-src 'nonce-<random>' 'strict-dynamic'`) authorizes only per-request server-stamped scripts and their dynamically loaded children.",
+        "bodyMarkdown": "Allowlist CSPs specifying dozens of third-party CDN hosts break cleanly whenever any allowlisted host serves JSONP callbacks or outdated frameworks. Strict CSP replaces host allowlists cleanly with a fresh CSPRNG `128+ bit` per-response `nonce` matching legitimate `<script nonce=\"...\">` tags.\n\nNotice nonces **must never** be statically cached by CDNs or reused across HTTP responses, or attackers simply read and reuse the predictable nonce!",
+        "learningObjectives": [
+          "Design strict nonce-based CSP headers (`'nonce-...' 'strict-dynamic' 'unsafe-inline'` fallback behavior).",
+          "Explain why cached HTML pages must never serve static/repeated CSP nonces."
+        ],
+        "sections": [
+          {
+            "id": "nonce-entropy",
+            "heading": "CSPRNG Nonce Hygiene and Caching",
+            "bodyMarkdown": "Generate fresh base64/hex CSPRNG nonces per HTTP response cleanly with `Cache-Control: no-store` on HTML templates.",
+            "order": 0
+          },
+          {
+            "id": "legacy-ignored",
+            "heading": "Why Browsers Ignore Host Allowlists Under `'strict-dynamic'`",
+            "bodyMarkdown": "In CSP Level 3 browsers, `'strict-dynamic'` drops legacy URL allowlists and `'unsafe-inline'` while keeping legacy fallback graceful.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.1 Pilot dataset v1.0.0 baseline entry."
+      }
+    },
+    {
+      "canonicalId": "CNX:WEB:AUTH-FOUNDATIONS",
+      "slug": "web-authentication-foundations",
+      "name": "Web Authentication Foundations",
+      "parentSlug": null,
+      "shortDescription": "Verifying identity safely over stateless HTTP using memory-hard password hashes, secure sessions, and MFA.",
+      "secondaryDomainSlugs": ["identity-and-access-security", "application-security-engineering"],
+      "difficulty": "beginner",
+      "estimatedMinutes": 35,
+      "aliases": [{ "alias": "Authentication", "aliasType": "common_term" }],
+      "revision": {
+        "title": "Web Authentication Foundations",
+        "summary": "Robust authentication verifies user credentials safely without plaintext secret storage, enforces rate/brute-force controls, protects session tokens, and layers MFA.",
+        "bodyMarkdown": "Authentication flaws rank consistently among the highest-impact web vulnerabilities (OWASP Top 10 `Identification and Authentication Failures`). Common pitfalls include weak unsalted/fast password hashes (`MD5`/`SHA-256`), predictable password reset tokens, account enumeration on forgot-password endpoints, and unprotected session tokens.\n\nUse established frameworks (such as Supabase Auth) paired with phishing-resistant MFA and per-account + per-IP throttling.",
+        "learningObjectives": [
+          "Apply defense-in-depth across login, registration, password reset, and brute-force rate limits.",
+          "Avoid leaking user existence through differential timing or error responses."
+        ],
+        "sections": [
+          {
+            "id": "auth-lifecycle",
+            "heading": "Registration, Login, and Password Reset Safety",
+            "bodyMarkdown": "Use time-limited single-use CSPRNG reset tokens (`128+ bits`) hashed in DB; return generic neutral confirmations on `/forgot-password`.",
+            "order": 0
+          },
+          {
+            "id": "enumeration",
+            "heading": "Preventing Credential Stuffing & Enumeration",
+            "bodyMarkdown": "Do not reveal 'Unknown email' vs 'Incorrect password'; return generic failure messages cleanly.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.1 Pilot dataset v1.0.0 baseline entry."
+      }
+    },
+    {
+      "canonicalId": "CNX:WEB:PASSWORD-STORAGE",
+      "slug": "password-storage-and-verification",
+      "name": "Password Storage and Verification",
+      "parentSlug": "web-authentication-foundations",
+      "shortDescription": "Memory-hard salted password hashing (`Argon2id`, `bcrypt`, `scrypt`), constant-time compare, and peppering.",
+      "secondaryDomainSlugs": [
+        "identity-and-access-security",
+        "cryptography-and-post-quantum-cryptography"
+      ],
+      "difficulty": "beginner",
+      "estimatedMinutes": 25,
+      "aliases": [{ "alias": "Argon2id", "aliasType": "common_term" }],
+      "revision": {
+        "title": "Password Storage and Verification",
+        "summary": "Never store plaintext, encrypted, or bare SHA-256 passwords—use salted memory-hard Key Derivation Functions (`Argon2id` primary, `scrypt`, `bcrypt`).",
+        "bodyMarkdown": "Modern GPUs compute billions of fast SHA-256 guesses per second offline if a database leaks! Per OWASP Password Storage guidance, always pair unique per-password `128-bit` CSPRNG salts cleanly with slow memory-hard functions:\n1. **Argon2id** (preferred, e.g., `m=19 MiB, t=2, p=1` minimum baseline).\n2. **scrypt** or **bcrypt** (`cost >= 10`, careful of bcrypt's 72-byte input truncation!).\n\nOptionally layer an HMAC server **pepper** stored strictly outside the database cleanly in HSM/KMS.",
+        "learningObjectives": [
+          "Select Argon2id / scrypt / bcrypt cleanly and reject fast bare SHA-256 hashes for passwords.",
+          "Explain why per-user CSPRNG salts defeat precomputed rainbow tables and identical-hash linkage."
+        ],
+        "sections": [
+          {
+            "id": "kdf-tuning",
+            "heading": "Argon2id vs bcrypt Trade-offs",
+            "bodyMarkdown": "Argon2id combines memory-hardness against ASIC/GPU parallelism with side-channel resilience cleanly without bcrypt's 72-byte truncation bug.",
+            "order": 0
+          },
+          {
+            "id": "constant-time",
+            "heading": "Constant-Time Digest Comparison",
+            "bodyMarkdown": "Verify stored digests using constant-time byte comparison (`timingSafeEqual`) preventing microsecond side-channel probes.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.1 Pilot dataset v1.0.0 baseline entry."
+      }
+    },
+    {
+      "canonicalId": "CNX:WEB:SESSION-COOKIES",
+      "slug": "session-management-and-http-cookies",
+      "name": "Session Management and HTTP Cookies",
+      "parentSlug": "web-authentication-foundations",
+      "shortDescription": "CSPRNG opaque session identifiers, server-side invalidation on logout, and idle/absolute expiry limits.",
+      "secondaryDomainSlugs": ["identity-and-access-security"],
+      "difficulty": "beginner",
+      "estimatedMinutes": 25,
+      "aliases": [{ "alias": "Session Management", "aliasType": "common_term" }],
+      "revision": {
+        "title": "Session Management and HTTP Cookies",
+        "summary": "Sessions bind multi-request user identity to opaque high-entropy IDs (`>= 128 bits`) stored safely without embedding raw roles inside untrusted client flags.",
+        "bodyMarkdown": "Following OWASP Session Management guidance, session tokens must act strictly as meaningless opaque CSPRNG lookup keys rather than sequential IDs or readable payloads. Enforce both **idle timeout** and **absolute max lifetime**, rotate session IDs immediately upon login or privilege change, and actively **revoke session records server-side** upon Sign Out or password change (not merely deleting a client cookie!).",
+        "learningObjectives": [
+          "Design opaque session identifiers (`>= 128 bits` entropy) with strict server-side revocation on logout.",
+          "Distinguish idle expiration vs absolute session lifetime limits cleanly."
+        ],
+        "sections": [
+          {
+            "id": "entropy-lifetime",
+            "heading": "Token Entropy, Rotation, and Logout Invalidation",
+            "bodyMarkdown": "Server-side session revocation guarantees stolen cookies stop working the moment users log out or change passwords.",
+            "order": 0
+          },
+          {
+            "id": "storage-hygiene",
+            "heading": "Cookie vs Browser Storage Isolation",
+            "bodyMarkdown": "HttpOnly cookies shield credentials from casual XSS script reading, though CSRF mitigation remains required.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.1 Pilot dataset v1.0.0 baseline entry."
+      }
+    },
+    {
+      "canonicalId": "CNX:WEB:COOKIE-FLAGS",
+      "slug": "cookie-flags-httponly-secure-samesite",
+      "name": "Cookie Flags (HttpOnly, Secure, SameSite)",
+      "parentSlug": "session-management-and-http-cookies",
+      "shortDescription": "Hardening `Set-Cookie` directives with `__Host-` prefixes, `HttpOnly`, `Secure`, and `SameSite` scopes.",
+      "secondaryDomainSlugs": [],
+      "difficulty": "beginner",
+      "estimatedMinutes": 20,
+      "aliases": [
+        { "alias": "HttpOnly", "aliasType": "common_term" },
+        { "alias": "SameSite", "aliasType": "common_term" }
+      ],
+      "revision": {
+        "title": "Cookie Flags (HttpOnly, Secure, SameSite)",
+        "summary": "Hardening sensitive session cookies with `HttpOnly`, `Secure`, `SameSite=Lax|Strict`, and `__Host-` prefix limits JavaScript theft, plaintext leakage, and CSRF.",
+        "bodyMarkdown": "Every attribute plays a distinct security role:\n- **`Secure`**: sends cookie strictly over HTTPS (blocks plaintext Wi-Fi interception).\n- **`HttpOnly`**: hides cookie cleanly from `document.cookie` JS access (limits naive XSS token theft).\n- **`SameSite=Lax` / `Strict`**: omits cookies automatically from cross-site background `POST` / XHR writes (`Lax` preserves top-level external `GET` navigation seamlessly).\n- **`__Host-` Prefix**: enforces `Secure`, `Path=/`, and zero `Domain=` attribute so compromised sibling subdomains cannot overwrite session cookies (`cookie tossing`)!",
+        "learningObjectives": [
+          "Configure `Set-Cookie` attributes (`HttpOnly`, `Secure`, `SameSite=Lax|Strict`, `__Host-`).",
+          "Explain why `Domain=` attributes widen subdomain cookie-tossing attack surface."
+        ],
+        "sections": [
+          {
+            "id": "attribute-matrix",
+            "heading": "Flag Matrix and __Host- Prefix",
+            "bodyMarkdown": "Prefixing cookie names with `__Host-` locks cookie scope strictly to the exact issuing host over HTTPS.",
+            "order": 0
+          },
+          {
+            "id": "samesite-caveats",
+            "heading": "SameSite Does Not Cross Subdomains!",
+            "bodyMarkdown": "Remember `sub.example.test` and `app.example.test` are **Same-Site**—if one subdomain has XSS, `SameSite` will NOT block requests to sibling subdomains!",
+            "order": 1
+          }
+        ],
+        "examples": [
+          {
+            "title": "Hardened Session Set-Cookie Header",
+            "description": "Strict host-locked HTTPS session cookie.",
+            "code": "Set-Cookie: __Host-sid=<opaque_csprng_token>; Path=/; Secure; HttpOnly; SameSite=Lax",
+            "language": "http"
+          }
+        ],
+        "changeSummary": "M12.1 Pilot dataset v1.0.0 baseline entry."
+      }
+    },
+    {
+      "canonicalId": "CNX:WEB:SESSION-FIXATION",
+      "slug": "session-fixation-and-hijacking",
+      "name": "Session Fixation and Hijacking",
+      "parentSlug": "session-management-and-http-cookies",
+      "shortDescription": "Pre-auth token locking (`fixation`) vs stolen live token replay (`hijacking`) and mandatory ID regeneration.",
+      "secondaryDomainSlugs": [],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 20,
+      "aliases": [{ "alias": "Session Fixation", "aliasType": "common_term" }],
+      "revision": {
+        "title": "Session Fixation and Hijacking",
+        "summary": "Session fixation tricks victims into logging in under an attacker-known pre-session ID; regenerating a brand-new session ID upon authentication stops fixation cleanly.",
+        "bodyMarkdown": "If an application assigns an anonymous session token prior to login and reuses that exact identical token ID *after* the user authenticates successfully, an attacker who planted the initial token (via shared terminal, URL parameter, or subdomain cookie tossing) inherits the authenticated session silently!\n\nAlways destroy any pre-authentication session and mint a brand-new random ID whenever authentication or MFA elevation occurs.",
+        "learningObjectives": [
+          "Contrast Session Fixation (attacker sets ID pre-auth) against Session Hijacking (attacker steals ID post-auth).",
+          "Eliminate fixation permanently via mandatory post-login session ID rotation."
+        ],
+        "sections": [
+          {
+            "id": "rotation",
+            "heading": "Session Rotation on Privilege Boundary",
+            "bodyMarkdown": "Rotate tokens on login, MFA step-up, password reset, and privilege role changes—and never accept session IDs inside URL query strings (`?JSESSIONID=`).",
+            "order": 0
+          },
+          {
+            "id": "hijacking",
+            "heading": "Limiting Post-Auth Token Theft",
+            "bodyMarkdown": "Combine HTTPS, `HttpOnly`, XSS sanitization, and step-up re-authentication before destructive actions.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.1 Pilot dataset v1.0.0 baseline entry."
+      }
+    },
+    {
+      "canonicalId": "CNX:WEB:MFA-WEB",
+      "slug": "multi-factor-authentication-integration",
+      "name": "Multi-Factor Authentication Integration",
+      "parentSlug": "web-authentication-foundations",
+      "shortDescription": "Combining FIDO2/WebAuthn hardware keys, TOTP, and recovery flow hardening without MFA bypass flaws.",
+      "secondaryDomainSlugs": ["identity-and-access-security"],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 25,
+      "aliases": [
+        { "alias": "MFA", "aliasType": "acronym" },
+        { "alias": "WebAuthn", "aliasType": "common_term" }
+      ],
+      "revision": {
+        "title": "Multi-Factor Authentication Integration",
+        "summary": "MFA pairs independent knowledge/possession/inherence factors; prioritize origin-bound WebAuthn/Passkeys cleanly over SMS OTPs.",
+        "bodyMarkdown": "Integrating MFA requires strict server-side enforcement: do **not** return a valid full-privilege session token after Step 1 password check hoping client JavaScript navigates to `/mfa-verify`! Keep the user inside a restricted `aal1` pending challenge until Step 2 verifies cleanly.\n\nPrefer **FIDO2/WebAuthn** (origin-bound hardware/passkeys thwarting real-time phishing proxies completely) over TOTP (RFC 6238), avoiding legacy SMS OTPs vulnerable to SIM swapping.",
+        "learningObjectives": [
+          "Avoid client-enforced MFA bypass flaws by tying full session minting strictly to completed server verification.",
+          "Explain why origin-bound WebAuthn/FIDO2 stops real-time reverse-proxy phishing whereas TOTP/SMS fail."
+        ],
+        "sections": [
+          {
+            "id": "phishing-resistance",
+            "heading": "Phishing-Resistant WebAuthn Binding",
+            "bodyMarkdown": "Browser authenticators sign challenges scoped explicitly to `window.location.origin` (`rp.id`), refusing assertions on spoofed lookalike domains.",
+            "order": 0
+          },
+          {
+            "id": "recovery-hardening",
+            "heading": "Closing MFA Recovery Backdoors",
+            "bodyMarkdown": "Require rate-limited, single-use high-entropy backup codes and ensure account recovery/support portals cannot bypass MFA trivially.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.1 Pilot dataset v1.0.0 baseline entry."
+      }
+    },
+    {
+      "canonicalId": "CNX:WEB:TOKEN-FEDERATION",
+      "slug": "token-based-auth-and-federation",
+      "name": "Token-Based Auth and Federation",
+      "parentSlug": null,
+      "shortDescription": "Cryptographic bearer tokens (`JWT`), delegated authorization (`OAuth 2.0`), and federated SSO (`OpenID Connect`).",
+      "secondaryDomainSlugs": ["identity-and-access-security"],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 35,
+      "aliases": [{ "alias": "SSO", "aliasType": "acronym" }],
+      "revision": {
+        "title": "Token-Based Auth and Federation",
+        "summary": "Modern distributed APIs and Single Sign-On decouple identity providers from resource servers using cryptographically signed JWT assertions, OAuth 2.0 grants, and OIDC.",
+        "bodyMarkdown": "Unlike central sticky session tables, stateless signed bearer tokens carry claims (`sub`, `exp`, `aud`, `iss`, `scope`) verified independently by downstream APIs using asymmetric JWKS public keys.\n\nHowever, distributing verification moves complexity directly onto token validators: missing signature validation, confused `aud` audiences, leaked URL fragments, and indefinite non-revocable token lifetimes are primary real-world federation vulnerabilities.",
+        "learningObjectives": [
+          "Separate Authentication (`OIDC`) cleanly from Delegated Authorization (`OAuth 2.0`).",
+          "Validate mandatory token claims (`iss`, `aud`, `exp`, `nbf`, explicit cryptographic algorithm) on every resource server."
+        ],
+        "sections": [
+          {
+            "id": "auth-vs-authz",
+            "heading": "OAuth 2.0 Delegation vs OIDC Authentication",
+            "bodyMarkdown": "Never use raw OAuth 2.0 `access_token` presentation alone to prove user login without verifying an OIDC `id_token` or trusted introspection endpoint.",
+            "order": 0
+          },
+          {
+            "id": "revocation-tradeoffs",
+            "heading": "Short Lifetimes + Refresh Token Rotation",
+            "bodyMarkdown": "Keep access tokens short-lived (`5–15 min`) backed by revocable refresh tokens rotated upon every use.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.1 Pilot dataset v1.0.0 baseline entry."
+      }
+    },
+    {
+      "canonicalId": "CNX:WEB:JWT",
+      "slug": "json-web-tokens-jwt",
+      "name": "JSON Web Tokens (JWT)",
+      "parentSlug": "token-based-auth-and-federation",
+      "shortDescription": "RFC 7519 URL-safe compact three-part signed (`JWS`) or encrypted (`JWE`) claims tokens.",
+      "secondaryDomainSlugs": [
+        "identity-and-access-security",
+        "cryptography-and-post-quantum-cryptography"
+      ],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 30,
+      "aliases": [
+        { "alias": "JWT", "aliasType": "acronym" },
+        { "alias": "RFC 7519", "aliasType": "common_term" }
+      ],
+      "revision": {
+        "title": "JSON Web Tokens (JWT)",
+        "summary": "JWT (RFC 7519) packages JSON headers and claims as `base64url(header).base64url(payload).signature`; decoding exposes claims to anyone—only cryptographic JWS verification proves integrity.",
+        "bodyMarkdown": "Remember carefully: **Base64url decoding a JWT does NOT verify its signature!** Anyone holding an unencrypted JWS token can read its payload claims (`sub`, `email`, `exp`) trivially—never embed secrets inside JWS payloads unless wrapped in JWE encryption.\n\nOn the verification server, validate the exact trusted key/algorithm (`RS256`/`ES256`/`EdDSA`), enforce `iss`, `aud`, and `exp`, and follow OWASP JWT Cheat Sheet guidance blocking untrusted `jku`/`x5u` remote key fetches.",
+        "learningObjectives": [
+          "Clearly distinguish Base64url JWT inspection/decoding from cryptographic signature verification.",
+          "Enforce explicit server-side algorithm allowlists and claim verification (`iss`, `aud`, `exp`)."
+        ],
+        "sections": [
+          {
+            "id": "jws-vs-jwe",
+            "heading": "Decoding vs Verification and JWS vs JWE",
+            "bodyMarkdown": "JWS provides integrity + authenticity only; use JWE when claims themselves must remain confidential from browsers or intermediaries.",
+            "order": 0
+          },
+          {
+            "id": "header-injection",
+            "heading": "Hardening `kid`, `jku`, and `x5u` Headers",
+            "bodyMarkdown": "Never fetch remote `jku`/`x5u` URLs or concatenate `kid` strings cleanly into SQL/file paths during key resolution.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.1 Pilot dataset v1.0.0 baseline entry."
+      }
+    },
+    {
+      "canonicalId": "CNX:WEB:JWT-ALG-CONFUSION",
+      "slug": "jwt-algorithm-confusion-risks",
+      "name": "JWT Algorithm Confusion Risks",
+      "parentSlug": "json-web-tokens-jwt",
+      "shortDescription": "Historic `alg: none` bypasses and `RS256 -> HS256` symmetric/asymmetric key confusion flaws.",
+      "secondaryDomainSlugs": ["vulnerability-research"],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 20,
+      "aliases": [{ "alias": "alg: none", "aliasType": "common_term" }],
+      "revision": {
+        "title": "JWT Algorithm Confusion Risks",
+        "summary": "Trusting the client-controlled JWT header `alg` parameter enables `alg: none` signature skipping or forcing `HS256` verification against a public RSA key.",
+        "bodyMarkdown": "In naive `verify(token, serverKey)` APIs reading `header.alg` dynamically: (1) setting `\"alg\": \"none\"` with an empty signature segment tricked broken libraries into accepting forged admin tokens; (2) changing `\"alg\": \"HS256\"` tricked servers holding an RSA public PEM string into computing `HMAC-SHA256` using the publicly downloadable RSA key as the HMAC secret!\n\nFix permanently by pinning a strict single expected algorithm per key (`algorithms: ['ES256']`) completely independent of incoming token headers.",
+        "learningObjectives": [
+          "Explain how `RS256 -> HS256` key confusion lets attackers forge valid HMAC signatures from public RSA keys.",
+          "Enforce strict server-pinned algorithm allowlists ignoring client `alg` negotiation."
+        ],
+        "sections": [
+          {
+            "id": "alg-none",
+            "heading": "`alg: none` Rejection",
+            "bodyMarkdown": "Always explicitly reject `none` in JWT verifiers and require non-empty cryptographic signatures.",
+            "order": 0
+          },
+          {
+            "id": "key-type-pinning",
+            "heading": "Separating Symmetric vs Asymmetric Keys",
+            "bodyMarkdown": "Enforce typed JWK objects pinned explicitly to expected `alg` rather than passing raw strings into polymorphic `verify()` helpers.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.1 Pilot dataset v1.0.0 baseline entry."
+      }
+    },
+    {
+      "canonicalId": "CNX:WEB:OAUTH2",
+      "slug": "oauth-2-0-authorization-framework",
+      "name": "OAuth 2.0 Authorization Framework",
+      "parentSlug": "token-based-auth-and-federation",
+      "shortDescription": "RFC 6749 delegated API authorization protocol connecting Resource Owners, Clients, Auth Servers, and Resource Servers.",
+      "secondaryDomainSlugs": ["identity-and-access-security"],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 35,
+      "aliases": [
+        { "alias": "OAuth 2.0", "aliasType": "common_term" },
+        { "alias": "RFC 6749", "aliasType": "common_term" }
+      ],
+      "revision": {
+        "title": "OAuth 2.0 Authorization Framework",
+        "summary": "OAuth 2.0 grants third-party client apps scoped API tokens via Authorization Code + PKCE flows without exposing the user's raw password.",
+        "bodyMarkdown": "Per RFC 6749 and modern OAuth 2.1 security best practices: deprecate Implicit (`response_type=token`) and Resource Owner Password Credentials grants completely! Require strict exact redirect URI matching (`redirect_uri`—zero open redirects or wildcard path traversal!) and bind authorization requests tightly with `state` + `PKCE`.\n\nScope validation ensures tokens granted strictly `read:calendar` cannot mutate billing or user profile endpoints.",
+        "learningObjectives": [
+          "Identify all four OAuth 2.0 roles cleanly and explain why Implicit flow is deprecated.",
+          "Enforce exact `redirect_uri` matching and `state`/PKCE CSRF protection."
+        ],
+        "sections": [
+          {
+            "id": "redirect-uri",
+            "heading": "Exact `redirect_uri` Allowlisting",
+            "bodyMarkdown": "Flawed prefix or subdomain `redirect_uri` rules combined with open redirects let attackers harvest authorization codes immediately.",
+            "order": 0
+          },
+          {
+            "id": "grants",
+            "heading": "Authorization Code vs Client Credentials",
+            "bodyMarkdown": "Use Authorization Code + PKCE for user delegation and `client_credentials` strictly for machine-to-machine backend calls.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.1 Pilot dataset v1.0.0 baseline entry."
+      }
+    },
+    {
+      "canonicalId": "CNX:WEB:PKCE",
+      "slug": "authorization-code-flow-with-pkce",
+      "name": "Authorization Code Flow with PKCE",
+      "parentSlug": "oauth-2-0-authorization-framework",
+      "shortDescription": "RFC 7636 dynamic `code_verifier`/`S256` challenge preventing authorization-code interception across SPAs and mobile apps.",
+      "secondaryDomainSlugs": ["identity-and-access-security", "mobile-security"],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 25,
+      "aliases": [
+        { "alias": "PKCE", "aliasType": "acronym" },
+        { "alias": "RFC 7636", "aliasType": "common_term" }
+      ],
+      "revision": {
+        "title": "Authorization Code Flow with PKCE",
+        "summary": "Proof Key for Code Exchange (RFC 7636) binds each OAuth authorization code cleanly to a fresh CSPRNG `code_verifier` via `SHA-256` challenge (`S256`).",
+        "bodyMarkdown": "Public clients (Single-Page Apps, native mobile/desktop apps) cannot safeguard a static `client_secret` safely. Without PKCE, malware capturing custom URI callbacks (`myapp://callback?code=...`) or proxy logs could redeem intercepted authorization codes cleanly!\n\nUnder PKCE, the client generates a fresh high-entropy `code_verifier`, hashes `code_challenge = BASE64URL(SHA256(code_verifier))` (`method=S256` strictly—never `plain`), sends the challenge at redirect start, and proves possession by transmitting the raw `code_verifier` directly at the `/token` POST exchange.",
+        "learningObjectives": [
+          "Trace `code_verifier` and `S256 code_challenge` generation and server validation cleanly.",
+          "Explain why modern OAuth 2.1 requires PKCE for both public and confidential clients."
+        ],
+        "sections": [
+          {
+            "id": "s256-proof",
+            "heading": "Code Interception Defense Mechanics",
+            "bodyMarkdown": "An attacker stealing an authorization `code` fails token redemption cleanly without the matching secret `code_verifier`.",
+            "order": 0
+          },
+          {
+            "id": "disable-plain",
+            "heading": "Rejecting Weak `plain` Challenge Method",
+            "bodyMarkdown": "Always require `code_challenge_method=S256` strictly on authorization servers.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.1 Pilot dataset v1.0.0 baseline entry."
+      }
+    },
+    {
+      "canonicalId": "CNX:WEB:OIDC",
+      "slug": "openid-connect-oidc",
+      "name": "OpenID Connect (OIDC)",
+      "parentSlug": "token-based-auth-and-federation",
+      "shortDescription": "Identity layer built cleanly atop OAuth 2.0 delivering verified JWT `id_token` claims and `nonce` replay binding.",
+      "secondaryDomainSlugs": ["identity-and-access-security"],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 25,
+      "aliases": [{ "alias": "OIDC", "aliasType": "acronym" }],
+      "revision": {
+        "title": "OpenID Connect (OIDC)",
+        "summary": "OpenID Connect 1.0 extends OAuth 2.0 with standardized `openid` scope, verified signed `id_token` user assertions, `/userinfo` endpoints, and `nonce` replay binding.",
+        "bodyMarkdown": "OAuth 2.0 alone intentionally stopped short of specifying user identity (`Who logged in?`). OIDC closes that gap cleanly: clients request `openid profile email` scopes alongside a CSPRNG `nonce`, receiving a signed JWT `id_token` asserting exact `(iss, sub)` global user identity!\n\nAlways key local user accounts cleanly on immutable `(iss, sub)` tuples—**never** on mutable `email` claims unless strictly verifying `email_verified: true` against authoritative IdPs to block cross-provider account takeovers!",
+        "learningObjectives": [
+          "Explain `id_token` validation rules (`iss`, `aud`, `exp`, `nonce`, signature) cleanly.",
+          "Prevent pre-hijacking account takeovers caused by trusting unverified email claims across IdPs."
+        ],
+        "sections": [
+          {
+            "id": "sub-vs-email",
+            "heading": "Immutable `(iss, sub)` Identity Keys",
+            "bodyMarkdown": "Emails change or may be registered unverified at rogue IdPs; key local account bindings cleanly to `(iss, sub)`.",
+            "order": 0
+          },
+          {
+            "id": "nonce-binding",
+            "heading": "OIDC `nonce` and `state` CSRF/Replay Guards",
+            "bodyMarkdown": "`state` protects the local client callback against CSRF; `nonce` binds the returned `id_token` strictly to this session.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.1 Pilot dataset v1.0.0 baseline entry."
+      }
+    },
+    {
+      "canonicalId": "CNX:WEB:INJECTION",
+      "slug": "injection-vulnerabilities",
+      "name": "Injection Vulnerabilities",
+      "parentSlug": null,
+      "shortDescription": "Code/command/query breakout vulnerabilities when untrusted user data mixes unsafely into interpreted grammars.",
+      "secondaryDomainSlugs": [
+        "application-security-engineering",
+        "offensive-security-and-red-teaming"
+      ],
+      "difficulty": "beginner",
+      "estimatedMinutes": 35,
+      "aliases": [{ "alias": "CWE-74", "aliasType": "common_term" }],
+      "revision": {
+        "title": "Injection Vulnerabilities",
+        "summary": "Injection arises whenever untrusted input strings concatenate directly into downstream interpreters (SQL, OS shell, LDAP, template engines) breaking data vs code separation.",
+        "bodyMarkdown": "Whether targeting relational databases, Linux `/bin/sh`, NoSQL operators, template ASTs, or LDAP queries, injection shares one universal root cause: **constructing executable statements via string formatting instead of parameterized interfaces.**\n\nSanitizing characters on input ('blacklisting quotes or `--`') consistently fails against alternate encodings, nesting, and context quirks. Robust defense guarantees structural **data-code separation** at the interpreter API.",
+        "learningObjectives": [
+          "Explain why data-vs-code separation solves injection permanently across grammar types.",
+          "Recognize why input-only blocklist regexes routinely fail against obfuscated injection payloads."
+        ],
+        "sections": [
+          {
+            "id": "root-cause",
+            "heading": "Grammar Breakout vs Structural Binding",
+            "bodyMarkdown": "Separating compiled query structure from bound scalar parameter arrays makes grammar escape mathematically impossible.",
+            "order": 0
+          },
+          {
+            "id": "allowlisting",
+            "heading": "Strict Allowlists When Binding Isn't Supported",
+            "bodyMarkdown": "Identifiers like SQL `ORDER BY` column names cannot be bound as scalar parameters—map them strictly via static allowlist dictionaries.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.1 Pilot dataset v1.0.0 baseline entry."
+      }
+    },
+    {
+      "canonicalId": "CNX:WEB:SQLI",
+      "slug": "sql-injection-sqli",
+      "name": "SQL Injection (SQLi)",
+      "parentSlug": "injection-vulnerabilities",
+      "shortDescription": "CWE-89 relational database query manipulation leaking data, bypassing auth, or executing stored procedures.",
+      "secondaryDomainSlugs": [
+        "application-security-engineering",
+        "offensive-security-and-red-teaming"
+      ],
+      "difficulty": "beginner",
+      "estimatedMinutes": 35,
+      "aliases": [
+        { "alias": "SQLi", "aliasType": "acronym" },
+        { "alias": "CWE-89", "aliasType": "common_term" }
+      ],
+      "revision": {
+        "title": "SQL Injection (SQLi)",
+        "summary": "SQL Injection exploits concatenated user input inside SQL queries—prevented systematically through parameterized prepared statements and least-privilege DB roles.",
+        "bodyMarkdown": "Whenever applications splice input directly into SQL strings (`SELECT * FROM users WHERE email = '${email}'`), attackers supply `'` quotes, boolean conditions, `UNION SELECT`, or stacked statements altering query ASTs cleanly.\n\nNotice SQLi also hides inside **stored procedures** executing dynamic `EXECUTE ('SELECT ... ' + @var)` strings! Pair parameterized queries strictly with allowlisted dynamic identifiers and minimal DB user permissions.",
+        "learningObjectives": [
+          "Trace how string concatenation mutates intended SQL Abstract Syntax Trees.",
+          "Eliminate SQLi across raw drivers, ORMs, and SQL stored procedures."
+        ],
+        "sections": [
+          {
+            "id": "taxonomy",
+            "heading": "In-Band, Blind, and Second-Order SQLi",
+            "bodyMarkdown": "Even delayed writes stored cleanly in DB and later concatenated into background reports cause second-order SQLi!",
+            "order": 0
+          },
+          {
+            "id": "least-privilege",
+            "heading": "Parameterized APIs + Least-Privilege DB Accounts",
+            "bodyMarkdown": "Application web roles must never connect as `postgres`/`sa` superuser or grant `xp_cmdshell`/`COPY PROGRAM` access.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.1 Pilot dataset v1.0.0 baseline entry."
+      }
+    },
+    {
+      "canonicalId": "CNX:WEB:SQLI-UNION",
+      "slug": "error-based-and-union-sqli",
+      "name": "Error-Based and Union SQLi",
+      "parentSlug": "sql-injection-sqli",
+      "shortDescription": "Direct in-band data extraction via verbose database syntax errors and aligned `UNION SELECT` result rows.",
+      "secondaryDomainSlugs": ["offensive-security-and-red-teaming"],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 20,
+      "aliases": [{ "alias": "UNION SQLi", "aliasType": "common_term" }],
+      "revision": {
+        "title": "Error-Based and Union SQLi",
+        "summary": "In-band SQLi extracts database contents directly through verbose DB error messages or `UNION SELECT` columns appended cleanly onto visible result queries.",
+        "bodyMarkdown": "Error-based SQLi harvests database structure (`version()`, table names) whenever raw SQL exception messages leak straight into HTTP responses. `UNION SELECT` extraction requires matching exact column counts (`ORDER BY N`) and compatible column types cleanly so attacker-chosen rows (`information_schema.tables`, credentials) append directly into returned JSON or HTML grids.",
+        "learningObjectives": [
+          "Describe column-count and type-compatibility rules for `UNION SELECT` SQL execution.",
+          "Prevent verbose DB error leakage through structured server error mapping."
+        ],
+        "sections": [
+          {
+            "id": "union-rules",
+            "heading": "Matching Column Arity and Data Types",
+            "bodyMarkdown": "Attackers probe column widths cleanly via `ORDER BY` or `UNION SELECT NULL, NULL...` before querying sensitive schemas.",
+            "order": 0
+          },
+          {
+            "id": "error-suppression",
+            "heading": "Suppressing Stack Traces Cleanly",
+            "bodyMarkdown": "Log full DB diagnostics server-side while returning uniform generic client failure notices.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.1 Pilot dataset v1.0.0 baseline entry."
+      }
+    },
+    {
+      "canonicalId": "CNX:WEB:SQLI-BLIND",
+      "slug": "blind-and-time-based-sqli",
+      "name": "Blind and Time-Based SQLi",
+      "parentSlug": "sql-injection-sqli",
+      "shortDescription": "Bit-by-bit oracle inference using boolean response differences or conditional `pg_sleep()`/`WAITFOR` latency.",
+      "secondaryDomainSlugs": ["offensive-security-and-red-teaming"],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 20,
+      "aliases": [{ "alias": "Blind SQLi", "aliasType": "common_term" }],
+      "revision": {
+        "title": "Blind and Time-Based SQLi",
+        "summary": "Even when apps suppress DB errors and return zero rows directly, attackers infer hidden database secrets bit-by-bit via true/false behavior or conditional timing delays.",
+        "bodyMarkdown": "Hiding error pages NEVER fixes underlying SQL injection: if a login or filter behaves subtly differently on `AND 1=1` vs `AND 1=2` (boolean-based blind), or pauses 5 seconds on `CASE WHEN (...) THEN pg_sleep(5) END` (time-based blind), automated tools extract arbitrary tables cleanly one character at a time.\n\nFix always at the root query boundary with prepared statements.",
+        "learningObjectives": [
+          "Explain why hiding HTTP error details alone fails to stop blind SQL extraction.",
+          "Contrast boolean-oracle inference against time-delay and OOB DNS SQLi."
+        ],
+        "sections": [
+          {
+            "id": "oracles",
+            "heading": "Boolean vs Time vs Out-of-Band Channels",
+            "bodyMarkdown": "Binary search across ASCII ordinal bits cuts character extraction to ~7 queries per character!",
+            "order": 0
+          },
+          {
+            "id": "timeouts",
+            "heading": "Query Statement Timeouts as Defense-in-Depth",
+            "bodyMarkdown": "Short `statement_timeout` bounds curb both time-based probes and catastrophic wildcard scans.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.1 Pilot dataset v1.0.0 baseline entry."
+      }
+    },
+    {
+      "canonicalId": "CNX:WEB:PARAMETERIZED-QUERIES",
+      "slug": "parameterized-queries-and-orm-safety",
+      "name": "Parameterized Queries and ORM Safety",
+      "parentSlug": "sql-injection-sqli",
+      "shortDescription": "Pre-compiled bound parameter placeholders (`$1`, `?`), ORM escape hatches, and safe identifier allowlists.",
+      "secondaryDomainSlugs": ["application-security-engineering"],
+      "difficulty": "beginner",
+      "estimatedMinutes": 25,
+      "aliases": [{ "alias": "Prepared Statements", "aliasType": "synonym" }],
+      "revision": {
+        "title": "Parameterized Queries and ORM Safety",
+        "summary": "Parameterized prepared statements compile query structure first cleanly in the DB engine, treating bound `$1`/`?` inputs strictly as literal values rather than SQL syntax.",
+        "bodyMarkdown": "Regardless of quotes, semicolons, or comments inside user input, a bound parameter stays locked inside a scalar AST leaf node.\n\nBeware two common traps cleanly: (1) **ORM raw escape hatches** (`sequelize.query('...' + x)`, `prisma.$queryRawUnsafe`, string-formatted Django `.raw()`), which bypass ORM parameterization silently; (2) **Dynamic column/table/sort identifiers**, which PostgreSQL/MySQL cannot bind via `$1`—validate those strictly against an explicit server-side allowlist Map!",
+        "learningObjectives": [
+          "Rewrite vulnerable concatenated SQL into parameterized driver or safe ORM bindings.",
+          "Handle dynamic `ORDER BY` sort columns cleanly via strict allowlist mappings."
+        ],
+        "sections": [
+          {
+            "id": "bound-params",
+            "heading": "Structural Binding vs Escape Sanitizers",
+            "bodyMarkdown": "Escaping single quotes manually depends heavily on session `character_set` (`GBK` multibyte swallow bugs); parameterization is structural and encoding-independent.",
+            "order": 0
+          },
+          {
+            "id": "sort-allowlists",
+            "heading": "Safe Dynamic Sorting",
+            "bodyMarkdown": "Map `?sort=newest` through an explicit `switch` outputting hardcoded column identifiers rather than interpolating user strings.",
+            "order": 1
+          }
+        ],
+        "examples": [
+          {
+            "title": "Vulnerable Concatenation vs Safe Parameterized Binding (TypeScript)",
+            "description": "Bind scalar values cleanly and allowlist sort columns.",
+            "code": "// Vulnerable:\n// db.query(`SELECT id, title FROM resources WHERE slug = '${slug}' ORDER BY ${sort}`);\n\n// Safe:\nconst SORT_MAP = { newest: 'created_at DESC', title: 'title ASC' } as const;\nconst orderSql = SORT_MAP[sortKey] ?? 'title ASC';\nawait db.query(`SELECT id, title FROM resources WHERE slug = $1 ORDER BY ${orderSql}`, [slug]);",
+            "language": "typescript"
+          }
+        ],
+        "changeSummary": "M12.1 Pilot dataset v1.0.0 baseline entry."
+      }
+    },
+    {
+      "canonicalId": "CNX:WEB:CMD-INJECTION",
+      "slug": "os-command-injection",
+      "name": "OS Command Injection",
+      "parentSlug": "injection-vulnerabilities",
+      "shortDescription": "CWE-78 arbitrary OS shell execution via metacharacters (`;`, `|`, `&&`, `$()`, backticks) or argument injection.",
+      "secondaryDomainSlugs": [
+        "application-security-engineering",
+        "offensive-security-and-red-teaming"
+      ],
+      "difficulty": "beginner",
+      "estimatedMinutes": 25,
+      "aliases": [{ "alias": "CWE-78", "aliasType": "common_term" }],
+      "revision": {
+        "title": "OS Command Injection",
+        "summary": "OS Command Injection lets attackers escape intended CLI tools into arbitrary system commands whenever inputs enter shells (`sh -c`, `system`, `exec`) or unguarded flags.",
+        "bodyMarkdown": "Whenever server code launches `ping -c 1 ${host}` via a shell wrapper, supplying `8.8.8.8; id` or `$(whoami)` runs arbitrary binaries directly under server privileges! Avoiding shell invocation via `execFile('ping', ['-c', '1', host])` blocks shell metacharacters—**yet watch out for Argument Injection (CWE-88)**: if `file` starts with `-` (e.g. `--checkpoint-action=exec=sh` in `tar`, `-o ProxyCommand=...` in `ssh`), CLI flags still execute commands unless separated cleanly with `--` and validated by strict allowlists!",
+        "learningObjectives": [
+          "Eliminate shell wrappers via native language libraries or direct `execFile(bin, argv)` arrays.",
+          "Prevent CWE-88 argument injection via `--` end-of-options guards and strict format validation."
+        ],
+        "sections": [
+          {
+            "id": "no-shell",
+            "heading": "Prefer Native APIs First, `execFile` With Array Args Second",
+            "bodyMarkdown": "Never spawn shells (`shell: true`, `system()`, `popen()`) cleanly when invoking tools with untrusted strings.",
+            "order": 0
+          },
+          {
+            "id": "arg-injection",
+            "heading": "Argument Injection (`--`) Hygiene",
+            "bodyMarkdown": "Reject inputs beginning with `-` on positional filename/host parameters and insert `--` cleanly before positional arguments.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.1 Pilot dataset v1.0.0 baseline entry."
+      }
+    },
+    {
+      "canonicalId": "CNX:WEB:NOSQL-INJECTION",
+      "slug": "nosql-injection",
+      "name": "NoSQL Injection",
+      "parentSlug": "injection-vulnerabilities",
+      "shortDescription": "Query-operator object tampering (`$ne`, `$gt`, `$regex`, `$where`) in JSON/document databases.",
+      "secondaryDomainSlugs": ["application-security-engineering"],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 20,
+      "aliases": [{ "alias": "CWE-943", "aliasType": "common_term" }],
+      "revision": {
+        "title": "NoSQL Injection",
+        "summary": "Even without SQL syntax strings, passing unvalidated JSON objects (`{\"$gt\": \"\"}` or `{\"$regex\": \"^a\"}`) straight into NoSQL filters bypasses authentication cleanly.",
+        "bodyMarkdown": "Consider a login check running `db.users.findOne({ username: req.body.username, password: req.body.password })`. If the API blindly accepts `password: { \"$ne\": null }` instead of ensuring a `string`, MongoDB matches every user whose password isn't null! Worse, `$where` / server-side JS operators enable arbitrary JS execution cleanly.\n\nValidate every API input explicitly with strict scalar schemas (`z.string()`, rejecting plain nested objects on scalar inputs!) and disable JS evaluation operators (`$where`).",
+        "learningObjectives": [
+          "Spot object-operator NoSQL injection bypasses (`$ne`, `$gt`, `$regex`) in untyped JSON handlers.",
+          "Eliminate NoSQL injection via strict Zod primitive type enforcement (`z.string()`)."
+        ],
+        "sections": [
+          {
+            "id": "operator-bypass",
+            "heading": "JSON Type Confusion to Operator Injection",
+            "bodyMarkdown": "In Express/Node query parsers (`?user[$ne]=admin`), URL brackets deserialize objects unless stripped or typed strictly.",
+            "order": 0
+          },
+          {
+            "id": "zod-guards",
+            "heading": "Schema Typing Eliminates Operator Objects",
+            "bodyMarkdown": "Schema parsers insisting on `string` reject `{ \"$gt\": \"\" }` immediately with HTTP `400`.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.1 Pilot dataset v1.0.0 baseline entry."
+      }
+    },
+    {
+      "canonicalId": "CNX:WEB:SSTI",
+      "slug": "server-side-template-injection-ssti",
+      "name": "Server-Side Template Injection (SSTI)",
+      "parentSlug": "injection-vulnerabilities",
+      "shortDescription": "Injecting template engine directives (`{{7*7}}`, `${...}`) into unparameterized templates for RCE.",
+      "secondaryDomainSlugs": [
+        "offensive-security-and-red-teaming",
+        "application-security-engineering"
+      ],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 25,
+      "aliases": [
+        { "alias": "SSTI", "aliasType": "acronym" },
+        { "alias": "CWE-1336", "aliasType": "common_term" }
+      ],
+      "revision": {
+        "title": "Server-Side Template Injection (SSTI)",
+        "summary": "SSTI occurs when untrusted user text is concatenated into a template string prior to rendering (`Jinja2`, `Twig`, `Freemarker`, `EJS`) instead of passed cleanly as template data.",
+        "bodyMarkdown": "Distinguish **Reflected XSS** from **SSTI**: passing `{{name}}` as a context variable to an auto-escaping static template file is safe; concatenating `\"Hello \" + userInput` directly into `Template(str).render()` evaluates `{{7*7}}` or object-graph gadgets (`__class__.__mro__...`) right inside the server Python/JVM/Node runtime—typically yielding immediate Remote Code Execution.\n\nAlways store fixed static templates cleanly and supply untrusted values exclusively as context data variables—or use logic-less sandboxed templates (`Mustache` / strict sandboxes).",
+        "learningObjectives": [
+          "Separate safe template-data substitution from dangerous dynamic template compilation.",
+          "Identify common SSTI probes (`{{7*7}}`, `${7*7}`) and remediate cleanly."
+        ],
+        "sections": [
+          {
+            "id": "template-vs-data",
+            "heading": "Compiling Untrusted Strings vs Passing Data",
+            "bodyMarkdown": "When users customize notification emails, restrict edits to logic-less variable placeholders evaluated inside strict sandboxes.",
+            "order": 0
+          },
+          {
+            "id": "sandbox-escapes",
+            "heading": "Why Naive Sandboxes Struggle",
+            "bodyMarkdown": "Full-language engines expose prototype/reflection gadgets making static template compilation mandatory.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.1 Pilot dataset v1.0.0 baseline entry."
+      }
+    },
+    {
+      "canonicalId": "CNX:WEB:LDAP-INJECTION",
+      "slug": "ldap-injection",
+      "name": "LDAP Injection",
+      "parentSlug": "injection-vulnerabilities",
+      "shortDescription": "Manipulating directory search filters via unescaped parentheses and wildcards (`*`, `)(uid=*`) (CWE-90).",
+      "secondaryDomainSlugs": ["identity-and-access-security"],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 20,
+      "aliases": [{ "alias": "CWE-90", "aliasType": "common_term" }],
+      "revision": {
+        "title": "LDAP Injection",
+        "summary": "LDAP Injection alters directory search filters (`(&(uid=...)(password=...))`) using unescaped `(`, `)`, `*`, `&`, `|`, and `\\` metacharacters to bypass authentication or leak attributes.",
+        "bodyMarkdown": "Directory queries construct prefix Polish-notation filter expressions cleanly (`(&(objectClass=user)(sAMAccountName=${user}))`). Injecting `*)(uid=*))(|(uid=*` alters boolean filter grouping identically to SQL injection!\n\nBecause LDAP typically lacks universal driver placeholders, strictly apply **RFC 4515 filter escaping** (`\\2a` for `*`, `\\28` `(`, `\\29` `)`, `\\5c` `\\`, `\\00` NUL) plus **RFC 4514 Distinguished Name escaping** when building DNs.",
+        "learningObjectives": [
+          "Escape LDAP filter metacharacters cleanly per RFC 4515 (`*`, `(`, `)`, `\\`, NUL).",
+          "Contrast LDAP Search Filter escaping (RFC 4515) with Distinguished Name escaping (RFC 4514)."
+        ],
+        "sections": [
+          {
+            "id": "rfc4515",
+            "heading": "RFC 4515 Escape Sequences",
+            "bodyMarkdown": "Never allow raw wildcards (`*`) or parentheses from login/lookup inputs into AD/LDAP search strings.",
+            "order": 0
+          },
+          {
+            "id": "bind-hygiene",
+            "heading": "Rejecting Unauthenticated Empty-Password Simple Binds",
+            "bodyMarkdown": "RFC 4513 anonymous binds succeed with an empty password on some directories unless empty passwords are explicitly rejected before binding!",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.1 Pilot dataset v1.0.0 baseline entry."
+      }
+    },
+    {
+      "canonicalId": "CNX:WEB:XSS",
+      "slug": "cross-site-scripting-xss",
+      "name": "Cross-Site Scripting (XSS)",
+      "parentSlug": null,
+      "shortDescription": "CWE-79 client-side script execution breaking Same-Origin isolation inside a victim's trusted browser session.",
+      "secondaryDomainSlugs": [
+        "application-security-engineering",
+        "offensive-security-and-red-teaming"
+      ],
+      "difficulty": "beginner",
+      "estimatedMinutes": 35,
+      "aliases": [
+        { "alias": "XSS", "aliasType": "acronym" },
+        { "alias": "CWE-79", "aliasType": "common_term" }
+      ],
+      "revision": {
+        "title": "Cross-Site Scripting (XSS)",
+        "summary": "XSS executes attacker-controlled JavaScript within a victim origin, bypassing SOP completely to issue authenticated API requests, read IndexedDB/DOM, or hijack accounts.",
+        "bodyMarkdown": "Cross-Site Scripting occurs whenever untrusted text renders into HTML, attributes, `javascript:` URLs, or JS DOM sinks without matching context-aware encoding or safe React/framework text nodes.\n\nNotice XSS impact extends far beyond `alert(1)` popups: injected scripts act cleanly as the logged-in user (even overriding `HttpOnly` cookie protections by invoking authenticated `fetch()` actions directly inside the victim session!) while stealing OAuth tokens or modifying admin settings.",
+        "learningObjectives": [
+          "Classify Reflected, Stored, and DOM-Based XSS execution paths cleanly.",
+          "Explain why framework auto-escaping plus URI scheme filtering + strict CSP layer effectively."
+        ],
+        "sections": [
+          {
+            "id": "impact",
+            "heading": "Breaking SOP Within the Origin",
+            "bodyMarkdown": "With XSS, `SameSite` and `HttpOnly` cannot stop attacker scripts from reading page DOM or triggering authenticated admin APIs.",
+            "order": 0
+          },
+          {
+            "id": "uri-schemes",
+            "heading": "Protocol Scheme Validation (`javascript:` / `data:`)",
+            "bodyMarkdown": "HTML entity escaping `<` alone will NOT protect `<a href=\"{userUrl}\">`! Explicitly restrict href/src URLs strictly to `http:` / `https:`.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.1 Pilot dataset v1.0.0 baseline entry."
+      }
+    },
+    {
+      "canonicalId": "CNX:WEB:REFLECTED-XSS",
+      "slug": "reflected-xss",
+      "name": "Reflected XSS",
+      "parentSlug": "cross-site-scripting-xss",
+      "shortDescription": "Immediate non-persistent echo of request URL/header/form parameters into unescaped HTML responses.",
+      "secondaryDomainSlugs": ["offensive-security-and-red-teaming"],
+      "difficulty": "beginner",
+      "estimatedMinutes": 20,
+      "aliases": [{ "alias": "Non-Persistent XSS", "aliasType": "synonym" }],
+      "revision": {
+        "title": "Reflected XSS",
+        "summary": "Reflected XSS occurs when an immediate HTTP request parameter is echoed directly into the HTML response without context-aware encoding.",
+        "bodyMarkdown": "Commonly triggered via crafted search links (`?q=<svg onload=...>`) distributed in phishing messages, reflected inputs execute immediately when the victim follows the URL against an origin where they hold an active session.\n\nUse auto-escaping templates (`React JSX`, Jinja2 autoescape) and verify JSON error APIs always return `Content-Type: application/json` + `X-Content-Type-Options: nosniff` so reflected JSON never renders as HTML.",
+        "learningObjectives": [
+          "Trace reflected XSS delivery from malicious link click cleanly through HTML echo.",
+          "Configure JSON API endpoints (`application/json` + `nosniff`) so browsers never parse JSON responses as HTML."
+        ],
+        "sections": [
+          {
+            "id": "delivery",
+            "heading": "Single-Request Trigger Path",
+            "bodyMarkdown": "Check search queries, `Referer`, error messages, and 404 pages thoroughly for unencoded parameter echoes.",
+            "order": 0
+          },
+          {
+            "id": "prevention",
+            "heading": "Context-Aware Auto-Escaping",
+            "bodyMarkdown": "Rendering plain text inside React JSX text children or `.textContent` prevents HTML tag creation cleanly.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.1 Pilot dataset v1.0.0 baseline entry."
+      }
+    },
+    {
+      "canonicalId": "CNX:WEB:STORED-XSS",
+      "slug": "stored-xss",
+      "name": "Stored XSS",
+      "parentSlug": "cross-site-scripting-xss",
+      "shortDescription": "Persistent injection saved into databases (comments, Markdown, usernames) executing against every later viewer.",
+      "secondaryDomainSlugs": ["application-security-engineering"],
+      "difficulty": "beginner",
+      "estimatedMinutes": 20,
+      "aliases": [{ "alias": "Persistent XSS", "aliasType": "synonym" }],
+      "revision": {
+        "title": "Stored XSS",
+        "summary": "Stored XSS persists malicious payloads inside databases (profiles, notes, Markdown pages) so scripts fire automatically whenever victims or admins inspect those records.",
+        "bodyMarkdown": "Stored XSS requires zero special phishing link—simply creating a note, username, or public comment containing malicious markup compromises every subsequent learner or administrator dashboard viewer automatically.\n\nNever render untrusted Markdown via raw HTML converters paired with `dangerouslySetInnerHTML`: render cleanly into React elements (zero `dangerouslySetInnerHTML`, like CyberNexus's `SafeMarkdownView`) or run strict DOMPurify allowlists strictly on safe HTML tags and URLs.",
+        "learningObjectives": [
+          "Explain why Stored XSS compromises admins and multiple users cleanly without custom links.",
+          "Sanitize rich text/Markdown safely via AST React nodes or strict DOMPurify profiles."
+        ],
+        "sections": [
+          {
+            "id": "markdown-sinks",
+            "heading": "Markdown Link and Raw HTML Traps",
+            "bodyMarkdown": "Even standard Markdown syntax `[click](javascript:alert(1))` executes JS unless URL schemes strictly enforce `https:`/`http:`.",
+            "order": 0
+          },
+          {
+            "id": "output-defense",
+            "heading": "Encode on Render, Not Solely Input",
+            "bodyMarkdown": "Input may feed JSON APIs, CSVs, and HTML simultaneously—encode appropriately at each exact output sink.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.1 Pilot dataset v1.0.0 baseline entry."
+      }
+    },
+    {
+      "canonicalId": "CNX:WEB:DOM-XSS",
+      "slug": "dom-based-xss",
+      "name": "DOM-Based XSS",
+      "parentSlug": "cross-site-scripting-xss",
+      "shortDescription": "Client-side JavaScript flowing untrusted URL fragments/messages into unsafe DOM sinks (`innerHTML`, `eval`).",
+      "secondaryDomainSlugs": ["application-security-engineering"],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 25,
+      "aliases": [{ "alias": "DOM XSS", "aliasType": "common_term" }],
+      "revision": {
+        "title": "DOM-Based XSS",
+        "summary": "DOM-Based XSS arises completely inside browser JavaScript when sources (`location.hash`, `postMessage`) reach dangerous sinks (`innerHTML`, `outerHTML`, `eval`, `dangerouslySetInnerHTML`).",
+        "bodyMarkdown": "Because URL `#fragment` values never leave the browser over HTTP, **server-side WAFs and HTML encoders never even see DOM XSS payloads!** Auditing client code tracks taint flow from browser sources (`location.search`, `location.hash`, `window.name`, `postMessage` without checking `event.origin`!) into sinks (`innerHTML`, `document.write`, `location.href = userUrl`, `dangerouslySetInnerHTML`).\n\nReplace `element.innerHTML` cleanly with `element.textContent`, check `event.origin` strictly in `postMessage`, and enforce Trusted Types where supported.",
+        "learningObjectives": [
+          "Trace client-side taint paths cleanly from browser sources into unsafe DOM sinks.",
+          "Explain why server-side WAFs cannot detect `#fragment` DOM XSS."
+        ],
+        "sections": [
+          {
+            "id": "sources-sinks",
+            "heading": "Client Sources vs Sinks Matrix",
+            "bodyMarkdown": "Treat `postMessage`, `location.*`, and unverified IndexedDB/localStorage inputs safely; validate `origin` strictly on message handlers.",
+            "order": 0
+          },
+          {
+            "id": "trusted-types",
+            "heading": "Trusted Types Enforcement",
+            "bodyMarkdown": "Modern CSP `require-trusted-types-for 'script'` locks browser `innerHTML` sinks globally to audited policy objects.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.1 Pilot dataset v1.0.0 baseline entry."
+      }
+    },
+    {
+      "canonicalId": "CNX:WEB:OUTPUT-ENCODING",
+      "slug": "context-aware-output-encoding",
+      "name": "Context-Aware Output Encoding",
+      "parentSlug": "cross-site-scripting-xss",
+      "shortDescription": "Applying context-matched escaping across HTML text, quoted attributes, URLs, CSS, and JSON script blocks.",
+      "secondaryDomainSlugs": ["application-security-engineering"],
+      "difficulty": "beginner",
+      "estimatedMinutes": 20,
+      "aliases": [{ "alias": "Output Escaping", "aliasType": "synonym" }],
+      "revision": {
+        "title": "Context-Aware Output Encoding",
+        "summary": "HTML entity encoding works for HTML element bodies, yet unquoted attributes, inline JS blocks, and `href` URIs each demand distinct context-matched defenses.",
+        "bodyMarkdown": "Following the OWASP XSS Prevention Cheat Sheet: escaping `< > & \" '` protects HTML text and *double-quoted* HTML attributes—yet fails miserably inside unquoted attributes (spaces break out!), `<a href>` attributes (`javascript:` holds zero HTML metacharacters!), or inside `<script>` inline assignments.\n\nModern SPA frameworks (React JSX) bind text nodes via DOM APIs (`createTextNode`) safely by default, requiring manual hygiene strictly on href/src attributes and raw HTML escape hatches.",
+        "learningObjectives": [
+          "Match exact escaping/validation rules across HTML text, quoted attributes, URLs, and JSON contexts.",
+          "Prevent attribute breakout and `javascript:` URI execution cleanly."
+        ],
+        "sections": [
+          {
+            "id": "five-contexts",
+            "heading": "Five Distinct Rendering Contexts",
+            "bodyMarkdown": "Never interpolate dynamic strings inside `<script>` tags cleanly—emit JSON via data attributes parsed cleanly by `JSON.parse()`.",
+            "order": 0
+          },
+          {
+            "id": "url-allowlists",
+            "heading": "Mandatory URL Scheme Allowlisting",
+            "bodyMarkdown": "Check `new URL(val, base).protocol` strictly equals `https:` or `http:` before binding `<a href>` cleanly.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.1 Pilot dataset v1.0.0 baseline entry."
+      }
+    },
+    {
+      "canonicalId": "CNX:WEB:SSRF",
+      "slug": "server-side-request-forgery-ssrf",
+      "name": "Server-Side Request Forgery (SSRF)",
+      "parentSlug": null,
+      "shortDescription": "CWE-918 tricking backend servers into issuing HTTP/network calls toward internal services or cloud metadata.",
+      "secondaryDomainSlugs": ["cloud-and-container-security", "application-security-engineering"],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 35,
+      "aliases": [
+        { "alias": "SSRF", "aliasType": "acronym" },
+        { "alias": "CWE-918", "aliasType": "common_term" }
+      ],
+      "revision": {
+        "title": "Server-Side Request Forgery (SSRF)",
+        "summary": "SSRF coerces server-side features (webhooks, link previews, URL imports) into fetching internal loopback ports, VPC APIs, or cloud metadata endpoints.",
+        "bodyMarkdown": "When a server accepts user URLs to retrieve previews, PDF generators (`headless Chromium`!), or webhook deliveries without strict egress defenses, attackers point the backend directly at `http://127.0.0.1:8080`, internal databases, or cloud metadata endpoints—exfiltrating IAM credentials or probing internal subnets.\n\n**Golden Defense Hierarchy:** Avoid fetching arbitrary remote URLs whenever manual metadata/allowlisted domains suffice; when fetching is mandatory, pair strict host allowlists, DNS-pinned egress proxies checking resolved IPs directly, and zero redirects.",
+        "learningObjectives": [
+          "Trace classic SSRF attack paths across webhooks, image proxies, and PDF renderers.",
+          "Identify DNS-rebinding, shorthand IP, and redirect bypass tricks defeating naive SSRF blacklists."
+        ],
+        "sections": [
+          {
+            "id": "architecture",
+            "heading": "Full Response vs Blind SSRF",
+            "bodyMarkdown": "Even blind SSRF triggers unauthorized internal state changes or leaks open internal ports via response timing.",
+            "order": 0
+          },
+          {
+            "id": "defense-depth",
+            "heading": "Validating Both Syntax AND Resolved Network Destinations",
+            "bodyMarkdown": "Syntax checks fail alone if a public DNS record (`rebind.test`) resolves to `127.0.0.1` right during `connect()`.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.1 Pilot dataset v1.0.0 baseline entry."
+      }
+    },
+    {
+      "canonicalId": "CNX:WEB:CLOUD-METADATA-SSRF",
+      "slug": "cloud-metadata-ssrf-targets",
+      "name": "Cloud Metadata SSRF Targets",
+      "parentSlug": "server-side-request-forgery-ssrf",
+      "shortDescription": "Targeting cloud IMDS endpoints (`169.254.169.254`, `metadata.google.internal`) and mitigation via IMDSv2.",
+      "secondaryDomainSlugs": [
+        "cloud-and-container-security",
+        "offensive-security-and-red-teaming"
+      ],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 20,
+      "aliases": [{ "alias": "IMDSv2", "aliasType": "common_term" }],
+      "revision": {
+        "title": "Cloud Metadata SSRF Targets",
+        "summary": "Link-local cloud metadata services (`169.254.169.254`) issue temporary instance IAM credentials—mitigated cleanly by enforcing IMDSv2 session headers and metadata blocklists.",
+        "bodyMarkdown": "AWS EC2, GCP, and Azure compute nodes expose local metadata HTTP services at `169.254.169.254` (plus `metadata.google.internal`, `fd00:ec2::254`). Under legacy AWS IMDSv1, a single unauthenticated HTTP `GET` retrieved active IAM Role tokens!\n\nRequiring **IMDSv2** enforces a `PUT` request obtaining a session token paired with `X-aws-ec2-metadata-token` headers (`1-hop` TTL limit blocking proxy/container hops), neutralizing naive `GET`-only SSRF completely.",
+        "learningObjectives": [
+          "Recognize link-local metadata endpoints (`169.254.169.254`, `metadata.google.internal`, IPv6 equivalents).",
+          "Explain how IMDSv2 custom PUT/token headers and hop limits defeat GET SSRF."
+        ],
+        "sections": [
+          {
+            "id": "imds-endpoints",
+            "heading": "Metadata Endpoints Across Major Clouds",
+            "bodyMarkdown": "GCP (`Metadata-Flavor: Google`) and AWS (`IMDSv2`) rely on non-simple headers that bare image/URL fetchers typically omit.",
+            "order": 0
+          },
+          {
+            "id": "hop-limit",
+            "heading": "Container Hop Limits",
+            "bodyMarkdown": "Keep EC2 IMDS hop limit = 1 cleanly when pods shouldn't inherit host-node instance IAM permissions directly.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.1 Pilot dataset v1.0.0 baseline entry."
+      }
+    },
+    {
+      "canonicalId": "CNX:WEB:SSRF-EGRESS",
+      "slug": "url-validation-and-egress-allowlisting",
+      "name": "URL Validation and Egress Allowlisting",
+      "parentSlug": "server-side-request-forgery-ssrf",
+      "shortDescription": "Blocking private/loopback/shorthand IPs, credentials, redirect hops, and DNS rebinding inside isolated egress proxies.",
+      "secondaryDomainSlugs": ["application-security-engineering"],
+      "difficulty": "advanced",
+      "estimatedMinutes": 25,
+      "aliases": [{ "alias": "DNS Rebinding", "aliasType": "common_term" }],
+      "revision": {
+        "title": "URL Validation and Egress Allowlisting",
+        "summary": "Robust SSRF defense enforces scheme/credential syntax rules cleanly across client and database layers while connecting strictly through isolated DNS-pinned egress proxies.",
+        "bodyMarkdown": "CyberNexus's URL security validator (`is_safe_external_url` + `validateExternalResourceUrl`) blocks `file://`/`gopher://`, user:pass@ credentials, backslashes, shorthand/hex/octal IPv4 (`127.1`, `0177.0.0.1`), padded/mapped IPv6 (`::ffff:127.0.0.1`, `64:ff9b::`), and private/link-local CIDRs cleanly.\n\nIf an application actually performs remote server-side HTTP fetches, resolve DNS **once**, validate the resolved socket IP directly at connect time (defeating **DNS Rebinding** TOCTOU!), disable auto-redirects (`re-validate every hop`), cap response bytes, and route through a dedicated DMZ egress proxy completely unreachable from internal VPC assets.",
+        "learningObjectives": [
+          "Detect shorthand IPv4, IPv4-mapped IPv6, authority backslash, and user@evil parsing discrepancies.",
+          "Design DNS-pinned isolated egress proxies preventing DNS rebinding races."
+        ],
+        "sections": [
+          {
+            "id": "parser-parity",
+            "heading": "Synchronizing URL Validation Across Client & DB",
+            "bodyMarkdown": "Mismatches between validator `URL()` parsers and runtime HTTP libraries create subtle SSRF filter bypasses.",
+            "order": 0
+          },
+          {
+            "id": "egress-isolation",
+            "heading": "Network-Level Egress Segmentation",
+            "bodyMarkdown": "Even if an app parser misses a trick, routing fetchers through a network zone blocked from touching VPC internal IPs guarantees hard containment.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.1 Pilot dataset v1.0.0 baseline entry."
+      }
+    },
+    {
+      "canonicalId": "CNX:WEB:CSRF",
+      "slug": "cross-site-request-forgery-csrf",
+      "name": "Cross-Site Request Forgery (CSRF)",
+      "parentSlug": null,
+      "shortDescription": "CWE-352 abusing ambient browser credentials (`cookies`) to submit unwanted authenticated requests from third-party sites.",
+      "secondaryDomainSlugs": ["application-security-engineering"],
+      "difficulty": "beginner",
+      "estimatedMinutes": 25,
+      "aliases": [
+        { "alias": "CSRF", "aliasType": "acronym" },
+        { "alias": "CWE-352", "aliasType": "common_term" }
+      ],
+      "revision": {
+        "title": "Cross-Site Request Forgery (CSRF)",
+        "summary": "CSRF forces authenticated victims' browsers to fire unintended state-changing requests (fund transfers, role updates) because browsers attach domain cookies automatically.",
+        "bodyMarkdown": "Whenever an application authenticates requests strictly via ambient credentials (`Cookies`, HTTP Basic Auth, client certs) without verifying origin intent, a hostile webpage auto-submitting a hidden `<form action=\"https://victim.test/api/promote\" method=\"POST\">` triggers that exact mutation using the victim's cookies!\n\nCrucial fact: JSON APIs authenticated exclusively via explicit JavaScript `Authorization: Bearer ...` headers are **naturally immune** to browser cross-site form auto-submission because browsers never send `Authorization` headers automatically from foreign origins.",
+        "learningObjectives": [
+          "Identify preconditions making an endpoint vulnerable to CSRF (ambient cookie auth + predictable params + missing origin/token validation).",
+          "Explain why explicit `Authorization: Bearer` headers stop cross-site form CSRF cleanly."
+        ],
+        "sections": [
+          {
+            "id": "conditions",
+            "heading": "Three Preconditions for CSRF",
+            "bodyMarkdown": "Predictable parameters, relevant state action, and cookie-only session handling combine cleanly for CSRF unless mitigated.",
+            "order": 0
+          },
+          {
+            "id": "fetch-metadata",
+            "heading": "Fetch Metadata Defense (`Sec-Fetch-Site`)",
+            "bodyMarkdown": "Modern servers inspect `Sec-Fetch-Site: cross-site` cleanly alongside tokens to reject unexpected cross-site state mutations.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.1 Pilot dataset v1.0.0 baseline entry."
+      }
+    },
+    {
+      "canonicalId": "CNX:WEB:CSRF-TOKENS",
+      "slug": "synchronizer-token-pattern",
+      "name": "Synchronizer Token Pattern",
+      "parentSlug": "cross-site-request-forgery-csrf",
+      "shortDescription": "Unpredictable per-session/per-request CSPRNG anti-CSRF secrets embedded cleanly outside ambient cookies.",
+      "secondaryDomainSlugs": ["application-security-engineering"],
+      "difficulty": "beginner",
+      "estimatedMinutes": 20,
+      "aliases": [{ "alias": "CSRF Token", "aliasType": "common_term" }],
+      "revision": {
+        "title": "Synchronizer Token Pattern",
+        "summary": "Synchronizer tokens embed a secret high-entropy value inside hidden forms/headers compared server-side against the user's authenticated session state.",
+        "bodyMarkdown": "Because SOP prevents third-party websites from reading victim origin HTML responses or setting custom `X-CSRF-Token` headers cross-origin, requiring an unpredictable secret token bound to the user's active session stops forged form submissions cleanly.\n\nEnsure tokens carry high CSPRNG entropy, never appear in URL query strings (which leak via `Referer` headers!), and use HMAC signed bindings cleanly if stored via double-submit cookie designs.",
+        "learningObjectives": [
+          "Implement Synchronizer Token validation securely without URL leakage.",
+          "Contrast stateful Synchronizer Tokens vs HMAC-bound Double-Submit cookies."
+        ],
+        "sections": [
+          {
+            "id": "validation-rules",
+            "heading": "Validation Must Fail Closed on Missing Tokens",
+            "bodyMarkdown": "Verify token presence and constant-time equality on *every* state-changing `POST`/`PUT`/`PATCH`/`DELETE` handler.",
+            "order": 0
+          },
+          {
+            "id": "double-submit-risk",
+            "heading": "Plain Double-Submit Vulnerability",
+            "bodyMarkdown": "Unsigned double-submit cookies fail if sibling subdomains can plant matching cookies (`cookie tossing`)—bind tokens cryptographically to session IDs via HMAC.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.1 Pilot dataset v1.0.0 baseline entry."
+      }
+    },
+    {
+      "canonicalId": "CNX:WEB:SAMESITE-CSRF",
+      "slug": "samesite-cookie-mitigations",
+      "name": "SameSite Cookie Mitigations",
+      "parentSlug": "cross-site-request-forgery-csrf",
+      "shortDescription": "Browser-side `SameSite=Lax|Strict` cookie suppression boundaries and sibling-subdomain limits.",
+      "secondaryDomainSlugs": [],
+      "difficulty": "beginner",
+      "estimatedMinutes": 15,
+      "aliases": [],
+      "revision": {
+        "title": "SameSite Cookie Mitigations",
+        "summary": "`SameSite=Lax` blocks cookie emission on cross-site `POST` forms while allowing normal top-level `GET` links; `Strict` blocks all cross-site cookies entirely.",
+        "bodyMarkdown": "While `SameSite=Lax` (now Chromium's baseline default!) blocks standard external `<form method='POST'>` CSRF attacks effortlessly, remember two vital limits: (1) any legacy state-changing **`GET`** route STILL executes cleanly under `SameSite=Lax` top-level redirects; (2) sibling subdomains share identical **eTLD+1 Site** (`sub.example.test` -> `api.example.test`), so `SameSite` treats subdomain compromises as *same-site*!\n\nTreat `SameSite` cleanly as defense-in-depth paired with strict method semantics and tokens/CORS.",
+        "learningObjectives": [
+          "Contrast `SameSite=Strict`, `SameSite=Lax`, and `SameSite=None; Secure`.",
+          "Explain why sibling subdomains bypass `SameSite` boundary protection."
+        ],
+        "sections": [
+          {
+            "id": "lax-strict",
+            "heading": "Lax Usability vs Strict Isolation",
+            "bodyMarkdown": "External links to authenticated dashboards fail on initial click under `Strict` (dropping cookies), motivating `Lax` + CSRF tokens.",
+            "order": 0
+          },
+          {
+            "id": "subdomain-boundary",
+            "heading": "Same-Site Is Wider Than Same-Origin",
+            "bodyMarkdown": "Do not host untrusted user-controlled apps on sibling subdomains sharing root authentication domains.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.1 Pilot dataset v1.0.0 baseline entry."
+      }
+    },
+    {
+      "canonicalId": "CNX:WEB:BROKEN-ACCESS-CONTROL",
+      "slug": "broken-access-control",
+      "name": "Broken Access Control",
+      "parentSlug": null,
+      "shortDescription": "OWASP Top 10 #1 failures permitting horizontal tenant cross-reads or vertical privilege escalation.",
+      "secondaryDomainSlugs": ["application-security-engineering", "identity-and-access-security"],
+      "difficulty": "beginner",
+      "estimatedMinutes": 35,
+      "aliases": [{ "alias": "Authorization Flaws", "aliasType": "synonym" }],
+      "revision": {
+        "title": "Broken Access Control",
+        "summary": "Access control enforces what authenticated actors may read or mutate; client-only UI hiding or missing object-ownership checks let attackers cross tenant and role boundaries.",
+        "bodyMarkdown": "Authentication verifies *who you are*; Authorization governs *what you are allowed to touch*. Broken Access Control ranks #1 in OWASP Top 10 (`A01:2021`) across applications omitting server-side verification, trusting client hidden fields/tabs, defaulting to allow-on-error, or trusting database IDs supplied in URLs without checking ownership.\n\nCyberNexus enforces database-boundary authorization cleanly via Supabase Row-Level Security (`RLS`) paired with explicit server checks and negative permission tests.",
+        "learningObjectives": [
+          "Contrast horizontal (peer-to-peer) vs vertical (learner-to-admin) privilege escalation cleanly.",
+          "Enforce default-deny server/database authorization rather than relying solely on UI controls."
+        ],
+        "sections": [
+          {
+            "id": "deny-by-default",
+            "heading": "Default-Deny Architecture and Defense in Depth",
+            "bodyMarkdown": "Verify BOTH route/controller access policies AND row-level ownership at the database boundary.",
+            "order": 0
+          },
+          {
+            "id": "negative-tests",
+            "heading": "Mandatory Negative Authorization Testing",
+            "bodyMarkdown": "Every protected endpoint needs automated negative tests proving non-owners and non-admins receive `403`/`0 rows`.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.1 Pilot dataset v1.0.0 baseline entry."
+      }
+    },
+    {
+      "canonicalId": "CNX:WEB:BOLA-IDOR",
+      "slug": "broken-object-level-authorization-bola-idor",
+      "name": "Broken Object Level Authorization (BOLA / IDOR)",
+      "parentSlug": "broken-access-control",
+      "shortDescription": "OWASP API Top 10 #1 (`CWE-639`) bypassing tenant/user ownership checks simply by swapping object IDs.",
+      "secondaryDomainSlugs": [
+        "application-security-engineering",
+        "offensive-security-and-red-teaming"
+      ],
+      "difficulty": "beginner",
+      "estimatedMinutes": 25,
+      "aliases": [
+        { "alias": "BOLA", "aliasType": "acronym" },
+        { "alias": "IDOR", "aliasType": "acronym" },
+        { "alias": "CWE-639", "aliasType": "common_term" }
+      ],
+      "revision": {
+        "title": "Broken Object Level Authorization (BOLA / IDOR)",
+        "summary": "BOLA / Insecure Direct Object Reference occurs when an API accepts an object ID (`/api/notes/42`) and fetches it directly without checking that `note.user_id === authenticatedUser.id`.",
+        "bodyMarkdown": "**Note clearly:** Swapping sequential integer IDs (`42` -> `43`) for random UUIDv4s does **NOT** fix BOLA! UUIDs frequently leak via logs, `Referer` headers, shared links, or sibling endpoints.\n\nTrue remediation scopes **every single object query** cleanly by authenticated actor ownership (`WHERE id = $1 AND owner_id = auth.uid()`) or database RLS policies evaluated on the authenticated identity token—never trusting caller-supplied `user_id` body fields!",
+        "learningObjectives": [
+          "Explain why UUID obfuscation alone fails as access control without ownership predicates.",
+          "Fix BOLA cleanly using scoped queries (`AND owner_id = auth.uid()`) and RLS."
+        ],
+        "sections": [
+          {
+            "id": "ownership-checks",
+            "heading": "Server-Derived Actor Ownership",
+            "bodyMarkdown": "Never accept `user_id` or `tenant_id` from client JSON payloads—derive identity strictly from the verified auth session.",
+            "order": 0
+          },
+          {
+            "id": "uuids-insufficient",
+            "heading": "UUIDs Are Privacy Hygiene, Not Authorization",
+            "bodyMarkdown": "Pair non-guessable identifiers cleanly with mandatory server/RLS ownership checks on every GET, PATCH, and DELETE endpoint.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.1 Pilot dataset v1.0.0 baseline entry."
+      }
+    },
+    {
+      "canonicalId": "CNX:WEB:BFLA",
+      "slug": "broken-function-level-authorization",
+      "name": "Broken Function Level Authorization",
+      "parentSlug": "broken-access-control",
+      "shortDescription": "Missing role guards on administrative or privileged API endpoints (`API5:2023`).",
+      "secondaryDomainSlugs": ["application-security-engineering"],
+      "difficulty": "beginner",
+      "estimatedMinutes": 20,
+      "aliases": [{ "alias": "BFLA", "aliasType": "acronym" }],
+      "revision": {
+        "title": "Broken Function Level Authorization",
+        "summary": "Broken Function Level Authorization lets ordinary learners or anonymous users invoke admin actions (`/admin/...`, `DELETE`, publish RPCs) hidden solely in UI menus.",
+        "bodyMarkdown": "Because frontend JavaScript bundles expose all admin route paths (`src/app/router/`) cleanly to curious users, hiding an 'Admin Panel' button offers zero security! Every privileged RPC, API route, or batch endpoint must explicitly verify verified server-side roles (`private.current_user_has_role('administrator')` + `REVOKE ALL FROM PUBLIC`) before executing.\n\nNotice BFLA also occurs horizontally across HTTP verbs when `GET /users` is restricted while `DELETE /users` or `POST /approve` omitted middleware!",
+        "learningObjectives": [
+          "Audit every endpoint and RPC method independently for explicit server-side role verification.",
+          "Identify why client-side React route guards exist purely for UX rather than security enforcement."
+        ],
+        "sections": [
+          {
+            "id": "rpc-grants",
+            "heading": "Hardening Database RPC and Controller Permissions",
+            "bodyMarkdown": "Revoke default `PUBLIC` execute grants on PostgreSQL functions and check explicit role claims cleanly on entry.",
+            "order": 0
+          },
+          {
+            "id": "verb-parity",
+            "heading": "Consistent Policy Across HTTP Verbs",
+            "bodyMarkdown": "Deny-by-default router guards ensure new administrative endpoints fail closed even if specific middleware wasn't added.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.1 Pilot dataset v1.0.0 baseline entry."
+      }
+    },
+    {
+      "canonicalId": "CNX:WEB:MASS-ASSIGNMENT",
+      "slug": "mass-assignment-and-over-posting",
+      "name": "Mass Assignment and Over-Posting",
+      "parentSlug": "broken-access-control",
+      "shortDescription": "Allowing unvalidated request payloads (`{\"role\":\"administrator\"}`, `status: 'verified'`) directly into model updates (`BOPLA`).",
+      "secondaryDomainSlugs": ["application-security-engineering"],
+      "difficulty": "beginner",
+      "estimatedMinutes": 20,
+      "aliases": [
+        { "alias": "BOPLA", "aliasType": "acronym" },
+        { "alias": "Mass Assignment", "aliasType": "common_term" }
+      ],
+      "revision": {
+        "title": "Mass Assignment and Over-Posting",
+        "summary": "Mass Assignment (`OWASP API3:2023 BOPLA`) occurs when handlers spread raw `req.body` directly into DB updates—letting users overwrite `role`, `status`, or `published_at`.",
+        "bodyMarkdown": "Passing `{ ...req.body }` directly into an ORM update (`user.update(req.body)`) or trusting client fields inside profile updates lets attackers inject extra properties (`\"is_admin\": true`, `\"status\": \"verified\"`) never rendered in the HTML form!\n\nPrevent BOPLA at two strict layers: (1) use strict DTO/Zod field-picking schemas transferring only explicitly permitted fields (`display_name`, `timezone`); (2) enforce column-level `GRANT UPDATE (display_name, timezone)` and database triggers blocking unauthorized status/ownership changes.",
+        "learningObjectives": [
+          "Eliminate `{ ...req.body }` spreading via explicit Zod field extraction DTOs.",
+          "Enforce column-level DB UPDATE grants protecting sensitive workflow fields."
+        ],
+        "sections": [
+          {
+            "id": "explicit-dtos",
+            "heading": "Strict Input Projection DTOs",
+            "bodyMarkdown": "Explicitly pick validated fields rather than subtracting banned keys cleanly.",
+            "order": 0
+          },
+          {
+            "id": "column-acls",
+            "heading": "Column-Level Database Least Privilege",
+            "bodyMarkdown": "PostgreSQL `GRANT UPDATE (display_name, timezone) ON public.profiles TO authenticated` guarantees `profiles.id` or roles cannot be mutated directly via REST.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.1 Pilot dataset v1.0.0 baseline entry."
+      }
+    },
+    {
+      "canonicalId": "CNX:WEB:API-SECURITY",
+      "slug": "api-security-architecture-and-hardening",
+      "name": "API Security Architecture and Hardening",
+      "parentSlug": null,
+      "shortDescription": "Designing resilient REST/GraphQL endpoints against schema drift, excessive data exposure, and inventory blind spots.",
+      "secondaryDomainSlugs": ["application-security-engineering"],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 30,
+      "aliases": [{ "alias": "API Security", "aliasType": "common_term" }],
+      "revision": {
+        "title": "API Security Architecture and Hardening",
+        "summary": "Modern APIs expose structured application logic directly over HTTP—requiring schema contracts, explicit field filtering, rate limiting, and deprecated endpoint retirement.",
+        "bodyMarkdown": "Guided by the OWASP API Security Top 10 (2023), APIs differ sharply from server-rendered HTML pages: APIs serialize rich backend records directly, process machine bursts rapidly, and accumulate unmaintained shadow/zombie versions (`/v1/internal`).\n\nEffective hardening combines API Gateway rate quotas, strict response projection (never returning internal password hashes or admin tokens cleanly in SELECT `*` JSON!), retired legacy versions (`API9:2023`), and schema validation.",
+        "learningObjectives": [
+          "Audit API responses cleanly against Excessive Data Exposure (`SELECT *` leaks).",
+          "Maintain API inventories retiring undocumented shadow/zombie routes."
+        ],
+        "sections": [
+          {
+            "id": "response-projection",
+            "heading": "Explicit Response Projections (No Sensitive `SELECT *`)",
+            "bodyMarkdown": "Project strictly public fields on responses rather than trusting UI filters to ignore private columns.",
+            "order": 0
+          },
+          {
+            "id": "inventory",
+            "heading": "Lifecycle Governance and Zombie APIs",
+            "bodyMarkdown": "Monitor deprecated `/v1` gateways and internal test hooks lacking modern auth middleware.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.1 Pilot dataset v1.0.0 baseline entry."
+      }
+    },
+    {
+      "canonicalId": "CNX:WEB:REST-SECURITY",
+      "slug": "rest-api-security-design",
+      "name": "REST API Security Design",
+      "parentSlug": "api-security-architecture-and-hardening",
+      "shortDescription": "Strict Content-Type enforcement, status/error consistency, pagination caps, and resource-scoped auth across REST APIs.",
+      "secondaryDomainSlugs": ["application-security-engineering"],
+      "difficulty": "beginner",
+      "estimatedMinutes": 25,
+      "aliases": [{ "alias": "REST API Security", "aliasType": "common_term" }],
+      "revision": {
+        "title": "REST API Security Design",
+        "summary": "Secure REST endpoints enforce exact `Content-Type` negotiation, strict pagination bounds (`max pageSize`), scoped resource authorization, and generic errors.",
+        "bodyMarkdown": "Ensure REST endpoints reject missing/wrong `Content-Type` headers cleanly (`application/json` prevents cross-site plain HTML form posts silently bypassing preflights!), enforce strict `LIMIT`/`pageSize` maximums preventing `?pageSize=1000000` OOM dumps, and avoid exposing sequential business volume hints.\n\nNotice also APIs behind reverse proxies must normalize dot-segments (`/api/v1/public/../admin`) prior to routing authorization checks.",
+        "learningObjectives": [
+          "Enforce strict `Content-Type: application/json` and bounded `pageSize` validation.",
+          "Eliminate path-normalization authorization mismatches between API gateways and microservices."
+        ],
+        "sections": [
+          {
+            "id": "pagination-caps",
+            "heading": "Bounded Query Pagination",
+            "bodyMarkdown": "Clamp requested `pageSize` tightly server-side (e.g., `1..50`) cleanly regardless of query strings.",
+            "order": 0
+          },
+          {
+            "id": "content-type",
+            "heading": "Strict Media-Type Enforcement",
+            "bodyMarkdown": "Require explicit `application/json` on JSON handlers returning HTTP `415 Unsupported Media Type` otherwise.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.1 Pilot dataset v1.0.0 baseline entry."
+      }
+    },
+    {
+      "canonicalId": "CNX:WEB:GRAPHQL-SECURITY",
+      "slug": "graphql-security-risks",
+      "name": "GraphQL Security Risks",
+      "parentSlug": "api-security-architecture-and-hardening",
+      "shortDescription": "Defending flexible GraphQL schemas against query depth/alias DoS, introspection leakage, and resolver BOLA.",
+      "secondaryDomainSlugs": ["application-security-engineering"],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 25,
+      "aliases": [{ "alias": "GraphQL", "aliasType": "common_term" }],
+      "revision": {
+        "title": "GraphQL Security Risks",
+        "summary": "GraphQL exposes a single `/graphql` endpoint supporting deeply nested cyclic graph traversals and query batching—requiring strict depth, complexity, and per-resolver auth guards.",
+        "bodyMarkdown": "Without query limits, attackers send circular nested queries (`author { books { author { ... }}}`) or duplicate alias batches (`a1: expensiveQuery, a2: expensiveQuery...`) exhausting backend CPUs in a single HTTP request! Additionally, authentication checked solely at `/graphql` top-level misses per-field authorization on nested resolvers (`User.secretNotes`).\n\nProduction GraphQL hardens endpoints with **max query depth**, **cost/complexity budgeting**, **alias/batch caps**, disabled public Introspection where undesired, and field-level auth.",
+        "learningObjectives": [
+          "Prevent circular nested GraphQL DoS via query depth and complexity budgets cleanly.",
+          "Enforce authorization inside individual object resolvers rather than just the outer route."
+        ],
+        "sections": [
+          {
+            "id": "complexity-dos",
+            "heading": "Depth Limits, Alias Caps, and Persisted Queries",
+            "bodyMarkdown": "Using static Persisted Queries (`queryId` allowlists) eliminates arbitrary client GraphQL AST parsing in production completely.",
+            "order": 0
+          },
+          {
+            "id": "resolver-auth",
+            "heading": "Per-Resolver Authorization Checks",
+            "bodyMarkdown": "Authorize every sensitive edge cleanly inside context-aware resolvers so nested field traversal never leaks peer private fields.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.1 Pilot dataset v1.0.0 baseline entry."
+      }
+    },
+    {
+      "canonicalId": "CNX:WEB:RATE-LIMITING",
+      "slug": "rate-limiting-and-resource-quotas",
+      "name": "Rate Limiting and Resource Quotas",
+      "parentSlug": "api-security-architecture-and-hardening",
+      "shortDescription": "OWASP API4:2023 token-bucket and sliding-window throttling guarding login, OTP, and expensive search paths.",
+      "secondaryDomainSlugs": ["defensive-security-and-blue-teaming"],
+      "difficulty": "beginner",
+      "estimatedMinutes": 20,
+      "aliases": [{ "alias": "API Rate Limiting", "aliasType": "common_term" }],
+      "revision": {
+        "title": "Rate Limiting and Resource Quotas",
+        "summary": "Unrestricted Resource Consumption allows credential stuffing, OTP brute forcing, scraping, and billing exhaustion unless capped cleanly via edge/API rate quotas.",
+        "bodyMarkdown": "Effective rate limiting keys quotas across **multiple dimensions**: both source IP (beware shared mobile CGNAT!) *and* authenticated account/target username (`5 attempts / 15 min` per email defeats distributed botnet password spraying cleanly!).\n\nNever trust unverified `X-Forwarded-For` headers directly inside rate limiters—attackers just increment `X-Forwarded-For: 1.2.3.N` per request! Cap upload bytes (`maxBodySize`), CPU timeouts, and concurrent jobs consistently.",
+        "learningObjectives": [
+          "Key rate limiters on both verified client IP AND target account identity cleanly.",
+          "Explain why trusting spoofable `X-Forwarded-For` headers bypasses naive IP rate limits."
+        ],
+        "sections": [
+          {
+            "id": "algorithms",
+            "heading": "Token Bucket vs Sliding Window Counters",
+            "bodyMarkdown": "Distributed Redis/edge sliding-window counters enforce consistent `429 Too Many Requests` quotas across horizontally scaled API replicas.",
+            "order": 0
+          },
+          {
+            "id": "quotas",
+            "heading": "Payload Size, Pagination, and Timeout Caps",
+            "bodyMarkdown": "Pair request rate caps cleanly with max payload sizes (`<= 2 MiB`) and max query durations (`3s`).",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.1 Pilot dataset v1.0.0 baseline entry."
+      }
+    },
+    {
+      "canonicalId": "CNX:WEB:OPENAPI-VALIDATION",
+      "slug": "openapi-schema-validation",
+      "name": "OpenAPI Schema Validation",
+      "parentSlug": "api-security-architecture-and-hardening",
+      "shortDescription": "Contract-first OpenAPI (OAS 3.x) specification enforcing positive request typing and eliminating shadow endpoints.",
+      "secondaryDomainSlugs": ["application-security-engineering"],
+      "difficulty": "beginner",
+      "estimatedMinutes": 20,
+      "aliases": [
+        { "alias": "OpenAPI", "aliasType": "common_term" },
+        { "alias": "OAS", "aliasType": "acronym" }
+      ],
+      "revision": {
+        "title": "OpenAPI Schema Validation",
+        "summary": "The OpenAPI Specification defines a canonical machine-readable contract for REST endpoints, enabling gateway positive-security validation and shadow-API detection.",
+        "bodyMarkdown": "API gateways validating incoming HTTP requests strictly against a signed OpenAPI 3.1 contract drop undocumented routes, unexpected JSON keys (`additionalProperties: false`), oversized strings, and type mismatches cleanly before hitting application controllers!\n\nKeeping OpenAPI schemas synchronized with Zod/Pydantic DTOs in CI/CD prevents documentation drift and surfaces accidental authorization omissions rapidly.",
+        "learningObjectives": [
+          "Use strict OpenAPI contracts + `additionalProperties: false` to block BOPLA/mass assignment.",
+          "Detect undocumented shadow endpoints cleanly via schema-to-code inventory diffs."
+        ],
+        "sections": [
+          {
+            "id": "positive-security",
+            "heading": "Gateway Contract Enforcement",
+            "bodyMarkdown": "Positive schema allowlists outperform brittle signature WAF rules that struggle against JSON encoding quirks.",
+            "order": 0
+          },
+          {
+            "id": "spec-leakage",
+            "heading": "Audience-Appropriate Spec Publishing",
+            "bodyMarkdown": "Publish public consumer specs cleanly while keeping internal admin OpenAPI specs protected.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.1 Pilot dataset v1.0.0 baseline entry."
+      }
+    },
+    {
+      "canonicalId": "CNX:WEB:REQUEST-SMUGGLING",
+      "slug": "http-request-smuggling-and-parsing",
+      "name": "HTTP Request Smuggling and Parsing",
+      "parentSlug": null,
+      "shortDescription": "Exploiting proxy-vs-origin body boundary disagreements across keepalive TCP streams to poison peer requests.",
+      "secondaryDomainSlugs": [
+        "networking-and-network-security",
+        "offensive-security-and-red-teaming"
+      ],
+      "difficulty": "advanced",
+      "estimatedMinutes": 30,
+      "aliases": [{ "alias": "Request Smuggling", "aliasType": "common_term" }],
+      "revision": {
+        "title": "HTTP Request Smuggling and Parsing",
+        "summary": "HTTP Request Smuggling exploits parsing disagreements between front-end reverse proxies and back-end servers sharing pooled keepalive connections.",
+        "bodyMarkdown": "Because modern reverse proxies multiplex many users' HTTP requests sequentially across shared backend TCP connections, **any discrepancy** over where Request #1 ends leaks the trailing 'smuggled' bytes directly onto the prefix of Victim Request #2!\n\nAttackers abuse request smuggling cleanly to bypass proxy WAF/auth routes, capture victim `Authorization`/`Cookie` headers via stored comments, or serve reflected XSS directly across origins. End-to-end HTTP/2 cleanly eliminates HTTP/1.1 connection framing ambiguity.",
+        "learningObjectives": [
+          "Explain how shared backend keepalive pools allow smuggled trailing bytes to hijack the next user's request.",
+          "Mitigate smuggling via end-to-end HTTP/2 and RFC 9112 strict ambiguous-framing rejection."
+        ],
+        "sections": [
+          {
+            "id": "desync-impact",
+            "heading": "Security Impact Beyond Bypassing WAFs",
+            "bodyMarkdown": "Request smuggling turns cross-user keepalive sockets into arbitrary session theft and cache-poisoning primitives.",
+            "order": 0
+          },
+          {
+            "id": "mitigations",
+            "heading": "End-to-End HTTP/2 and Strict Ambiguity Rejection",
+            "bodyMarkdown": "Disable HTTP/1.1 connection reuse or upgrade both front-end and origin hops cleanly to HTTP/2.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.1 Pilot dataset v1.0.0 baseline entry."
+      }
+    },
+    {
+      "canonicalId": "CNX:WEB:CL-TE-DESYNC",
+      "slug": "cl-te-and-te-cl-desynchronization",
+      "name": "CL.TE and TE.CL Desynchronization",
+      "parentSlug": "http-request-smuggling-and-parsing",
+      "shortDescription": "Conflicting `Content-Length` vs `Transfer-Encoding: chunked` precedence causing HTTP/1.1 stream desync.",
+      "secondaryDomainSlugs": ["offensive-security-and-red-teaming"],
+      "difficulty": "advanced",
+      "estimatedMinutes": 25,
+      "aliases": [
+        { "alias": "CL.TE", "aliasType": "acronym" },
+        { "alias": "TE.CL", "aliasType": "acronym" }
+      ],
+      "revision": {
+        "title": "CL.TE and TE.CL Desynchronization",
+        "summary": "When a request carries both `Content-Length` and obfuscated `Transfer-Encoding: chunked`, proxies honoring one header and origins honoring the other desynchronize byte streams.",
+        "bodyMarkdown": "RFC 9112 explicitly mandates: whenever BOTH `Transfer-Encoding` and `Content-Length` appear, `Transfer-Encoding` overrides—and intermediaries should outright **reject `400 Bad Request`** on dual `CL+TE` or duplicate `Content-Length` requests! Attackers hide `Transfer-Encoding` via whitespace (`Transfer-Encoding : chunked`), line folds, or conflicting headers so Front-End counts `Content-Length` (`CL`) while Back-End decodes `chunked` (`TE`)—or vice versa (`TE.CL`).\n\nModern reverse proxies strictly reject obfuscated `TE` and dual headers rather than forwarding ambiguous payloads.",
+        "learningObjectives": [
+          "Trace both `CL.TE` and `TE.CL` payload boundary offsets accurately.",
+          "Configure proxies to reject (`400`) duplicate `Content-Length` or `CL+TE` requests strictly per RFC 9112."
+        ],
+        "sections": [
+          {
+            "id": "cl-te",
+            "heading": "Front-End CL / Back-End TE Mechanics",
+            "bodyMarkdown": "The front-end forwards the whole `Content-Length` body; the back-end halts at `0\\r\\n\\r\\n`, leaving smuggled prefix bytes waiting in the backend TCP socket buffer!",
+            "order": 0
+          },
+          {
+            "id": "rfc9112",
+            "heading": "Strict RFC 9112 Ambiguity Rejection",
+            "bodyMarkdown": "Never attempt to 'pick one header and forward both'—reject ambiguous framing immediately.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.1 Pilot dataset v1.0.0 baseline entry."
+      }
+    },
+    {
+      "canonicalId": "CNX:WEB:HOST-HEADER-INJECTION",
+      "slug": "host-header-injection",
+      "name": "Host Header Injection",
+      "parentSlug": "http-request-smuggling-and-parsing",
+      "shortDescription": "Abusing untrusted `Host` / `X-Forwarded-Host` headers to poison password-reset links and CDN caches.",
+      "secondaryDomainSlugs": ["application-security-engineering"],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 20,
+      "aliases": [],
+      "revision": {
+        "title": "Host Header Injection",
+        "summary": "Applications constructing password-reset emails or cache keys directly from request `Host` or `X-Forwarded-Host` headers leak reset tokens to attacker domains cleanly.",
+        "bodyMarkdown": "Suppose `/forgot-password` generates reset links via `https://${req.headers.host}/reset?token=...`. Sending `Host: attacker.test` (or `X-Forwarded-Host: attacker.test`) against an unhardened virtual host mails a real reset link pointing straight to the attacker's server! Worse, injecting an arbitrary `Host` into unkeyed cache layers poisons public pages globally (`Web Cache Poisoning`).\n\nNever trust incoming `Host`/`X-Forwarded-Host` headers to construct links: derive base origin exclusively from **static server environment configuration** (`SITE_ORIGIN`) cleanly and reject unknown `Host` headers at the edge proxy.",
+        "learningObjectives": [
+          "Explain how `Host`/`X-Forwarded-Host` injection hijacks password-reset links and poisons CDN caches.",
+          "Fix permanently by reading canonical site origins exclusively from static server config."
+        ],
+        "sections": [
+          {
+            "id": "reset-poisoning",
+            "heading": "Password-Reset Link Poisoning",
+            "bodyMarkdown": "Zero dynamic URL host lookups inside email template generators stops reset-link poisoning permanently.",
+            "order": 0
+          },
+          {
+            "id": "virtual-host-allowlist",
+            "heading": "Edge Virtual Host Allowlisting",
+            "bodyMarkdown": "Configure Nginx/Cloudflare catch-all virtual hosts to return `400`/`444` on unrecognized `Host` values.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.1 Pilot dataset v1.0.0 baseline entry."
+      }
+    },
+    {
+      "canonicalId": "CNX:WEB:UPLOAD-DESERIALIZATION",
+      "slug": "file-upload-and-deserialization-security",
+      "name": "File Upload and Deserialization Security",
+      "parentSlug": null,
+      "shortDescription": "Neutralizing executable uploads, storage-traversal filenames, polymorphic object gadgets, and XML XXE parsing.",
+      "secondaryDomainSlugs": ["application-security-engineering"],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 30,
+      "aliases": [],
+      "revision": {
+        "title": "File Upload and Deserialization Security",
+        "summary": "Accepting user files or serialized objects creates acute RCE, XSS, and SSRF risks unless strictly isolated off-origin, renamed randomly, and typed safely.",
+        "bodyMarkdown": "File upload endpoints and structured binary/XML importers sit squarely on high-impact web boundaries. Treating client-declared filenames (`../../shell.php`), `Content-Type` headers, or SVG/HTML payloads safely requires verifying file magic bytes cleanly, assigning fresh CSPRNG filenames, disabling server execution inside upload paths, and serving downloads exclusively from dedicated sandboxed storage domains.\n\nLikewise, replacing polymorphic binary serialization (`Java ObjectInputStream`, `Python pickle`) strictly with safe typed JSON schemas eliminates gadget chains permanently.",
+        "learningObjectives": [
+          "Harden file upload workflows end-to-end across extension, magic bytes, naming, size, and storage isolation.",
+          "Replace unsafe polymorphic object deserializers with pure data schemas (`JSON` + `Zod`)."
+        ],
+        "sections": [
+          {
+            "id": "upload-defense",
+            "heading": "Eight-Layer File Upload Hardening",
+            "bodyMarkdown": "Store uploads outside webroot cleanly (object storage), generate UUID keys ignoring original filenames, and re-encode images to strip embedded scripts.",
+            "order": 0
+          },
+          {
+            "id": "never-execute",
+            "heading": "Never Execute Uploaded Content",
+            "bodyMarkdown": "Set non-executable object storage ACLs cleanly and serve user downloads with `Content-Disposition: attachment` + `nosniff`.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.1 Pilot dataset v1.0.0 baseline entry."
+      }
+    },
+    {
+      "canonicalId": "CNX:WEB:FILE-UPLOAD",
+      "slug": "unrestricted-file-upload-mitigations",
+      "name": "Unrestricted File Upload Mitigations",
+      "parentSlug": "file-upload-and-deserialization-security",
+      "shortDescription": "Blocking web-shell uploads, SVG XSS, zip bombs/zip-slip traversal, and MIME polyglots cleanly.",
+      "secondaryDomainSlugs": ["application-security-engineering"],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 25,
+      "aliases": [{ "alias": "File Upload Security", "aliasType": "common_term" }],
+      "revision": {
+        "title": "Unrestricted File Upload Mitigations",
+        "summary": "Safe file uploads reject client filenames, verify magic signatures, guard zip extraction against Zip Slip (`../`), and serve static files from isolated sandbox domains.",
+        "bodyMarkdown": "Attackers bypass naive upload filters via double extensions (`shell.php.jpg`), forged `Content-Type: image/png` headers, XML/JS inside uploaded `.svg` images (causing instant Stored XSS on your domain!), or malicious archive entries (`../../cron.d/pwn` Zip Slip + compressed Zip Bombs).\n\nEnforce: strict allowlisted extensions + binary magic inspection, server-generated random UUID object names, bounded sizes before decompression, archive path canonicalization checks inside target root, and separate sandboxed storage origin (`usercontent.example`).",
+        "learningObjectives": [
+          "Neutralize SVG XSS, double extensions, Zip Slip (`../`), and compression bombs cleanly.",
+          "Explain why trusting client `file.type` / MIME headers provides zero upload safety."
+        ],
+        "sections": [
+          {
+            "id": "svg-zip",
+            "heading": "SVG XSS and Zip Slip Traps",
+            "bodyMarkdown": "SVG files are XML supporting `<script>` tags—serve SVGs only sanitized cleanly or strictly as `attachment` downloads off-origin.",
+            "order": 0
+          },
+          {
+            "id": "isolation-storage",
+            "heading": "Dedicated Object Storage Sandbox Domain",
+            "bodyMarkdown": "Even if an unknown parser flaw slips a polyglot through, isolating user uploads on an unprivileged separate eTLD+1 storage origin protects your main app origin.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.1 Pilot dataset v1.0.0 baseline entry."
+      }
+    },
+    {
+      "canonicalId": "CNX:WEB:DESERIALIZATION",
+      "slug": "insecure-deserialization-risks",
+      "name": "Insecure Deserialization Risks",
+      "parentSlug": "file-upload-and-deserialization-security",
+      "shortDescription": "CWE-502 arbitrary object graph instantiation (`pickle`, `ObjectInputStream`, `yaml.load`) chaining POP gadgets to RCE.",
+      "secondaryDomainSlugs": ["application-security-engineering", "exploit-development"],
+      "difficulty": "advanced",
+      "estimatedMinutes": 25,
+      "aliases": [
+        { "alias": "CWE-502", "aliasType": "common_term" },
+        { "alias": "Gadget Chains", "aliasType": "common_term" }
+      ],
+      "revision": {
+        "title": "Insecure Deserialization Risks",
+        "summary": "Native binary object deserializers instantiate arbitrary classes on the classpath before type checks run—enabling Property-Oriented Programming (POP) RCE chains.",
+        "bodyMarkdown": "Unlike JSON (which parses plain maps/arrays cleanly), native deserializers (`Java Serialization`, Python `pickle`, PHP `unserialize()`, Ruby `Marshal`, unsafe `yaml.load()`) reconstruct complex typed object graphs automatically invoking magic lifecycle hooks (`readObject()`, `__wakeup()`, `__reduce__()`). Chaining existing library classes on the server's classpath produces RCE cleanly before caller casting fails!\n\n**Fix:** Never deserialize untrusted inputs using native object formats; use structured data-only formats (`JSON` + schema validation, `yaml.safe_load`)—and if cross-service native tokens are unavoidable, validate HMAC/JWS integrity **prior** to deserializing.",
+        "learningObjectives": [
+          "Explain why post-deserialization type casting (`(ExpectedType) obj`) is too late to prevent RCE gadgets.",
+          "Eliminate CWE-502 across Python (`pickle` -> JSON), Java (`ObjectInputFilter`), and YAML (`safe_load`)."
+        ],
+        "sections": [
+          {
+            "id": "pre-cast-hooks",
+            "heading": "Magic Hooks Execute Before Caller Type Checks",
+            "bodyMarkdown": "Gadget chains fire inside `readObject()` / `hashCode()` cleanly *during* deserialization.",
+            "order": 0
+          },
+          {
+            "id": "safe-formats",
+            "heading": "Data-Only Formats and Cryptographic Signing",
+            "bodyMarkdown": "Replacing `pickle` / `ObjectInputStream` completely with strict JSON + Zod schemas closes gadget-chain attack classes.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.1 Pilot dataset v1.0.0 baseline entry."
+      }
+    },
+    {
+      "canonicalId": "CNX:WEB:XXE",
+      "slug": "xml-external-entity-xxe-injection",
+      "name": "XML External Entity (XXE) Injection",
+      "parentSlug": "file-upload-and-deserialization-security",
+      "shortDescription": "CWE-611 abusing DTD `SYSTEM` external entities cleanly to exfiltrate local files or pivot via SSRF.",
+      "secondaryDomainSlugs": [
+        "application-security-engineering",
+        "offensive-security-and-red-teaming"
+      ],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 25,
+      "aliases": [
+        { "alias": "XXE", "aliasType": "acronym" },
+        { "alias": "CWE-611", "aliasType": "common_term" }
+      ],
+      "revision": {
+        "title": "XML External Entity (XXE) Injection",
+        "summary": "XXE (CWE-611) exploits enabled XML DOCTYPE external entities (`<!ENTITY xxe SYSTEM \"file:///etc/passwd\">`) for file disclosure, internal SSRF, and OOB exfiltration.",
+        "bodyMarkdown": "By default, older XML parsers resolved `<!DOCTYPE>` external entity declarations (`file://`, `http://`, `php://filter`). Even when returned HTTP responses omit parsed XML fields directly, Blind XXE uses XML Parameter Entities (`%dtd;`) to trigger OOB HTTP/DNS exfiltration!\n\nRemember hidden XML parsers: SAML responses, SOAP services, RSS feeds, `.svg` icons, and `.docx`/`.xlsx` zip archives all parse XML internally—disable `DOCTYPE` and external entities uniformly across every XML library.",
+        "learningObjectives": [
+          "Recognize hidden XML attack surfaces beyond raw API bodies (SVG, DOCX/XLSX, SAML).",
+          "Disable DOCTYPE and external entity resolution completely across XML parser configurations."
+        ],
+        "sections": [
+          {
+            "id": "hidden-xml",
+            "heading": "Non-Obvious XML Attack Surfaces",
+            "bodyMarkdown": "Any endpoint accepting SVG uploads or Excel/Word imports runs an XML parser under the hood.",
+            "order": 0
+          },
+          {
+            "id": "disable-dtd",
+            "heading": "Mandatory Parser Hardening",
+            "bodyMarkdown": "Follow OWASP XXE Prevention Cheat Sheet setting `disallow-doctype-decl = true` (`defusedxml` in Python, `DtdProcessing.Prohibit` in .NET).",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.1 Pilot dataset v1.0.0 baseline entry."
+      }
+    }
+  ]
+}

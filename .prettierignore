@@ -1,0 +1,10 @@
+dist
+node_modules
+coverage
+playwright-report
+test-results
+package-lock.json
+DOCS
+docs/reference
+supabase/.temp
+supabase/config.jsonc

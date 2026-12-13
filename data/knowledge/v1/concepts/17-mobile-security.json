@@ -1,0 +1,1685 @@
+{
+  "domainSlug": "mobile-security",
+  "wave": "m12.3",
+  "concepts": [
+    {
+      "canonicalId": "CNX:MOB:MOBILE-SANDBOX-OS",
+      "slug": "mobile-os-security-architecture-android-vs-ios-sandboxing",
+      "name": "Mobile OS Security Models: Android (`UID` + `SELinux`) vs iOS (`Sandbox` + `CodeSign`)",
+      "parentSlug": null,
+      "shortDescription": "Per-app Linux UID/SELinux isolation, verified system partitions, Apple App Sandbox seatbelts, cryptographic entitlements, and secure hardware enclaves.",
+      "secondaryDomainSlugs": ["operating-systems-internals", "application-security-engineering"],
+      "difficulty": "beginner",
+      "estimatedMinutes": 35,
+      "aliases": [
+        {
+          "alias": "Mobile OS Sandboxing",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "Mobile OS Security Models: Android (`UID` + `SELinux`) vs iOS (`Sandbox` + `CodeSign`)",
+        "summary": "Unlike shared desktop user sessions, iOS and Android isolate every installed application inside unprivileged dedicated OS sandboxes backed by Verified Boot.",
+        "bodyMarkdown": "Modern mobile architectures eliminate ambient single-user file-read risks natively: Android assigns every app a unique kernel `UID`, strict `SELinux` app domains (`untrusted_app`), scoped external storage, and `AVB` Verified Boot (`dm-verity`); iOS enforces AMFI/CoreTrust cryptographic Mach-O page signing, Seatbelt kernel MAC profiles (`container`), hardware `Keychain` encryption classes, and `SPTM` kernel page locks.",
+        "learningObjectives": [
+          "Compare desktop ambient-authority sessions with Android/iOS per-app filesystem and IPC containerization.",
+          "Explain Android Verified Boot (`AVB`) vs iOS Secure Boot + CoreTrust signature checks."
+        ],
+        "sections": [
+          {
+            "id": "sec-perm",
+            "heading": "Runtime Permission Separation",
+            "bodyMarkdown": "OS-gated permissions (`Location`, `Camera`, `Photos`) couple strictly with visual OS privacy indicators cleanly above app privileges.",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Unlike shared desktop user sessions, iOS and Android isolate every installed application inside unprivileged dedicated OS sandboxes backed by Verified Boot.\n\n**Key engineering focus areas for Mobile OS Security Models: Android (`UID` + `SELinux`) vs iOS (`Sandbox` + `CodeSign`):**\n- Compare desktop ambient-authority sessions with Android/iOS per-app filesystem and IPC containerization.\n- Explain Android Verified Boot (`AVB`) vs iOS Secure Boot + CoreTrust signature checks.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:MOB:OWASP-MASVS-MASTG",
+      "slug": "owasp-masvs-and-mastg-mobile-security-verification-standards",
+      "name": "OWASP `MASVS` v2 & `MASTG` Mobile Verification Architecture",
+      "parentSlug": "mobile-os-security-architecture-android-vs-ios-sandboxing",
+      "shortDescription": "Industry-standard verification categories (`MASVS-STORAGE`, `CRYPTO`, `AUTH`, `NETWORK`, `PLATFORM`, `CODE`, `RESILIENCE`, `PRIVACY`) and MASTG test profiles.",
+      "secondaryDomainSlugs": [
+        "application-security-engineering",
+        "governance-risk-and-compliance"
+      ],
+      "difficulty": "beginner",
+      "estimatedMinutes": 30,
+      "aliases": [
+        {
+          "alias": "OWASP MASVS & MASTG",
+          "aliasType": "acronym"
+        }
+      ],
+      "revision": {
+        "title": "OWASP `MASVS` v2 & `MASTG` Mobile Verification Architecture",
+        "summary": "OWASP MASVS separates baseline app security requirements from Privacy and client-side Resilience controls cleanly across Android and iOS reviews.",
+        "bodyMarkdown": "The **OWASP Mobile Application Security Verification Standard (`MASVS`)** + **Mobile Application Security Testing Guide (`MASTG`)** standardize repeatable penetration testing and threat modeling across 8 control groups—explicitly highlighting that client-side `MASVS-RESILIENCE` (`anti-tamper`/`root detection`) is purely defense-in-depth, whereas cryptographic/server-side enforcement (`STORAGE`, `AUTH`, `NETWORK`, `PLATFORM`) guarantees true baseline security.",
+        "learningObjectives": [
+          "Navigate MASVS v2 security categories (`STORAGE`, `CRYPTO`, `AUTH`, `NETWORK`, `PLATFORM`, `CODE`, `RESILIENCE`, `PRIVACY`) cleanly.",
+          "Distinguish enforceable backend/OS controls from bypassable client-side resilience obfuscation."
+        ],
+        "sections": [
+          {
+            "id": "sec-maswe",
+            "heading": "MASWE Weakness Enumeration",
+            "bodyMarkdown": "Mapped MASWE weakness IDs connect mobile assessment test findings straight to root developer remediations cleanly.",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "OWASP MASVS separates baseline app security requirements from Privacy and client-side Resilience controls cleanly across Android and iOS reviews.\n\n**Key engineering focus areas for OWASP `MASVS` v2 & `MASTG` Mobile Verification Architecture:**\n- Navigate MASVS v2 security categories (`STORAGE`, `CRYPTO`, `AUTH`, `NETWORK`, `PLATFORM`, `CODE`, `RESILIENCE`, `PRIVACY`) cleanly.\n- Distinguish enforceable backend/OS controls from bypassable client-side resilience obfuscation.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:MOB:ANDROID-IPC-PERM",
+      "slug": "android-component-security-activities-services-providers-and-intents",
+      "name": "Android App Components & IPC Security (`Intents`, `Providers`, `Broadcasts`)",
+      "parentSlug": null,
+      "shortDescription": "Preventing exported Activity hijacks, `PendingIntent` mutability leaks, SQLi/path-traversal inside `ContentProvider`, and sticky broadcast sniffing.",
+      "secondaryDomainSlugs": ["application-security-engineering"],
+      "difficulty": "beginner",
+      "estimatedMinutes": 40,
+      "aliases": [
+        {
+          "alias": "Android IPC & Intent Security",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "Android App Components & IPC Security (`Intents`, `Providers`, `Broadcasts`)",
+        "summary": "Unintentionally exported Android components, mutable `PendingIntent`s, and unsafe `ContentProvider` URIs let co-installed malicious apps steal files and session tokens.",
+        "bodyMarkdown": "Android apps expose modular `Binder` entrypoints via `Activity`, `Service`, `BroadcastReceiver`, and `ContentProvider` blocks (`AndroidManifest.xml`). Leaving components `android:exported=\"true\"` without custom `signature`-level permissions lets rogue installed apps launch internal WebViews with controlled URLs, intercept implicit Intents/Broadcasts, exploit `FLAG_MUTABLE PendingIntent` privileges, or traverse files via `openFile()` inside ContentProviders.",
+        "learningObjectives": [
+          "Audit `AndroidManifest.xml` carefully for unintended `exported=\"true\"` components and custom permission typos.",
+          "Eliminate implicit Intent hijacking via explicit package targeting and `FLAG_IMMUTABLE` on `PendingIntent`s."
+        ],
+        "sections": [
+          {
+            "id": "sec-intentred",
+            "heading": "Intent Redirection Flaws",
+            "bodyMarkdown": "Never pass untrusted nested `Intent` parcels directly into `startActivity(intent.getParcelableExtra(\"next\"))` without sanitizing target components cleanly.",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Unintentionally exported Android components, mutable `PendingIntent`s, and unsafe `ContentProvider` URIs let co-installed malicious apps steal files and session tokens.\n\n**Key engineering focus areas for Android App Components & IPC Security (`Intents`, `Providers`, `Broadcasts`):**\n- Audit `AndroidManifest.xml` carefully for unintended `exported=\"true\"` components and custom permission typos.\n- Eliminate implicit Intent hijacking via explicit package targeting and `FLAG_IMMUTABLE` on `PendingIntent`s.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:MOB:ANDROID-DEX-JNI-RE",
+      "slug": "android-apk-decompilation-dex-smali-and-native-jni-auditing",
+      "name": "Android APK Analysis (`DEX`, `Smali`, `JADX`, `AAPT2`, & Native `JNI` `.so` Auditing)",
+      "parentSlug": "android-component-security-activities-services-providers-and-intents",
+      "shortDescription": "Inspecting APK manifest configs, Dalvik/ART bytecode (`classes.dex` -> JADX/Smali), APK Signature Schemes (`v2/v3/v4`), and C/C++ `JNI_OnLoad` native bridges.",
+      "secondaryDomainSlugs": [
+        "malware-analysis-and-reverse-engineering",
+        "vulnerability-research"
+      ],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 35,
+      "aliases": [
+        {
+          "alias": "APK & JNI Auditing",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "Android APK Analysis (`DEX`, `Smali`, `JADX`, `AAPT2`, & Native `JNI` `.so` Auditing)",
+        "summary": "Android audits pair `JADX` Java decompilation and `Smali` patching safely with Ghidra/ARM64 auditing across C/C++ native JNI `.so` libraries.",
+        "bodyMarkdown": "Extracting an Android APK/AAB reveals `AndroidManifest.xml`, `resources.arsc`, `classes.dex` bytecode (`JADX` recovers readable Java/Kotlin cleanly; `apktool` yields patchable `Smali` assembly), and `lib/arm64-v8a/*.so` native binaries! Teams frequently hide API secrets or certificate pinning logic in native C++ `JNI` libs (`libnative.so`)—requiring dual analysis across Java calls (`RegisterNatives`) and compiled ARM64 assembly cleanly, backed by strict `v2/v3` whole-APK cryptographic signing.",
+        "learningObjectives": [
+          "Compare JAR-only APK `v1` signature limitations (`Janus`) cleanly against whole-ZIP `v2/v3/v4` signature schemes.",
+          "Resolve static `Java_pkg_Class_method` vs dynamic `JNI_OnLoad` `RegisterNatives` bindings in Ghidra."
+        ],
+        "sections": [
+          {
+            "id": "sec-janus",
+            "heading": "APK v2/v3 Signature Integrity",
+            "bodyMarkdown": "APK `v2`/`v3` signs the entire ZIP Central Directory and payloads cleanly, blocking `Janus`-style trailing-DEX prepend tampering.",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Android audits pair `JADX` Java decompilation and `Smali` patching safely with Ghidra/ARM64 auditing across C/C++ native JNI `.so` libraries.\n\n**Key engineering focus areas for Android APK Analysis (`DEX`, `Smali`, `JADX`, `AAPT2`, & Native `JNI` `.so` Auditing):**\n- Compare JAR-only APK `v1` signature limitations (`Janus`) cleanly against whole-ZIP `v2/v3/v4` signature schemes.\n- Resolve static `Java_pkg_Class_method` vs dynamic `JNI_OnLoad` `RegisterNatives` bindings in Ghidra.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:MOB:IOS-MACH-KEYCHAIN-URL",
+      "slug": "ios-architecture-ipa-analysis-keychain-and-url-schemes",
+      "name": "iOS App Architecture (`IPA`, `Mach-O`, `Keychain`, & Universal Links vs URL Schemes)",
+      "parentSlug": null,
+      "shortDescription": "Inspecting `Info.plist` exports, FairPlay-decrypted Mach-O binaries, hardware iOS `Keychain` accessibility flags, `NSUserDefaults` pitfalls, and hijacked custom URL schemes.",
+      "secondaryDomainSlugs": [
+        "application-security-engineering",
+        "malware-analysis-and-reverse-engineering"
+      ],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 35,
+      "aliases": [
+        {
+          "alias": "iOS IPA & Keychain Security",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "iOS App Architecture (`IPA`, `Mach-O`, `Keychain`, & Universal Links vs URL Schemes)",
+        "summary": "iOS security avoids storing secrets inside plain `Info.plist`/`NSUserDefaults`, picks strict `Keychain` hardware protection, and uses verified HTTPS `Universal Links` over spoofable custom URL schemes.",
+        "bodyMarkdown": "Auditing an iOS `.ipa` bundle examines `Info.plist` entitlements/ATS policies, SQLite/Realm/`NSUserDefaults` local stores (never suited for tokens!), Mach-O Swift/Objective-C symbols (`class-dump`/`ipsw`), and `Keychain` attributes (`kSecAttrAccessibleWhenUnlockedThisDeviceOnly` + `BiometryCurrentSet` bound to Secure Enclave)! Crucially, deprecated custom URL schemes (`myapp://oauth`) allow ANY installed app to claim the exact prefix—making verified HTTPS **Universal Links (`AASA`)** mandatory for OAuth callbacks.",
+        "learningObjectives": [
+          "Select hardware-backed iOS `Data Protection` (`Complete`) and Keychain `ThisDeviceOnly` flags appropriately.",
+          "Explain why Custom URL Schemes allow malicious installed apps to steal OAuth authorization codes vs Apple `Universal Links` (`apple-app-site-association`)."
+        ],
+        "sections": [
+          {
+            "id": "sec-aasa",
+            "heading": "Apple App Site Association (AASA)",
+            "bodyMarkdown": "Hosting signed JSON under `/.well-known/apple-app-site-association` over strict TLS pins link ownership strictly to your Apple Team ID.",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "iOS security avoids storing secrets inside plain `Info.plist`/`NSUserDefaults`, picks strict `Keychain` hardware protection, and uses verified HTTPS `Universal Links` over spoofable custom URL schemes.\n\n**Key engineering focus areas for iOS App Architecture (`IPA`, `Mach-O`, `Keychain`, & Universal Links vs URL Schemes):**\n- Select hardware-backed iOS `Data Protection` (`Complete`) and Keychain `ThisDeviceOnly` flags appropriately.\n- Explain why Custom URL Schemes allow malicious installed apps to steal OAuth authorization codes vs Apple `Universal Links` (`apple-app-site-association`).",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:MOB:MOBILE-STORAGE-CRYPTO",
+      "slug": "mobile-secure-storage-android-keystore-and-ios-secure-enclave",
+      "name": "Hardware-Backed Mobile Keys: Android `KeyStore`/`StrongBox` & Apple `Secure Enclave`",
+      "parentSlug": null,
+      "shortDescription": "Protecting tokens and local SQLCipher/EncryptedSharedPreferences databases inside hardware TEE/StrongBox keys requiring user biometric attestation.",
+      "secondaryDomainSlugs": [
+        "hardware-and-silicon-security",
+        "cryptography-and-post-quantum-cryptography"
+      ],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 35,
+      "aliases": [
+        {
+          "alias": "Android StrongBox & Apple SEP",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "Hardware-Backed Mobile Keys: Android `KeyStore`/`StrongBox` & Apple `Secure Enclave`",
+        "summary": "Non-exportable hardware keys stored in Android StrongBox or Apple Secure Enclave encrypt local caches cleanly and authenticate cryptographic transactions locally—blocking UI-only biometric boolean bypasses.",
+        "bodyMarkdown": "Merely calling a mobile biometric UI prompt (`if (biometricSuccess) login()`) lets a 3-line `Frida` hook flip the boolean return immediately! Proper architecture binds sensitive AES/ECDSA decryption keys directly inside **Android `KeyStore` (`StrongBox` SE / TEE)** or **Apple `Secure Enclave` (`SecAccessControlBiometryCurrentSet`)** using `CryptoObject` hardware authorization—so the OS enclave itself refuses decryption/signing until real hardware fingerprint/FaceID validation completes!",
+        "learningObjectives": [
+          "Implement event-bound `BiometricPrompt.CryptoObject` (Android) and `LAContext`/`SecAccessControl` (iOS) cryptography rather than boolean biometric flags.",
+          "Prevent silent `adb backup`, iTunes/iCloud unencrypted plist backups, and clipboard cache leakage cleanly."
+        ],
+        "sections": [
+          {
+            "id": "sec-bak",
+            "heading": "Backup Exfiltration Hygiene",
+            "bodyMarkdown": "Always exclude sensitive SQLite/key caches explicitly via `android:allowBackup=\"false\"` / `dataExtractionRules` and iOS `IsExcludedFromBackup` + `ThisDeviceOnly`.",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Non-exportable hardware keys stored in Android StrongBox or Apple Secure Enclave encrypt local caches cleanly and authenticate cryptographic transactions locally—blocking UI-only biometric boolean bypasses.\n\n**Key engineering focus areas for Hardware-Backed Mobile Keys: Android `KeyStore`/`StrongBox` & Apple `Secure Enclave`:**\n- Implement event-bound `BiometricPrompt.CryptoObject` (Android) and `LAContext`/`SecAccessControl` (iOS) cryptography rather than boolean biometric flags.\n- Prevent silent `adb backup`, iTunes/iCloud unencrypted plist backups, and clipboard cache leakage cleanly.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:MOB:MOBILE-NETWORK-TLS",
+      "slug": "mobile-network-security-ats-network-security-config-and-pinning",
+      "name": "Mobile Transport Security (`ATS`, `network_security_config`, Cert Pinning, & `mTLS`)",
+      "parentSlug": null,
+      "shortDescription": "Stopping cleartext traffic (`ATS`/`cleartextTrafficPermitted=false`), ignoring untrusted user CAs in release builds, SPKI pinning, and `Frida` unpinning perspective.",
+      "secondaryDomainSlugs": [
+        "networking-and-network-security",
+        "cryptography-and-post-quantum-cryptography"
+      ],
+      "difficulty": "beginner",
+      "estimatedMinutes": 30,
+      "aliases": [
+        {
+          "alias": "Mobile Cert Pinning & NSC",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "Mobile Transport Security (`ATS`, `network_security_config`, Cert Pinning, & `mTLS`)",
+        "summary": "Android Network Security Config and iOS ATS block cleartext HTTP natively while dynamic SPKI pinning + App Attestation protect against compromised local proxies cleanly.",
+        "bodyMarkdown": "Since Android 7+, release apps ignore user-installed Burp/mitmproxy CA certificates natively unless `<debug-overrides>` stays carefully scoped to debug builds! Production apps enforce HTTPS strictly (`usesCleartextTraffic=\"false\"`, iOS `NSAllowsArbitraryLoads=false`), avoid brittle hardcoded leaf pins in favor of multi-backup **SPKI Public-Key Pinning** (`pin-set` with rotation backups), and pair pinning cleanly with hardware **App Attestation** knowing attackers on rooted devices can unpin client apps locally with Frida.",
+        "learningObjectives": [
+          "Configure Android `network_security_config.xml` separating `<debug-overrides>` safely from production `<pin-set>` rules.",
+          "Contrast leaf certificate pinning bricking outages cleanly against rotating multi-CA `SPKI SHA-256` intermediate pins."
+        ],
+        "sections": [
+          {
+            "id": "sec-pinbrick",
+            "heading": "Avoiding Self-Inflicted Pinning Outages",
+            "bodyMarkdown": "Always include backup disaster-recovery pins and short expiration bounds—otherwise emergency TLS CA rotation locks out entire installed user bases permanently.",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Android Network Security Config and iOS ATS block cleartext HTTP natively while dynamic SPKI pinning + App Attestation protect against compromised local proxies cleanly.\n\n**Key engineering focus areas for Mobile Transport Security (`ATS`, `network_security_config`, Cert Pinning, & `mTLS`):**\n- Configure Android `network_security_config.xml` separating `<debug-overrides>` safely from production `<pin-set>` rules.\n- Contrast leaf certificate pinning bricking outages cleanly against rotating multi-CA `SPKI SHA-256` intermediate pins.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:MOB:MOBILE-WEBVIEW-OAUTH",
+      "slug": "mobile-webview-jsbridge-attacks-and-appauth-pkce-flows",
+      "name": "Mobile `WebView` Bridges, File-URL UXSS, & Native OAuth (`Custom Tabs` + `PKCE`)",
+      "parentSlug": null,
+      "shortDescription": "Preventing `@JavascriptInterface` / `WKScriptMessageHandler` bridge RCE, `file://` local theft, and insecure embedded WebView login vs `ASWebAuthenticationSession`/`Chrome Custom Tabs`.",
+      "secondaryDomainSlugs": ["web-and-api-security", "identity-and-access-security"],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 35,
+      "aliases": [
+        {
+          "alias": "Mobile WebView & OAuth PKCE",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "Mobile `WebView` Bridges, File-URL UXSS, & Native OAuth (`Custom Tabs` + `PKCE`)",
+        "summary": "Never execute OAuth logins inside embedded WebViews (`RFC 8252`) or expose `@JavascriptInterface` bridges cleanly to arbitrary redirected domains.",
+        "bodyMarkdown": "Embedded app WebViews expose three high-severity flaws: attaching `addJavascriptInterface` / `WKScriptMessageHandler` bridges accessible by arbitrary redirected phishing pages (`WebView` native bridge hijacks); enabling `setAllowFileAccessFromFileURLs(true)` leaking sandboxed files via XHR; and embedding third-party password prompts inside `WebView` instead of **`RFC 8252` system browser contexts (`Chrome Custom Tabs` / `ASWebAuthenticationSession` + `PKCE`)**.",
+        "learningObjectives": [
+          "Disable `setAllowFileAccess(false)` / `setAllowUniversalAccessFromFileURLs(false)` and restrict `shouldOverrideUrlLoading` strictly to exact HTTPS origins.",
+          "Implement RFC 8252 Native App OAuth strictly via Chrome Custom Tabs / ASWebAuthenticationSession + S256 PKCE."
+        ],
+        "sections": [
+          {
+            "id": "sec-oauth8252",
+            "heading": "RFC 8252 System Browsers",
+            "bodyMarkdown": "System browser tabs share SSO cookies safely without exposing user passwords straight to third-party app JavaScript injection.",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Never execute OAuth logins inside embedded WebViews (`RFC 8252`) or expose `@JavascriptInterface` bridges cleanly to arbitrary redirected domains.\n\n**Key engineering focus areas for Mobile `WebView` Bridges, File-URL UXSS, & Native OAuth (`Custom Tabs` + `PKCE`):**\n- Disable `setAllowFileAccess(false)` / `setAllowUniversalAccessFromFileURLs(false)` and restrict `shouldOverrideUrlLoading` strictly to exact HTTPS origins.\n- Implement RFC 8252 Native App OAuth strictly via Chrome Custom Tabs / ASWebAuthenticationSession + S256 PKCE.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:MOB:DYNAMIC-FRIDA-OBJ",
+      "slug": "mobile-dynamic-instrumentation-frida-objection-and-root-jailbreak",
+      "name": "Dynamic Mobile Instrumentation (`Frida`, `Objection`), Hooking, & Attestation",
+      "parentSlug": null,
+      "shortDescription": "Tracing live Java/Kotlin/Swift/ObjC/C++ methods dynamically in Frida, bypassing naïve root/jailbreak file checks, and enforcing hardware Play Integrity / App Attest.",
+      "secondaryDomainSlugs": [
+        "malware-analysis-and-reverse-engineering",
+        "offensive-security-and-red-teaming"
+      ],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 35,
+      "aliases": [
+        {
+          "alias": "Frida Mobile Instrumentation",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "Dynamic Mobile Instrumentation (`Frida`, `Objection`), Hooking, & Attestation",
+        "summary": "Frida injects V8 engines straight into mobile processes via `ptrace`/`Frida-Gadget`—rendering client-only root/pinning booleans trivial unless verified via server-side Hardware Attestation.",
+        "bodyMarkdown": "`Frida` + `Objection` empower analysts to intercept runtime TLS calls, inspect decrypted memory strings, alter method arguments live across Java/ART, ObjC `objc_msgSend`, Swift, and C/C++ native `.so` layers via `Interceptor.attach` without recompiling binaries! While anti-Frida self-checks raise annoyance against script kiddies cleanly, authoritative trust comes strictly from server-checked hardware attestation (**Google Play Integrity Key Attestation**, **Apple App Attest**).",
+        "learningObjectives": [
+          "Hook Android Java functions and iOS Objective-C methods safely via Frida scripts inside authorized test environments cleanly.",
+          "Design server-side verification pipelines consuming Google `Play Integrity` / `Key Attestation` & Apple `App Attest` tokens properly."
+        ],
+        "sections": [
+          {
+            "id": "sec-appattest",
+            "heading": "Hardware Attestation Limits",
+            "bodyMarkdown": "Signed Key Attestation certificates verify verified bootloader status (`LOCKED`) directly in hardware enclaves—stopping userland Magisk/Zygisk spoofing natively.",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Frida injects V8 engines straight into mobile processes via `ptrace`/`Frida-Gadget`—rendering client-only root/pinning booleans trivial unless verified via server-side Hardware Attestation.\n\n**Key engineering focus areas for Dynamic Mobile Instrumentation (`Frida`, `Objection`), Hooking, & Attestation:**\n- Hook Android Java functions and iOS Objective-C methods safely via Frida scripts inside authorized test environments cleanly.\n- Design server-side verification pipelines consuming Google `Play Integrity` / `Key Attestation` & Apple `App Attest` tokens properly.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:MOB:MOBILE-SECRETS-HARDCODE",
+      "slug": "eliminating-hardcoded-api-keys-and-reverse-engineering-secrets-in-apps",
+      "name": "Eliminating Hardcoded Mobile API Secrets & Client-Side Trust Traps",
+      "parentSlug": "owasp-masvs-and-mastg-mobile-security-verification-standards",
+      "shortDescription": "Why compiling Firebase/AWS/Stripe/HMAC keys inside strings.xml, BuildConfig, or native NDK C++ obfuscation arrays fails under static JADX/Ghidra extraction.",
+      "secondaryDomainSlugs": ["application-security-engineering"],
+      "difficulty": "beginner",
+      "estimatedMinutes": 25,
+      "aliases": [
+        {
+          "alias": "Hardcoded Mobile Secrets",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "Eliminating Hardcoded Mobile API Secrets & Client-Side Trust Traps",
+        "summary": "Every APK/IPA ships straight to untrusted user phones—meaning XOR-encoded C++ arrays and ProGuard never replace backend proxy auth or hardware App Attest.",
+        "bodyMarkdown": "Anything baked directly inside mobile binaries (`google-services.json`, S3 buckets, admin service tokens, static HMAC signing keys) leaves security teams compromised as soon as any user runs `strings`, `JADX`, or `Frida` memory hooks! Sensitive third-party API calls MUST terminate strictly through authenticated backend proxies verifying per-user OAuth tokens + device App Attestation rather than embedding global bearer secrets client-side.",
+        "learningObjectives": [
+          "Recognize public client identifiers (`OAuth client_id` + PKCE) vs forbidden private API secret keys inside mobile builds.",
+          "Configure Firebase Security Rules and backend BFF proxies cleanly so unauthenticated extractors gain zero privilege."
+        ],
+        "sections": [
+          {
+            "id": "sec-bff",
+            "heading": "BFF Proxy Architecture",
+            "bodyMarkdown": "Moving third-party merchant/AI API keys strictly onto authenticated Backend-for-Frontend servers removes secret theft permanently.",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Every APK/IPA ships straight to untrusted user phones—meaning XOR-encoded C++ arrays and ProGuard never replace backend proxy auth or hardware App Attest.\n\n**Key engineering focus areas for Eliminating Hardcoded Mobile API Secrets & Client-Side Trust Traps:**\n- Recognize public client identifiers (`OAuth client_id` + PKCE) vs forbidden private API secret keys inside mobile builds.\n- Configure Firebase Security Rules and backend BFF proxies cleanly so unauthenticated extractors gain zero privilege.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:MOB:MOBILE-PRIVACY-TELEMETRY",
+      "slug": "mobile-privacy-tracking-sdks-identifiers-and-permission-hygiene",
+      "name": "Mobile Privacy Engineering: Tracking SDK Audits, Identifiers (`SSAID`/`IDFA`), & Permissions",
+      "parentSlug": "mobile-os-security-architecture-android-vs-ios-sandboxing",
+      "shortDescription": "Restricting invasive third-party analytics SDKs, avoiding non-resettable hardware MAC/IMEI fingerprinting, and honoring `ATT` + Android Privacy Sandbox.",
+      "secondaryDomainSlugs": ["governance-risk-and-compliance"],
+      "difficulty": "beginner",
+      "estimatedMinutes": 25,
+      "aliases": [
+        {
+          "alias": "Mobile SDK Privacy Audits",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "Mobile Privacy Engineering: Tracking SDK Audits, Identifiers (`SSAID`/`IDFA`), & Permissions",
+        "summary": "Opaque third-party analytics SDKs inherit full host-app permissions unless vetted via runtime network inspection and restricted OS identifier APIs.",
+        "bodyMarkdown": "Mobile apps commonly embed dozens of ad/crash SDKs that silently inherit every granted app permission (`Contacts`, `Location`, `Clipboard`) and harvest Wi-Fi BSSIDs or sensor telemetry! Modern Android (`10+`) and iOS (`App Tracking Transparency` + Privacy Manifests `PrivacyInfo.xcprivacy`) block IMEI/MAC hardware access cleanly—requiring app teams to declare every third-party SDK's Required Reason APIs and audit traffic via `mitmproxy`.",
+        "learningObjectives": [
+          "Audit third-party SDK binary `PrivacyInfo.xcprivacy` manifests and runtime outbound beacons cleanly.",
+          "Replace deprecated hardware tracking calls cleanly with app-scoped `GUID`s or resettable advertising frameworks strictly with consent."
+        ],
+        "sections": [
+          {
+            "id": "sec-clip",
+            "heading": "UI Privacy Hygiene",
+            "bodyMarkdown": "Disable sensitive text-field autofill caching, keyboard learning (`TEXT_NO_SUGGESTIONS`), and mark `FLAG_SECURE` / snapshot blurs cleanly on app backgrounding.",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Opaque third-party analytics SDKs inherit full host-app permissions unless vetted via runtime network inspection and restricted OS identifier APIs.\n\n**Key engineering focus areas for Mobile Privacy Engineering: Tracking SDK Audits, Identifiers (`SSAID`/`IDFA`), & Permissions:**\n- Audit third-party SDK binary `PrivacyInfo.xcprivacy` manifests and runtime outbound beacons cleanly.\n- Replace deprecated hardware tracking calls cleanly with app-scoped `GUID`s or resettable advertising frameworks strictly with consent.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:MOB:MOBILE-ENTERPRISE-MDM",
+      "slug": "mobile-enterprise-security-mdm-mam-work-profiles-and-byod",
+      "name": "Enterprise Mobile Security: `MDM`/`UEM`, Android Work Profiles, & Apple User Enrollment",
+      "parentSlug": null,
+      "shortDescription": "Separating personal BYOD photos cleanly from encrypted corporate work containers (`Android Work Profile`, `iOS APFS Managed Volumes`), conditional ZTNA access, and remote wipe.",
+      "secondaryDomainSlugs": ["identity-and-access-security", "governance-risk-and-compliance"],
+      "difficulty": "beginner",
+      "estimatedMinutes": 30,
+      "aliases": [
+        {
+          "alias": "Mobile MDM & Work Profiles",
+          "aliasType": "acronym"
+        }
+      ],
+      "revision": {
+        "title": "Enterprise Mobile Security: `MDM`/`UEM`, Android Work Profiles, & Apple User Enrollment",
+        "summary": "Hardware-separated Work Profiles and iOS Managed APFS volumes let enterprises enforce VPNs, app PINs, and selective company-data wipes without invading personal BYOD data.",
+        "bodyMarkdown": "Modern Unified Endpoint Management (`MDM`/`MAM`) replaces heavy full-device takeover with container-isolated `Android Enterprise Work Profiles` (separate UID/storage/Keystore keys cleanly inside one phone!) and `Apple User Enrollment` (`separate cryptographic Managed APFS volumes`), paired cleanly with `MAM` copy-paste DLP policies, Entra/Okta Conditional Access posture checks (`minimum OS patch`, `Hardware Play Integrity`), and targeted container wipes.",
+        "learningObjectives": [
+          "Contrast intrusive Device Admin legacy controls against isolated `Android Work Profile` & `iOS User Enrollment` BYOD trust models.",
+          "Integrate MDM compliance posture checks directly into Identity Provider Conditional Access enforcement."
+        ],
+        "sections": [
+          {
+            "id": "sec-crossprof",
+            "heading": "Cross-Profile DLP Boundaries",
+            "bodyMarkdown": "Enforcing strict clipboard isolation and blocking cross-profile FileProvider shares keeps corporate docs out of personal apps.",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Hardware-separated Work Profiles and iOS Managed APFS volumes let enterprises enforce VPNs, app PINs, and selective company-data wipes without invading personal BYOD data.\n\n**Key engineering focus areas for Enterprise Mobile Security: `MDM`/`UEM`, Android Work Profiles, & Apple User Enrollment:**\n- Contrast intrusive Device Admin legacy controls against isolated `Android Work Profile` & `iOS User Enrollment` BYOD trust models.\n- Integrate MDM compliance posture checks directly into Identity Provider Conditional Access enforcement.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:MOB:MOBILE-MALWARE-ZERO-CLICK",
+      "slug": "mobile-spyware-zero-click-imessage-blastdoor-and-sysdiagnose-dfir",
+      "name": "Mobile Zero-Click Attacks (`BlastDoor` Containment) & Mobile DFIR (`MVT` Forensics)",
+      "parentSlug": null,
+      "shortDescription": "How zero-click image/media parser exploits targeted SMS/iMessage attachments, Apple `BlastDoor` + `Lockdown Mode` containment, and `MVT` forensic triage.",
+      "secondaryDomainSlugs": [
+        "digital-forensics-and-incident-response",
+        "threat-intelligence-and-osint"
+      ],
+      "difficulty": "advanced",
+      "estimatedMinutes": 35,
+      "aliases": [
+        {
+          "alias": "Mobile DFIR (MVT) & BlastDoor",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "Mobile Zero-Click Attacks (`BlastDoor` Containment) & Mobile DFIR (`MVT` Forensics)",
+        "summary": "Commercial mobile spyware targets zero-click messaging parsers cleanly—prompting strict parser sandboxing (`BlastDoor`, `Lockdown Mode`) and `MVT` artifact forensics.",
+        "bodyMarkdown": "Because smartphone compromise leaves attackers holding live microphones, locations, and E2EE messages, nation-state spyware chains zero-click vulnerabilities inside obscure PDF/JBIG2/WebP font and codec parsers invoked pre-interaction! Apple isolated iMessage parsing behind an unprivileged `BlastDoor` sandbox + optional **`Lockdown Mode`** (disabling JIT, complex web fonts, unknown FaceTime/links), while defenders extract sysdiagnose/encrypted-iTunes backups and Android bugreports cleanly using **`Amnesty MVT`**.",
+        "learningObjectives": [
+          "Describe `BlastDoor` compartmentalization and how `Lockdown Mode` reduces browser/font/attachment parser surfaces.",
+          "Execute safe local `MVT` (`mvt-ios` / `mvt-android`) forensic timeline acquisition across encrypted backups, `DataUsage`, `Shutdown.log`, and `Processes`."
+        ],
+        "sections": [
+          {
+            "id": "sec-logs",
+            "heading": "Persistence Traces on Mobile",
+            "bodyMarkdown": "Even non-persistent memory implants leave execution traces inside `Shutdown.log`, `DataUsage.sqlite`, CrashLogs, and anomalous LaunchAgents/packages.",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Commercial mobile spyware targets zero-click messaging parsers cleanly—prompting strict parser sandboxing (`BlastDoor`, `Lockdown Mode`) and `MVT` artifact forensics.\n\n**Key engineering focus areas for Mobile Zero-Click Attacks (`BlastDoor` Containment) & Mobile DFIR (`MVT` Forensics):**\n- Describe `BlastDoor` compartmentalization and how `Lockdown Mode` reduces browser/font/attachment parser surfaces.\n- Execute safe local `MVT` (`mvt-ios` / `mvt-android`) forensic timeline acquisition across encrypted backups, `DataUsage`, `Shutdown.log`, and `Processes`.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:MOB:SUB-MOB-ANDROID-PROVIDER-SQLI",
+      "slug": "android-content-provider-traversal-sqli-and-uri-grant-hijacks",
+      "name": "`ContentProvider` Exploitation (`openFile` Traversal, SQLi, & `FLAG_GRANT_READ_URI` Leaks)",
+      "parentSlug": "android-component-security-activities-services-providers-and-intents",
+      "shortDescription": "Auditing unescaped `ContentProvider` projections/selections, canonicalizing `openFile` path concatenation, and avoiding accidental `FileProvider` permission leaks.",
+      "secondaryDomainSlugs": ["vulnerability-research"],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 25,
+      "aliases": [
+        {
+          "alias": "Android ContentProvider Bugs",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "`ContentProvider` Exploitation (`openFile` Traversal, SQLi, & `FLAG_GRANT_READ_URI` Leaks)",
+        "summary": "Exported or URI-grant-enabled `ContentProvider` classes allow arbitrary local sandbox file reads whenever `openFile()` omits `canonicalPath` verification.",
+        "bodyMarkdown": "Even non-exported `ContentProvider`s configured with `android:grantUriPermissions=\"true\"` allow rogue target apps receiving a forwarded `Intent` carrying `FLAG_GRANT_READ_URI_PERMISSION` to tamper with path segments or `openFile(uri, ...)` unless providers enforce strict `FileProvider` path scopes (`getCanonicalPath().startsWith(baseCanonical)`) and parameterized `SQLiteQueryBuilder` queries (`StrictMode` SQLi protection).",
+        "learningObjectives": [
+          "Audit `query()` and `openFile()` overrides in Android `ContentProvider`s strictly against `..` canonicalization bypasses and unparameterized `selection` strings.",
+          "Restrict `grant-uri-permission` strictly to dedicated sanitized `androidx.core.content.FileProvider` paths (`cache`/`files` subdirectories only)."
+        ],
+        "sections": [
+          {
+            "id": "sec-intrent",
+            "heading": "Intent Redirect + FileProvider Chain",
+            "bodyMarkdown": "Pairing an Intent Redirect vulnerability cleanly with a non-exported `FileProvider` gives external rogue apps instant private token theft (`SharedPreferences`).",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Exported or URI-grant-enabled `ContentProvider` classes allow arbitrary local sandbox file reads whenever `openFile()` omits `canonicalPath` verification.\n\n**Key engineering focus areas for `ContentProvider` Exploitation (`openFile` Traversal, SQLi, & `FLAG_GRANT_READ_URI` Leaks):**\n- Audit `query()` and `openFile()` overrides in Android `ContentProvider`s strictly against `..` canonicalization bypasses and unparameterized `selection` strings.\n- Restrict `grant-uri-permission` strictly to dedicated sanitized `androidx.core.content.FileProvider` paths (`cache`/`files` subdirectories only).",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:MOB:SUB-MOB-ANDROID-DEEP-LINK",
+      "slug": "android-app-links-assetlinks-and-scheme-hijacking",
+      "name": "Android `App Links` (`assetlinks.json`), Deep-Link Hijacking, & Task Affinity",
+      "parentSlug": "android-component-security-activities-services-providers-and-intents",
+      "shortDescription": "Binding HTTPS domain verification strictly via `assetlinks.json` (`autoVerify=\"true\"`) and locking `taskAffinity=\"\"` against StrandHogg Activity spoofing.",
+      "secondaryDomainSlugs": ["web-and-api-security"],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 25,
+      "aliases": [
+        {
+          "alias": "Android App Links & StrandHogg",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "Android `App Links` (`assetlinks.json`), Deep-Link Hijacking, & Task Affinity",
+        "summary": "Unverified HTTP/custom deep links and careless `taskAffinity` flags let co-installed apps capture OAuth redirects or spoof legitimate bank login overlays (`StrandHogg`).",
+        "bodyMarkdown": "When apps claim raw `myapp://callback` URLs—or leave `android:autoVerify=\"true\"` missing over `https://` schemas—any third-party APK declaring identical `<intent-filter>` patterns steals OAuth callbacks cleanly! Additionally, setting `taskAffinity=\"\"` (`singleInstance`/default strictness) blocks malicious apps from hijacking back-stacks cleanly (`StrandHogg`), while hosting exact SHA-256 package signing digests at `/.well-known/assetlinks.json` guarantees Android 12+ exclusivity.",
+        "learningObjectives": [
+          "Configure Android `App Links` cleanly via `android:autoVerify=\"true\"` and verified HTTPS `/.well-known/assetlinks.json`.",
+          "Explain `StrandHogg 1.0/2.0` task-reparenting Activity spoofing and mitigation flags (`taskAffinity=\"\"`, `allowTaskReparenting=\"false\"`)."
+        ],
+        "sections": [
+          {
+            "id": "sec-dlval",
+            "heading": "Sanitizing Deep-Link Query Parameters",
+            "bodyMarkdown": "Always treat deep-link query values (`?url=...`, `?redirect=...`) strictly as untrusted web input before passing to WebViews or APIs.",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Unverified HTTP/custom deep links and careless `taskAffinity` flags let co-installed apps capture OAuth redirects or spoof legitimate bank login overlays (`StrandHogg`).\n\n**Key engineering focus areas for Android `App Links` (`assetlinks.json`), Deep-Link Hijacking, & Task Affinity:**\n- Configure Android `App Links` cleanly via `android:autoVerify=\"true\"` and verified HTTPS `/.well-known/assetlinks.json`.\n- Explain `StrandHogg 1.0/2.0` task-reparenting Activity spoofing and mitigation flags (`taskAffinity=\"\"`, `allowTaskReparenting=\"false\"`).",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:MOB:SUB-MOB-ANDROID-TAPJACKING",
+      "slug": "android-overlay-tapjacking-filtertoucheswhenobscured-and-accessibility",
+      "name": "Android Overlay Attacks (`Tapjacking`), `filterTouchesWhenObscured`, & Accessibility Abuse",
+      "parentSlug": "android-component-security-activities-services-providers-and-intents",
+      "shortDescription": "Blocking obscured click-passthrough (`TYPE_APPLICATION_OVERLAY` / `FLAG_WINDOW_IS_OBSCURED`) and preventing Accessibility Service OTP/banking harvesting.",
+      "secondaryDomainSlugs": ["application-security-engineering"],
+      "difficulty": "beginner",
+      "estimatedMinutes": 25,
+      "aliases": [
+        {
+          "alias": "Android Tapjacking & Accessibility Abuse",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "Android Overlay Attacks (`Tapjacking`), `filterTouchesWhenObscured`, & Accessibility Abuse",
+        "summary": "Malicious Android apps draw invisible overlay screens (`Tapjacking`) or abuse `AccessibilityService` to read passwords—stopped via OS occlusion flags and `accessibilityDataSensitive`.",
+        "bodyMarkdown": "Even inside tightly isolated sandboxes, Android banking malware notoriously abuses `SYSTEM_ALERT_WINDOW` overlays tricking victims into confirming malicious wire prompts (`filterTouchesWhenObscured=\"true\"` + `setHideOverlayWindows(true)` in Android 12+ mitigate!), alongside side-loaded `AccessibilityService` permissions (`blocked by Google Play Restricted Settings` in Android 13+/14+ plus `accessibilityDataSensitive=\"yes\"` view protection flags).",
+        "learningObjectives": [
+          "Protect sensitive transfer confirmation buttons cleanly using `filterTouchesWhenObscured` and `setHideOverlayWindows(true)`.",
+          "Apply Android 14+ `accessibilityDataSensitive` controls cleanly on high-security PIN/MFA/signing UIs."
+        ],
+        "sections": [
+          {
+            "id": "sec-flagsec",
+            "heading": "Protecting Screenshots",
+            "bodyMarkdown": "Adding `WindowManager.LayoutParams.FLAG_SECURE` prevents unauthorized background thumbnails, screenshots, and screen-sharing leaks on sensitive screens.",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Malicious Android apps draw invisible overlay screens (`Tapjacking`) or abuse `AccessibilityService` to read passwords—stopped via OS occlusion flags and `accessibilityDataSensitive`.\n\n**Key engineering focus areas for Android Overlay Attacks (`Tapjacking`), `filterTouchesWhenObscured`, & Accessibility Abuse:**\n- Protect sensitive transfer confirmation buttons cleanly using `filterTouchesWhenObscured` and `setHideOverlayWindows(true)`.\n- Apply Android 14+ `accessibilityDataSensitive` controls cleanly on high-security PIN/MFA/signing UIs.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:MOB:SUB-MOB-IOS-OBJC-SWIZZLE",
+      "slug": "ios-mach-o-hardening-entitlements-fairplay-and-method-swizzling",
+      "name": "iOS `Mach-O` Binaries (`Frida` / Method Swizzling, `PAC`, `Entitlements`, & FairPlay)",
+      "parentSlug": "ios-architecture-ipa-analysis-keychain-and-url-schemes",
+      "shortDescription": "Auditing signed Apple `entitlements`, Objective-C dynamic `isa`/`objc_msgSend` swizzling vs Swift static dispatch, ASLR PIE, and ARC memory flags.",
+      "secondaryDomainSlugs": ["malware-analysis-and-reverse-engineering"],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 30,
+      "aliases": [
+        {
+          "alias": "iOS Mach-O & Swizzling",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "iOS Mach-O Binaries (`Frida` / Method Swizzling, `PAC`, `Entitlements`, & FairPlay)",
+        "summary": "Mach-O app containers carry dynamic Objective-C selector tables easily hooked at runtime, encrypted App Store FairPlay segments, and signed iOS entitlements.",
+        "bodyMarkdown": "Reversing iOS apps decrypts App Store `FairPlay` `__TEXT` Mach-O segments in memory cleanly on authorized test devices (`frida-ios-dump`), parses `codesign -d --entitlements` checking risky capabilities (`get-task-allow` must NEVER ship enabled in release builds!), verifies `PIE` + stack canaries + `ARC` (`Automatic Reference Counting`), and hooks Objective-C dynamic selectors cleanly vs `Swift` mangled direct/witness-table dispatches.",
+        "learningObjectives": [
+          "Verify mandatory `get-task-allow = false`, `PIE`, `ARC`, and `-fstack-protector-all` flags cleanly inside compiled iOS `.ipa` binaries.",
+          "Contrast Objective-C dynamic runtime swizzling (`Method Swizzling`) cleanly against Swift static/vtable symbol resolution in Ghidra."
+        ],
+        "sections": [
+          {
+            "id": "sec-debuggable",
+            "heading": "get-task-allow Trap",
+            "bodyMarkdown": "Shipping an enterprise/dev signed iOS IPA with `get-task-allow` active lets attackers attach LLDB/Frida cleanly even on non-jailbroken phones.",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Mach-O app containers carry dynamic Objective-C selector tables easily hooked at runtime, encrypted App Store FairPlay segments, and signed iOS entitlements.\n\n**Key engineering focus areas for iOS `Mach-O` Binaries (`Frida` / Method Swizzling, `PAC`, `Entitlements`, & FairPlay):**\n- Verify mandatory `get-task-allow = false`, `PIE`, `ARC`, and `-fstack-protector-all` flags cleanly inside compiled iOS `.ipa` binaries.\n- Contrast Objective-C dynamic runtime swizzling (`Method Swizzling`) cleanly against Swift static/vtable symbol resolution in Ghidra.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:MOB:SUB-MOB-IOS-PASTE-CLIP",
+      "slug": "ios-data-protection-classes-uipasteboard-and-snapshot-caching",
+      "name": "iOS Data Protection Classes, `UIPasteboard` Leaks, & Background Screen Snapshots",
+      "parentSlug": "ios-architecture-ipa-analysis-keychain-and-url-schemes",
+      "shortDescription": "Choosing `NSFileProtectionComplete` safely vs background sync, `UIPasteboard` expiration/local-only flags, and hiding banking views on `applicationWillResignActive`.",
+      "secondaryDomainSlugs": ["governance-risk-and-compliance"],
+      "difficulty": "beginner",
+      "estimatedMinutes": 25,
+      "aliases": [
+        {
+          "alias": "iOS Data Protection & Snapshots",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "iOS Data Protection Classes, `UIPasteboard` Leaks, & Background Screen Snapshots",
+        "summary": "iOS automatically captures visual PNG app-switcher screenshots on background transitions unless blurred cleanly inside `applicationWillResignActive`.",
+        "bodyMarkdown": "Default iOS app-folder files inherit only `CompleteUntilFirstUserAuthentication` (`unlocked forever until reboot`!) rather than strict `NSFileProtectionComplete` locked 10 seconds post-sleep! Furthermore, when users tap Home, iOS stores raw visual PNG snapshots of balance screens inside `/Library/Caches/Snapshots`—requiring apps to mask screens before backgrounding and restrict copied OTPs with local-only expiring `UIPasteboard` options.",
+        "learningObjectives": [
+          "Contrast `NSFileProtectionComplete` (key wiped 10s after screen lock) vs `CompleteUntilFirstUserAuthentication`.",
+          "Configure `UIPasteboard.setItems(..., options: [.localOnly: true, .expirationDate: ...])` preventing Universal Clipboard iCloud token syncs."
+        ],
+        "sections": [
+          {
+            "id": "sec-snap",
+            "heading": "Clearing Snapshot Cache",
+            "bodyMarkdown": "Overlaying privacy blur windows synchronously during `sceneWillResignActive` ensures zero PII persists on flash snapshots.",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "iOS automatically captures visual PNG app-switcher screenshots on background transitions unless blurred cleanly inside `applicationWillResignActive`.\n\n**Key engineering focus areas for iOS Data Protection Classes, `UIPasteboard` Leaks, & Background Screen Snapshots:**\n- Contrast `NSFileProtectionComplete` (key wiped 10s after screen lock) vs `CompleteUntilFirstUserAuthentication`.\n- Configure `UIPasteboard.setItems(..., options: [.localOnly: true, .expirationDate: ...])` preventing Universal Clipboard iCloud token syncs.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:MOB:SUB-MOB-ATT-PLAY-INTEGRITY",
+      "slug": "google-play-integrity-and-apple-app-attest-verification",
+      "name": "Server-Enforced App Attestation (`Google Play Integrity` & `Apple App Attest`)",
+      "parentSlug": "mobile-dynamic-instrumentation-frida-objection-and-root-jailbreak",
+      "shortDescription": "Binding server-generated nonces cryptographically to genuine signed device builds and verified bootloader locks before approving high-risk financial endpoints.",
+      "secondaryDomainSlugs": [
+        "cryptography-and-post-quantum-cryptography",
+        "identity-and-access-security"
+      ],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 30,
+      "aliases": [
+        {
+          "alias": "Play Integrity & App Attest",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "Server-Enforced App Attestation (`Google Play Integrity` & `Apple App Attest`)",
+        "summary": "Hardware-backed App Attestation issues server-verified ECDSA proofs asserting locked bootloaders and unmodified store binaries before sensitive API calls execute.",
+        "bodyMarkdown": "Client-side root/jailbreak checks fail routinely against trivial userland hooks. Authoritative risk verification delegates checks straight into silicon hardware: **Google Play Integrity / Key Attestation** (`MEETS_STRONG_INTEGRITY` proving Google-certified locked bootloader via TEE/StrongBox) and **Apple App Attest / DeviceCheck** (signing server challenges directly inside Secure Enclave with App ID hash checks), evaluated solely on the backend server with strict single-use nonces.",
+        "learningObjectives": [
+          "Explain why attestation verification MUST run purely server-side with fresh cryptographic per-request challenges/nonces.",
+          "Contrast `MEETS_BASIC_INTEGRITY` (emulator/rooted bypassable) cleanly against hardware-backed `MEETS_STRONG_INTEGRITY`."
+        ],
+        "sections": [
+          {
+            "id": "sec-noncebind",
+            "heading": "Replay Protection",
+            "bodyMarkdown": "Binding transaction-specific payload hashes directly inside attestation `requestHash` challenges stops valid token replay across endpoints.",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Hardware-backed App Attestation issues server-verified ECDSA proofs asserting locked bootloaders and unmodified store binaries before sensitive API calls execute.\n\n**Key engineering focus areas for Server-Enforced App Attestation (`Google Play Integrity` & `Apple App Attest`):**\n- Explain why attestation verification MUST run purely server-side with fresh cryptographic per-request challenges/nonces.\n- Contrast `MEETS_BASIC_INTEGRITY` (emulator/rooted bypassable) cleanly against hardware-backed `MEETS_STRONG_INTEGRITY`.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:MOB:SUB-MOB-ATT-ANTI-FRIDA",
+      "slug": "client-side-resilience-root-jailbreak-anti-frida-and-obfuscation",
+      "name": "Client-Side App Shielding (`R8`/`OLLVM`, Root/Frida Signals, & RASP Limits)",
+      "parentSlug": "mobile-dynamic-instrumentation-frida-objection-and-root-jailbreak",
+      "shortDescription": "Realistic cost/benefit evaluation of R8 string/control-flow obfuscation, `/proc/self/maps` / `frida-server` port probes, and repackaging checks as layered delays.",
+      "secondaryDomainSlugs": ["application-security-engineering"],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 25,
+      "aliases": [
+        {
+          "alias": "Mobile RASP & Obfuscation",
+          "aliasType": "acronym"
+        }
+      ],
+      "revision": {
+        "title": "Client-Side App Shielding (`R8`/`OLLVM`, Root/Frida Signals, & RASP Limits)",
+        "summary": "Code obfuscation and native `maps`/syscall anti-tamper checks delay reverse engineering cleanly yet remain completely auxiliary behind backend enforcement.",
+        "bodyMarkdown": "Regulated banking and DRM mobile apps layer `R8` shrinking, native C++ `OLLVM` control-flow flattening, signing-certificate checks, and `/proc/self/maps` / SVC direct-syscall `openat` integrity checks (`RASP`) to make unauthorized cloning tedious! Crucially, security architects follow `MASVS-RESILIENCE`: never rely on client RASP alone to protect authorization invariants, cryptographic keys, or business logic.",
+        "learningObjectives": [
+          "Audit client-side obfuscation against intellectual property threat models while keeping authorization strictly server-enforced.",
+          "Describe why inspecting `/proc/self/maps` purely via `libc` fails cleanly against simple Frida `fopen` hooks unless verified carefully."
+        ],
+        "sections": [
+          {
+            "id": "sec-svc",
+            "heading": "Defense vs Stability Trade-Offs",
+            "bodyMarkdown": "Over-aggressive client root/debugger traps trigger false-positive lockouts on custom accessibility tools, beta OS releases, and MDM profiles cleanly.",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Code obfuscation and native `maps`/syscall anti-tamper checks delay reverse engineering cleanly yet remain completely auxiliary behind backend enforcement.\n\n**Key engineering focus areas for Client-Side App Shielding (`R8`/`OLLVM`, Root/Frida Signals, & RASP Limits):**\n- Audit client-side obfuscation against intellectual property threat models while keeping authorization strictly server-enforced.\n- Describe why inspecting `/proc/self/maps` purely via `libc` fails cleanly against simple Frida `fopen` hooks unless verified carefully.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:MOB:SUB-MOB-MOBILE-WEBVIEW-RCE",
+      "slug": "android-addjavascriptinterface-bridges-and-webkit-wkwebview-isolation",
+      "name": "`WebView` Origin Isolation (`addJavascriptInterface`, `WKWebView`, & `shouldOverrideUrlLoading`)",
+      "parentSlug": "mobile-webview-jsbridge-attacks-and-appauth-pkce-flows",
+      "shortDescription": "Restricting `WebViewAssetLoader` local asset routing, preventing postMessage wildcard (`*`) leaks, and guarding native bridges strictly against untrusted redirects.",
+      "secondaryDomainSlugs": ["web-and-api-security"],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 25,
+      "aliases": [
+        {
+          "alias": "WebView JS Bridge Hardening",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "`WebView` Origin Isolation (`addJavascriptInterface`, `WKWebView`, & `shouldOverrideUrlLoading`)",
+        "summary": "Android `WebMessageListener` origin allowlists and `WebViewAssetLoader` replace vulnerable broad `@JavascriptInterface` mounts and `file://` URL loads safely.",
+        "bodyMarkdown": "Classic Android `@JavascriptInterface` mounts attach permanently to the *entire* WebView—meaning an open redirect onto `https://evil.test` inside an ad or help page instantly accesses native Java/Kotlin APIs! Modern `androidx.webkit.WebViewCompat.addWebMessageListener` enforces explicit domain origin allowlists natively, while `WebViewAssetLoader` serves local static HTML strictly over synthetic `https://appassets.androidplatform.net/` origins cleanly disabling `file://` access.",
+        "learningObjectives": [
+          "Replace `loadUrl(\"file:///android_asset/...\")` cleanly using `WebViewAssetLoader` with `setAllowFileAccess(false)`.",
+          "Enforce per-origin `WebMessageListener` / `WKURLSchemeHandler` rules blocking third-party redirects from invoking native bridges."
+        ],
+        "sections": [
+          {
+            "id": "sec-wkweb",
+            "heading": "iOS WKWebView Bridge Hygiene",
+            "bodyMarkdown": "In `WKScriptMessageHandler`, inspect `message.frameInfo.securityOrigin` (`scheme`, `host`, `port`) strictly before executing native Swift functions.",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Android `WebMessageListener` origin allowlists and `WebViewAssetLoader` replace vulnerable broad `@JavascriptInterface` mounts and `file://` URL loads safely.\n\n**Key engineering focus areas for `WebView` Origin Isolation (`addJavascriptInterface`, `WKWebView`, & `shouldOverrideUrlLoading`):**\n- Replace `loadUrl(\"file:///android_asset/...\")` cleanly using `WebViewAssetLoader` with `setAllowFileAccess(false)`.\n- Enforce per-origin `WebMessageListener` / `WKURLSchemeHandler` rules blocking third-party redirects from invoking native bridges.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:MOB:SUB-MOB-CROSS-PLATFORM-SEC",
+      "slug": "cross-platform-mobile-security-react-native-flutter-and-capacitor",
+      "name": "Cross-Platform Mobile Security (`Flutter` Dart AOT, `React Native`, `Capacitor`)",
+      "parentSlug": "mobile-os-security-architecture-android-vs-ios-sandboxing",
+      "shortDescription": "Extracting `index.android.bundle` Hermes/JS bytecode, reFlutter Dart AOT socket TLS auditing (ignoring OS proxy settings!), and Capacitor bridge surfaces.",
+      "secondaryDomainSlugs": ["application-security-engineering", "web-and-api-security"],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 30,
+      "aliases": [
+        {
+          "alias": "Flutter & React Native Security",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "Cross-Platform Mobile Security (`Flutter` Dart AOT, `React Native`, `Capacitor`)",
+        "summary": "Flutter compiles Dart directly into native `libapp.so` ignoring OS HTTP proxies (`BoringSSL`), while React Native bundles JS/Hermes requiring identical secure-storage discipline.",
+        "bodyMarkdown": "Cross-platform mobile apps introduce framework-specific runtime traits: `Flutter` ships native ARM64 snapshot code (`libapp.so` + `libflutter.so`) embedding Dart's custom `BoringSSL` verifying certificates directly without respecting OS Wi-Fi HTTP proxy settings (`reFlutter`/`ProxyDroid` aid testing!), `React Native` exposes compiled Hermes bytecode `.hbc` (`hermes-dec`) plus AsyncStorage plaintext SQLite traps, and `Capacitor`/`Ionic` inherit full WebView JS-bridge threat surfaces.",
+        "learningObjectives": [
+          "Decompile React Native `index.android.bundle` / Hermes bytecode safely during whitebox/blackbox mobile reviews cleanly.",
+          "Explain why Flutter ignores standard system HTTP proxies cleanly—and configure secure `MethodChannel` / `flutter_secure_storage` backed by Keystore/Keychain."
+        ],
+        "sections": [
+          {
+            "id": "sec-async",
+            "heading": "Never Trust AsyncStorage / SharedPreferences",
+            "bodyMarkdown": "React Native `AsyncStorage` and Capacitor `Preferences` store unencrypted plaintext files—mandate Keystore/Keychain native wrappers cleanly.",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Flutter compiles Dart directly into native `libapp.so` ignoring OS HTTP proxies (`BoringSSL`), while React Native bundles JS/Hermes requiring identical secure-storage discipline.\n\n**Key engineering focus areas for Cross-Platform Mobile Security (`Flutter` Dart AOT, `React Native`, `Capacitor`):**\n- Decompile React Native `index.android.bundle` / Hermes bytecode safely during whitebox/blackbox mobile reviews cleanly.\n- Explain why Flutter ignores standard system HTTP proxies cleanly—and configure secure `MethodChannel` / `flutter_secure_storage` backed by Keystore/Keychain.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:MOB:SUB-MOB-IOS-UNIVERSAL-LINKS",
+      "slug": "ios-xpc-universal-links-pasteboard-and-url-handler-vulns",
+      "name": "Exploiting Mobile Deep Links: Custom Schemes, OAuth Redirect Hijacks, & Parameter Injection",
+      "parentSlug": "ios-architecture-ipa-analysis-keychain-and-url-schemes",
+      "shortDescription": "Tracing OAuth 2.0 `ASWebAuthenticationSession` vs weak `UIApplication.open` URL validations and Android/iOS cross-app deep-link spoofing.",
+      "secondaryDomainSlugs": ["web-and-api-security", "identity-and-access-security"],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 25,
+      "aliases": [
+        {
+          "alias": "Mobile Deep-Link Hijacking",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "Exploiting Mobile Deep Links: Custom Schemes, OAuth Redirect Hijacks, & Parameter Injection",
+        "summary": "Custom scheme registrations operate first-come/arbitrary on OSes—letting rogue apps claim `app://callback` links and hijack OAuth flows silently.",
+        "bodyMarkdown": "On iOS and Android, arbitrary apps can register identical custom scheme identifiers (`companyapp://oauth`) in manifests/Info.plist cleanly! Unless mobile apps migrate strictly onto domain-verified HTTPS **`Universal Links`** (`iOS AASA`) or **`App Links`** (`Android assetlinks.json`) with `PKCE` (`S256` code verifiers) cleanly, a co-installed rogue app intercepts OAuth tokens—and even with Universal Links, apps must still validate deep-link URL query parameters strictly before fetching APIs.",
+        "learningObjectives": [
+          "Explain why `PKCE` alone cannot stop a malicious app registering the exact same custom scheme unless HTTPS App/Universal Links isolate recipients cleanly.",
+          "Validate deep-link target routes strictly against an explicit internal screen allowlist (`router`)."
+        ],
+        "sections": [
+          {
+            "id": "sec-web2app",
+            "heading": "Preventing Open Deep-Link Redirection",
+            "bodyMarkdown": "Never allow `myapp://open?webview_url=https://evil.test` to render arbitrary unverified external origins inside authenticated WebViews.",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Custom scheme registrations operate first-come/arbitrary on OSes—letting rogue apps claim `app://callback` links and hijack OAuth flows silently.\n\n**Key engineering focus areas for Exploiting Mobile Deep Links: Custom Schemes, OAuth Redirect Hijacks, & Parameter Injection:**\n- Explain why `PKCE` alone cannot stop a malicious app registering the exact same custom scheme unless HTTPS App/Universal Links isolate recipients cleanly.\n- Validate deep-link target routes strictly against an explicit internal screen allowlist (`router`).",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:MOB:SUB-MOB-SMS-SIM-SWAP",
+      "slug": "mobile-account-takeover-sim-swapping-ss7-and-fido2-passkeys",
+      "name": "Mobile Account Takeover (`SIM Swapping`, `eSIM` Risks) vs Passkeys (`FIDO2`)",
+      "parentSlug": "mobile-secure-storage-android-keystore-and-ios-secure-enclave",
+      "shortDescription": "Why carrier-ported SIM swaps bypass SMS/voice OTPs effortlessly and deploying device-bound/synced FIDO2 Passkeys backed by hardware enclaves.",
+      "secondaryDomainSlugs": ["identity-and-access-security", "wireless-and-rf-security"],
+      "difficulty": "beginner",
+      "estimatedMinutes": 25,
+      "aliases": [
+        {
+          "alias": "SIM Swapping & Mobile Passkeys",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "Mobile Account Takeover (`SIM Swapping`, `eSIM` Risks) vs Passkeys (`FIDO2`)",
+        "summary": "SIM swapping social-engineers mobile carriers cleanly to steal SMS MFA, making phishing-resistant OS hardware Passkeys/Push-with-Number-Matching mandatory.",
+        "bodyMarkdown": "Even hardened phones give zero protection if adversaries convince carrier support reps to port your phone number straight onto an attacker SIM (`SIM Swapping` / `Port-Out fraud`) to steal password-reset SMS texts! Enterprise mobile identity removes phone numbers cleanly from MFA workflows in favor of hardware-bound **Passkeys (`WebAuthn`/FIDO2 via Apple Secure Enclave / Android Credential Manager)** or cryptographic Number-Matching Push approvals.",
+        "learningObjectives": [
+          "Contrast carrier-dependent SMS authentication cleanly against device-local hardware cryptographic FIDO2 Passkeys.",
+          "Implement Android `CredentialManager` and iOS `ASAuthorizationController` Passkey flows natively cleanly."
+        ],
+        "sections": [
+          {
+            "id": "sec-pushfat",
+            "heading": "Mitigating MFA Push Fatigue",
+            "bodyMarkdown": "Replace simple yes/no Push buttons strictly with 2-digit Number Matching or full Passkey biometrics to stop notification spamming.",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "SIM swapping social-engineers mobile carriers cleanly to steal SMS MFA, making phishing-resistant OS hardware Passkeys/Push-with-Number-Matching mandatory.\n\n**Key engineering focus areas for Mobile Account Takeover (`SIM Swapping`, `eSIM` Risks) vs Passkeys (`FIDO2`):**\n- Contrast carrier-dependent SMS authentication cleanly against device-local hardware cryptographic FIDO2 Passkeys.\n- Implement Android `CredentialManager` and iOS `ASAuthorizationController` Passkey flows natively cleanly.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:MOB:SUB-MOB-ANDROID-ROOT-MAGISK",
+      "slug": "android-verified-boot-avb-bootloader-unlocking-and-zygisk",
+      "name": "Android Verified Boot (`AVB`), `dm-verity` Chains, & Magisk/Zygisk Tampering",
+      "parentSlug": "mobile-os-security-architecture-android-vs-ios-sandboxing",
+      "shortDescription": "Verified Boot Yellow/Orange/Green states, hardware rollback indices, A/B `dm-verity`, and how Zygote-injected `Zygisk` hooks modify userland without altering `/system` files.",
+      "secondaryDomainSlugs": ["operating-systems-internals", "hardware-and-silicon-security"],
+      "difficulty": "advanced",
+      "estimatedMinutes": 30,
+      "aliases": [
+        {
+          "alias": "Android Verified Boot (AVB)",
+          "aliasType": "acronym"
+        }
+      ],
+      "revision": {
+        "title": "Android Verified Boot (`AVB`), `dm-verity` Chains, & Magisk/Zygisk Tampering",
+        "summary": "AVB binds boot/vendor/system partitions cleanly into immutable `dm-verity` Merkle roots and hardware keystore rollback counters—exposing unlocked devices via Play Integrity.",
+        "bodyMarkdown": "Android Verified Boot (`AVB 2.0`) chains ROM/Bootloader (`Green` locked OEM state, `Orange` unlocked) through `vbmeta` public key digests and `dm-verity` root hashes preventing offline system tampering cleanly! Root frameworks (`Magisk`/`Zygisk`) therefore hook `init` or inject straight into early `Zygote` user processes via RAM mounts (`hide`)—undetectable by sloppy app file-existence checks yet cryptographically exposed inside hardware KeyStore `verifiedBootState` attestation claims.",
+        "learningObjectives": [
+          "Trace AVB `Green/Yellow/Orange/Red` boot states and KeyMaster/KeyMint verifiedBootState reporting.",
+          "Explain why `Zygisk` in-memory Zygote injection bypasses naïve `/system/bin/su` file checks reliably unless Key Attestation flags unlocked bootloaders."
+        ],
+        "sections": [
+          {
+            "id": "sec-roll",
+            "heading": "AVB Rollback Protection",
+            "bodyMarkdown": "Dedicated hardware tamper-evident RPMB/Titan rollback counters prohibit flashing older vulnerable OEM boot/vendor partitions after OEM updates.",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "AVB binds boot/vendor/system partitions cleanly into immutable `dm-verity` Merkle roots and hardware keystore rollback counters—exposing unlocked devices via Play Integrity.\n\n**Key engineering focus areas for Android Verified Boot (`AVB`), `dm-verity` Chains, & Magisk/Zygisk Tampering:**\n- Trace AVB `Green/Yellow/Orange/Red` boot states and KeyMaster/KeyMint verifiedBootState reporting.\n- Explain why `Zygisk` in-memory Zygote injection bypasses naïve `/system/bin/su` file checks reliably unless Key Attestation flags unlocked bootloaders.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:MOB:SUB-MOB-ANDROID-KEYSTORE",
+      "slug": "android-encryptedsharedpreferences-keymint-and-cleartext-db-pitfalls",
+      "name": "Android `Jetpack Security` / `KeyMint` Storage vs Unencrypted SQLite Caches",
+      "parentSlug": "mobile-secure-storage-android-keystore-and-ios-secure-enclave",
+      "shortDescription": "Using `AndroidKeyStore`-wrapped `Tink` AEAD master keys for `EncryptedSharedPreferences` and `SQLCipher` while avoiding plain World-Readable modes & cache leakage.",
+      "secondaryDomainSlugs": ["cryptography-and-post-quantum-cryptography"],
+      "difficulty": "beginner",
+      "estimatedMinutes": 25,
+      "aliases": [
+        {
+          "alias": "Android KeyMint & EncryptedStorage",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "Android `Jetpack Security` / `KeyMint` Storage vs Unencrypted SQLite Caches",
+        "summary": "Storing OAuth refresh tokens inside raw SharedPreferences XML or SQLite caches leaves credentials readable via physical backups or root access unless wrapped via Keystore-backed AES-GCM.",
+        "bodyMarkdown": "Because Android `SharedPreferences` and `Room`/`SQLite` write plain readable XML/DB files under `/data/data/<pkg>/`, tokens require Google Tink AES-256-GCM AEAD encryption wrapped cleanly by `AndroidKeyStore`/`StrongBox` non-exportable `MasterKey` handles (`EncryptedSharedPreferences` / `EncryptedFile`, migrating carefully per latest Tink/DataStore guidance) alongside `SQLCipher` for large local databases cleanly.",
+        "learningObjectives": [
+          "Audit extracted Android app directories cleanly for plain OAuth tokens, PII, and OkHttp HTTP response caches (`http-cache`).",
+          "Configure `Cache-Control: no-store` HTTP client hygiene alongside hardware Keystore-backed AEAD storage."
+        ],
+        "sections": [
+          {
+            "id": "sec-httpcache",
+            "heading": "Silent HTTP Disk Caches",
+            "bodyMarkdown": "Android OkHttp / iOS `URLCache` cache authenticated JSON responses silently to flash unless servers send `Cache-Control: no-store` cleanly.",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Storing OAuth refresh tokens inside raw SharedPreferences XML or SQLite caches leaves credentials readable via physical backups or root access unless wrapped via Keystore-backed AES-GCM.\n\n**Key engineering focus areas for Android `Jetpack Security` / `KeyMint` Storage vs Unencrypted SQLite Caches:**\n- Audit extracted Android app directories cleanly for plain OAuth tokens, PII, and OkHttp HTTP response caches (`http-cache`).\n- Configure `Cache-Control: no-store` HTTP client hygiene alongside hardware Keystore-backed AEAD storage.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:MOB:SUB-MOB-ANDROID-MVT-DFIR",
+      "slug": "mobile-forensic-acquisition-limitations-bfu-afu-and-mvt-triage",
+      "name": "Mobile Encryption States (`BFU` vs `AFU`) & Extracting Spyware Evidence Safely",
+      "parentSlug": "mobile-spyware-zero-click-imessage-blastdoor-and-sysdiagnose-dfir",
+      "shortDescription": "Understanding hardware-enforced File-Based Encryption (`FBE`) Before-First-Unlock (`BFU`) vs After-First-Unlock (`AFU`) and non-invasive spyware IOC auditing.",
+      "secondaryDomainSlugs": [
+        "digital-forensics-and-incident-response",
+        "cryptography-and-post-quantum-cryptography"
+      ],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 30,
+      "aliases": [
+        {
+          "alias": "Mobile BFU vs AFU Encryption",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "Mobile Encryption States (`BFU` vs `AFU`) & Extracting Spyware Evidence Safely",
+        "summary": "Modern Android FBE and iOS File-Based Encryption seal almost all user secrets before the first PIN entry (`BFU`), dramatically limiting physical extraction unless unlocked (`AFU`).",
+        "bodyMarkdown": "Because mobile File-Based Encryption (`FBE` `Credential Encrypted` CE on Android, `Complete` / `CompleteUntilFirstUserAuthentication` on iOS) withholds user passcode decryption keys cleanly out of Secure Enclave/KeyMint hardware before first unlock (`Before First Unlock — BFU`), physical devices left powered off or locked prior to first unlock reveal virtually zero user chats/tokens! For spyware triage across live/unlocked targets, responders collect encrypted backups (`iTunes`/`sysdiagnose`/`adb bugreport`) cleanly into `MVT` matching STIX spyware indicators.",
+        "learningObjectives": [
+          "Contrast Device Encrypted (`DE`, unlocked early for alarms/calls) against Credential Encrypted (`CE`, locked in `BFU`) FBE profiles cleanly.",
+          "Preserve incident spyware forensics safely without triggering remote MDM wipe or alerting attackers via connected network interfaces."
+        ],
+        "sections": [
+          {
+            "id": "sec-faradaybag",
+            "heading": "Faraday Isolation in DFIR",
+            "bodyMarkdown": "Placing compromised phones inside Faraday RF-shielded bags or Airplane mode (`no SIM/Wi-Fi`) stops remote MDM/C2 evidence wiping cleanly.",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Modern Android FBE and iOS File-Based Encryption seal almost all user secrets before the first PIN entry (`BFU`), dramatically limiting physical extraction unless unlocked (`AFU`).\n\n**Key engineering focus areas for Mobile Encryption States (`BFU` vs `AFU`) & Extracting Spyware Evidence Safely:**\n- Contrast Device Encrypted (`DE`, unlocked early for alarms/calls) against Credential Encrypted (`CE`, locked in `BFU`) FBE profiles cleanly.\n- Preserve incident spyware forensics safely without triggering remote MDM wipe or alerting attackers via connected network interfaces.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:MOB:SUB-MOB-IOS-ATS-MTLS",
+      "slug": "mobile-mutual-tls-pinning-and-network-proxy-bypass-concepts",
+      "name": "Mobile Mutual TLS (`mTLS`) Client Certs & `Frida` Proxy Inspection Workflows",
+      "parentSlug": "mobile-network-security-ats-network-security-config-and-pinning",
+      "shortDescription": "Issuing hardware-bound StrongBox/Secure Enclave `mTLS` device client certs cleanly alongside authorized black-box Frida unpinning test harnesses.",
+      "secondaryDomainSlugs": [
+        "networking-and-network-security",
+        "offensive-security-and-red-teaming"
+      ],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 25,
+      "aliases": [
+        {
+          "alias": "Mobile mTLS & Unpinning",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "Mobile Mutual TLS (`mTLS`) Client Certs & `Frida` Proxy Inspection Workflows",
+        "summary": "Hardware-backed `mTLS` stops client certificate theft onto scripts while authorized pentests bypass certificate pinning cleanly via Frida or debug flags.",
+        "bodyMarkdown": "High-assurance mobile financial APIs pair standard TLS with hardware-backed **`mTLS` client certificates** generated non-exportably inside Android StrongBox or Apple Secure Enclave (`preventing leaked P12 password reuse across bots`)! During authorized security assessments, penetration testers hook `CertificatePinner` / `SecTrustEvaluate` cleanly using `Frida` (`Objection sslpinning disable`) solely to inspect backend API business logic through `Burp Suite` cleanly.",
+        "learningObjectives": [
+          "Explain why bundling static `.p12`/`.pfx` mTLS passwords inside APK/IPA assets defeats mTLS completely unless bound to StrongBox/SEP keys.",
+          "Configure debug/QA network inspection builds cleanly without shipping permissive `trust-anchors` to store production."
+        ],
+        "sections": [
+          {
+            "id": "sec-repack",
+            "heading": "Unpinning vs API Defense",
+            "bodyMarkdown": "If bypassing cert pinning on a jailbroken phone lets attackers exploit IDOR/BOLA easily, the underlying flaw belongs in server authorization checks!",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Hardware-backed `mTLS` stops client certificate theft onto scripts while authorized pentests bypass certificate pinning cleanly via Frida or debug flags.\n\n**Key engineering focus areas for Mobile Mutual TLS (`mTLS`) Client Certs & `Frida` Proxy Inspection Workflows:**\n- Explain why bundling static `.p12`/`.pfx` mTLS passwords inside APK/IPA assets defeats mTLS completely unless bound to StrongBox/SEP keys.\n- Configure debug/QA network inspection builds cleanly without shipping permissive `trust-anchors` to store production.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:MOB:SUB-MOB-DROID-DESERIAL",
+      "slug": "android-parcelable-mismatch-and-serialize-vulnerabilities",
+      "name": "Android `Parcel` Deserialization Mismatches & `ObjectInputStream` Gadgets",
+      "parentSlug": "android-apk-decompilation-dex-smali-and-native-jni-auditing",
+      "shortDescription": "Exploiting `Parcelable` `writeToParcel`/`createFromParcel` size/alignment bugs across privileged `system_server` Binder IPC alongside classic Java `ObjectInputStream` risks.",
+      "secondaryDomainSlugs": ["vulnerability-research", "exploit-development"],
+      "difficulty": "research",
+      "estimatedMinutes": 30,
+      "aliases": [
+        {
+          "alias": "Android Parcel Deserialization",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "Android `Parcel` Deserialization Mismatches & `ObjectInputStream` Gadgets",
+        "summary": "Asymmetric `read/write` offsets inside custom Android `Parcelable` classes shift Binder cursor pointers maliciously inside privileged system services (`Bundle` self-changing payloads).",
+        "bodyMarkdown": "Java `Serializable` inside untrusted Intent extras risks classic gadget exploitation—yet uniquely to Android, even native **`Parcelable` mismatch bugs** (`Bundle` lazy deserialization inside `system_server`) allow a rogue APK crafting asymmetric `writeToParcel` byte counts to re-parse a single `Bundle` differently before vs after privilege validation (`CVE-2017-13288`-class patterns)! Modern Android hardens `Bundle` read-write alignment checks (`readException` bounds + Parcel CRC checks).",
+        "learningObjectives": [
+          "Trace asymmetric `Parcelable` re-serialization tricks smuggling unauthorized `Intent` objects across `LaunchAnyWhere` / `system_server`.",
+          "Replace generic `ObjectInputStream` and untrusted nested `Bundle` unpacks strictly with bounded typed JSON/Protobuf/SafeParcel payloads."
+        ],
+        "sections": [
+          {
+            "id": "sec-bundle",
+            "heading": "SafeParcel Strict Typing",
+            "bodyMarkdown": "Enforcing exact pre-length framing and rejecting unexpected unknown `Parcelable` classes stops Binder Bundle re-interpretation bugs.",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Asymmetric `read/write` offsets inside custom Android `Parcelable` classes shift Binder cursor pointers maliciously inside privileged system services (`Bundle` self-changing payloads).\n\n**Key engineering focus areas for Android `Parcel` Deserialization Mismatches & `ObjectInputStream` Gadgets:**\n- Trace asymmetric `Parcelable` re-serialization tricks smuggling unauthorized `Intent` objects across `LaunchAnyWhere` / `system_server`.\n- Replace generic `ObjectInputStream` and untrusted nested `Bundle` unpacks strictly with bounded typed JSON/Protobuf/SafeParcel payloads.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:MOB:MOBILE-CI-DEVSECOPS",
+      "slug": "mobile-devsecops-ci-pipelines-signing-keys-and-mobsf-automation",
+      "name": "Mobile `DevSecOps` Pipelines: Automated `SAST`/`DAST` (`MobSF`) & Release Key Custody",
+      "parentSlug": null,
+      "shortDescription": "Securing Android `keystore` / Play App Signing & Apple Developer Provisioning Profiles inside HSM/CI secrets vaults alongside automated `MobSF` PR security gates.",
+      "secondaryDomainSlugs": [
+        "application-security-engineering",
+        "programming-and-software-engineering"
+      ],
+      "difficulty": "beginner",
+      "estimatedMinutes": 25,
+      "aliases": [
+        {
+          "alias": "Mobile DevSecOps & Key Custody",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "Mobile `DevSecOps` Pipelines: Automated `SAST`/`DAST` (`MobSF`) & Release Key Custody",
+        "summary": "Mobile release pipelines protect store signing keys (`Play App Signing`, `Fastlane Match` KMS vaults) strictly against CI leaks while gating manifest/debug misconfigurations via `MobSF`.",
+        "bodyMarkdown": "Leaking a mobile production release signing keystore or Apple Distribution Certificate lets attackers publish trojanized updates natively across user installs! Mature mobile `DevSecOps` stores signing keys purely inside **cloud KMS/HSM (`Google Play App Signing`, encrypted Fastlane vaults)** rather than `.git` or shared runner folders, builds deterministic SBOMs, runs automated PR static checks (`MobSF`/`Semgrep`) flagging `android:debuggable=\"true\"` or cleartext HTTP cleanly before store upload.",
+        "learningObjectives": [
+          "Audit CI build logs strictly confirming zero `.jks`/`.keystore`/`.p12` credentials sit exposed in repos or build environment logs.",
+          "Configure automated CI manifest assertions failing builds immediately if `debuggable=true`, `get-task-allow=true`, or insecure `network_security_config` reach release branches."
+        ],
+        "sections": [
+          {
+            "id": "sec-aab",
+            "heading": "Play App Signing Separation",
+            "bodyMarkdown": "Separating local Upload Keys safely away from Google-managed App Signing roots allows clean upload-key rotation without resetting app identity cleanly.",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Mobile release pipelines protect store signing keys (`Play App Signing`, `Fastlane Match` KMS vaults) strictly against CI leaks while gating manifest/debug misconfigurations via `MobSF`.\n\n**Key engineering focus areas for Mobile `DevSecOps` Pipelines: Automated `SAST`/`DAST` (`MobSF`) & Release Key Custody:**\n- Audit CI build logs strictly confirming zero `.jks`/`.keystore`/`.p12` credentials sit exposed in repos or build environment logs.\n- Configure automated CI manifest assertions failing builds immediately if `debuggable=true`, `get-task-allow=true`, or insecure `network_security_config` reach release branches.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:MOB:MOBILE-BIOMETRIC-CRYPTO",
+      "slug": "mobile-biometric-architecture-android-cryptoobject-and-ios-lacontext",
+      "name": "Architectural Mobile Biometrics (`BiometricPrompt CryptoObject` & iOS Keychain Access Control)",
+      "parentSlug": null,
+      "shortDescription": "Why callback-only biometric checks fail runtime instrumentation (`boolean override`) and enforcing hardware-bound `TEE`/`Secure Enclave` cryptographic key unlocks.",
+      "secondaryDomainSlugs": ["identity-and-access-security", "hardware-and-silicon-security"],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 30,
+      "aliases": [
+        {
+          "alias": "Biometric CryptoObject Binding",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "Architectural Mobile Biometrics (`BiometricPrompt CryptoObject` & iOS Keychain Access Control)",
+        "summary": "Secure mobile biometrics require unlocking hardware keys via `CryptoObject`/`SecAccessControlBiometryCurrentSet` cleanly rather than trusting bypassable boolean UI success callbacks.",
+        "bodyMarkdown": "Calling `BiometricPrompt` without binding a **`CryptoObject` (`Cipher`/`Signature` inside `AndroidKeyStore`)**—or omitting iOS **`SecAccessControlBiometryCurrentSet`** directly on Keychain/Secure-Enclave items—reduces biometric login strictly to a trivial client boolean callback easily flipped in dynamic test tools! Strong architectures derive/unlock token decryption keys strictly *inside hardware enclaves only after Class-3 strong biometric sensor authentication passes cleanly*, automatically invalidating enrollment if new fingerprints/faces get registered!",
+        "learningObjectives": [
+          "Contrast bypassable `'Event-Only'` (`onAuthenticationSucceeded -> unlock UI`) biometric patterns cleanly against `CryptoObject` enclave cryptography.",
+          "Enforce `BIOMETRIC_STRONG` (`Class 3` — forbidding weak 2D camera unlock!) and `invalidatedByBiometricEnrollment=true` strictly across financial apps."
+        ],
+        "sections": [
+          {
+            "id": "sec-class3",
+            "heading": "Rejecting Weak Class 1/2 Sensors",
+            "bodyMarkdown": "Never allow `BIOMETRIC_WEAK` (2D photo-vulnerable face unlocks) cleanly for payment/token cryptographic release!",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Secure mobile biometrics require unlocking hardware keys via `CryptoObject`/`SecAccessControlBiometryCurrentSet` cleanly rather than trusting bypassable boolean UI success callbacks.\n\n**Key engineering focus areas for Architectural Mobile Biometrics (`BiometricPrompt CryptoObject` & iOS Keychain Access Control):**\n- Contrast bypassable `'Event-Only'` (`onAuthenticationSucceeded -> unlock UI`) biometric patterns cleanly against `CryptoObject` enclave cryptography.\n- Enforce `BIOMETRIC_STRONG` (`Class 3` — forbidding weak 2D camera unlock!) and `invalidatedByBiometricEnrollment=true` strictly across financial apps.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:MOB:MOBILE-PUSH-BLE-IPC",
+      "slug": "mobile-push-notification-privacy-apns-fcm-and-background-security",
+      "name": "Mobile Push Notifications (`APNs`/`FCM`), Notification Service Extensions, & PII Hygiene",
+      "parentSlug": null,
+      "shortDescription": "Preventing lockscreen shoulder-surfing and unencrypted third-party cloud push payload inspection cleanly via E2EE opaque wakeup pushes (`NotificationServiceExtension`).",
+      "secondaryDomainSlugs": [
+        "cryptography-and-post-quantum-cryptography",
+        "governance-risk-and-compliance"
+      ],
+      "difficulty": "beginner",
+      "estimatedMinutes": 25,
+      "aliases": [
+        {
+          "alias": "Push Notification E2EE & Privacy",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "Mobile Push Notifications (`APNs`/`FCM`), Notification Service Extensions, & PII Hygiene",
+        "summary": "Sending clear bank balances or chat text straight inside `APNs`/`FCM` push payloads leaks PII across OS lockscreens and vendor push servers unless encrypted end-to-end.",
+        "bodyMarkdown": "Standard push notifications (`Apple APNs`, `Google FCM`) pass JSON notification payloads straight through vendor push relays (`exposing metadata + raw alert text cleanly outside app sandboxes!`) and render directly atop locked lockscreens! Privacy-preserving apps send purely empty opaque wake signals or `Signal/WhatsApp`-style **`HPKE`-encrypted push blobs** decrypted strictly locally inside iOS **`UNNotificationServiceExtension`** / Android background workers strictly within local user-lock privacy policies cleanly.",
+        "learningObjectives": [
+          "Eliminate sensitive PII, account balances, MFA OTPs, and private messages cleanly out of plaintext cloud `APNs`/`FCM` JSON payloads.",
+          "Implement iOS `NotificationServiceExtension` and silent wake pushes fetching encrypted payloads strictly over verified mTLS APIs cleanly."
+        ],
+        "sections": [
+          {
+            "id": "sec-lockvis",
+            "heading": "Lockscreen Redaction Defaults",
+            "bodyMarkdown": "Configure Android `VISIBILITY_PRIVATE` / redaction defaults so lockscreens show app name alerts without sensitive notification previews cleanly.",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Sending clear bank balances or chat text straight inside `APNs`/`FCM` push payloads leaks PII across OS lockscreens and vendor push servers unless encrypted end-to-end.\n\n**Key engineering focus areas for Mobile Push Notifications (`APNs`/`FCM`), Notification Service Extensions, & PII Hygiene:**\n- Eliminate sensitive PII, account balances, MFA OTPs, and private messages cleanly out of plaintext cloud `APNs`/`FCM` JSON payloads.\n- Implement iOS `NotificationServiceExtension` and silent wake pushes fetching encrypted payloads strictly over verified mTLS APIs cleanly.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:MOB:SUB-MOB-ANDROID-SELINUX",
+      "slug": "android-selinux-domains-binder-te-and-neverallow-enforcement",
+      "name": "Android `SELinux` Policy Architecture (`untrusted_app`, `isolated_app`, & `neverallow`)",
+      "parentSlug": "mobile-os-security-architecture-android-vs-ios-sandboxing",
+      "shortDescription": "Mandatory Access Control confining standard apps, zero-permission `isolated_app` WebView renderers, HAL vendor separation (`Treble`), and CTS `neverallow` checks.",
+      "secondaryDomainSlugs": ["operating-systems-internals"],
+      "difficulty": "advanced",
+      "estimatedMinutes": 30,
+      "aliases": [
+        {
+          "alias": "Android SELinux MAC",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "Android `SELinux` Policy Architecture (`untrusted_app`, `isolated_app`, & `neverallow`)",
+        "summary": "Beyond traditional Linux UIDs, Android compiles strict `SELinux` `Type Enforcement` policies gating `/dev/binder`, HAL drivers, and zero-authority `isolated_app` WebView renderers.",
+        "bodyMarkdown": "AOSP builds ship thousands of fine-grained `SELinux` rules (`te` policy verified automatically at CTS build time against hard `neverallow` invariants!): regular Play apps run strictly inside **`untrusted_app`** (`zero raw socket/netlink/hal hardware exposure!`), WebView/media codecs run further confined inside **`isolated_app`** (`no network, no filesystem opens outside passed FDs!`), and `Project Treble` cleanly separates vendor BSP HAL hardware drivers away from `system_server` processes cleanly.",
+        "learningObjectives": [
+          "Explain why `isolated_app` sandboxes neutralize browser/media RCE chains cleanly (`requiring chained kernel OR Binder IPC escape to touch network/files`).",
+          "Inspect live `ps -AZ` contexts and `dmesg avc: denied` logs cleanly when debugging AOSP/ROM permission regressions."
+        ],
+        "sections": [
+          {
+            "id": "sec-neverallow",
+            "heading": "CTS neverallow Guardrails",
+            "bodyMarkdown": "Google Android CTS certification blocks OEMs cleanly from weakening core security rules like prohibiting `system_server` direct executable memory writes.",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Beyond traditional Linux UIDs, Android compiles strict `SELinux` `Type Enforcement` policies gating `/dev/binder`, HAL drivers, and zero-authority `isolated_app` WebView renderers.\n\n**Key engineering focus areas for Android `SELinux` Policy Architecture (`untrusted_app`, `isolated_app`, & `neverallow`):**\n- Explain why `isolated_app` sandboxes neutralize browser/media RCE chains cleanly (`requiring chained kernel OR Binder IPC escape to touch network/files`).\n- Inspect live `ps -AZ` contexts and `dmesg avc: denied` logs cleanly when debugging AOSP/ROM permission regressions.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:MOB:SUB-MOB-ANDROID-BACKUP-ADB",
+      "slug": "android-backup-exfiltration-allowbackup-adb-and-logcat-leaks",
+      "name": "Android Data Exfiltration (`allowBackup`, `DataExtractionRules`, & `Logcat`/Cache Hygiene)",
+      "parentSlug": "android-encryptedsharedpreferences-keymint-and-cleartext-db-pitfalls",
+      "shortDescription": "Blocking local `adb backup` & cloud auto-backup PII spills on Android 12+ (`dataExtractionRules`), plus removing production `Log.d` token dumps and temp caches.",
+      "secondaryDomainSlugs": ["application-security-engineering"],
+      "difficulty": "beginner",
+      "estimatedMinutes": 20,
+      "aliases": [
+        {
+          "alias": "Android Backup & Logcat Hygiene",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "Android Data Exfiltration (`allowBackup`, `DataExtractionRules`, & `Logcat`/Cache Hygiene)",
+        "summary": "Default `allowBackup=\"true\"` and unstripped `Log.d` statements persist tokens across cloud backups and system logs cleanly unless disabled in release manifests and R8 configs.",
+        "bodyMarkdown": "Apps leaving `android:allowBackup=\"true\"` without Android 12+ `android:dataExtractionRules` (`disable-transfer`/`exclude` XMLs!) inadvertently upload private `SharedPreferences` and unencrypted DB caches onto user Google Drive/device-to-device backups cleanly! Simultaneously, ProGuard/R8 release configs should strip `android.util.Log.d/v` (`-assumenosideeffects`) strictly so session JWTs/passwords never spill cleanly onto diagnostic system `logcat` buffers.",
+        "learningObjectives": [
+          "Configure both `android:allowBackup=\"false\"` (pre-Android 12) and strict `dataExtractionRules` (Android 12+) cleanly.",
+          "Strip debug `Log.v/d/i` invocations at compile time inside R8/ProGuard release shrink rules cleanly."
+        ],
+        "sections": [
+          {
+            "id": "sec-clipbrd",
+            "heading": "Android 13+ Sensitive Clipboard Flag",
+            "bodyMarkdown": "Mark copied OTP/password strings explicitly via `ClipDescription.EXTRA_IS_SENSITIVE` so OS keyboard overlays mask clipboard previews cleanly.",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Default `allowBackup=\"true\"` and unstripped `Log.d` statements persist tokens across cloud backups and system logs cleanly unless disabled in release manifests and R8 configs.\n\n**Key engineering focus areas for Android Data Exfiltration (`allowBackup`, `DataExtractionRules`, & `Logcat`/Cache Hygiene):**\n- Configure both `android:allowBackup=\"false\"` (pre-Android 12) and strict `dataExtractionRules` (Android 12+) cleanly.\n- Strip debug `Log.v/d/i` invocations at compile time inside R8/ProGuard release shrink rules cleanly.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:MOB:SUB-MOB-IOS-LOCKDOWN-MODE",
+      "slug": "ios-lockdown-mode-memory-tagging-emte-and-sandbox-hardening",
+      "name": "iOS Hardening Layers (`Lockdown Mode`, `BlastDoor`, `SPTM`, & Memory Integrity `EMTE`)",
+      "parentSlug": "mobile-spyware-zero-click-imessage-blastdoor-and-sysdiagnose-dfir",
+      "shortDescription": "How Apple's extreme attack-surface reduction (`Lockdown Mode`) blocks JIT, web fonts, 2G GSM, and external USB accessories cleanly alongside hardware `SPTM`/`PAC`.",
+      "secondaryDomainSlugs": ["computer-architecture", "defensive-security-and-blue-teaming"],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 25,
+      "aliases": [
+        {
+          "alias": "iOS Lockdown Mode & SPTM",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "iOS Hardening Layers (`Lockdown Mode`, `BlastDoor`, `SPTM`, & Memory Integrity `EMTE`)",
+        "summary": "At-risk journalists and executives engage iOS `Lockdown Mode` to strip WebKit JIT compilers, complex fonts, iMessage attachments, wired locked USB data, and 2G cellular radios.",
+        "bodyMarkdown": "When advanced commercial mercenary spyware chains zero-click iMessage/WebKit parser exploits cleanly, iOS **`Lockdown Mode`** (`combined on-hardware with Secure Page Table Monitor SPTM & Enhanced Memory Tagging`) proactively cuts the highest-risk surfaces globally: disabling WebKit JavaScript `JIT` (`falling back safely to interpreter`), blocking unapproved WebFonts/SVG formats cleanly, blocking unknown FaceTime calls & shared albums, locking Lightning/USB-C data when locked, and barring 2G/unencrypted configuration profiles.",
+        "learningObjectives": [
+          "List the exact runtime attack surfaces disabled cleanly under Apple `Lockdown Mode` vs Android `Advanced Protection`.",
+          "Explain how disabling browser JIT slashes WebKit/V8 type-confusion RCE exploit availability dramatically at slight compute cost."
+        ],
+        "sections": [
+          {
+            "id": "sec-adp",
+            "heading": "Android 16 Advanced Protection Mode",
+            "bodyMarkdown": "Modern Android similarly unifies USB data lock, `2G` disablement, unknown APK sideload blocking, and `MTE` enforcement behind single-switch enterprise/user hardening.",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "At-risk journalists and executives engage iOS `Lockdown Mode` to strip WebKit JIT compilers, complex fonts, iMessage attachments, wired locked USB data, and 2G cellular radios.\n\n**Key engineering focus areas for iOS Hardening Layers (`Lockdown Mode`, `BlastDoor`, `SPTM`, & Memory Integrity `EMTE`):**\n- List the exact runtime attack surfaces disabled cleanly under Apple `Lockdown Mode` vs Android `Advanced Protection`.\n- Explain how disabling browser JIT slashes WebKit/V8 type-confusion RCE exploit availability dramatically at slight compute cost.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:MOB:SUB-MOB-ANDROID-CLIP-KEY",
+      "slug": "mobile-keyboard-caching-third-party-imes-and-screenshot-masks",
+      "name": "Mobile Input Security (`Custom Keyboards`/`IME` Risks, Auto-Correct Leaks, & Screen Masking)",
+      "parentSlug": "mobile-privacy-tracking-sdks-identifiers-and-permission-hygiene",
+      "shortDescription": "Preventing malicious cloud third-party keyboards (`IME`) from logging confidential fields, disabling autocorrect dictionaries on sensitive inputs, and screenshot security flags.",
+      "secondaryDomainSlugs": [
+        "application-security-engineering",
+        "governance-risk-and-compliance"
+      ],
+      "difficulty": "beginner",
+      "estimatedMinutes": 20,
+      "aliases": [
+        {
+          "alias": "Mobile Keyboard & Screen Input Hygiene",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "Mobile Input Security (`Custom Keyboards`/`IME` Risks, Auto-Correct Leaks, & Screen Masking)",
+        "summary": "Proper `inputType` flags force OSes to bypass keyboard learning caches cleanly and disable untrusted third-party custom keyboards strictly on password/PIN inputs.",
+        "bodyMarkdown": "Installed custom cloud keyboards (`third-party IMEs`) record keystrokes straight across apps unless properly scoped: marking password/PIN fields properly (`textPassword` / `TYPE_TEXT_FLAG_NO_SUGGESTIONS`, iOS `isSecureTextEntry = true` forcing system-default non-networked Apple Keyboard automatically!) shuts off cloud dictionary learning cleanly, while `FLAG_SECURE` / `shouldAllowExtensionPointIdentifier` MDM controls protect banking balances and MFA screens cleanly from unauthorized screen captures.",
+        "learningObjectives": [
+          "Set `textPassword` / `TYPE_TEXT_FLAG_NO_SUGGESTIONS` and iOS `isSecureTextEntry` consistently across sensitive tokens, recovery phrases, and SSNs.",
+          "Restrict untrusted third-party Keyboard extensions globally inside Corporate MDM work profiles cleanly."
+        ],
+        "sections": [
+          {
+            "id": "sec-passman",
+            "heading": "OS Autofill API Support",
+            "bodyMarkdown": "Annotate authentication inputs strictly with standard `autofillHints` (`username`/`password`) so secure native Password Managers auto-fill cleanly without inviting clipboard copy-paste!",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Proper `inputType` flags force OSes to bypass keyboard learning caches cleanly and disable untrusted third-party custom keyboards strictly on password/PIN inputs.\n\n**Key engineering focus areas for Mobile Input Security (`Custom Keyboards`/`IME` Risks, Auto-Correct Leaks, & Screen Masking):**\n- Set `textPassword` / `TYPE_TEXT_FLAG_NO_SUGGESTIONS` and iOS `isSecureTextEntry` consistently across sensitive tokens, recovery phrases, and SSNs.\n- Restrict untrusted third-party Keyboard extensions globally inside Corporate MDM work profiles cleanly.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:MOB:SUB-MOB-ANDROID-NDK-MITIG",
+      "slug": "mobile-native-ndk-c-cpp-hardening-hwasan-cfi-and-mte",
+      "name": "Hardening Mobile Native C/C++ Code (`NDK` `CFI`, `BoundSan`, `ARM MTE`, & Rust JNI/Swift)",
+      "parentSlug": "android-apk-decompilation-dex-smali-and-native-jni-auditing",
+      "shortDescription": "Compiling Android NDK `.so` shared libraries strictly with `-fstack-protector-strong`, Forward-Edge `CFI`, `BTI`/`PAC`, integer BoundSan, and Rust `cxx`/`uniffi` bindings.",
+      "secondaryDomainSlugs": ["exploit-development", "programming-and-software-engineering"],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 25,
+      "aliases": [
+        {
+          "alias": "Mobile NDK C++ Hardening",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "Hardening Mobile Native C/C++ Code (`NDK` `CFI`, `BoundSan`, `ARM MTE`, & Rust JNI/Swift)",
+        "summary": "Mobile apps shipping native C/C++ media/crypto libraries via NDK/CocoaPods must enforce Clang `CFI`, `ARM PAC/BTI`, `MTE` opt-in, and progressive Rust parser migration.",
+        "bodyMarkdown": "While Kotlin and Swift eliminate buffer overflows cleanly across high-level mobile UI layers, underlying image, audio, PDF, and SQL libraries still execute raw C/C++! Hardening native `.so` / `.dylib` bundles enables `-D_FORTIFY_SOURCE=3`, `-fstack-protector-strong`, `-fsanitize=cfi` (`Control Flow Integrity`), `ARM64 -mbranch-protection=standard` (`BTI` + `PAC`), Android `memtag-heap` MTE manifests, and migrates untrusted file/codec parsers onto memory-safe **Rust** via `uniffi` cleanly!",
+        "learningObjectives": [
+          "Audit Android `.so` libraries via `rabin2`/`readelf` cleanly verifying `NX`, `PIE`, `Full RELRO`, `Stack Canaries`, and `BTI/PAC` GNU notes.",
+          "Fuzz mobile native `JNI` file/media C++ entrypoints safely on Linux hosts cleanly via `libFuzzer` + `ASan` ahead of release."
+        ],
+        "sections": [
+          {
+            "id": "sec-16kb",
+            "heading": "16KiB Page Alignment & ABI",
+            "bodyMarkdown": "Android 15+ enforces 16KiB ELF page alignment natively—keeping NDK toolchains updated prevents both silent crashes and legacy toolchain mitigation gaps.",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Mobile apps shipping native C/C++ media/crypto libraries via NDK/CocoaPods must enforce Clang `CFI`, `ARM PAC/BTI`, `MTE` opt-in, and progressive Rust parser migration.\n\n**Key engineering focus areas for Hardening Mobile Native C/C++ Code (`NDK` `CFI`, `BoundSan`, `ARM MTE`, & Rust JNI/Swift):**\n- Audit Android `.so` libraries via `rabin2`/`readelf` cleanly verifying `NX`, `PIE`, `Full RELRO`, `Stack Canaries`, and `BTI/PAC` GNU notes.\n- Fuzz mobile native `JNI` file/media C++ entrypoints safely on Linux hosts cleanly via `libFuzzer` + `ASan` ahead of release.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:MOB:SUB-MOB-MOBILE-OAUTH-DPOP",
+      "slug": "mobile-oauth-token-binding-pkce-dpop-and-refresh-rotation",
+      "name": "Hardening Mobile API Auth: `OAuth 2.1 PKCE`, Key-Bound `DPoP`, & Rotating Refresh Tokens",
+      "parentSlug": "mobile-webview-jsbridge-attacks-and-appauth-pkce-flows",
+      "shortDescription": "Stopping stolen bearer token replay cleanly off extracted mobile storage via hardware-key-bound `RFC 9449 DPoP` proofs and backend `Refresh Token Reuse Detection`.",
+      "secondaryDomainSlugs": ["identity-and-access-security", "web-and-api-security"],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 25,
+      "aliases": [
+        {
+          "alias": "Mobile OAuth DPoP Binding",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "Hardening Mobile API Auth: `OAuth 2.1 PKCE`, Key-Bound `DPoP`, & Rotating Refresh Tokens",
+        "summary": "Pairing Keystore/Secure Enclave ephemeral keys cleanly with **`DPoP` (`RFC 9449`)** prevents attackers who steal mobile access/refresh tokens from replaying them on external scripts.",
+        "bodyMarkdown": "Plain OAuth Bearer tokens grant instantaneous permanent access cleanly anywhere an attacker copies the string! Modern mobile financial apps sender-constrain API tokens via **`RFC 9449 DPoP` (`Demonstrating Proof-of-Possession`)** signed cleanly by a non-exportable `KeyMint`/`Secure Enclave` ECDSA P-256 key (`replaying stolen JWTs from external Python curl scripts fails cryptographic DPoP-proof signature verification cleanly!`), paired strictly with rotating single-use refresh tokens detecting immediate family reuse.",
+        "learningObjectives": [
+          "Contrast replayable static Bearer tokens cleanly against sender-constrained **`DPoP`** hardware-bound mobile proofs.",
+          "Implement backend `Refresh Token Family Revocation` immediately revoking entire token chains upon detecting any replayed old refresh token."
+        ],
+        "sections": [
+          {
+            "id": "sec-appauth",
+            "heading": "AppAuth Native Library Usage",
+            "bodyMarkdown": "Always adopt audited native OAuth SDKs (`AppAuth-Android`/`iOS`) handling system browser tabs, nonce, `state`, and `S256 PKCE` automatically cleanly.",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Pairing Keystore/Secure Enclave ephemeral keys cleanly with **`DPoP` (`RFC 9449`)** prevents attackers who steal mobile access/refresh tokens from replaying them on external scripts.\n\n**Key engineering focus areas for Hardening Mobile API Auth: `OAuth 2.1 PKCE`, Key-Bound `DPoP`, & Rotating Refresh Tokens:**\n- Contrast replayable static Bearer tokens cleanly against sender-constrained **`DPoP`** hardware-bound mobile proofs.\n- Implement backend `Refresh Token Family Revocation` immediately revoking entire token chains upon detecting any replayed old refresh token.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:MOB:SUB-MOB-IOS-APP-EXTENSIONS",
+      "slug": "ios-app-extensions-app-groups-and-inter-app-keychain-sharing",
+      "name": "iOS Inter-App IPC (`App Groups`, Keychain Access Groups, `NSXPC`, & `Intents`)",
+      "parentSlug": "ios-architecture-ipa-analysis-keychain-and-url-schemes",
+      "shortDescription": "Managing shared team-ID `App Group` folders safely alongside Widgets/Share Extensions and auditing macOS/iOS **`NSXPC`** IPC service validation.",
+      "secondaryDomainSlugs": ["application-security-engineering", "operating-systems-internals"],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 25,
+      "aliases": [
+        {
+          "alias": "iOS App Groups & XPC Security",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "iOS Inter-App IPC (`App Groups`, Keychain Access Groups, `NSXPC`, & `Intents`)",
+        "summary": "Misconfigured iOS `Keychain Access Groups`, overly permissive `App Groups` shared files, and unverified `XPC` client audits expose sandbox isolation across sibling apps/widgets.",
+        "bodyMarkdown": "Apps from one developer Team ID share sandbox containers via **`App Groups`** (`group.com.vendor.shared`) and credentials via **Keychain Access Groups**. Careful scoping isolates sensitive production tokens cleanly away from third-party Share/Keyboard/Notification extensions (`avoid dumping broad access tokens inside unrestricted App Group UserDefaults!`), while privileged XPC helpers validate `NSXPCConnection` callers strictly via cryptographic **`audit_token_t` + signed Code Requirements** (`never legacy spoofable PID checks!`).",
+        "learningObjectives": [
+          "Audit iOS `entitlements` `keychain-access-groups` and `application-groups` strictly confining tokens strictly to minimum required extensions.",
+          "Verify macOS/iOS `XPC` services exclusively using verified signed `audit_token_t` entitlements rather than race-prone PIDs (`SecTaskCreateWithAuditToken`)."
+        ],
+        "sections": [
+          {
+            "id": "sec-shareext",
+            "heading": "Siri & Share Extension Leaks",
+            "bodyMarkdown": "Validate file paths and MIME types strictly inside `Share Extensions` and lock Siri Intents behind device-unlock confirmation when accessing PII.",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Misconfigured iOS `Keychain Access Groups`, overly permissive `App Groups` shared files, and unverified `XPC` client audits expose sandbox isolation across sibling apps/widgets.\n\n**Key engineering focus areas for iOS Inter-App IPC (`App Groups`, Keychain Access Groups, `NSXPC`, & `Intents`):**\n- Audit iOS `entitlements` `keychain-access-groups` and `application-groups` strictly confining tokens strictly to minimum required extensions.\n- Verify macOS/iOS `XPC` services exclusively using verified signed `audit_token_t` entitlements rather than race-prone PIDs (`SecTaskCreateWithAuditToken`).",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:MOB:SUB-MOB-BYOD-MAM-CA",
+      "slug": "mobile-conditional-access-mam-app-protection-policies-and-dlp",
+      "name": "Zero-Trust Mobile Access: `MAM` App-Protection Policies & Device Posture Attestation",
+      "parentSlug": "mobile-enterprise-security-mdm-mam-work-profiles-and-byod",
+      "shortDescription": "Blocking personal cloud save/copy-paste inside corporate Outlook/Slack via unmanaged-device **`MAM`** containers combined with Conditional Access hardware health signals.",
+      "secondaryDomainSlugs": ["identity-and-access-security", "governance-risk-and-compliance"],
+      "difficulty": "beginner",
+      "estimatedMinutes": 25,
+      "aliases": [
+        {
+          "alias": "Mobile MAM & Conditional Access",
+          "aliasType": "acronym"
+        }
+      ],
+      "revision": {
+        "title": "Zero-Trust Mobile Access: `MAM` App-Protection Policies & Device Posture Attestation",
+        "summary": "Combining App-Layer `MAM` DLP policies cleanly with Entra/Okta Conditional Access (`no jailbroken/rooted tokens!`) secures BYOD without full phone management.",
+        "bodyMarkdown": "Contractors and BYOD employees regularly resist invasive full-device corporate MDM installs! Enterprise Zero Trust resolves this cleanly via **`Mobile Application Management (MAM)`** SDK wrappers (`Intune APP`) isolating enterprise SaaS attachments/clipboard strictly inside company Outlook/Teams while rejecting `save-to-personal-iCloud/WhatsApp`—paired strictly at token issuance with **Conditional Access** denying OAuth tokens whenever Play Integrity / Apple App Attest reports rooted/compromised OS states.",
+        "learningObjectives": [
+          "Contrast Full MDM enrollment cleanly against App-Level `MAM` DLP containers for personal BYOD users.",
+          "Enforce backend Conditional Access token rules verifying MDM/Play Integrity device compliance ahead of enterprise SaaS access."
+        ],
+        "sections": [
+          {
+            "id": "sec-selwipe",
+            "heading": "Selective Corporate Wipe",
+            "bodyMarkdown": "When an employee departs, `MAM` revokes corporate keys and purges strictly work email/chat caches cleanly leaving personal family photos untouched.",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Combining App-Layer `MAM` DLP policies cleanly with Entra/Okta Conditional Access (`no jailbroken/rooted tokens!`) secures BYOD without full phone management.\n\n**Key engineering focus areas for Zero-Trust Mobile Access: `MAM` App-Protection Policies & Device Posture Attestation:**\n- Contrast Full MDM enrollment cleanly against App-Level `MAM` DLP containers for personal BYOD users.\n- Enforce backend Conditional Access token rules verifying MDM/Play Integrity device compliance ahead of enterprise SaaS access.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    }
+  ]
+}

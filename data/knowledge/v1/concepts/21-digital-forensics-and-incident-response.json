@@ -1,0 +1,711 @@
+{
+  "domainSlug": "digital-forensics-and-incident-response",
+  "wave": "m12.2",
+  "concepts": [
+    {
+      "canonicalId": "CNX:DFIR:IR-LIFECYCLE",
+      "slug": "incident-response-lifecycle-nist-sp-800-61r3",
+      "name": "Incident Response Lifecycle (NIST SP 800-61 Rev. 3)",
+      "parentSlug": null,
+      "shortDescription": "End-to-end cyber incident management integrating NIST CSF 2.0 Govern/Detect/Respond/Recover phases, triage, containment, eradication, recovery, and post-incident lessons cleanly.",
+      "secondaryDomainSlugs": [
+        "defensive-security-and-blue-teaming",
+        "governance-risk-and-compliance"
+      ],
+      "difficulty": "beginner",
+      "estimatedMinutes": 40,
+      "aliases": [
+        { "alias": "Incident Response", "aliasType": "common_term" },
+        { "alias": "NIST 800-61", "aliasType": "common_term" }
+      ],
+      "revision": {
+        "title": "Incident Response Lifecycle (NIST SP 800-61 Rev. 3)",
+        "summary": "Structured Incident Response prevents hasty tip-off mistakes—sequencing Preparation, Triage/Analysis, Evidence-Preserving Containment, Root-Cause Eradication, Verified Recovery, and Lessons Learned cleanly.",
+        "bodyMarkdown": "Panic-reimaging a compromised domain server destroys volatile memory evidence and tips off active human operators while leaving secondary backdoors untouched! Follow disciplined IR stages cleanly: **scope all compromised identities/hosts first**, capture volatile RAM/cloud logs, execute coordinated simultaneous **containment** (`isolate hosts + kill tokens + reset creds`), **eradicate** root persistence completely, and monitor cleanly post-recovery.",
+        "learningObjectives": [
+          "Avoid premature single-host tipping-off/reimaging that drives adversaries deeper into unmonitored backups cleanly.",
+          "Coordinate legal privilege, executive communications, regulatory clocks, and technical eradication cleanly."
+        ],
+        "sections": [
+          {
+            "id": "simultaneous-containment",
+            "heading": "Coordinated Containment Windows",
+            "bodyMarkdown": "Contain hosts, disable compromised AD/IdP accounts, revoke OAuth tokens, and block attacker C2 edges together cleanly rather than tipping off piece by piece.",
+            "order": 0
+          },
+          {
+            "id": "lessons-learned",
+            "heading": "Blameless Post-Incident Reviews",
+            "bodyMarkdown": "Convert root technical failures directly into prioritized engineering changes cleanly within 1–2 weeks post-closure.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:DFIR:EVIDENCE-VOLATILITY",
+      "slug": "digital-evidence-collection-chain-of-custody-and-volatility",
+      "name": "Evidence Preservation, Chain of Custody, and Order of Volatility",
+      "parentSlug": null,
+      "shortDescription": "Acquiring volatile RAM, active network states, and disk E01/AFF4 images cleanly per RFC 3227 volatility priority using hardware write-blockers and SHA-256 chain-of-custody seals.",
+      "secondaryDomainSlugs": ["governance-risk-and-compliance"],
+      "difficulty": "beginner",
+      "estimatedMinutes": 40,
+      "aliases": [
+        { "alias": "Order of Volatility", "aliasType": "common_term" },
+        { "alias": "Chain of Custody", "aliasType": "common_term" }
+      ],
+      "revision": {
+        "title": "Evidence Preservation, Chain of Custody, and Order of Volatility",
+        "summary": "Acquire the most ephemeral data first—CPU/RAM (`WinPMEM`/`AVML`) -> active sockets/processes -> NVMe disks (`E01`/write-blocked) -> immutable backups/logs—always hashing evidence immediately.",
+        "bodyMarkdown": "Simply running local Explorer/search commands alters NTFS `$STANDARD_INFORMATION` timestamps and overwrites unallocated pagefile clusters! Under **RFC 3227 Order of Volatility**, capture live RAM cleanly first before shutting down hosts cleanly (avoid destroying full-disk encryption keys and memory-only C2 beacons!), document strict **Chain of Custody** timestamps, compute cryptographic `SHA-256` hashes upon capture, and analyze strictly on read-only working copies cleanly.",
+        "learningObjectives": [
+          "Apply RFC 3227 Order of Volatility across physical endpoints, virtual snapshots, and volatile containers cleanly.",
+          "Maintain legally defensible cryptographic SHA-256 integrity hashes and custody transfer logs."
+        ],
+        "sections": [
+          {
+            "id": "ram-before-poweroff",
+            "heading": "Why Pulling the Plug Destroys Evidence",
+            "bodyMarkdown": "Hard power-off erases decrypted disk master keys, injected fileless implants, active network tables, and unencrypted clipboard data permanently!",
+            "order": 0
+          },
+          {
+            "id": "working-copies",
+            "heading": "Never Analyze Original Evidence Drives Directly",
+            "bodyMarkdown": "Verify bit-for-bit clone hashes (`dc3dd` / FTK Imager / Cloud Volume Snapshot) via hardware write blockers and investigate exclusively on verified read-only copies cleanly.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:DFIR:MEMORY-FORENSICS",
+      "slug": "memory-forensics-with-volatility-3",
+      "name": "Volatile Memory Forensics (Volatility 3 & RAM Triage)",
+      "parentSlug": null,
+      "shortDescription": "Analyzing raw RAM/hiberfil/VMEM captures via Volatility 3 (`pslist` vs `psscan`, `netscan`, `malfind` VAD anomalies, DLL lists, and kernel driver hooks cleanly).",
+      "secondaryDomainSlugs": [
+        "operating-systems-internals",
+        "malware-analysis-and-reverse-engineering"
+      ],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 45,
+      "aliases": [{ "alias": "Memory Forensics", "aliasType": "common_term" }],
+      "revision": {
+        "title": "Volatile Memory Forensics (Volatility 3 & RAM Triage)",
+        "summary": "Physical memory dumps expose DKOM-unlinked hidden processes, injected shellcode (`malfind`), unencrypted C2 socket tables, and ephemeral commands hidden completely from disk artifacts.",
+        "bodyMarkdown": "Comparing linked process lists (`windows.pslist`) cleanly against physical pool tag carving (`windows.psscan`) instantly exposes rootkits practicing Direct Kernel Object Manipulation (**DKOM**) cleanly! Combining `windows.malfind` (unbacked `PAGE_EXECUTE_READWRITE` VADs + `MZ` PE headers), `windows.cmdline`, `linux.bash`, and `windows.netscan` reconstructs post-exploitation timelines down to millisecond precision cleanly.",
+        "learningObjectives": [
+          "Detect DKOM hidden processes and unbacked `RWX` shellcode allocations systematically using Volatility 3.",
+          "Acquire clean Linux kernel RAM dumps accurately (`AVML` / `/proc/kcore` / LiME) with matching dwarf symbol ISF tables cleanly."
+        ],
+        "sections": [
+          {
+            "id": "pslist-vs-psscan",
+            "heading": "Spotting Unlinked Hidden Processes",
+            "bodyMarkdown": "Malware unlinking itself from `ActiveProcessLinks` vanishes from Task Manager cleanly—yet `psscan` carves intact `_EPROCESS` pool tags directly from raw RAM!",
+            "order": 0
+          },
+          {
+            "id": "vad-malfind",
+            "heading": "Interpreting VAD Protections Safely",
+            "bodyMarkdown": "Note JIT runtimes (Chrome V8, .NET CLR) create normal unbacked RWX/RX regions cleanly; triage `malfind` hits by inspecting parent process identity and embedded PE/shellcode disassembly!",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:DFIR:WINDOWS-ARTIFACTS",
+      "slug": "windows-endpoint-forensic-artifacts-and-execution-proof",
+      "name": "Windows Forensic Artifacts: MFT, Prefetch, ShimCache, & Evtx",
+      "parentSlug": null,
+      "shortDescription": "Reconstructing file birth/timestomping (`$MFT`/`$UsnJrnl`), evidence of execution (`Prefetch`, `Amcache`, `BAM/DAM`, `SRUM`), persistence, and Windows Event Log correlation cleanly.",
+      "secondaryDomainSlugs": ["operating-systems-internals"],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 50,
+      "aliases": [{ "alias": "Windows DFIR Artifacts", "aliasType": "common_term" }],
+      "revision": {
+        "title": "Windows Forensic Artifacts: MFT, Prefetch, ShimCache, & Evtx",
+        "summary": "Even if attackers delete dropped executables cleanly and scrub Event Logs, NTFS `$MFT`/`$UsnJrnl`, `Prefetch`, `Amcache`, and `SRUM` prove exact binary presence and execution.",
+        "bodyMarkdown": "Every Windows forensic investigation cross-references independent corroborating artifacts cleanly:\n- **NTFS Timestomping Proof:** Comparing `$STANDARD_INFORMATION` timestamps (trivially spoofable via API!) against kernel-protected **`$FILE_NAME`** (`$FN`) inside `$MFT` records instantly spots attacker timestomping cleanly!\n- **Execution Proof:** `Prefetch` (`C:\\Windows\\Prefetch/*.pf`, storing run count + last 8 run timestamps + loaded files!), `Amcache.hve` (SHA-1 hashes!), `BAM`/`DAM`, and **SRUM** (per-process network bytes sent cleanly even for deleted tools!).",
+        "learningObjectives": [
+          "Spot NTFS timestomping reliably cleanly via `$STANDARD_INFORMATION` vs `$FILE_NAME` discrepancy comparisons.",
+          "Prove binary execution cleanly using Prefetch, BAM/DAM, Amcache, SRUM, and Evtx `4688`/`7045` logs."
+        ],
+        "sections": [
+          {
+            "id": "si-vs-fn",
+            "heading": "Detecting NTFS Timestomping via `$MFT`",
+            "bodyMarkdown": "When attackers copy `cmd.exe` creation dates onto `evil.exe`, `$SI` shows `2021` while kernel-managed `$FN` creation time exposes `2026-12-13` truthfully cleanly!",
+            "order": 0
+          },
+          {
+            "id": "srum-bytes",
+            "heading": "Quantifying Data Exfiltration via SRUM (`SRUDB.dat`)",
+            "bodyMarkdown": "Windows SRUM logs hourly network bytes sent/received per binary path and user SID cleanly for 30–60 days—catching `rclone.exe` / `mega` bulk uploads accurately!",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:DFIR:LINUX-CLOUD-ARTIFACTS",
+      "slug": "linux-and-cloud-forensics-super-timeline",
+      "name": "Linux Server & Cloud DFIR Acquisition and Timelines",
+      "parentSlug": null,
+      "shortDescription": "Triage via `UAC` (`Unix-like Artifacts Collector`), `journald`/syslog/auth logs, ext4 inodes, Cloud/AWS EBS forensic snapshots, K8s compromised pod forensics, and `Plaso` supertimelines cleanly.",
+      "secondaryDomainSlugs": ["cloud-and-container-security", "operating-systems-internals"],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 45,
+      "aliases": [{ "alias": "Plaso Supertimeline", "aliasType": "common_term" }],
+      "revision": {
+        "title": "Linux Server & Cloud DFIR Acquisition and Timelines",
+        "summary": "Cloud/Linux IR freezes ephemeral compute via read-only EBS/disk snapshots cleanly inside isolated forensic AWS/GCP accounts without losing deleted `/proc/<pid>/exe` handles.",
+        "bodyMarkdown": "Container and cloud compromises punish slow IR: auto-scaling terminates pods and drops unshipped `/var/log` files! Capture **in-memory `/proc/<pid>/exe`** handles before termination (saving binaries already `unlink()`ed from disk!), copy cloud volume snapshots cleanly into an **isolated Forensic Account**, collect `journalctl`, SSH `auth.log`, systemd units, and cron spools, and merge everything cleanly with **Plaso (`log2timeline`)**.",
+        "learningObjectives": [
+          "Recover deleted-but-running Linux malware binaries cleanly directly from `/proc/<pid>/exe`.",
+          "Automate isolated cross-account EBS/VM forensic disk snapshot acquisition before instance quarantine termination cleanly."
+        ],
+        "sections": [
+          {
+            "id": "proc-exe-deleted",
+            "heading": "Capturing Unlinked Running Binaries (`/proc/<pid>/exe`)",
+            "bodyMarkdown": "Even if Linux malware runs `rm -f /tmp/implant` immediately after startup, kernel inode links remain open cleanly at `/proc/<pid>/exe` until the process exits!",
+            "order": 0
+          },
+          {
+            "id": "crtime-ext4",
+            "heading": "Linux MACB Timestamps & Ext4 `crtime`",
+            "bodyMarkdown": "Remember standard POSIX `ls -l` hides creation time (`crtime`/`btime`); use `stat`/`debugfs`/Sleuth Kit on ext4/xfs images to expose true birth times cleanly.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:DFIR:NETWORK-FORENSICS",
+      "slug": "network-packet-and-flow-incident-reconstruction",
+      "name": "Network Packet & Flow Forensics (PCAP, Zeek, & NetFlow)",
+      "parentSlug": null,
+      "shortDescription": "Reconstructing C2 beaconing, DNS exfiltration, lateral SMB/WinRM sessions, and HTTP file carving cleanly across raw PCAPng and Zeek/NetFlow logs.",
+      "secondaryDomainSlugs": [
+        "networking-and-network-security",
+        "defensive-security-and-blue-teaming"
+      ],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 40,
+      "aliases": [{ "alias": "Network Forensics", "aliasType": "common_term" }],
+      "revision": {
+        "title": "Network Packet & Flow Forensics (PCAP, Zeek, & NetFlow)",
+        "summary": "Network forensics proves whether external threat actors actually exfiltrated sensitive archives over the wire cleanly—vital for legal breach notification scoping.",
+        "bodyMarkdown": "When ransomware or infostealers execute on file servers, legal counsel urgently asks: *\"Did data leave the network?\"* Network responders analyze edge proxy TLS `bytes_out` asymmetry ratios, **Zeek `conn.log`/`files.log`**, NetFlow egress spikes to Mega/Rclone/cloud IPs, and TLS `SSLKEYLOGFILE` decrypted PCAP streams.",
+        "learningObjectives": [
+          "Distinguish normal client download traffic (`bytes_in >> bytes_out`) cleanly from bulk staging/exfiltration (`bytes_out >> bytes_in`).",
+          "Reassemble transferred HTTP/SMB objects and extract TLS SNI/JA4/X.509 IOCs cleanly from PCAPng traces."
+        ],
+        "sections": [
+          {
+            "id": "egress-ratios",
+            "heading": "Producer/Consumer Byte Ratio Profiling",
+            "bodyMarkdown": "Workstations uploading tens of gigabytes over HTTPS to unfamiliar consumer cloud ASNs show distinctive flipped upload ratios immediately cleanly.",
+            "order": 0
+          },
+          {
+            "id": "zeek-pivot",
+            "heading": "Tracing Lateral SMB/Kerberos Pivots Across Internal Flows",
+            "bodyMarkdown": "Internal Zeek `smb_files.log`, `kerberos.log`, and `dce_rpc.log` reconstruct exact lateral `PsExec`/service uploads across hosts.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:DFIR:CLOUD-BREACH-IR",
+      "slug": "cloud-and-identity-intrusion-investigation",
+      "name": "Cloud Control-Plane & Identity Intrusion Investigation (BEC / Cloud IR)",
+      "parentSlug": "linux-and-cloud-forensics-super-timeline",
+      "shortDescription": "Investigating Entra/Okta token hijack Business Email Compromise (`BEC` inbox forwarding rules, OAuth app abuse) alongside AWS CloudTrail persistence and credential rotation cleanly.",
+      "secondaryDomainSlugs": ["cloud-and-container-security", "identity-and-access-security"],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 40,
+      "aliases": [{ "alias": "Cloud & BEC IR", "aliasType": "common_term" }],
+      "revision": {
+        "title": "Cloud Control-Plane & Identity Intrusion Investigation (BEC / Cloud IR)",
+        "summary": "Cloud & SaaS intrusions move at API speed—requiring immediate Unified Audit Log export, inbox rule purging, OAuth grant revocation, AND full refresh-token kill switches.",
+        "bodyMarkdown": "Merely resetting a BEC victim's password fails catastrophically if the attacker already registered a persistent rogue Authenticator app, created hidden M365 `Move-to-RSS/Delete` invoice-forwarding Inbox rules cleanly, OR consented an external rogue OAuth mail-reading app! Coordinated Cloud/Identity IR exports logs cleanly, revokes **all active refresh tokens (`Revoke-MgUserSignInSession`)**, purges rogue MFA/OAuth/inbox rules cleanly, and audits outgoing emails for secondary supply-chain phishing.",
+        "learningObjectives": [
+          "Investigate Microsoft 365 / Google Workspace BEC compromises end-to-end cleanly (Inbox rules, MFA methods, OAuth apps, `MailItemsAccessed`).",
+          "Revoke leaked AWS STS session tokens safely (`RevokeOldSessionPolicy` time-cutoff condition!) because IAM role sessions outlive access key deletion until revoked cleanly."
+        ],
+        "sections": [
+          {
+            "id": "sts-revocation",
+            "heading": "Attaching `AWSRevokeOlderSessions` Policy Cutoffs",
+            "bodyMarkdown": "Stolen temporary EC2 `ASIA...` STS tokens remain valid up to 1–12 hours cleanly unless an explicit inline policy denies requests issued *before* `aws:TokenIssueTime < containmentTimestamp`!",
+            "order": 0
+          },
+          {
+            "id": "bec-rules",
+            "heading": "Exposing Hidden Mailbox Persistence",
+            "bodyMarkdown": "Query `Get-InboxRule`, `Get-TransportRule`, and Azure/Entra `ServicePrincipal` consent grants cleanly during every employee phish incident.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:DFIR:ERADICATION-RECOV",
+      "slug": "systematic-eradication-persistence-sweeps-and-re-entry",
+      "name": "Eradication, Persistence Sweeps, and Dual `krbtgt` Reset",
+      "parentSlug": "incident-response-lifecycle-nist-sp-800-61r3",
+      "shortDescription": "Ensuring attackers cannot walk cleanly back inside post-remediation: rotating Golden-Ticket `krbtgt` twice cleanly (>10h apart), sweeping all web shells/RMMs/SSH keys, and hardening entry flaws.",
+      "secondaryDomainSlugs": [
+        "identity-and-access-security",
+        "defensive-security-and-blue-teaming"
+      ],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 35,
+      "aliases": [{ "alias": "Persistence Eradication", "aliasType": "common_term" }],
+      "revision": {
+        "title": "Eradication, Persistence Sweeps, and Dual `krbtgt` Reset",
+        "summary": "Adversaries routinely install backup SSH keys, unapproved remote RMM agents (`AnyDesk`, `ScreenConnect`), web shells, and Golden Ticket trust keys (`krbtgt`) requiring complete clean sweeps.",
+        "bodyMarkdown": "Because Active Directory Kerberos KDC retains both current AND **previous** (`n-1`) `krbtgt` keys gracefully across migrations, resetting `krbtgt` *once* still validates forged Golden Tickets minted cleanly with the old hash! Perform a **controlled dual `krbtgt` rotation** spaced safely `>= 10–24 hours` apart (exceeding maximum TGT lifetime + AD replication latency) after sweeping Tier-0 backdoors.",
+        "learningObjectives": [
+          "Explain why double `krbtgt` password resets (`10–24h` apart) are mandatory to evict AD Golden Tickets without breaking legitimate domain replication.",
+          "Sweep enterprise assets systematically for backdoor RMM software, web shells, SSH authorized keys, and rogue OAuth apps cleanly before declaring recovery complete."
+        ],
+        "sections": [
+          {
+            "id": "double-krbtgt",
+            "heading": "Double `krbtgt` Reset Timing Rules",
+            "bodyMarkdown": "Resetting twice in 5 seconds invalidates valid user sessions simultaneously and causes Kerberos outages; wait >10 hours (`MaxTicketAge`) between reset #1 and reset #2 cleanly!",
+            "order": 0
+          },
+          {
+            "id": "rmm-sweeps",
+            "heading": "Hunting Unauthorized Dual-Use RMM Agents",
+            "bodyMarkdown": "Threat groups replace noisy custom malware cleanly with legitimate IT remote tools (`ScreenConnect`, `Atera`, `Splashtop`, `MeshCentral`) installed stealthily as Windows Services.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:DFIR:EVTX-LOGS-WINDOWS",
+      "slug": "windows-event-log-forensics-security-powershell-rdp",
+      "name": "Windows Event Log Correlation (Security, PowerShell, RDP, Task)",
+      "parentSlug": "windows-endpoint-forensic-artifacts-and-execution-proof",
+      "shortDescription": "Interpreting Logon Types (`2`, `3`, `7`, `10`), Security EID `4624/4625/4672/4768/4769/4720`, Service EID `7045`/`4697`, RDP TerminalServices, and detecting Event Log clearing (`1102`/`104`).",
+      "secondaryDomainSlugs": ["defensive-security-and-blue-teaming"],
+      "difficulty": "beginner",
+      "estimatedMinutes": 35,
+      "aliases": [{ "alias": "Evtx Forensics", "aliasType": "common_term" }],
+      "revision": {
+        "title": "Windows Event Log Correlation (Security, PowerShell, RDP, Task)",
+        "summary": "Windows Event Logs connect authentication sources (`IpAddress` in EID `4624` + `TerminalServices-LocalSessionManager`) directly to service creation (`7045`) and cleared-log tampering (`1102`).",
+        "bodyMarkdown": "Key Event IDs clarify attacker footsteps immediately cleanly: **4624** Logon Types (`3` Network SMB/WinRM vs `10` Interactive RDP!), **7045/4697** new service installation (`PsExec`/`cobalt` random 8-char `.exe`), **1102 / System 104** audit log wipe (check remote SIEM before local wipe!), and **`Microsoft-Windows-TerminalServices-LocalSessionManager` 21/24/25** tracking remote RDP source IPs cleanly.",
+        "learningObjectives": [
+          "Interpret Windows `4624` Logon Types (`2`, `3`, `7`, `9` NewCredentials, `10`) accurately cleanly during lateral-movement tracing.",
+          "Recover wiped `.evtx` insight via SIEM forwards, Shadow Copies (`VSS`), and untouched ancillary channel logs (`RDP`/`PowerShell`/`Defender`)."
+        ],
+        "sections": [
+          {
+            "id": "logon-type-9",
+            "heading": "Spotting `Logon Type 9` (`NewCredentials`) Token Reuse",
+            "bodyMarkdown": "Tools running `sekurlsa::pth` (`RunAs /netonly`) create local Logon Type 9 events cleanly revealing credential-theft lateral injection!",
+            "order": 0
+          },
+          {
+            "id": "evtx-channels",
+            "heading": "Checking Secondary Non-Security Channels",
+            "bodyMarkdown": "Attackers routinely run `wevtutil cl Security` while completely forgetting `Sysmon`, `PowerShell/Operational` (`4104`), `WMI-Activity`, and `TaskScheduler` channels!",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:DFIR:MACOS-MOBILE-TRIAGE",
+      "slug": "macos-unified-logs-fsevents-and-artifact-triage",
+      "name": "macOS Forensics: Unified Logs, LaunchAgents, & Quarantine Events",
+      "parentSlug": "linux-and-cloud-forensics-super-timeline",
+      "shortDescription": "Investigating macOS persistence (`LaunchAgents`/`LaunchDaemons`), `LSQuarantine` download SQLite history, `FSEvents`, TCC SQLite grants, and Apple Unified Logs (`log show`).",
+      "secondaryDomainSlugs": ["operating-systems-internals"],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 35,
+      "aliases": [{ "alias": "macOS Forensics", "aliasType": "common_term" }],
+      "revision": {
+        "title": "macOS Forensics: Unified Logs, LaunchAgents, & Quarantine Events",
+        "summary": "macOS preserves rich forensic SQLite trails across QuarantineEventsV2, TCC.db privacy permissions, LaunchAgents, and structured Unified Logs (`tracev3`).",
+        "bodyMarkdown": "Unlike plain text `/var/log` on Linux, macOS records dense ephemeral execution/authentication data inside compressed **`Unified Logs` (`/var/db/diagnostics/*.tracev3`)**, plus persistent download origins cleanly inside `~/Library/Preferences/com.apple.LaunchServices.QuarantineEventsV2`, privacy overrides in `TCC.db`, and `.plist` autoruns cleanly across `/Library/LaunchDaemons` and user `LaunchAgents`.",
+        "learningObjectives": [
+          "Extract historical browser/AirDrop URLs reliably from `QuarantineEventsV2` and Extended Attributes cleanly.",
+          "Collect Apple Unified Logs (`log collect`) promptly before ring-buffer eviction erases volatile auth/TCC clues."
+        ],
+        "sections": [
+          {
+            "id": "quarantine-db",
+            "heading": "Correlating `QuarantineEventsV2` URLs",
+            "bodyMarkdown": "Even when downloaded `.dmg` or `.pkg` installers get deleted later cleanly, `QuarantineEventsV2` retains download timestamp + exact referrer & origin URL!",
+            "order": 0
+          },
+          {
+            "id": "plist-persistence",
+            "heading": "Auditing LaunchAgents & `BTM` (Background Task Mgmt)",
+            "bodyMarkdown": "macOS Ventura+ `sfltool dumpbtm` enumerates registered LaunchAgents, Login Items, and authorized background daemons centrally.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:DFIR:NTFS-MFT-USN",
+      "slug": "ntfs-file-system-forensics-mft-usnjrnl-and-logfile",
+      "name": "NTFS Forensics: `$MFT`, `$UsnJrnl`, `$LogFile`, & Volume Shadow Copies",
+      "parentSlug": "windows-endpoint-forensic-artifacts-and-execution-proof",
+      "shortDescription": "Parsing resident small files directly inside `$MFT`, tracing rapid create/rename/delete malware droppers via `$UsnJrnl:$J`, and checking surviving `VSS` snapshots safely cleanly.",
+      "secondaryDomainSlugs": ["operating-systems-internals"],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 35,
+      "aliases": [{ "alias": "NTFS $MFT Forensics", "aliasType": "common_term" }],
+      "revision": {
+        "title": "NTFS Forensics: `$MFT`, `$UsnJrnl`, `$LogFile`, & Volume Shadow Copies",
+        "summary": "Even when attackers delete staging zips or tools promptly, `$MFT` records small `< ~700`-byte resident files verbatim while `$UsnJrnl` tracks exact creation/rename/deletion bursts.",
+        "bodyMarkdown": "In NTFS, **every file is described cleanly by a 1024-byte `$MFT` entry**! Small batch/PS1 scripts (`< ~700` bytes) fit directly *resident* inside the `$MFT` record itself—surviving file deletion intact until overwritten! Pairing **`MFTECmd`** over `$MFT` + `$UsnJrnl:$J` uncovers deleted tool staging, bulk file renames (`ransomware extensions`), and `$SI vs $FN` timestomping cleanly.",
+        "learningObjectives": [
+          "Recover small resident scripts cleanly directly from parsed `$MFT` structures after deletion.",
+          "Reconstruct ransomware file-extension mass-renaming and staging timelines reliably via `$UsnJrnl` (`DATA_TRUNCATION`, `FILE_DELETE`)."
+        ],
+        "sections": [
+          {
+            "id": "resident-data",
+            "heading": "Resident vs Non-Resident Data Attributes",
+            "bodyMarkdown": "Small webshells, config files, and ransom notes sit directly inside `$MFT` `0x80 $DATA` headers cleanly without allocating external disk clusters!",
+            "order": 0
+          },
+          {
+            "id": "zone-id-ads",
+            "heading": "Inspecting `Zone.Identifier` Alternate Data Streams",
+            "bodyMarkdown": "Checking hidden `:Zone.Identifier` ADS metadata reveals browser referrer URLs (`HostUrl`, `ReferrerUrl`) on downloaded malware executables cleanly!",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:DFIR:BROWSER-USB-DFIR",
+      "slug": "browser-sqlite-history-and-windows-usb-forensics",
+      "name": "Browser SQLite Forensics & External USB Device Attribution",
+      "parentSlug": "windows-endpoint-forensic-artifacts-and-execution-proof",
+      "shortDescription": "Analyzing Chrome/Edge/Firefox History/Downloads/Extensions SQLite tables alongside `SYSTEM\\CurrentControlSet\\Enum\\USBSTOR` serial attribution and LNK/JumpList file-open tracking cleanly.",
+      "secondaryDomainSlugs": ["operating-systems-internals", "governance-risk-and-compliance"],
+      "difficulty": "beginner",
+      "estimatedMinutes": 30,
+      "aliases": [{ "alias": "USB & Browser Forensics", "aliasType": "common_term" }],
+      "revision": {
+        "title": "Browser SQLite Forensics & External USB Device Attribution",
+        "summary": "Insider threat & initial-access triage correlate browser SQLite download logs, LNK/ShellBag/JumpList folders, and USBSTOR hardware serials cleanly to prove what files moved externally cleanly.",
+        "bodyMarkdown": "When investigating intellectual property theft or rogue USB payload delivery, Windows **`SYSTEM\\Enum\\USBSTOR` + `setupapi.dev.log` + `MountPoints2`** log unique manufacturer hardware serial numbers, first/last plug timestamps, and assigned drive letters—while **LNK files, AutomaticDestinations JumpLists, and ShellBags** prove exact folders & files opened even inside deleted external USB drives cleanly!",
+        "learningObjectives": [
+          "Prove external USB thumb-drive serial insertion timelines and exact accessed files via `USBSTOR` + `LNK` + `ShellBags`.",
+          "Remember SQLite `WAL`/`SHM` uncheckpointed journal files when parsing live Chrome/Edge browser databases cleanly!"
+        ],
+        "sections": [
+          {
+            "id": "sqlite-wal",
+            "heading": "Always Collect `-wal` & `-shm` Journals",
+            "bodyMarkdown": "Recent browser downloads and logins live inside `-wal` uncommitted journals—copying ONLY the base `.sqlite` database loses the newest intrusion activity!",
+            "order": 0
+          },
+          {
+            "id": "shellbags-proof",
+            "heading": "ShellBags Proving Directory Viewing",
+            "bodyMarkdown": "`UsrClass.dat` ShellBags persist folder browse evidence cleanly even after USB sticks unplug or attacker folders get wiped!",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:DFIR:WEB-APP-EXPLOIT-LOGS",
+      "slug": "web-server-rce-sql-injection-and-webshell-forensics",
+      "name": "Web Server Compromise Forensics: Access Logs & Web Shells",
+      "parentSlug": "linux-and-cloud-forensics-super-timeline",
+      "shortDescription": "Distinguishing noisy automated vulnerability scans cleanly from actual successful exploitation cleanly in HTTP access logs (`bytes_sent` spikes, `POST 200` on CMS uploads, `stderr` errors, unusual `www-data` children).",
+      "secondaryDomainSlugs": ["web-and-api-security", "defensive-security-and-blue-teaming"],
+      "difficulty": "beginner",
+      "estimatedMinutes": 30,
+      "aliases": [{ "alias": "Web Shell Forensics", "aliasType": "common_term" }],
+      "revision": {
+        "title": "Web Server Compromise Forensics: Access Logs & Web Shells",
+        "summary": "Every web server receives thousands of noisy 404 scanners daily cleanly; responders isolate actual compromise cleanly by hunting anomalous `POST 200` targets and abnormal `www-data`/`w3wp.exe` child shells!",
+        "bodyMarkdown": "Spotting `nmap` / SQLi scanners in nginx `access.log` proves scanning—NOT breach! Look for **high-signal transition proofs**: unusual `POST /assets/shell.php 200`, sudden tiny `GET` probes immediately preceding huge zip/SQL `bytes_sent` spikes (`dump exfiltration`), PHP/Java `.jsp` files modified outside CI deploy timestamps, and `w3wp.exe` / `nginx` / `node` spawning `whoami`/`curl`/`cmd.exe` cleanly.",
+        "learningObjectives": [
+          "Isolate true exploitation hits cleanly inside gigabytes of noisy automated internet HTTP scan logs.",
+          "Inspect file creation timestamps + git/checksum diffs cleanly across web roots to spot planted obfuscated web shells."
+        ],
+        "sections": [
+          {
+            "id": "post-200-triage",
+            "heading": "Filtering `404`/`400` Noise to Catch `POST 200` Web Shells",
+            "bodyMarkdown": "Genuine planted web shells return repetitive small `POST 200` interactive commands to rare static file URIs from single attacker IPs!",
+            "order": 0
+          },
+          {
+            "id": "git-diff-clean",
+            "heading": "Diffing Live Web Root Against Immutable CI Image",
+            "bodyMarkdown": "Running an integrity diff comparing production containers/web roots cleanly against known CI artifact manifests locates rogue modified `.php`/`.jsp`/`.js` backdoors immediately.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:DFIR:VOLATILITY-PLUGINS",
+      "slug": "advanced-ram-analysis-handles-registry-and-netscan",
+      "name": "Volatility 3 Deep-Dive: Handles, Injected DLLs, & In-Memory Artifacts",
+      "parentSlug": "memory-forensics-with-volatility-3",
+      "shortDescription": "Cross-checking `windows.pstree`, `dlllist` vs `ldrmodules` (unlinked hidden DLLs!), `netscan` orphan sockets, `cmdline`, and in-memory YARA scans cleanly during incident RAM analysis.",
+      "secondaryDomainSlugs": [
+        "malware-analysis-and-reverse-engineering",
+        "operating-systems-internals"
+      ],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 35,
+      "aliases": [{ "alias": "RAM Artifact Correlation", "aliasType": "common_term" }],
+      "revision": {
+        "title": "Volatility 3 Deep-Dive: Handles, Injected DLLs, & In-Memory Artifacts",
+        "summary": "Beyond process listings, RAM captures expose unlinked DLLs (`ldrmodules` False/False/False flags), closed socket residuals (`netscan`), mutex handles (`handles`), and in-memory commands cleanly.",
+        "bodyMarkdown": "Even if malware unlinks a malicious DLL cleanly from `InLoadOrderModuleList` (`PEB` hiding), Windows VAD kernel structures retain the file backing (`windows.ldrmodules` prints `InLoad=False, InInit=False, InMem=False`!)—instantly catching stealthy loaded DLLs! Pair cleanly with `yarascan` directly across captured memory images cleanly to catch unpacked stage-2 strings completely stripped from disk.",
+        "learningObjectives": [
+          "Spot PEB-unlinked injected DLLs reliably via `windows.ldrmodules` VAD discrepancies cleanly.",
+          "Run `yarascan` directly across decrypted live RAM to extract C2 configurations erased cleanly by packers on disk."
+        ],
+        "sections": [
+          {
+            "id": "ldrmodules",
+            "heading": "Catching Hidden DLLs With `ldrmodules`",
+            "bodyMarkdown": "Genuine system DLLs register consistently across all three PEB module lists; unlinked rogue implants mismatch VAD memory backing cleanly.",
+            "order": 0
+          },
+          {
+            "id": "netscan-closed",
+            "heading": "Recovering Recently Closed TCP Sockets",
+            "bodyMarkdown": "`windows.netscan` carves deallocated TCP endpoint pool tags still sitting in non-paged RAM even after malware tears connections down!",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:DFIR:CONTAINER-K8S-IR",
+      "slug": "forensics-in-ephemeral-containers-and-kubernetes-clusters",
+      "name": "Incident Response in Containers & Kubernetes Clusters",
+      "parentSlug": "linux-and-cloud-forensics-super-timeline",
+      "shortDescription": "Handling running compromised pods safely: pausing/snapshotting via `kubectl debug` / container checkpoints without immediate `kubectl delete pod` evidence destruction, diffing `overlayfs` upperdir cleanly.",
+      "secondaryDomainSlugs": ["cloud-and-container-security", "operating-systems-internals"],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 35,
+      "aliases": [{ "alias": "Kubernetes DFIR", "aliasType": "common_term" }],
+      "revision": {
+        "title": "Incident Response in Containers & Kubernetes Clusters",
+        "summary": "Deleting a compromised Kubernetes pod destroys writable `overlayfs` layers and volatile RAM instantly! Isolate via Quarantine `NetworkPolicy` first, inspect `upperdir`, and preserve node/container checkpoints.",
+        "bodyMarkdown": "Remember a compromised pod's **writable runtime changes** live entirely cleanly inside the host node's `overlay2/.../diff` (**upperdir**) folder plus volatile memory! Rather than firing panic `kubectl delete pod` commands blindly, apply a **`Deny All` isolation NetworkPolicy** first to sever C2 immediately cleanly while preserving container stdout logs, `/proc` handles, and node `overlayfs` upperdir artifacts cleanly before eviction!",
+        "learningObjectives": [
+          "Isolate compromised Kubernetes pods cleanly with deny-all NetworkPolicies without destroying ephemeral volatile/overlayfs evidence first.",
+          "Inspect `overlayfs` `upperdir` diffs cleanly on worker nodes isolating every attacker-created binary after container start."
+        ],
+        "sections": [
+          {
+            "id": "network-quarantine-k8s",
+            "heading": "Step 1: Quarantine Pod NetworkPolicy Before Deletion",
+            "bodyMarkdown": "Tagging the compromised pod `quarantine=true` with a pre-staged default-deny `NetworkPolicy` drops outbound C2 & internal lateral pivots cleanly in 1 second while preserving RAM/overlayfs!",
+            "order": 0
+          },
+          {
+            "id": "upperdir-diff",
+            "heading": "Pinpointing Attacker Drops in `overlayfs upperdir`",
+            "bodyMarkdown": "Anything inside a running container's `upperdir` was created *after* image boot cleanly—making malware dropper triage instantaneous!",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:DFIR:IR-PLAYBOOKS-TABLETOP",
+      "slug": "ir-playbooks-tabletop-exercises-and-legal-privilege",
+      "name": "IR Playbooks, Tabletop Exercises, & Attorney-Client Privilege",
+      "parentSlug": "incident-response-lifecycle-nist-sp-800-61r3",
+      "shortDescription": "Testing ransomware/cloud/BEC decision loops cleanly under realistic time pressure, preserving external counsel investigation privilege safely, and avoiding premature unverified external statements cleanly.",
+      "secondaryDomainSlugs": ["governance-risk-and-compliance"],
+      "difficulty": "beginner",
+      "estimatedMinutes": 30,
+      "aliases": [{ "alias": "Incident Tabletops & Legal IR", "aliasType": "common_term" }],
+      "revision": {
+        "title": "IR Playbooks, Tabletop Exercises, & Attorney-Client Privilege",
+        "summary": "Tabletop rehearsals flush hidden bottlenecks (`missing BitLocker keys`, `offline communication plans`, `legal notification counsel approvals`) calmly long before real attackers strike.",
+        "bodyMarkdown": "Crucial operational governance prevents real crisis missteps cleanly: involve **External Incident Counsel early** on potential regulated breaches cleanly keeping sensitive legal-review drafts cleanly distinct from objective factual telemetry logs, test realistic scenarios (`SaaS vendor supply breach`, `AD/ransomware lockout`, `Cloud key leak`) bi-annually across IT, Legal, PR, and Security together!",
+        "learningObjectives": [
+          "Coordinate cross-functional executive, legal, PR, IT, and technical SOC steps seamlessly in crisis tabletops.",
+          "Separate strictly verified forensic facts cleanly from early unconfirmed hypotheses inside written crisis notes."
+        ],
+        "sections": [
+          {
+            "id": "factual-notes",
+            "heading": "Evidence-Only Fact Logging Discipline",
+            "bodyMarkdown": "Write exact observed facts cleanly inside shared response logs (`IP X accessed bucket Y at timestamp Z`), avoiding loose emotional speculation ('we got totally hacked everywhere!').",
+            "order": 0
+          },
+          {
+            "id": "retainer-readiness",
+            "heading": "Pre-Approved DFIR Retainers & Cyber Insurance",
+            "bodyMarkdown": "Pre-vet legal breach counsel and external DFIR responders cleanly *before* emergencies occur rather than negotiating contracts cleanly at 2 AM during active extortion!",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:DFIR:ROOT-CAUSE-TIMELINES",
+      "slug": "forensic-supertimeline-correlation-and-anti-forensics",
+      "name": "Supertimeline Correlation (`Plaso`) & Countering Anti-Forensics",
+      "parentSlug": "digital-evidence-collection-chain-of-custody-and-volatility",
+      "shortDescription": "Merging filesystem MACB, Evtx, Registry, Prefetch, Browser, & Firewall events cleanly into UTC micro-timelines cleanly while catching timestamp forgery (`timestomping`) and `wevtutil`/file wiping.",
+      "secondaryDomainSlugs": ["defensive-security-and-blue-teaming"],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 35,
+      "aliases": [{ "alias": "Forensic Timelining", "aliasType": "common_term" }],
+      "revision": {
+        "title": "Supertimeline Correlation (`Plaso`) & Countering Anti-Forensics",
+        "summary": "Targeted incident mini-timelines around confirmed pivot timestamps uncover exact initial patient-zero causality cleanly without drowning in multi-million-line full-disk Plaso exports.",
+        "bodyMarkdown": "Running raw `log2timeline` across 2TB disks blindly emits tens of millions of noisy OS cache timestamps! Disciplined responders slice **targeted focal timelines** cleanly (`±24 hours around key logon/malware birth alerts`) combining MFT `$FN`, Prefetch, Amcache, Evtx, & Firewall streams cleanly—spotting anti-forensic gaps (`cleared Evtx logs`, sub-second `$SI` zeroed nanoseconds `0000000` revealing Metasploit `timestomp`) cleanly!",
+        "learningObjectives": [
+          "Slice focused forensic timelines cleanly around pivotal initial-access and lateral-movement triggers.",
+          "Spot telltale anti-forensic artifacts (`cleared event IDs`, zeroed `$SI` sub-second stamps, cipher/sdelete wipe gaps)."
+        ],
+        "sections": [
+          {
+            "id": "mini-timelines",
+            "heading": "Targeted Triage Over Multi-GB Noise",
+            "bodyMarkdown": "Filter noisy harmless browser favicon updates and Windows Update chatter aggressively when slicing focal incident timelines.",
+            "order": 0
+          },
+          {
+            "id": "anti-forensics-gap",
+            "heading": "Absence of Evidence as Positive Signal",
+            "bodyMarkdown": "A sudden 4-hour empty Evtx gap paired with `Event ID 1102 / System 104` or `$UsnJrnl` deletion proves deliberate tampering cleanly—correlate directly against remote central SIEM logs!",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:DFIR:EXFIL-QUANTIFY",
+      "slug": "assessing-data-exfiltration-scope-for-breach-triage",
+      "name": "Investigating Data Staging & Confirming Exfiltration Scope",
+      "parentSlug": "network-packet-and-flow-incident-reconstruction",
+      "shortDescription": "Proving or ruling out theft cleanly for legal/GDPR clocks cleanly using archive creation traces (`7z.exe`/`tar` + temp dirs), LNK/ShellBags folder reads, SRUM transfer bytes, S3 `GetObject`, and firewall egress flows.",
+      "secondaryDomainSlugs": ["governance-risk-and-compliance"],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 35,
+      "aliases": [{ "alias": "Exfiltration Triage", "aliasType": "common_term" }],
+      "revision": {
+        "title": "Investigating Data Staging & Confirming Exfiltration Scope",
+        "summary": "Answering regulatory notification mandates cleanly hinges on proving *which exact files* were touched, archived (`7z`/`rar`), and actually transmitted out cleanly via network/cloud telemetry.",
+        "bodyMarkdown": "Ransomware encryption alone does not verify whether sensitive files were stolen prior to encryption cleanly! Check **staging clues** (`7z.exe`, `rar`, `robocopy` command history + large `.part` zips deleted cleanly inside `$MFT/$UsnJrnl`), **SRUM per-app upload byte counts**, **rclone/WinSCP/Mega configs/telemetry**, S3 `GetObject` logs, and edge proxy egress bursts cleanly!",
+        "learningObjectives": [
+          "Correlate host compression staging (`$UsnJrnl` + `7z` cmdlines) cleanly with SRUM and edge egress flows to prove theft volume.",
+          "Report evidence-backed findings carefully distinguishing 'Confirmed Access/Staging' from 'Confirmed External Transmission'."
+        ],
+        "sections": [
+          {
+            "id": "staging-vs-exfil",
+            "heading": "Directory Staging vs Proven Network Egress",
+            "bodyMarkdown": "Correlating an attacker running `7z a -p finance.7z` followed by `rclone.exe` pushing 4.2GB (`SRUM`) to external storage provides indisputable proof cleanly.",
+            "order": 0
+          },
+          {
+            "id": "s3-data-logs",
+            "heading": "S3 Object-Access Scoping for Cloud Breaches",
+            "bodyMarkdown": "Without S3 Data Events or Server Access Logs enabled cleanly *prior* to breach, proving which buckets/objects were NOT downloaded becomes nearly impossible legally!",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:DFIR:MOBILE-IR-TRIAGE",
+      "slug": "mobile-device-compromise-triage-mvt-and-sysdiagnose",
+      "name": "Mobile Compromise Triage (iOS Sysdiagnose / MVT & Android ADB)",
+      "parentSlug": "linux-and-cloud-forensics-super-timeline",
+      "shortDescription": "Inspecting mobile spyware & malicious profile/MDM indicators non-invasively cleanly using Amnesty `MVT` (`Mobile Verification Toolkit`) on iOS encrypted backups, `sysdiagnose`, and Android `adb bugreport`.",
+      "secondaryDomainSlugs": ["mobile-security"],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 30,
+      "aliases": [{ "alias": "Mobile Forensics & MVT", "aliasType": "common_term" }],
+      "revision": {
+        "title": "Mobile Compromise Triage (iOS Sysdiagnose / MVT & Android ADB)",
+        "summary": "Encrypted iOS backups, DataUsage SQLite tables, Shutdown logs, and Android bugreports let responders screen VIP devices cleanly for Pegasus-class spyware and rogue sideloads without jailbreaking.",
+        "bodyMarkdown": "Executives, journalists, and admins face targeted iOS/Android commercial spyware alongside malicious enterprise MDM profile sideloads! Using **`MVT` (`mvt-ios` / `mvt-android`)** cleanly parses unencrypted `Shutdown.log` persistence paths, SMS phishing links, Safari WebKit histories, and unexpected background `DataUsage.sqlite` binary uploads against curated spyware IOCs securely.",
+        "learningObjectives": [
+          "Acquire forensic iOS local encrypted backups + `sysdiagnose` bundles safely without corrupting mobile state cleanly.",
+          "Inspect suspicious enterprise MDM profiles, Accessibility grants (`Android`), and unexpected background daemon network traffic cleanly."
+        ],
+        "sections": [
+          {
+            "id": "ios-shutdown-log",
+            "heading": "Why iOS `Shutdown.log` Matters",
+            "bodyMarkdown": "Apple `sysdiagnose` stores lingering process paths alive at shutdown time—repeatedly exposing ephemeral in-memory spyware paths cleanly across reboots!",
+            "order": 0
+          },
+          {
+            "id": "lockdown-mode",
+            "heading": "Apple Lockdown Mode & Reboot Hygiene",
+            "bodyMarkdown": "For high-risk targets, enabling Apple Lockdown Mode drastically shrinks zero-click iMessage/WebKit/JIT parser exposure cleanly.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    }
+  ]
+}

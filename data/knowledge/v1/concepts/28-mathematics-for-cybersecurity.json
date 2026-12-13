@@ -1,0 +1,1899 @@
+{
+  "domainSlug": "mathematics-for-cybersecurity",
+  "wave": "m12.3",
+  "concepts": [
+    {
+      "canonicalId": "CNX:MATH:MODULAR-NUMBER-THEORY",
+      "slug": "modular-arithmetic-euclid-gcd-fermat-euler-and-crt",
+      "name": "Number Theory Foundations: Modular Rings, Extended Euclid (`GCD`), & `CRT`",
+      "parentSlug": null,
+      "shortDescription": "Congruence arithmetic `(mod n)`, Bézout coefficients & Extended Euclidean modular inverses, Euler's `phi(n)`, Fermat's Little Theorem, and Chinese Remainder Theorem.",
+      "secondaryDomainSlugs": [
+        "cryptography-and-post-quantum-cryptography",
+        "computer-science-fundamentals"
+      ],
+      "difficulty": "beginner",
+      "estimatedMinutes": 40,
+      "aliases": [
+        {
+          "alias": "Modular Arithmetic & CRT",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "Number Theory Foundations: Modular Rings, Extended Euclid (`GCD`), & `CRT`",
+        "summary": "Modular integers (`Z/nZ`), Extended Euclidean inverses (`e*d = 1 mod phi(n)`), and the Chinese Remainder Theorem form the algebraic bedrock of RSA, Diffie-Hellman, and Hastad broadcast attacks.",
+        "bodyMarkdown": "Public-key cryptography turns elementary integer congruences directly into trapdoor math: **Extended Euclid (`ax + by = gcd(a, b)`)** exists iff `gcd(a, n) = 1`—generating RSA decryption exponent `d` cleanly (`and explaining why batch-GCD exposes shared primes across careless IoT fleets!`); **Fermat/Euler's Theorem (`a^phi(n) = 1 mod n`)** anchors correctness; and the **Chinese Remainder Theorem (`CRT`)** splits `mod pq` into 4x faster hardware math—while leaking plaintexts instantly if identical low-exponent `e=3` ciphertexts broadcast across `3` recipients (`Hastad's Attack`)!",
+        "learningObjectives": [
+          "Compute modular multiplicative inverses smoothly via Extended Euclidean step tables and solve simultaneous CRT systems.",
+          "Explain Hastad's `e=3` Broadcast Attack and RSA Small-Prime/Common-Factor Batch-GCD failures rigorously mathematically."
+        ],
+        "sections": [
+          {
+            "id": "sec-order",
+            "heading": "Multiplicative Group (Z/pZ)*",
+            "bodyMarkdown": "Prime modulus groups contain `p-1` invertible nonzero elements whose primitive roots generate cyclic discrete-logarithm subgroups cleanly.",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Modular integers (`Z/nZ`), Extended Euclidean inverses (`e*d = 1 mod phi(n)`), and the Chinese Remainder Theorem form the algebraic bedrock of RSA, Diffie-Hellman, and Hastad broadcast attacks.\n\n**Key engineering focus areas for Number Theory Foundations: Modular Rings, Extended Euclid (`GCD`), & `CRT`:**\n- Compute modular multiplicative inverses smoothly via Extended Euclidean step tables and solve simultaneous CRT systems.\n- Explain Hastad's `e=3` Broadcast Attack and RSA Small-Prime/Common-Factor Batch-GCD failures rigorously mathematically.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:MATH:DISCRETE-LOG-GROUPS",
+      "slug": "finite-fields-cyclic-groups-and-discrete-logarithm-hardness",
+      "name": "Cyclic Groups, Galois Fields (`GF(2^n)`), & Discrete Logarithm Complexity",
+      "parentSlug": null,
+      "shortDescription": "Polynomial ring arithmetic `GF(2^8)` (`AES MixColumns`) & `GF(2^128)` (`GHASH`), Lagrange theorem, Pohlig-Hellman smooth-order attacks, and Baby-Step Giant-Step.",
+      "secondaryDomainSlugs": ["cryptography-and-post-quantum-cryptography"],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 40,
+      "aliases": [
+        {
+          "alias": "Finite Fields & Discrete Log",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "Cyclic Groups, Galois Fields (`GF(2^n)`), & Discrete Logarithm Complexity",
+        "summary": "Finite fields power fast carryless `AES`/`GMAC` bit operations while `Pohlig-Hellman` + `Index Calculus` dictate safe prime subgroup selection in Diffie-Hellman.",
+        "bodyMarkdown": "Abstract Algebra guides every modern symmetric and asymmetric parameter: **`GF(2^8)`** (`irreducible polynomial x^8+x^4+x^3+x+1`) defines `AES S-Box` inversions and `MixColumns` (`XOR` replaces carry addition!); **`GF(2^128)`** computes `AES-GCM` `GHASH`; meanwhile **`Discrete Logarithm`** groups MUST select large prime-order subgroups (`q` >= 256 bits) to avoid **`Pohlig-Hellman`** smooth-factor splitting (`p-1 = 2 * q1 * q2...`), `Pollard's Rho` (`O(sqrt(q))`), and sub-exponential `Number Field Sieve` leaks (`Logjam` 512/1024-bit shared primes!).",
+        "learningObjectives": [
+          "Perform carryless `XOR`/polynomial modular reductions inside `GF(2^n)` powering AES `MixColumns` and `GCM` `GHASH`.",
+          "Demonstrate why smooth group orders collapse `Diffie-Hellman` completely under `Pohlig-Hellman` (`Logjam` / small-subgroup confinement!)."
+        ],
+        "sections": [
+          {
+            "id": "sec-ssub",
+            "heading": "Small-Subgroup Attacks",
+            "bodyMarkdown": "Passing an order-2 or small-order generator straight into unvalidated Diffie-Hellman peers leaks private key bits directly modulo small factors unless public keys validate subgroup membership.",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Finite fields power fast carryless `AES`/`GMAC` bit operations while `Pohlig-Hellman` + `Index Calculus` dictate safe prime subgroup selection in Diffie-Hellman.\n\n**Key engineering focus areas for Cyclic Groups, Galois Fields (`GF(2^n)`), & Discrete Logarithm Complexity:**\n- Perform carryless `XOR`/polynomial modular reductions inside `GF(2^n)` powering AES `MixColumns` and `GCM` `GHASH`.\n- Demonstrate why smooth group orders collapse `Diffie-Hellman` completely under `Pohlig-Hellman` (`Logjam` / small-subgroup confinement!).",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:MATH:ELLIPTIC-CURVE-MATH",
+      "slug": "elliptic-curve-group-law-scalar-multiplication-and-pairings",
+      "name": "Elliptic Curve Algebra: Point Addition Law, Montgomery Curves, & Twist Attacks",
+      "parentSlug": null,
+      "shortDescription": "Algebraic chord-and-tangent rules over prime fields `E(F_p)`, projective `(X:Y:Z)` coordinates avoiding slow inversions, `X25519` Montgomery curves, and `Invalid Curve Attacks`.",
+      "secondaryDomainSlugs": ["cryptography-and-post-quantum-cryptography"],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 40,
+      "aliases": [
+        {
+          "alias": "Elliptic Curve Mathematics",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "Elliptic Curve Algebra: Point Addition Law, Montgomery Curves, & Twist Attacks",
+        "summary": "Elliptic Curves shrink asymmetric keys 10x relative to RSA cleanly—while neglecting `y^2 = x^3 + ax + b` validation on Weierstrass curves opens devastating `Invalid Curve` private-key recovery!",
+        "bodyMarkdown": "Elliptic Curve Cryptography relies on the additive abelian group `(P + Q)` generated cleanly over `E(F_p)`: **Weierstrass curves (`NIST P-256`)** require explicit checking that received `(x, y)` points truly satisfy the curve equation (`omitting on-curve checks allows Invalid Curve Attacks picking weak curve parameters b' where Pohlig-Hellman recovers your static ECDH key cleanly!`), whereas safe **`Curve25519` (`X25519` / `Ed25519`)** utilizes Twist-Secure Montgomery arithmetic where even invalid x-coordinates lie cleanly on a cryptographically secure quadratic twist!",
+        "learningObjectives": [
+          "Compute elliptic curve Point Doubling and Addition cleanly over small finite primes `F_p`.",
+          "Explain `Invalid Curve` & `Quadratic Twist` security guarantees separating `P-256` validation rules from `X25519` safety cleanly."
+        ],
+        "sections": [
+          {
+            "id": "sec-co",
+            "heading": "Cofactor Clearing & Ed25519 Ties",
+            "bodyMarkdown": "Non-prime curve orders (`h = 8` on Curve25519) require careful scalar clamping / cofactor handling (`ZIP-215` / `Ed25519` validation) inside consensus/signature protocols cleanly!",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Elliptic Curves shrink asymmetric keys 10x relative to RSA cleanly—while neglecting `y^2 = x^3 + ax + b` validation on Weierstrass curves opens devastating `Invalid Curve` private-key recovery!\n\n**Key engineering focus areas for Elliptic Curve Algebra: Point Addition Law, Montgomery Curves, & Twist Attacks:**\n- Compute elliptic curve Point Doubling and Addition cleanly over small finite primes `F_p`.\n- Explain `Invalid Curve` & `Quadratic Twist` security guarantees separating `P-256` validation rules from `X25519` safety cleanly.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:MATH:LINEAR-ALGEBRA-LATTICES",
+      "slug": "linear-algebra-eigenvalues-and-euclidean-lattices-lll-svp-cvp",
+      "name": "Linear Algebra & Lattice Reduction (`SVP`, `CVP`, `LLL`/`BKZ` Bases, & `LWE`)",
+      "parentSlug": null,
+      "shortDescription": "Vector spaces, Gram-Schmidt orthogonalization, Shortest/Closest Vector Problems (`SVP`/`CVP`), `LLL`/`BKZ` lattice reduction cracking bad ECDSA nonces, and `Learning With Errors` (`PQC`).",
+      "secondaryDomainSlugs": [
+        "cryptography-and-post-quantum-cryptography",
+        "quantum-computing-and-quantum-security"
+      ],
+      "difficulty": "advanced",
+      "estimatedMinutes": 45,
+      "aliases": [
+        {
+          "alias": "Lattices & LLL/BKZ Reduction",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "Linear Algebra & Lattice Reduction (`SVP`, `CVP`, `LLL`/`BKZ` Bases, & `LWE`)",
+        "summary": "Lattice basis reduction (`LLL`/`BKZ`) shatters classic RSA low-exponent (`Coppersmith`) and biased-nonce `ECDSA` systems cleanly—and inversely powers post-quantum `ML-KEM`/`ML-DSA` via `LWE`/`SIS`.",
+        "bodyMarkdown": "A Euclidean lattice `L(B)` spans integer linear combinations of basis vectors `B` (`n`-dimensional periodic grids!): Finding short orthogonal basis approximations via **Lenstra–Lenstra–Lovász (`LLL`)** and **`BKZ`** enables dramatic attacks against broken implementations—recovering small RSA roots (`Coppersmith's Theorem` cracking `d < N^0.292` Wiener/Boneh-Durfee!) and solving biased `ECDSA` nonce Hidden Number Problems (`HNP`!) cleanly—while in high `n >= 512` dimensions, **Shortest Vector (`SVP`)** and **Module-LWE** resist both classical and Shor quantum computers cleanly!",
+        "learningObjectives": [
+          "Solve small biased-nonce ECDSA Hidden Number Problem (`HNP`) instances cleanly by embedding inequalities into an `LLL` Kannan matrix.",
+          "Explain the core asymmetry between fast polynomial-time `LLL` in small dimensions (`<=100`) vs exponential `BKZ` cost safeguarding `ML-KEM`/`ML-DSA` (`n >= 512–1024`)."
+        ],
+        "sections": [
+          {
+            "id": "sec-copper",
+            "heading": "Coppersmith Stereotyped Messages",
+            "bodyMarkdown": "Remember RSA `e=3` encrypting messages with small unknown padding/random tails (`< N^(1/e)`) falls directly to `LLL Coppersmith` polynomial roots!",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Lattice basis reduction (`LLL`/`BKZ`) shatters classic RSA low-exponent (`Coppersmith`) and biased-nonce `ECDSA` systems cleanly—and inversely powers post-quantum `ML-KEM`/`ML-DSA` via `LWE`/`SIS`.\n\n**Key engineering focus areas for Linear Algebra & Lattice Reduction (`SVP`, `CVP`, `LLL`/`BKZ` Bases, & `LWE`):**\n- Solve small biased-nonce ECDSA Hidden Number Problem (`HNP`) instances cleanly by embedding inequalities into an `LLL` Kannan matrix.\n- Explain the core asymmetry between fast polynomial-time `LLL` in small dimensions (`<=100`) vs exponential `BKZ` cost safeguarding `ML-KEM`/`ML-DSA` (`n >= 512–1024`).",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:MATH:PROBABILITY-ENTROPY-BAYES",
+      "slug": "probability-shannon-entropy-birthday-bounds-and-bayes-detection",
+      "name": "Probability & Information Theory (`Shannon` vs `Min-Entropy`, Birthday Paradox, & `Bayes` Base Rate)",
+      "parentSlug": null,
+      "shortDescription": "Measuring worst-case `Min-Entropy` vs optimistic Shannon averages, `sqrt(N)` Birthday hash/UUID collision limits, and Base-Rate Fallacies skewing SOC alert precision.",
+      "secondaryDomainSlugs": [
+        "defensive-security-and-blue-teaming",
+        "cryptography-and-post-quantum-cryptography"
+      ],
+      "difficulty": "beginner",
+      "estimatedMinutes": 35,
+      "aliases": [
+        {
+          "alias": "Entropy, Birthday Bounds & Bayes",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "Probability & Information Theory (`Shannon` vs `Min-Entropy`, Birthday Paradox, & `Bayes` Base Rate)",
+        "summary": "Min-Entropy dictates true unpredictable cryptographic guessing odds (`not Shannon entropy!`), Birthday bounds limit `n`-bit tags cleanly to `2^(n/2)`, and Bayes proves rare-attack false-positive storms.",
+        "bodyMarkdown": "Three quantitative probability laws catch cybersecurity engineers off guard daily: **1) `Min-Entropy` (`H_inf = -log2(max p_i)`)** bounds single-guess attacker chance (`whereas password cracking tools misusing Shannon average overestimate security heavily!`); **2) The `Birthday Paradox`** hits 50% collision probabilities around `1.17 * sqrt(2^n)` (`making 64-bit hashes/nonces fail around 4 billion ops, pushing modern UUIDv4/AES-GCM to 128+ bits!`); and **3) `Bayes' Theorem` Base-Rate Fallacy** proves even a `99.9%`-accurate malware classifier fires majority false alarms when true attacks occur at `1-in-100,000` rates!",
+        "learningObjectives": [
+          "Contrast Shannon entropy cleanly against worst-case `NIST SP 800-90B Min-Entropy` for keys and password policies.",
+          "Apply Bayes' Rule accurately to tune SOC SIEM rule thresholds without burying analysts under benign false-positive alerts cleanly."
+        ],
+        "sections": [
+          {
+            "id": "sec-bday",
+            "heading": "Random AES-GCM IV Collision Limit",
+            "bodyMarkdown": "Because random 96-bit nonces collide cleanly around `2^48` messages (and catastrophic security degrades much earlier at `2^32`!), enforce strict `<= 2^32` random encryption caps (`RFC 5288`/TLS counters).",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Min-Entropy dictates true unpredictable cryptographic guessing odds (`not Shannon entropy!`), Birthday bounds limit `n`-bit tags cleanly to `2^(n/2)`, and Bayes proves rare-attack false-positive storms.\n\n**Key engineering focus areas for Probability & Information Theory (`Shannon` vs `Min-Entropy`, Birthday Paradox, & `Bayes` Base Rate):**\n- Contrast Shannon entropy cleanly against worst-case `NIST SP 800-90B Min-Entropy` for keys and password policies.\n- Apply Bayes' Rule accurately to tune SOC SIEM rule thresholds without burying analysts under benign false-positive alerts cleanly.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:MATH:DISCRETE-MATH-GRAPHS-BOOL",
+      "slug": "discrete-math-boolean-logic-sat-smt-and-attack-graphs",
+      "name": "Discrete Math: Boolean Logic, `SAT`/`SMT` Solvers, & Attack-Graph Theory (`DAGs`)",
+      "parentSlug": null,
+      "shortDescription": "De Morgan's identities, XOR linear vs ANF non-linearity (`cryptographic S-boxes`), graph connectivity (`SCC`, shortest-path attack graphs, BloodHound DAGs), and Z3 constraint solving.",
+      "secondaryDomainSlugs": ["computer-science-fundamentals", "vulnerability-research"],
+      "difficulty": "beginner",
+      "estimatedMinutes": 35,
+      "aliases": [
+        {
+          "alias": "Graph Theory & SAT/SMT Math",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "Discrete Math: Boolean Logic, `SAT`/`SMT` Solvers, & Attack-Graph Theory (`DAGs`)",
+        "summary": "Graph reachability & minimum-cut sets guide AD attack-path elimination cleanly (`BloodHound`), while Boolean SAT/SMT (`Z3`) automates symbolic binary exploit & circuit solving.",
+        "bodyMarkdown": "Cybersecurity models problems naturally as mathematical graphs and Boolean constraint formulas: **Graph Theory** maps identity escalation cleanly as directed edges (`BloodHound`, AWS IAM reachability) where defenders sever **Minimum Vertex/Edge Cuts** isolating Tier-0 Domain Admins, detect cycles inside package dependencies (`DAG` ordering), and analyze malware Control-Flow Graphs (`Dominator Trees`); simultaneously, **Boolean `ANF`/Satisfiability (`SAT`/`Z3 SMT`)** verifies firewall policy equivalence AND solves complex binary license checks (`symbolic execution`) automatically!",
+        "learningObjectives": [
+          "Model IAM/Active Directory lateral movement mathematically as a weighted Directed Graph isolating minimum choke-point cuts.",
+          "Encode simple bitwise arithmetic constraints (`XOR`, `BitVec` shifts) cleanly into Python `z3-solver` proofs."
+        ],
+        "sections": [
+          {
+            "id": "sec-dag",
+            "heading": "Acyclic Invariants",
+            "bodyMarkdown": "Validating strict Directed Acyclic Graph (`DAG`) properties prevents infinite recursive loops across policy inheritance and concept prerequisites.",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Graph reachability & minimum-cut sets guide AD attack-path elimination cleanly (`BloodHound`), while Boolean SAT/SMT (`Z3`) automates symbolic binary exploit & circuit solving.\n\n**Key engineering focus areas for Discrete Math: Boolean Logic, `SAT`/`SMT` Solvers, & Attack-Graph Theory (`DAGs`):**\n- Model IAM/Active Directory lateral movement mathematically as a weighted Directed Graph isolating minimum choke-point cuts.\n- Encode simple bitwise arithmetic constraints (`XOR`, `BitVec` shifts) cleanly into Python `z3-solver` proofs.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:MATH:CRYPTO-PROOF-GAMES",
+      "slug": "formal-cryptographic-reductions-ind-cca2-euf-cma-and-models",
+      "name": "Provable Security Foundations (`IND-CPA`, `IND-CCA2`, `EUF-CMA`, & Random Oracles)",
+      "parentSlug": null,
+      "shortDescription": "Game-based security definitions distinguishing passive malleability (`IND-CPA` AES-CTR) from active chosen-ciphertext safety (`IND-CCA2`/`AEAD`), plus `EUF-CMA` signature unforgeability.",
+      "secondaryDomainSlugs": ["cryptography-and-post-quantum-cryptography"],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 35,
+      "aliases": [
+        {
+          "alias": "Cryptographic Security Proofs (IND-CCA2)",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "Provable Security Foundations (`IND-CPA`, `IND-CCA2`, `EUF-CMA`, & Random Oracles)",
+        "summary": "Formal security games separate passive ciphertext secrecy (`IND-CPA`) from active tampering immunity (`IND-CCA2` / AEAD) so engineers never deploy malleable raw encryption.",
+        "bodyMarkdown": "Modern cryptography proves reductions rather than guessing obscurity: **`IND-CPA`** (`Chosen-Plaintext Indistinguishability`) forbids deterministic ECB patterns yet STILL allows bit-flipping/padding attacks cleanly unless upgraded to **`IND-CCA2` (`Chosen-Ciphertext`) + `INT-CTXT`** (`Encrypt-then-MAC` / `AES-GCM`/`ChaCha20-Poly1305`), while signatures require **`EUF-CMA`** (`Strong` `sEUF-CMA` preventing non-malleable alternative signatures on valid messages cleanly inside blockchain/PKI protocols!).",
+        "learningObjectives": [
+          "Contrast why AES-CTR passes `IND-CPA` yet fails `IND-CCA2` cleanly (`bit-flipping malleability`) without a MAC.",
+          "Explain `Strong EUF-CMA` non-malleability protecting ECDSA signatures cleanly against `(r, n - s)` replay/double-spend malleability."
+        ],
+        "sections": [
+          {
+            "id": "sec-rom",
+            "heading": "Random Oracle vs Standard Model",
+            "bodyMarkdown": "Practical proofs idealize SHA-256/SHA3 as an unpredictable `Random Oracle (ROM)` while checking quantum-accessible `QROM` reductions for PQC cleanly.",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Formal security games separate passive ciphertext secrecy (`IND-CPA`) from active tampering immunity (`IND-CCA2` / AEAD) so engineers never deploy malleable raw encryption.\n\n**Key engineering focus areas for Provable Security Foundations (`IND-CPA`, `IND-CCA2`, `EUF-CMA`, & Random Oracles):**\n- Contrast why AES-CTR passes `IND-CPA` yet fails `IND-CCA2` cleanly (`bit-flipping malleability`) without a MAC.\n- Explain `Strong EUF-CMA` non-malleability protecting ECDSA signatures cleanly against `(r, n - s)` replay/double-spend malleability.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:MATH:CODING-ERROR-CODES",
+      "slug": "error-correcting-codes-hamming-rs-bch-and-cryptanalysis-tie-ins",
+      "name": "Coding Theory: Hamming Weight, Reed-Solomon, `BCH` Fuzzy Extractors, & Code-Based PQC",
+      "parentSlug": null,
+      "shortDescription": "Algebraic parity-check matrices (`Syndrome Decoding`), Hamming distance bounds, error correction inside noisy `SRAM PUFs`, and Classic `McEliece` Goppa code crypto.",
+      "secondaryDomainSlugs": [
+        "cryptography-and-post-quantum-cryptography",
+        "hardware-and-silicon-security"
+      ],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 30,
+      "aliases": [
+        {
+          "alias": "Error-Correcting Codes & Coding Theory",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "Coding Theory: Hamming Weight, Reed-Solomon, `BCH` Fuzzy Extractors, & Code-Based PQC",
+        "summary": "Linear block codes correct silicon SRAM PUF thermal bit errors (`BCH`), verify DRAM `SEC-DED` parity, and resist quantum decryption via NP-hard Syndrome Decoding (`Classic McEliece`).",
+        "bodyMarkdown": "Linear Error-Correcting Codes `[n, k, d]` map `k`-bit payloads into `n`-bit codewords separated by minimum Hamming distance `d`, tolerating up to `floor((d-1)/2)` bit errors cleanly! Coding theory underpins cybersecurity everywhere cleanly: **`SEC-DED` Hamming** chips safeguard server DRAM against Rowhammer flips, **`BCH`/`Polar` codes** reconcile noisy `SRAM PUF` cells cleanly inside Helper Data, and randomized **Goppa / QC-MDPC Syndrome Decoding** anchors conservative Code-Based Post-Quantum Encryption (`Classic McEliece`, `HQC`!).",
+        "learningObjectives": [
+          "Compute linear Generator matrices (`G`), Parity-Check matrices (`H`), and error syndromes (`s = H * r^T`) over `GF(2)` cleanly.",
+          "Connect Syndrome Decoding NP-hardness cleanly to quantum-resistant encryption (`HQC` / `Classic McEliece`)."
+        ],
+        "sections": [
+          {
+            "id": "sec-pufleak",
+            "heading": "Syndrome Entropy Loss Accounting",
+            "bodyMarkdown": "Remember transmitting `n - k` parity bits inside a PUF Fuzzy Extractor reduces raw min-entropy cleanly by at least `n - k` bits!",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Linear block codes correct silicon SRAM PUF thermal bit errors (`BCH`), verify DRAM `SEC-DED` parity, and resist quantum decryption via NP-hard Syndrome Decoding (`Classic McEliece`).\n\n**Key engineering focus areas for Coding Theory: Hamming Weight, Reed-Solomon, `BCH` Fuzzy Extractors, & Code-Based PQC:**\n- Compute linear Generator matrices (`G`), Parity-Check matrices (`H`), and error syndromes (`s = H * r^T`) over `GF(2)` cleanly.\n- Connect Syndrome Decoding NP-hardness cleanly to quantum-resistant encryption (`HQC` / `Classic McEliece`).",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:MATH:STATISTICS-ANOMALY-SCA",
+      "slug": "statistical-hypothesis-testing-pearson-t-test-and-nist-sp-800-22",
+      "name": "Applied Statistics for Security: Hypothesis Testing, `Pearson CPA`, Welch `t-Test`, & `Chi-Square`",
+      "parentSlug": null,
+      "shortDescription": "Statistical confidence (`alpha`/`p-value` Bonferroni corrections across 10,000 trace samples!), `TVLA` Welch t-tests, `Pearson correlation`, and detecting non-uniform RNGs.",
+      "secondaryDomainSlugs": [
+        "hardware-and-silicon-security",
+        "defensive-security-and-blue-teaming"
+      ],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 30,
+      "aliases": [
+        {
+          "alias": "Security Statistics & TVLA Math",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "Applied Statistics for Security: Hypothesis Testing, `Pearson CPA`, Welch `t-Test`, & `Chi-Square`",
+        "summary": "Rigorous hardware side-channel detection and RNG testing apply Pearson correlation, Welch's two-sample `t-test`, and multiple-comparison corrections cleanly avoiding false discoveries.",
+        "bodyMarkdown": "Evaluating hardware crypto chips and behavioral anomalies requires disciplined statistics: **`Pearson Correlation`** matches hypothetical Hamming-weight models linearly against real oscilloscope voltage traces (`recovering wrong vs true subkey guesses effortlessly!`); **Welch's `t-test` (`TVLA`)** measures subtle leakage differences across thousands of trace points (`requiring multiple-hypothesis corrections so 100k trace samples don't emit spurious |t| > 4.5 false positives!`); and **NIST SP 800-22** tests PRNG statistical uniformity cleanly (`note passing statistical uniformity alone never proves cryptographic unpredictability!`).",
+        "learningObjectives": [
+          "Interpret `TVLA` t-statistic curves accurately while avoiding multiple-comparison false-positive traps across dense time windows.",
+          "Explain why `Mersenne Twister` passes statistical NIST `SP 800-22` tests completely while remaining trivially predictable after 624 outputs!"
+        ],
+        "sections": [
+          {
+            "id": "sec-mt",
+            "heading": "Uniform != Unpredictable",
+            "bodyMarkdown": "Never judge cryptographic RNG security solely via Chi-Square / NIST 800-22 uniformity; demand audited DRBG/CSPRNG state-hiding design + SP 800-90B min-entropy!",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Rigorous hardware side-channel detection and RNG testing apply Pearson correlation, Welch's two-sample `t-test`, and multiple-comparison corrections cleanly avoiding false discoveries.\n\n**Key engineering focus areas for Applied Statistics for Security: Hypothesis Testing, `Pearson CPA`, Welch `t-Test`, & `Chi-Square`:**\n- Interpret `TVLA` t-statistic curves accurately while avoiding multiple-comparison false-positive traps across dense time windows.\n- Explain why `Mersenne Twister` passes statistical NIST `SP 800-22` tests completely while remaining trivially predictable after 624 outputs!",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:MATH:SYMMETRIC-CRYPTANALYSIS",
+      "slug": "symmetric-cryptanalysis-differential-linear-and-algebraic-bounds",
+      "name": "Symmetric Cryptanalysis Foundations: `Differential` & `Linear` Approximations",
+      "parentSlug": null,
+      "shortDescription": "Tracing `DDT` XOR differential trails (`Biham–Shamir`), `LAT` linear bias (`Matsui`), AES Wide-Trail Strategy bounds, and why 4-round ciphers break cleanly.",
+      "secondaryDomainSlugs": ["cryptography-and-post-quantum-cryptography"],
+      "difficulty": "advanced",
+      "estimatedMinutes": 35,
+      "aliases": [
+        {
+          "alias": "Differential & Linear Cryptanalysis",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "Symmetric Cryptanalysis Foundations: `Differential` & `Linear` Approximations",
+        "summary": "Calculating S-Box Difference Distribution Tables (`DDT`) and Linear Approximation biases (`LAT`) guides secure cipher round counts against high-probability statistical trails.",
+        "bodyMarkdown": "Evaluating block ciphers quantitatively starts cleanly from two mathematical breakthroughs: **Differential Cryptanalysis** computes how pairs with fixed input XOR `Delta X` propagate across S-boxes (`DDT`) toward non-random output differences `Delta Y` (`exploiting weak S-boxes cleanly unless MDS branch-number mixing guarantees >= 25 active S-boxes in 4 AES rounds — AES Wide-Trail Strategy!`); and **Linear Cryptanalysis** builds biased linear parity equations (`P + C + K = 0` biasing away from `1/2` per Matsui's Piling-Up Lemma!).",
+        "learningObjectives": [
+          "Construct a small 4-bit S-box Difference Distribution Table (`DDT`) and Linear Approximation Table (`LAT`) cleanly.",
+          "Apply Matsui's Piling-Up Lemma and AES `Wide-Trail` active-S-box guarantees to verify cipher differential resistance."
+        ],
+        "sections": [
+          {
+            "id": "sec-arx",
+            "heading": "ARX Differential Bounds",
+            "bodyMarkdown": "Modern `ChaCha20` and `BLAKE3` achieve fast constant-time diffusion purely through `Add-Rotate-XOR` (`ARX`) permutations needing zero S-box tables!",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Calculating S-Box Difference Distribution Tables (`DDT`) and Linear Approximation biases (`LAT`) guides secure cipher round counts against high-probability statistical trails.\n\n**Key engineering focus areas for Symmetric Cryptanalysis Foundations: `Differential` & `Linear` Approximations:**\n- Construct a small 4-bit S-box Difference Distribution Table (`DDT`) and Linear Approximation Table (`LAT`) cleanly.\n- Apply Matsui's Piling-Up Lemma and AES `Wide-Trail` active-S-box guarantees to verify cipher differential resistance.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:MATH:OPTIMIZATION-ADV-ML",
+      "slug": "calculus-gradients-convex-optimization-and-differential-privacy-math",
+      "name": "Calculus & Optimization for AI Security (`Gradients`, `Norm Bounds`, & `Rényi DP`)",
+      "parentSlug": null,
+      "shortDescription": "Multivariable chain-rule gradients powering `FGSM`/`PGD` evasion & `DLG` inversion, `L1/L2/L_inf` threat-ball norms, and `Rényi DP` privacy accounting.",
+      "secondaryDomainSlugs": ["ai-and-machine-learning-security"],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 30,
+      "aliases": [
+        {
+          "alias": "AI Security Calculus & Norms",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "Calculus & Optimization for AI Security (`Gradients`, `Norm Bounds`, & `Rényi DP`)",
+        "summary": "Vector calculus gradients enable both gradient-descent adversarial evasion (`PGD`) cleanly and provable `Rényi Differential Privacy` composition bounds across training epochs.",
+        "bodyMarkdown": "Evaluating ML security cleanly demands precision across multivariable calculus and vector norms: adversarial robustness bounds imperceptible perturbations strictly across `L_0` (`few altered pixels`), `L_2` (`Euclidean`), and `L_infinity` (`max per-pixel delta`) balls while optimizing loss maximization via projected gradient ascent (`PGD`); similarly, **`DP-SGD`** tracks cumulative privacy loss accurately across thousands of minibatch steps using **`Rényi Differential Privacy (RDP)`** moments-accountant composition rather than loose naive summation.",
+        "learningObjectives": [
+          "Distinguish `L_0`, `L_2`, and `L_infinity` adversarial perturbation metrics cleanly across vision and tabular models.",
+          "Explain why naive sequential DP composition blows up bounds compared against `Rényi` / `f-DP` Gaussian Privacy Accounting."
+        ],
+        "sections": [
+          {
+            "id": "sec-gradlip",
+            "heading": "Lipschitz Smoothness Constraints",
+            "bodyMarkdown": "Bounding neural network layer `Lipschitz` constants limits output sensitivity mathematically against bounded input norm shifts.",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Vector calculus gradients enable both gradient-descent adversarial evasion (`PGD`) cleanly and provable `Rényi Differential Privacy` composition bounds across training epochs.\n\n**Key engineering focus areas for Calculus & Optimization for AI Security (`Gradients`, `Norm Bounds`, & `Rényi DP`):**\n- Distinguish `L_0`, `L_2`, and `L_infinity` adversarial perturbation metrics cleanly across vision and tabular models.\n- Explain why naive sequential DP composition blows up bounds compared against `Rényi` / `f-DP` Gaussian Privacy Accounting.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:MATH:SECRET-SHARING-MPC",
+      "slug": "threshold-math-shamir-lagrange-and-homomorphic-algebra",
+      "name": "Polynomial Secret Sharing (`Shamir`), `MPC`, & Homomorphic Encryption Algebra",
+      "parentSlug": null,
+      "shortDescription": "Interpolating `k`-of-`n` secret shares securely over finite fields via `Lagrange Polynomials`, additive Beaver triples (`MPC`), and `BGV/CKKS` Ring-LWE homomorphisms.",
+      "secondaryDomainSlugs": [
+        "cryptography-and-post-quantum-cryptography",
+        "blockchain-and-web3-security"
+      ],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 35,
+      "aliases": [
+        {
+          "alias": "Shamir Secret Sharing & FHE Math",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "Polynomial Secret Sharing (`Shamir`), `MPC`, & Homomorphic Encryption Algebra",
+        "summary": "Finite-field polynomial degree bounds guarantee zero information leaks with `k-1` Shamir shares (`information-theoretic!`), while ring homomorphisms let servers compute atop encrypted values.",
+        "bodyMarkdown": "Distributed key custody relies directly on polynomial interpolation: in **`Shamir's Secret Sharing` (`t-of-n`)**, embedding a key `S` cleanly at `f(0)` of a random degree-`t-1` polynomial over `GF(p)` yields **information-theoretic perfection**—`t-1` points leave every key candidate identically likely (`no computational assumption!`), while `t` shares reconstruct `S` via Lagrange interpolation! Extending this, **`MPC` Beaver Triples** multiply shared secrets interactively while **`FHE` (`BGV/TFHE/CKKS`)** computes noise-budgeted additions and multiplications straight inside encrypted polynomial rings.",
+        "learningObjectives": [
+          "Reconstruct `f(0)` secret keys cleanly from `t` Shamir `(x_i, y_i)` field shares using exact Lagrange basis coefficients.",
+          "Compare exact modular arithmetic (`BGV`/`BFV`/`TFHE` bootstrapping) against approximate real-number `CKKS` ML computation (`avoid CKKS key-recovery leaks on decrypted results!`)."
+        ],
+        "sections": [
+          {
+            "id": "sec-ckks",
+            "heading": "CKKS Precision Leakage Warning",
+            "bodyMarkdown": "In `CKKS` approximate FHE, releasing decrypted exact outputs alongside known noise reveals underlying LWE secrets (`Li–Micciancio` attack!) unless differential noise masks outputs.",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Finite-field polynomial degree bounds guarantee zero information leaks with `k-1` Shamir shares (`information-theoretic!`), while ring homomorphisms let servers compute atop encrypted values.\n\n**Key engineering focus areas for Polynomial Secret Sharing (`Shamir`), `MPC`, & Homomorphic Encryption Algebra:**\n- Reconstruct `f(0)` secret keys cleanly from `t` Shamir `(x_i, y_i)` field shares using exact Lagrange basis coefficients.\n- Compare exact modular arithmetic (`BGV`/`BFV`/`TFHE` bootstrapping) against approximate real-number `CKKS` ML computation (`avoid CKKS key-recovery leaks on decrypted results!`).",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:MATH:POST-QUANTUM-RINGS",
+      "slug": "cyclotomic-polynomial-rings-ntt-and-ml-kem-ml-dsa-algebra",
+      "name": "Polynomial Rings `Z_q[X]/(X^n+1)` & Number Theoretic Transform (`NTT`) Algebra",
+      "parentSlug": "linear-algebra-eigenvalues-and-euclidean-lattices-lll-svp-cvp",
+      "shortDescription": "Why post-quantum `ML-KEM`/`ML-DSA`/`Falcon` operate inside negative-wrapped cyclotomic rings `Z_q[X]/(X^256+1)` and use modular FFT (`NTT`) for `O(n log n)` speed.",
+      "secondaryDomainSlugs": [
+        "cryptography-and-post-quantum-cryptography",
+        "quantum-computing-and-quantum-security"
+      ],
+      "difficulty": "research",
+      "estimatedMinutes": 35,
+      "aliases": [
+        {
+          "alias": "Cyclotomic Rings & NTT Math",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "Polynomial Rings `Z_q[X]/(X^n+1)` & Number Theoretic Transform (`NTT`) Algebra",
+        "summary": "Structured Module-LWE replaces megabyte unstructured `LWE` matrices neatly using cyclotomic polynomials `Z_q[X]/(X^n+1)` multiplied in `O(n log n)` via integer `NTT` butterflies.",
+        "bodyMarkdown": "Naive random `LWE` matrices balloon key sizes past megabytes (`FrodoKEM`). By packing structured vectors natively as coefficients in the negative-wrapped cyclotomic polynomial ring **`R_q = Z_q[X]/(X^{256}+1)`** (`Module-LWE`), NIST **`ML-KEM`** (`q = 3329`) and **`ML-DSA`** (`q = 8380417`) shrink keys down cleanly toward ~1–2KB while accelerating polynomial convolutions from `O(n^2)` down cleanly to **`O(n log n)` via the Number Theoretic Transform (`NTT`)** using exact primitive roots of unity modulo prime `q` (`q = 1 mod 2n` / `mod n`!) with zero floating-point rounding drift.",
+        "learningObjectives": [
+          "Compute small cyclotomic negacyclic products modulo `(X^4 + 1, q)` and trace Cooley-Tukey vs Gentleman-Sande `NTT` butterflies.",
+          "Explain why `ML-KEM` `q = 3329 = 13*256 + 1` factors polynomials neatly into degree-2 pairs (`128 quadratic factors`)."
+        ],
+        "sections": [
+          {
+            "id": "sec-nttconst",
+            "heading": "Constant-Time Butterfly Discipline",
+            "bodyMarkdown": "Every modular Montgomery/Barrett reduction inside PQC `NTT` loops MUST avoid branching on secret carry bits (`no secret-dependent division instructions!`).",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Structured Module-LWE replaces megabyte unstructured `LWE` matrices neatly using cyclotomic polynomials `Z_q[X]/(X^n+1)` multiplied in `O(n log n)` via integer `NTT` butterflies.\n\n**Key engineering focus areas for Polynomial Rings `Z_q[X]/(X^n+1)` & Number Theoretic Transform (`NTT`) Algebra:**\n- Compute small cyclotomic negacyclic products modulo `(X^4 + 1, q)` and trace Cooley-Tukey vs Gentleman-Sande `NTT` butterflies.\n- Explain why `ML-KEM` `q = 3329 = 13*256 + 1` factors polynomials neatly into degree-2 pairs (`128 quadratic factors`).",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:MATH:GAME-THEORY-INCENTIVES",
+      "slug": "cryptoeconomic-game-theory-nash-equilibria-and-incentive-compatibility",
+      "name": "Game Theory for Security: Nash Equilibria, Sybil Resistance, & Mechanism Design",
+      "parentSlug": null,
+      "shortDescription": "Modeling attacker-defender Stackelberg security games, Proof-of-Stake `Nothing-at-Stake` slashing economics, griefing bounds, and honest-majority collusion resilience.",
+      "secondaryDomainSlugs": ["blockchain-and-web3-security", "governance-risk-and-compliance"],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 25,
+      "aliases": [
+        {
+          "alias": "Security Mechanism Design",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "Game Theory for Security: Nash Equilibria, Sybil Resistance, & Mechanism Design",
+        "summary": "Mechanism design aligns protocol payoffs mathematically (`incentive compatibility`) so honest verification beats collusion (`PoS slashing`), bribed consensus, and oracle sabotage cleanly.",
+        "bodyMarkdown": "Decentralized systems, bug-bounty markets, and adversarial defense allocations behave mathematically as strategic non-cooperative games (`Stackelberg`, `Nash Equilibria`): if cheating costs less than expected loot (`Attack Cost < Loot`), rational coalitions bribe validators or manipulate auctions (`Vickrey-Clarke-Groves` truth-telling proofs vs selfish mining!). Robust protocols ensure strict **Economic Cost of Corruption > Cost of Profit (`CoC > PfC`)** alongside automated slashing and sybil-cost penalties.",
+        "learningObjectives": [
+          "Evaluate Proof-of-Stake `Slashing` penalties quantitatively (`Slashing Stake >> Potential MEV Bribe`) to verify protocol incentive stability.",
+          "Detect `Griefing Factors` cleanly in Web3/consensus designs where irrational attackers impose huge victim delays at negligible personal cost."
+        ],
+        "sections": [
+          {
+            "id": "sec-bribe",
+            "heading": "Out-of-Band Bribery Resistance",
+            "bodyMarkdown": "Design challenge windows and reward mechanisms assuming participants CAN strike hidden smart-contract bribery side-deals cleanly.",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Mechanism design aligns protocol payoffs mathematically (`incentive compatibility`) so honest verification beats collusion (`PoS slashing`), bribed consensus, and oracle sabotage cleanly.\n\n**Key engineering focus areas for Game Theory for Security: Nash Equilibria, Sybil Resistance, & Mechanism Design:**\n- Evaluate Proof-of-Stake `Slashing` penalties quantitatively (`Slashing Stake >> Potential MEV Bribe`) to verify protocol incentive stability.\n- Detect `Griefing Factors` cleanly in Web3/consensus designs where irrational attackers impose huge victim delays at negligible personal cost.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:MATH:SUB-MATH-RSA-WIENER-COPPER",
+      "slug": "mathematical-rsa-attacks-wiener-fermat-pollard-pm1-and-coppersmith",
+      "name": "Algebraic RSA Attacks (`Wiener` Continued Fractions, `Fermat`, `Pollard p-1`, & `Coppersmith`)",
+      "parentSlug": "modular-arithmetic-euclid-gcd-fermat-euler-and-crt",
+      "shortDescription": "Factoring close primes `(p - q)` via `Fermat`, smooth `p - 1` via `Pollard`, crushing small decryption exponents (`d < N^0.25`) via continued fractions, and `e=3` LLL roots.",
+      "secondaryDomainSlugs": ["cryptography-and-post-quantum-cryptography"],
+      "difficulty": "advanced",
+      "estimatedMinutes": 35,
+      "aliases": [
+        {
+          "alias": "Algebraic RSA Attacks",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "Algebraic RSA Attacks (`Wiener` Continued Fractions, `Fermat`, `Pollard p-1`, & `Coppersmith`)",
+        "summary": "Flawed RSA parameter selection (`close p,q`, smooth `p-1`, tiny private `d`, unpadded small `e=3`, shared factors) breaks completely under algebraic solvers in seconds.",
+        "bodyMarkdown": "Secure RSA generation enforces strictly independent large random primes (`e = 65537` + `OAEP`/`PSS` padding) precisely because classical math annihilates shortcuts instantly: **`Fermat Factorization`** factors `(p + q)/2` immediately whenever `|p - q| < N^(1/4)`; **`Pollard p-1`** factors `N` rapidly if `p-1` has only small prime factors; **`Wiener's Attack`** exposes tiny `d < N^0.25 / 3` from continued fractions of `e/N`; and **`Coppersmith LLL`** recovers partial-known RSA primes (`knowing half the MSBs of p!`) and unpadded low-exponent ciphertexts.",
+        "learningObjectives": [
+          "Execute Wiener's Continued-Fraction solver (`e/N` convergents) and Fermat square-difference factoring safely on weak test challenges.",
+          "Explain why `e = 65537` + randomized cryptographic padding (`RSA-OAEP`/`RSA-PSS`) defeats every structural algebraic shortcut cleanly."
+        ],
+        "sections": [
+          {
+            "id": "sec-roca",
+            "heading": "ROCA Coppersmith Failure",
+            "bodyMarkdown": "Infamous Infineon TPM `ROCA` smartcards generated primes `p` of smooth structured form cleanly cracked in hours via adapted `Coppersmith` lattice solvers!",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Flawed RSA parameter selection (`close p,q`, smooth `p-1`, tiny private `d`, unpadded small `e=3`, shared factors) breaks completely under algebraic solvers in seconds.\n\n**Key engineering focus areas for Algebraic RSA Attacks (`Wiener` Continued Fractions, `Fermat`, `Pollard p-1`, & `Coppersmith`):**\n- Execute Wiener's Continued-Fraction solver (`e/N` convergents) and Fermat square-difference factoring safely on weak test challenges.\n- Explain why `e = 65537` + randomized cryptographic padding (`RSA-OAEP`/`RSA-PSS`) defeats every structural algebraic shortcut cleanly.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:MATH:SUB-MATH-ECDSA-LATTICE-HNP",
+      "slug": "ecdsa-nonce-reuse-and-lattice-hnp-key-recovery-math",
+      "name": "`ECDSA` Nonce Reuse Algebra & Lattice `HNP` Partial-Bit Nonce Recovery",
+      "parentSlug": "linear-algebra-eigenvalues-and-euclidean-lattices-lll-svp-cvp",
+      "shortDescription": "Deriving exact ECDSA private keys cleanly from duplicate `r` values (`k = (z1-z2)/(s1-s2)`) and constructing Kannan `LLL` matrices to solve biased/leaked 2-bit nonces cleanly.",
+      "secondaryDomainSlugs": [
+        "cryptography-and-post-quantum-cryptography",
+        "hardware-and-silicon-security"
+      ],
+      "difficulty": "research",
+      "estimatedMinutes": 35,
+      "aliases": [
+        {
+          "alias": "ECDSA Nonce & HNP Math",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "`ECDSA` Nonce Reuse Algebra & Lattice `HNP` Partial-Bit Nonce Recovery",
+        "summary": "Repeating one ECDSA nonce reveals the private key in 1 division, while even leaking `>= 3–4` zero MSBs/LSBs per nonce across ~60 signatures resolves full `256-bit` keys via `LLL`/`BKZ`!",
+        "bodyMarkdown": "Because ECDSA signing sets `s = k^-1 (z + r*x) mod n`, reusing the identical random `k` across two distinct message hashes (`z_1, z_2` -> identical `r`!) instantly computes `k = (z1 - z2) * (s1 - s2)^-1 mod n` and exposes secret key **`x = r^-1 (s1 * k - z1) mod n`** (`PlayStation 3` fail, Android `SecureRandom` wallet drains!). Remarkably, even leaking just **3–4 MSB/LSB bits** cleanly (`timing`/`Minervas`/`cache leaks` or linear LCG biased `k` generators!) embeds as linear modular congruences (`|k_i| < n / 2^b`) solved cleanly inside Kannan `CVP -> SVP` `LLL` lattices!",
+        "learningObjectives": [
+          "Solve exact ECDSA private key algebraically cleanly whenever two signatures share identical `r` coordinates.",
+          "Construct the `t + 2` Kannan `LLL` lattice basis matrix cleanly converting 256-bit partial-nonce ECDSA leaks into exact private keys."
+        ],
+        "sections": [
+          {
+            "id": "sec-rfc6979",
+            "heading": "RFC 6979 & Ed25519 Deterministic Nonces",
+            "bodyMarkdown": "Deriving `k = HMAC-DRBG(x, msg)` deterministically (`RFC 6979`) / `Ed25519` eliminates bad-TRNG nonce reuse permanently (`while hardware side channels still mandate constant-time blinding`).",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Repeating one ECDSA nonce reveals the private key in 1 division, while even leaking `>= 3–4` zero MSBs/LSBs per nonce across ~60 signatures resolves full `256-bit` keys via `LLL`/`BKZ`!\n\n**Key engineering focus areas for `ECDSA` Nonce Reuse Algebra & Lattice `HNP` Partial-Bit Nonce Recovery:**\n- Solve exact ECDSA private key algebraically cleanly whenever two signatures share identical `r` coordinates.\n- Construct the `t + 2` Kannan `LLL` lattice basis matrix cleanly converting 256-bit partial-nonce ECDSA leaks into exact private keys.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:MATH:SUB-MATH-POHLIG-HELLMAN",
+      "slug": "pohlig-hellman-pollard-rho-and-smooth-subgroup-attacks",
+      "name": "Discrete-Log Solvers: `Pohlig–Hellman` Smooth Factoring, `BSGS`, & `Pollard Rho`",
+      "parentSlug": "finite-fields-cyclic-groups-and-discrete-logarithm-hardness",
+      "shortDescription": "Decomposing `x mod q_i` cleanly via `Pohlig–Hellman` + `CRT` when `|G|` has small factors, plus memoryless `O(sqrt(q))` Floyd cycle-finding `Pollard's Rho`.",
+      "secondaryDomainSlugs": ["cryptography-and-post-quantum-cryptography"],
+      "difficulty": "advanced",
+      "estimatedMinutes": 30,
+      "aliases": [
+        {
+          "alias": "Pohlig-Hellman & Pollard Rho",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "Discrete-Log Solvers: `Pohlig–Hellman` Smooth Factoring, `BSGS`, & `Pollard Rho`",
+        "summary": "Discrete-Log groups collapse cleanly down to their *largest single prime factor* (`Pohlig-Hellman` + `CRT`), forcing standardized safe primes or prime-order elliptic curves.",
+        "bodyMarkdown": "When group order `n` factors cleanly into smooth small primes (`n = 2 * 3 * 5 * ...`), **`Pohlig–Hellman`** projects `g^x` cleanly into each small subgroup `(n/p_i^e)`, computes tiny logs rapidly via **`Baby-Step Giant-Step` (`O(sqrt(p_i))`)** or memoryless **`Pollard's Rho`**, and stitches full `x mod n` together instantaneously via `CRT`! This explains exactly why safe DH sets use **`p = 2q + 1` (`Sophie Germain` primes)** cleanly matching `NIST P-256` / `Curve25519` large prime subgroups.",
+        "learningObjectives": [
+          "Solve small discrete-log challenges smoothly using Pohlig–Hellman + CRT step by step.",
+          "Explain `O(sqrt(q))` space/time trade-offs comparing `Baby-Step Giant-Step` (`high RAM`) against memoryless `Pollard's Rho`."
+        ],
+        "sections": [
+          {
+            "id": "sec-koblitz",
+            "heading": "Birthday-Style Generic Square-Root Limit",
+            "bodyMarkdown": "Because generic Pollard's Rho cuts security bits neatly in half (`O(sqrt(q))`), 128-bit security demands `256-bit` prime elliptic-curve subgroups (`Curve25519`/`P-256`).",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Discrete-Log groups collapse cleanly down to their *largest single prime factor* (`Pohlig-Hellman` + `CRT`), forcing standardized safe primes or prime-order elliptic curves.\n\n**Key engineering focus areas for Discrete-Log Solvers: `Pohlig–Hellman` Smooth Factoring, `BSGS`, & `Pollard Rho`:**\n- Solve small discrete-log challenges smoothly using Pohlig–Hellman + CRT step by step.\n- Explain `O(sqrt(q))` space/time trade-offs comparing `Baby-Step Giant-Step` (`high RAM`) against memoryless `Pollard's Rho`.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:MATH:SUB-MATH-GHOST-GF2-POLY",
+      "slug": "galois-field-ghash-polynomial-attacks-forbidden-attack",
+      "name": "Galois Field `GF(2^128)` `AES-GCM` `Forbidden Attack` Polynomial Root-Finding",
+      "parentSlug": "finite-fields-cyclic-groups-and-discrete-logarithm-hardness",
+      "shortDescription": "Why reusing one 96-bit IV twice inside `AES-GCM` reveals secret authentication subkey `H = E_K(0)` via quadratic `GF(2^128)` polynomial factorization (`Cantor–Zassenhaus`).",
+      "secondaryDomainSlugs": ["cryptography-and-post-quantum-cryptography"],
+      "difficulty": "research",
+      "estimatedMinutes": 35,
+      "aliases": [
+        {
+          "alias": "AES-GCM Forbidden Attack Math",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "Galois Field `GF(2^128)` `AES-GCM` `Forbidden Attack` Polynomial Root-Finding",
+        "summary": "Reusing just ONE `AES-GCM` nonce exposes XORed plaintexts AND reduces authentication key `H` to solving a single degree-`d` polynomial cleanly inside `GF(2^128)`!",
+        "bodyMarkdown": "`AES-GCM` computes authentication tag `T = sum(Block_i * H^{k-i}) + E_K(IV || 1)` over `GF(2^128)`! When two ciphertexts share an identical `(Key, IV)` (`Forbidden Attack`), adding both tags cancels out the unknown constant `E_K(IV || 1)` cleanly via `T1 ^ T2 = polynomial(H)`—letting attackers factor that single `GF(2^128)` polynomial via Cantor-Zassenhaus/Sage in milliseconds to extract `H` permanently and forge arbitrary valid tags cleanly forever (`motivation for nonce-misuse-resistant AES-GCM-SIV`)!",
+        "learningObjectives": [
+          "Write out exact `GF(2^128)` `T1 + T2 = 0` polynomial factorization cleanly recovering secret authentication subkey `H` from two reused-IV tags.",
+          "Contrast brittle classic `AES-GCM` nonce misuse cleanly against deterministic `RFC 8452 AES-GCM-SIV` key/IV robustness."
+        ],
+        "sections": [
+          {
+            "id": "sec-poly1305",
+            "heading": "Identical Risk on ChaCha20-Poly1305",
+            "bodyMarkdown": "Reusing a `ChaCha20-Poly1305` nonce (`mod 2^130-5` one-time key `r`) similarly reveals `(T1 - T2) mod p` linear equations forging Poly1305 keys instantly!",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Reusing just ONE `AES-GCM` nonce exposes XORed plaintexts AND reduces authentication key `H` to solving a single degree-`d` polynomial cleanly inside `GF(2^128)`!\n\n**Key engineering focus areas for Galois Field `GF(2^128)` `AES-GCM` `Forbidden Attack` Polynomial Root-Finding:**\n- Write out exact `GF(2^128)` `T1 + T2 = 0` polynomial factorization cleanly recovering secret authentication subkey `H` from two reused-IV tags.\n- Contrast brittle classic `AES-GCM` nonce misuse cleanly against deterministic `RFC 8452 AES-GCM-SIV` key/IV robustness.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:MATH:SUB-MATH-CPA-PEARSON",
+      "slug": "pearson-correlation-coefficient-and-hamming-leakage-modeling",
+      "name": "Correlation Power Analysis Math (`Pearson r`, `Hamming Distance`, & Signal-to-Noise Ratio)",
+      "parentSlug": "statistical-hypothesis-testing-pearson-t-test-and-nist-sp-800-22",
+      "shortDescription": "Calculating sample `Pearson correlation` coefficients across hypothetical intermediate AES S-box values vs hardware traces plus SNR trace-count complexity scaling (`~c / r^2`).",
+      "secondaryDomainSlugs": ["hardware-and-silicon-security"],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 25,
+      "aliases": [
+        {
+          "alias": "CPA Pearson Correlation Math",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "Correlation Power Analysis Math (`Pearson r`, `Hamming Distance`, & Signal-to-Noise Ratio)",
+        "summary": "Pearson correlation isolates single subkey byte guesses independently in `256` hypotheses, scaling minimum required traces proportionally to `1 / rho^2`.",
+        "bodyMarkdown": "Instead of testing `2^128` keys jointly, **`CPA`** divides AES into 16 independent byte problems: for every candidate `k in 0..255`, evaluators predict intermediate `HW(Sbox[pt_i ^ k])` across `N` random plaintexts and compute sample **`Pearson r(H_k, T_t)`** across every time sample `t` cleanly (`using incremental running sums / Welford stability cleanly!`); true key bytes produce crisp spikes `rho_max` requiring roughly `N ~ 28 / rho^2` traces cleanly while wrong guesses oscillate softly near noise floor `1 / sqrt(N)`!",
+        "learningObjectives": [
+          "Compute sample Pearson correlation matrices cleanly across `(N traces x T samples)` vs `(N x 256 byte hypotheses)` using vectorized NumPy matrix products.",
+          "Estimate required trace counts safely from SNR (`SNR = Var(signal) / Var(noise)`) during hardware side-channel certification cleanly."
+        ],
+        "sections": [
+          {
+            "id": "sec-hd",
+            "heading": "Hamming Weight vs Distance",
+            "bodyMarkdown": "Pipelined hardware FPGA/ASIC AES engines overwrite prior round registers (`Hamming Distance(round_9, round_10)`) whereas 8-bit MCUs leak single bus `Hamming Weight(Sbox)` cleanly.",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Pearson correlation isolates single subkey byte guesses independently in `256` hypotheses, scaling minimum required traces proportionally to `1 / rho^2`.\n\n**Key engineering focus areas for Correlation Power Analysis Math (`Pearson r`, `Hamming Distance`, & Signal-to-Noise Ratio):**\n- Compute sample Pearson correlation matrices cleanly across `(N traces x T samples)` vs `(N x 256 byte hypotheses)` using vectorized NumPy matrix products.\n- Estimate required trace counts safely from SNR (`SNR = Var(signal) / Var(noise)`) during hardware side-channel certification cleanly.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:MATH:SUB-MATH-MIN-ENTROPY-PASS",
+      "slug": "measuring-password-strength-min-entropy-markov-guesses-and-zxcvbn",
+      "name": "Password Guessing Entropy: `Min-Entropy`, Pattern Deductions, & `Markov`/`zxcvbn` Models",
+      "parentSlug": "probability-shannon-entropy-birthday-bounds-and-bayes-detection",
+      "shortDescription": "Why naive `log2(95^L)` calculations fail completely on human speech (`P@ssw0rd2026!`)—modeling realistic `Markov`/`PCFG` guess numbers (`log2(guesses)`).",
+      "secondaryDomainSlugs": ["identity-and-access-security", "application-security-engineering"],
+      "difficulty": "beginner",
+      "estimatedMinutes": 25,
+      "aliases": [
+        {
+          "alias": "Password Guessability Entropy Math",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "Password Guessing Entropy: `Min-Entropy`, Pattern Deductions, & `Markov`/`zxcvbn` Models",
+        "summary": "Treating human passwords mathematically as uniform `95^L` characters dramatically overestimates safety—true cracking safety measures dictionary/Markov **`guess number`** complexity (`NIST SP 800-63B`).",
+        "bodyMarkdown": "A classic math blunder computes `\"Winter2026!\"` (`11 chars` mixing Upper, Lower, Digit, Symbol) as `11 * log2(95) = 72 bits`—when in reality an offline GPU `PCFG`/Markov mangling rule tries `'Season + Year + !'` inside the first `10,000 guesses` (`< 14 bits` real guessability)! Realistic math replaces naive character-class multiplication cleanly via **`NIST SP 800-63-4`** length-first rules + **Breached-Password Checks** + empirical `Markov`/`zxcvbn` spatial/dictionary guess-count estimators paired with memory-hard `Argon2id`!",
+        "learningObjectives": [
+          "Contrast naive theoretical uniform `log2(N^L)` bounds cleanly against realistic human `zxcvbn`/`PCFG`/`Markov` guess-number distributions.",
+          "Compare Diceware/passphrase independent word entropy (`6 * log2(7776) ~ 77.5 bits` memorable!) vs hostile brittle symbol rules (`Winter26!`)."
+        ],
+        "sections": [
+          {
+            "id": "sec-dice",
+            "heading": "Diceware Uniform Random Words",
+            "bodyMarkdown": "True randomly sampled `EFF 7776-word Diceware` phrases deliver `~12.92 bits per word` reproducibly with zero predictability patterns!",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Treating human passwords mathematically as uniform `95^L` characters dramatically overestimates safety—true cracking safety measures dictionary/Markov **`guess number`** complexity (`NIST SP 800-63B`).\n\n**Key engineering focus areas for Password Guessing Entropy: `Min-Entropy`, Pattern Deductions, & `Markov`/`zxcvbn` Models:**\n- Contrast naive theoretical uniform `log2(N^L)` bounds cleanly against realistic human `zxcvbn`/`PCFG`/`Markov` guess-number distributions.\n- Compare Diceware/passphrase independent word entropy (`6 * log2(7776) ~ 77.5 bits` memorable!) vs hostile brittle symbol rules (`Winter26!`).",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:MATH:SUB-MATH-CHINESE-COPPER",
+      "slug": "hastad-broadcast-and-franklin-reiter-related-message-rsa-math",
+      "name": "Polynomial GCD Attacks on Unpadded RSA (`Hastad Broadcast` & `Franklin–Reiter`)",
+      "parentSlug": "modular-arithmetic-euclid-gcd-fermat-euler-and-crt",
+      "shortDescription": "Why identical small-exponent RSA messages (`e=3`) fail via `CRT` `e`-th integer roots AND linearly related `(m, a*m + b)` pairs collapse instantly via polynomial `GCD` in `Z_N[X]`.",
+      "secondaryDomainSlugs": ["cryptography-and-post-quantum-cryptography"],
+      "difficulty": "advanced",
+      "estimatedMinutes": 25,
+      "aliases": [
+        {
+          "alias": "Hastad & Franklin-Reiter Math",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "Polynomial GCD Attacks on Unpadded RSA (`Hastad Broadcast` & `Franklin–Reiter`)",
+        "summary": "Sending unpadded or linearly incremented RSA `e=3` ciphertexts across recipients solves exact message plaintext via CRT integer root extraction or polynomial Euclidean GCD.",
+        "bodyMarkdown": "Beyond randomizing messages via `RSA-OAEP`, algebra shows **two textbook unpadded `e=3` traps**: **1) `Hastad's Broadcast`**: if Alice encrypts identical `m` with `e=3` to three independent public moduli `(N1, N2, N3)`, solving CRT reconstructs `C = m^3 < N1 N2 N3` over ordinary integers (`Z`), where normal exact cube-root extraction recovers `m` cleanly without knowing ANY prime factor! **2) `Franklin–Reiter`**: encrypting related messages `(m, m + delta)` under one `N` with `e=3` reduces cleanly to `gcd(X^3 - C1, (X + delta)^3 - C2)` in `Z_N[X]` yielding `X - m` instantaneously!",
+        "learningObjectives": [
+          "Solve small-exponent broadcast plaintexts cleanly via CRT + exact integer `k`-th root computation cleanly.",
+          "Compute polynomial `GCD` over `Z_N[X]` recovering related plaintext messages cleanly (`demanding strict independent random OAEP padding`)."
+        ],
+        "sections": [
+          {
+            "id": "sec-oaep",
+            "heading": "Non-Deterministic Padding Guarantee",
+            "bodyMarkdown": "Independent per-encryption `256-bit` random seeds inside `RSA-OAEP` shatter every algebraic `Hastad`/`Franklin-Reiter`/`Coppersmith` relationship cleanly!",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Sending unpadded or linearly incremented RSA `e=3` ciphertexts across recipients solves exact message plaintext via CRT integer root extraction or polynomial Euclidean GCD.\n\n**Key engineering focus areas for Polynomial GCD Attacks on Unpadded RSA (`Hastad Broadcast` & `Franklin–Reiter`):**\n- Solve small-exponent broadcast plaintexts cleanly via CRT + exact integer `k`-th root computation cleanly.\n- Compute polynomial `GCD` over `Z_N[X]` recovering related plaintext messages cleanly (`demanding strict independent random OAEP padding`).",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:MATH:SUB-MATH-QUANTUM-SUBGROUP",
+      "slug": "hidden-subgroup-problem-quantum-fourier-math-preview",
+      "name": "Hidden Subgroup Problem (`HSP`) & Quantum Period-Finding Algebra (`Shor` Foundation)",
+      "parentSlug": "discrete-math-boolean-logic-sat-smt-and-attack-graphs",
+      "shortDescription": "Unified abelian `Hidden Subgroup` math explaining why Quantum Fourier Transforms (`QFT`) shatter Integer Factoring, Discrete Log, and ECC cleanly—yet fail on non-abelian Lattices.",
+      "secondaryDomainSlugs": [
+        "quantum-computing-and-quantum-security",
+        "cryptography-and-post-quantum-cryptography"
+      ],
+      "difficulty": "research",
+      "estimatedMinutes": 30,
+      "aliases": [
+        {
+          "alias": "Hidden Subgroup Problem (HSP)",
+          "aliasType": "acronym"
+        }
+      ],
+      "revision": {
+        "title": "Hidden Subgroup Problem (`HSP`) & Quantum Period-Finding Algebra (`Shor` Foundation)",
+        "summary": "Factoring, RSA, DH, and ECC are mathematically instances of the *abelian* Hidden Subgroup Problem solved exponentially fast by QFT—whereas PQC lattices avoid abelian periodicity.",
+        "bodyMarkdown": "Unifying Group Theory clarifies cleanly *which* cryptography quantum computers break: RSA period finding (`a^r = 1 mod N`), standard Diffie-Hellman, and Elliptic Curve Discrete Logarithms ALL reduce algebraically into finding periodic kernels of **Abelian Hidden Subgroups (`Z_r` / `Z x Z`)**—diagonalized directly by the **Quantum Fourier Transform (`QFT`)** (`Shor's Algorithm` in polynomial gate depth)! Conversely, Lattice **`SVP`/`LWE`** and Code **`Syndrome Decoding`** fail known polynomial abelian/dihedral QFT reductions—grounding our PQC migration!",
+        "learningObjectives": [
+          "Trace how RSA factoring reduces strictly to finding period `r` of modular exponentiation `f(x) = a^x mod N` (`gcd(a^(r/2) +- 1, N)`).",
+          "Contrast abelian `QFT` exponential period speedups cleanly against non-abelian/unstructured Search (`Grover O(sqrt(N))`) bounds."
+        ],
+        "sections": [
+          {
+            "id": "sec-dihedral",
+            "heading": "Dihedral HSP & Symmetric Warning",
+            "bodyMarkdown": "Note even dihedral HSP (`Kuperberg sub-exponential algorithm`) helped motivate careful evaluation of isogeny schemes before finalizing NIST Lattice PQC!",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Factoring, RSA, DH, and ECC are mathematically instances of the *abelian* Hidden Subgroup Problem solved exponentially fast by QFT—whereas PQC lattices avoid abelian periodicity.\n\n**Key engineering focus areas for Hidden Subgroup Problem (`HSP`) & Quantum Period-Finding Algebra (`Shor` Foundation):**\n- Trace how RSA factoring reduces strictly to finding period `r` of modular exponentiation `f(x) = a^x mod N` (`gcd(a^(r/2) +- 1, N)`).\n- Contrast abelian `QFT` exponential period speedups cleanly against non-abelian/unstructured Search (`Grover O(sqrt(N))`) bounds.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:MATH:SUB-MATH-GRAPH-BLOODHOUND",
+      "slug": "graph-algorithms-for-attack-paths-bfs-min-cut-and-chokepoints",
+      "name": "Graph Algorithms (`BFS`, PageRank/Centrality, & `Min-Cut` Choke Points) in IAM/AD Audits",
+      "parentSlug": "discrete-math-boolean-logic-sat-smt-and-attack-graphs",
+      "shortDescription": "Computing shortest attack paths cleanly across millions of identity ACL edges, measuring chokepoint Edge Betweenness centrality, and finding minimal Tier-0 remediation cuts.",
+      "secondaryDomainSlugs": [
+        "identity-and-access-security",
+        "offensive-security-and-red-teaming"
+      ],
+      "difficulty": "beginner",
+      "estimatedMinutes": 25,
+      "aliases": [
+        {
+          "alias": "Attack Graph Choke-Point Math",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "Graph Algorithms (`BFS`, PageRank/Centrality, & `Min-Cut` Choke Points) in IAM/AD Audits",
+        "summary": "Viewing enterprise IAM/AD permissions as directed graphs prioritizes minimal high-leverage `Min-Cut` ACL removals over patching thousands of low-impact leaf accounts blindly.",
+        "bodyMarkdown": "Enterprise Active Directory and Cloud IAM topologies accumulate millions of transitive rights (`MemberOf`, `WriteDACL`, `sts:AssumeRole`, `CanRDP`). Defenders don't fix 50,000 leaf issues blindly—they model permissions as Directed Graphs `(Users/Roles -> Assets)`, compute shortest-hop **`BFS` Escalation Paths** toward Tier-0 assets (`Domain Admins`/`Root`), score **`Choke-Point Centrality`** (`edges traversed by 95% of paths!`), and apply **`Max-Flow / Min-Cut`** algorithms pinpointing the fewest ACL revocations severing ALL Tier-0 escalation paths cleanly!",
+        "learningObjectives": [
+          "Identify high-leverage `Choke-Point` permissions cleanly across directed AD/Cloud IAM attack graphs (`BloodHound`/`Cartography`).",
+          "Distinguish raw vulnerability counts (`500 CVEs`) cleanly from actual `Graph Reachability` (`paths breaking Tier-0 trusts`)."
+        ],
+        "sections": [
+          {
+            "id": "sec-hopcount",
+            "heading": "Shortest Path != Easiest Path",
+            "bodyMarkdown": "Weighting edges realistically (`trivial Group Membership cost=1` vs `exploiting patched Kerberos delegation cost=100`) models practical defender remediation priorities better!",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Viewing enterprise IAM/AD permissions as directed graphs prioritizes minimal high-leverage `Min-Cut` ACL removals over patching thousands of low-impact leaf accounts blindly.\n\n**Key engineering focus areas for Graph Algorithms (`BFS`, PageRank/Centrality, & `Min-Cut` Choke Points) in IAM/AD Audits:**\n- Identify high-leverage `Choke-Point` permissions cleanly across directed AD/Cloud IAM attack graphs (`BloodHound`/`Cartography`).\n- Distinguish raw vulnerability counts (`500 CVEs`) cleanly from actual `Graph Reachability` (`paths breaking Tier-0 trusts`).",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:MATH:SUB-MATH-SMT-Z3-SE",
+      "slug": "boolean-sat-and-smt-constraint-solving-with-z3-in-security",
+      "name": "Constraint Solving with `SAT`/`Z3 SMT` (`BitVec` Reverse Cracking, Rules, & Reachability)",
+      "parentSlug": "discrete-math-boolean-logic-sat-smt-and-attack-graphs",
+      "shortDescription": "Modeling 64-bit binary math, bitshifts, opaque license checks, and AWS/Kubernetes RBAC firewall equivalence formally cleanly inside Python `Z3` BitVector proofs.",
+      "secondaryDomainSlugs": ["vulnerability-research", "cloud-and-container-security"],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 30,
+      "aliases": [
+        {
+          "alias": "Z3 SMT Solver for Security",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "Constraint Solving with `SAT`/`Z3 SMT` (`BitVec` Reverse Cracking, Rules, & Reachability)",
+        "summary": "SMT solvers (`Z3`, `CVC5`) solve bit-exact `BitVec` equations automatically—powering automated binary path reachability, deobfuscation, and provable AWS IAM firewall analyzers (`Zelkova`).",
+        "bodyMarkdown": "Many security checks ask `'Does ANY input string/packet exist satisfying condition P?'`—whether verifying binary disassembly paths (`angr` using `Z3` over `BitVec(64)` bit-precise registers avoiding signed/unsigned math bugs!) OR cloud IAM authorization (`AWS Zelkova` / `Tiros` encoding S3 policy regexes + CIDR/VPC routes straight into **SMT string/bitvector formulas** proving mathematically whether public internet `UNSAT` reachability holds strictly across multi-account deployments!).",
+        "learningObjectives": [
+          "Model modular XOR/shift/arithmetic constraints faithfully cleanly using `z3.BitVec` (`exact 32/64-bit wrapping`, never infinite mathematical `z3.Int`!) for binary analysis.",
+          "Verify cloud network/IAM policy invariants formally (`prove No Public S3 Access is UNSAT`!) cleanly via SMT modeling."
+        ],
+        "sections": [
+          {
+            "id": "sec-bv",
+            "heading": "BitVec vs Int Trap in Binary Auditing",
+            "bodyMarkdown": "Remember C/x86 arithmetic wraps cleanly mod `2^32`/`2^64`—modeling binary math with unbounded `z3.Int` misses real integer-overflow vulnerabilities completely!",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "SMT solvers (`Z3`, `CVC5`) solve bit-exact `BitVec` equations automatically—powering automated binary path reachability, deobfuscation, and provable AWS IAM firewall analyzers (`Zelkova`).\n\n**Key engineering focus areas for Constraint Solving with `SAT`/`Z3 SMT` (`BitVec` Reverse Cracking, Rules, & Reachability):**\n- Model modular XOR/shift/arithmetic constraints faithfully cleanly using `z3.BitVec` (`exact 32/64-bit wrapping`, never infinite mathematical `z3.Int`!) for binary analysis.\n- Verify cloud network/IAM policy invariants formally (`prove No Public S3 Access is UNSAT`!) cleanly via SMT modeling.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:MATH:SUB-MATH-SYM-AES-WTRAIL",
+      "slug": "finite-field-mds-matrices-and-aes-wide-trail-strategy",
+      "name": "`MDS` Diffusion Matrices (`Branch Number`) & AES `Wide-Trail` Algebraic Bounds",
+      "parentSlug": "symmetric-cryptanalysis-differential-linear-and-algebraic-bounds",
+      "shortDescription": "Maximum Distance Separable (`MDS`) `4x4` `GF(2^8)` matrices (`Branch Number = 5`) guaranteeing 25 active S-boxes cleanly per 4 AES rounds against differential/linear attacks.",
+      "secondaryDomainSlugs": ["cryptography-and-post-quantum-cryptography"],
+      "difficulty": "research",
+      "estimatedMinutes": 30,
+      "aliases": [
+        {
+          "alias": "MDS Matrices & AES Wide-Trail",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "`MDS` Diffusion Matrices (`Branch Number`) & AES `Wide-Trail` Algebraic Bounds",
+        "summary": "AES `MixColumns` achieves optimal differential `Branch Number = 5` over `GF(2^8)`, forcing `>= 25` non-linear S-box transitions across every 4-round differential trail cleanly.",
+        "bodyMarkdown": "Why didn't Daemen and Rijmen just shuffle bits lazily in AES? Because AES's `MixColumns` multiplies each 4-byte state column over `GF(2^8)` by an invertible **`MDS` (Maximum Distance Separable)** matrix (`circ(02, 03, 01, 01)` derived from Reed-Solomon codes!) guaranteeing **`Branch Number = 5`** (`nonzero_in + nonzero_out >= 5`)! Paired cleanly with `ShiftRows`, ANY 4 consecutive AES rounds activate **`>= 25 S-boxes`** (`maximum single-S-box diff prob = 2^-6 -> (2^-6)^25 = 2^-150`), crushing classic differential/linear attacks mathematically!",
+        "learningObjectives": [
+          "Compute MDS Branch Number bounds (`min weight(x) + weight(M*x) = 5` for 4x4 MDS matrices) cleanly over `GF(2^8)`.",
+          "Explain how `ShiftRows` + `MixColumns` interlock seamlessly inside the `AES Wide-Trail Strategy` against differential and linear trails."
+        ],
+        "sections": [
+          {
+            "id": "sec-aes-inv",
+            "heading": "Inverse MixColumns Cost",
+            "bodyMarkdown": "`circ(02,03,01,01)` gives ultra-fast encryption in 8-bit MCUs (`0x02` xtime shift), whereas its inverse `0e, 0b, 0d, 09` explains why CTR/GCM modes avoid AES decryption hardware completely!",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "AES `MixColumns` achieves optimal differential `Branch Number = 5` over `GF(2^8)`, forcing `>= 25` non-linear S-box transitions across every 4-round differential trail cleanly.\n\n**Key engineering focus areas for `MDS` Diffusion Matrices (`Branch Number`) & AES `Wide-Trail` Algebraic Bounds:**\n- Compute MDS Branch Number bounds (`min weight(x) + weight(M*x) = 5` for 4x4 MDS matrices) cleanly over `GF(2^8)`.\n- Explain how `ShiftRows` + `MixColumns` interlock seamlessly inside the `AES Wide-Trail Strategy` against differential and linear trails.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:MATH:SUB-MATH-PAIRING-EC",
+      "slug": "bilinear-pairings-bn254-bls12-381-and-bls-aggregation-math",
+      "name": "Bilinear Pairings (`Weil`/`Tate`, `BLS12-381`, `BN254`) & Multi-Signature Aggregation Math",
+      "parentSlug": "elliptic-curve-group-law-scalar-multiplication-and-pairings",
+      "shortDescription": "Pairing-friendly curves `e(G1, G2) -> G_T`, `e(aP, bQ) = e(P, Q)^{ab}` bilinearity powering zero-overhead BLS signature aggregation, `Groth16`, and `MOV` reduction warnings.",
+      "secondaryDomainSlugs": [
+        "cryptography-and-post-quantum-cryptography",
+        "blockchain-and-web3-security"
+      ],
+      "difficulty": "research",
+      "estimatedMinutes": 35,
+      "aliases": [
+        {
+          "alias": "Bilinear Pairings & BLS Math",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "Bilinear Pairings (`Weil`/`Tate`, `BLS12-381`, `BN254`) & Multi-Signature Aggregation Math",
+        "summary": "Bilinear pairings map two elliptic curve points smoothly into a multiplicative field target (`e(aP, Q) == e(P, aQ)`), compressing thousands of consensus signatures cleanly into ONE group element (`BLS`).",
+        "bodyMarkdown": "While ordinary curves like `P-256` isolate `G1` strictly (`avoiding MOV finite-field reductions via huge embedding degrees k!`), specially engineered **Pairing-Friendly Curves (`BLS12-381`, `BN254`)** expose an efficiently computable non-degenerate bilinear map `e: G1 x G2 -> G_T` satisfying `e([a]P, [b]Q) = e(P, Q)^{ab}`! This unlocks single-signature **`BLS` aggregation** (verifying 1,000 validators in one pairing cleanly once **`Proof-of-Possession`** neutralizes **`Rogue-Key Attacks`**!), `KZG` commitments, and `Groth16` SNARKs (`caveat: post-2016 Kim-Barbulescu NFS tightened BN254 near ~100 bits vs BLS12-381's 128 bits!`).",
+        "learningObjectives": [
+          "Verify `BLS` aggregated verification equations `e(sig_agg, g2) == prod e(pk_i, H(m))` AND explain the `Rogue-Key` cancellation exploit if PoP is omitted.",
+          "Explain why `BN254` dropped below 128-bit security following Kim–Barbulescu NFS updates, shifting Ethereum/Zcash onto `BLS12-381`."
+        ],
+        "sections": [
+          {
+            "id": "sec-roguebls",
+            "heading": "Rogue-Key Attack Fix (PoP)",
+            "bodyMarkdown": "Mandating distinct messages (`or Proof-of-Possession self-signatures on validator onboarding`) stops evil keys `pk_evil = g2^{sk} * pk_victim^{-1}` cancelling honest signatures cleanly!",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Bilinear pairings map two elliptic curve points smoothly into a multiplicative field target (`e(aP, Q) == e(P, aQ)`), compressing thousands of consensus signatures cleanly into ONE group element (`BLS`).\n\n**Key engineering focus areas for Bilinear Pairings (`Weil`/`Tate`, `BLS12-381`, `BN254`) & Multi-Signature Aggregation Math:**\n- Verify `BLS` aggregated verification equations `e(sig_agg, g2) == prod e(pk_i, H(m))` AND explain the `Rogue-Key` cancellation exploit if PoP is omitted.\n- Explain why `BN254` dropped below 128-bit security following Kim–Barbulescu NFS updates, shifting Ethereum/Zcash onto `BLS12-381`.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:MATH:SUB-MATH-G-SCHMIDT-LLL",
+      "slug": "gram-schmidt-orthogonalization-and-lll-basis-reduction-algorithm",
+      "name": "Gram–Schmidt Projection Geometry & `LLL` Polynomial-Time Basis Reduction",
+      "parentSlug": "linear-algebra-eigenvalues-and-euclidean-lattices-lll-svp-cvp",
+      "shortDescription": "Understanding Lovász swap conditions, delta reduction parameters (`delta = 0.75/0.99`), Hermite approximation factor `2^(n/2)`, and why higher dimensions thwart LLL.",
+      "secondaryDomainSlugs": ["cryptography-and-post-quantum-cryptography"],
+      "difficulty": "advanced",
+      "estimatedMinutes": 30,
+      "aliases": [
+        {
+          "alias": "Gram-Schmidt & LLL Geometry",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "Gram–Schmidt Projection Geometry & `LLL` Polynomial-Time Basis Reduction",
+        "summary": "`LLL` alternates integer size-reduction against neighboring Gram–Schmidt vector swaps (`Lovász condition`), finding surprisingly short vectors exponentially faster than brute force in small/medium dimensions.",
+        "bodyMarkdown": "Given a long skewed lattice basis `B`, the **`LLL` algorithm** computes floating/exact **`Gram–Schmidt Orthogonalization (GSO)`** vectors iteratively: subtracting integer multiples of preceding short vectors (`Size Reduction`) and swapping adjacent basis vectors whenever the **`Lovász Condition` (`delta * ||b*_k||^2 > ||b*_{k+1} + mu_{k+1,k} b*_k||^2`)** triggers cleanly! In polynomial steps, LLL returns short vectors within `2^((n-1)/2) * lambda_1(L)`—crushing `n <= 80` cryptanalysis bases fast cleanly while leaving `n >= 512` ML-KEM lattices unyielding.",
+        "learningObjectives": [
+          "Trace manual 2D Gauss reduction and general Gram–Schmidt size-reduction steps cleanly on integer bases.",
+          "Explain why `BKZ` (Blockwise Korkine-Zolotarev with blocksize `beta`) improves shortness progressively between `LLL (beta=2)` and exact `SVP` cleanly."
+        ],
+        "sections": [
+          {
+            "id": "sec-hermite",
+            "heading": "Root Hermite Factor Scaling",
+            "bodyMarkdown": "Cryptanalysts benchmark concrete `BKZ-beta` hardness cleanly via empirical Root Hermite Factors (`~1.012` at beta=40 down toward `1.005` at costly beta=300+).",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "`LLL` alternates integer size-reduction against neighboring Gram–Schmidt vector swaps (`Lovász condition`), finding surprisingly short vectors exponentially faster than brute force in small/medium dimensions.\n\n**Key engineering focus areas for Gram–Schmidt Projection Geometry & `LLL` Polynomial-Time Basis Reduction:**\n- Trace manual 2D Gauss reduction and general Gram–Schmidt size-reduction steps cleanly on integer bases.\n- Explain why `BKZ` (Blockwise Korkine-Zolotarev with blocksize `beta`) improves shortness progressively between `LLL (beta=2)` and exact `SVP` cleanly.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:MATH:SUB-MATH-BABAI-CVP",
+      "slug": "babai-nearest-plane-and-kannan-embedding-for-cvp",
+      "name": "Solving Closest Vector Problems (`Babai's Nearest Plane` & Kannan `SVP` Embedding)",
+      "parentSlug": "linear-algebra-eigenvalues-and-euclidean-lattices-lll-svp-cvp",
+      "shortDescription": "Rounding Gram-Schmidt projections (`Babai`) vs Kannan homogeneous target embedding (`det` balancing) cleanly reducing biased-nonce & LWE errors onto short vectors.",
+      "secondaryDomainSlugs": ["cryptography-and-post-quantum-cryptography"],
+      "difficulty": "advanced",
+      "estimatedMinutes": 25,
+      "aliases": [
+        {
+          "alias": "Babai Nearest Plane & Kannan CVP",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "Solving Closest Vector Problems (`Babai's Nearest Plane` & Kannan `SVP` Embedding)",
+        "summary": "Converting noisy `CVP` lattice targets directly into homogeneous **`SVP`** via Kannan's extra `(target | M)` coordinate lets LLL/BKZ crack LWE toys and biased signatures effortlessly.",
+        "bodyMarkdown": "Many real-world algebraic cryptanalyses ask **`Closest Vector Problem (CVP)`**: given an approximate perturbed target `t = B v + e` (`small secret error e!`), find the nearest true lattice point `B v`! **`Babai's Nearest Plane Algorithm`** iteratively subtracts the nearest orthogonal Gram-Schmidt slices cleanly back-to-front after `LLL` reduction; alternatively, **Kannan's Embedding** appends a balanced extra coordinate `M ~ ||e||` cleanly so the exact error vector `(e, M)` sits right inside an enlarged lattice solvable straight via `LLL`/`BKZ` **SVP**!",
+        "learningObjectives": [
+          "Contrast naive coordinate rounding (`Babai Rounding`) against superior orthogonal `Babai Nearest Plane` + Kannan embedding cleanly.",
+          "Explain how balanced column weight matrices tighten Kannan SVP detection reliability in ECDSA/DSA nonce recovery cleanly."
+        ],
+        "sections": [
+          {
+            "id": "sec-ubound",
+            "heading": "Balanced Scaling Factors",
+            "bodyMarkdown": "Notice scaling disparate congruence coefficients cleanly (`M * det^(1/d)`) prevents skewed coordinates from hiding true short vectors inside LLL!",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Converting noisy `CVP` lattice targets directly into homogeneous **`SVP`** via Kannan's extra `(target | M)` coordinate lets LLL/BKZ crack LWE toys and biased signatures effortlessly.\n\n**Key engineering focus areas for Solving Closest Vector Problems (`Babai's Nearest Plane` & Kannan `SVP` Embedding):**\n- Contrast naive coordinate rounding (`Babai Rounding`) against superior orthogonal `Babai Nearest Plane` + Kannan embedding cleanly.\n- Explain how balanced column weight matrices tighten Kannan SVP detection reliability in ECDSA/DSA nonce recovery cleanly.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:MATH:SUB-MATH-DIFF-LAT-DDT",
+      "slug": "s-box-differential-uniformity-and-linear-bias-tables",
+      "name": "Computing `DDT` Differential Uniformity & `LAT` Walsh-Hadamard Non-Linearity",
+      "parentSlug": "symmetric-cryptanalysis-differential-linear-and-algebraic-bounds",
+      "shortDescription": "Evaluating S-box algebraic criteria cleanly (`APN 2-uniform` vs `AES 4-uniform inverse` in `GF(2^8)`), Walsh–Hadamard bias transforms, and Matsui's Piling-Up Lemma.",
+      "secondaryDomainSlugs": ["cryptography-and-post-quantum-cryptography"],
+      "difficulty": "advanced",
+      "estimatedMinutes": 30,
+      "aliases": [
+        {
+          "alias": "DDT & Walsh-Hadamard S-Box Math",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "Computing `DDT` Differential Uniformity & `LAT` Walsh-Hadamard Non-Linearity",
+        "summary": "Optimal cryptographic S-boxes (`AES GF(2^8) inverse`) minimize BOTH max `DDT` differential entries (`4/256 = 2^-6`) AND max `LAT` linear Walsh parity biases (`32/256`).",
+        "bodyMarkdown": "Choosing weak random S-boxes leaks symmetric rounds instantly! Cryptographers compute two complete evaluation matrices across all `2^b` inputs cleanly: the **Difference Distribution Table (`DDT[dx][dy] = #{x : S(x) ^ S(x^dx) == dy}`)** (`AES achieves lowest possible known bijective 8-bit uniformity = 4`) and the **Linear Approximation Table (`LAT`)** computed rapidly via **`Fast Walsh-Hadamard Transform` (`FWHT`)** measuring non-linearity distance cleanly off all affine Boolean hyperplanes (`stopping linear algebraic attacks cleanly`).",
+        "learningObjectives": [
+          "Prove mathematically via **Matsui's Piling-Up Lemma** (`eps = 2^{k-1} * prod eps_i`) why even modest round bias decays exponentially cleanly across active multi-round trails.",
+          "Inspect 4-bit/8-bit S-box algebraic degree (`ANF`), Differential Uniformity, and Fixed-Point hygiene cleanly."
+        ],
+        "sections": [
+          {
+            "id": "sec-algdeg",
+            "heading": "High Algebraic Degree Guards Cube/Integral Attacks",
+            "bodyMarkdown": "Beyond DDT/LAT bounds, maximizing polynomial Algebraic Normal Form (`ANF`) degree stops Higher-Order Differential and Cube attacks cleanly.",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Optimal cryptographic S-boxes (`AES GF(2^8) inverse`) minimize BOTH max `DDT` differential entries (`4/256 = 2^-6`) AND max `LAT` linear Walsh parity biases (`32/256`).\n\n**Key engineering focus areas for Computing `DDT` Differential Uniformity & `LAT` Walsh-Hadamard Non-Linearity:**\n- Prove mathematically via **Matsui's Piling-Up Lemma** (`eps = 2^{k-1} * prod eps_i`) why even modest round bias decays exponentially cleanly across active multi-round trails.\n- Inspect 4-bit/8-bit S-box algebraic degree (`ANF`), Differential Uniformity, and Fixed-Point hygiene cleanly.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:MATH:SUB-MATH-BAYES-BASE-SOC",
+      "slug": "bayesian-inference-false-positive-paradox-and-roc-auc-tuning",
+      "name": "Bayes' Theorem Base-Rate Paradox, Precision-Recall (`PR-AUC`), & SOC Alert Calibration",
+      "parentSlug": "probability-shannon-entropy-birthday-bounds-and-bayes-detection",
+      "shortDescription": "Why balanced `ROC-AUC = 99%` metrics lie terribly on imbalanced `0.001%` intrusion datasets cleanly compared to `Precision`, `FPR <= 10^-6`, and Bayesian Posterior odds.",
+      "secondaryDomainSlugs": [
+        "defensive-security-and-blue-teaming",
+        "ai-and-machine-learning-security"
+      ],
+      "difficulty": "beginner",
+      "estimatedMinutes": 25,
+      "aliases": [
+        {
+          "alias": "Bayes Base-Rate Paradox in Security",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "Bayes' Theorem Base-Rate Paradox, Precision-Recall (`PR-AUC`), & SOC Alert Calibration",
+        "summary": "With millions of daily benign enterprise events vs handfuls of real attacks, Bayes proves even 0.1% False-Positive detectors overwhelm SOC teams unless evaluated with `PR-AUC` & ultra-low `FPR`.",
+        "bodyMarkdown": "Suppose an ML anomaly detector claims **99.9% True Positive Recall AND 99.9% True Negative Specificity (`0.1% FPR`)**, deployed over 1,000,000 daily user logins containing just `10` true intrusions (`prior P(Attack) = 10^-5`): Bayes' Rule computes **`~1,000` false alarms vs `10` true hits (`Precision < 1%` — 99% of SOC tickets are false noise!)**! Security metrics MUST benchmark **Precision-Recall curves (`PR-AUC`)** cleanly at strict operational **`FPR <= 10^-5`** rather than bloated symmetric `Accuracy`/`ROC` scores cleanly.",
+        "learningObjectives": [
+          "Calculate exact Posterior Precision `P(Attack | Alert)` cleanly via Bayes' Theorem across extreme class imbalance ratios (`1:100,000`).",
+          "Enforce strict Precision-at-Low-FPR targets when calibrating IDS, EDR, and ML phishing security detectors cleanly."
+        ],
+        "sections": [
+          {
+            "id": "sec-f1",
+            "heading": "Alert Fatigue Root Math",
+            "bodyMarkdown": "Stacking independent weak telemetry correlations raises combined likelihood ratio cleanly without driving analyst burnout!",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "With millions of daily benign enterprise events vs handfuls of real attacks, Bayes proves even 0.1% False-Positive detectors overwhelm SOC teams unless evaluated with `PR-AUC` & ultra-low `FPR`.\n\n**Key engineering focus areas for Bayes' Theorem Base-Rate Paradox, Precision-Recall (`PR-AUC`), & SOC Alert Calibration:**\n- Calculate exact Posterior Precision `P(Attack | Alert)` cleanly via Bayes' Theorem across extreme class imbalance ratios (`1:100,000`).\n- Enforce strict Precision-at-Low-FPR targets when calibrating IDS, EDR, and ML phishing security detectors cleanly.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:MATH:SUB-MATH-CHI2-KS-RNG",
+      "slug": "chi-square-kolmogorov-smirnov-and-nist-sp-800-90b-health-tests",
+      "name": "Statistical Distribution Tests (`Chi-Square`, `KS Test`, & Markov Transitions) in RNGs",
+      "parentSlug": "statistical-hypothesis-testing-pearson-t-test-and-nist-sp-800-22",
+      "shortDescription": "Detecting subtle hardware ADC/TRNG bit biases (`0/1` imbalance, stuck-at faults, autocorrelation) via Chi-Square goodness-of-fit, KS distances, & Repetition Count.",
+      "secondaryDomainSlugs": ["hardware-and-silicon-security"],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 25,
+      "aliases": [
+        {
+          "alias": "Chi-Square & KS Statistical Tests",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "Statistical Distribution Tests (`Chi-Square`, `KS Test`, & Markov Transitions) in RNGs",
+        "summary": "Pearson Chi-Square tests catch discrete byte-frequency skew cleanly (`p-value < 0.01`) while NIST SP 800-90B IID/non-IID estimators conservatively lower-bound hardware min-entropy.",
+        "bodyMarkdown": "Evaluating physical TRNG noise sources (`ring oscillators`, `QRNGs`) separates cleanly across two stages: **`NIST SP 800-90B`** runs raw permutation shuffle/compression/Markov min-entropy estimators *before* cryptographic hashing (`catching subtle autocorrelation or DC bias immediately!`), while **`Chi-Square (X^2)`** goodness-of-fit tests verify whether sampled bytes/tags stay statistically indistinguishable from uniform (`checking p-values neither suspiciously < 0.001 nor unnaturally constant!`).",
+        "learningObjectives": [
+          "Apply Pearson `X^2 = sum((O_i - E_i)^2 / E_i)` cleanly to spot subtle modulo-bias leaks in sloppy `rand() % N` implementations cleanly!",
+          "Distinguish raw IID/non-IID min-entropy estimation (`90B`) cleanly from post-DRBG statistical sanity (`90A`/`800-22`)."
+        ],
+        "sections": [
+          {
+            "id": "sec-modbias",
+            "heading": "Modulo Bias Calculation",
+            "bodyMarkdown": "Mapping a `256`-value random byte via `r % 100` makes digits `0..55` `1.5x` likelier cleanly (`detectable trivially via Chi-Square` unless Rejection Sampling discards `>= 200`!).",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Pearson Chi-Square tests catch discrete byte-frequency skew cleanly (`p-value < 0.01`) while NIST SP 800-90B IID/non-IID estimators conservatively lower-bound hardware min-entropy.\n\n**Key engineering focus areas for Statistical Distribution Tests (`Chi-Square`, `KS Test`, & Markov Transitions) in RNGs:**\n- Apply Pearson `X^2 = sum((O_i - E_i)^2 / E_i)` cleanly to spot subtle modulo-bias leaks in sloppy `rand() % N` implementations cleanly!\n- Distinguish raw IID/non-IID min-entropy estimation (`90B`) cleanly from post-DRBG statistical sanity (`90A`/`800-22`).",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:MATH:SUB-MATH-TVLA-MULTIH",
+      "slug": "welch-t-test-tvla-mathematics-and-multiple-testing-corrections",
+      "name": "Welch's `t-Test` (`TVLA`) Math & Bonferroni Multiple-Hypothesis Pitfalls",
+      "parentSlug": "statistical-hypothesis-testing-pearson-t-test-and-nist-sp-800-22",
+      "shortDescription": "Computing unequal-variance two-sample Welch `t = (X1 - X2)/sqrt(s1^2/N1 + s2^2/N2)` over traces + calibrating `|t| > 4.5` vs `100,000`-sample Bonferroni thresholds cleanly.",
+      "secondaryDomainSlugs": ["hardware-and-silicon-security"],
+      "difficulty": "advanced",
+      "estimatedMinutes": 25,
+      "aliases": [
+        {
+          "alias": "Welch TVLA Multiple Testing Math",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "Welch's `t-Test` (`TVLA`) Math & Bonferroni Multiple-Hypothesis Pitfalls",
+        "summary": "Fixed `|t| > 4.5` TVLA thresholds guarantee high confidence for ONE time sample yet trigger spurious noise spikes on dense million-sample oscilloscope traces unless adjusted!",
+        "bodyMarkdown": "`Test Vector Leakage Assessment (TVLA)` checks fixed-vs-random ciphertext oscilloscope means cleanly across every time index `t` via Welch's unequal-variance `t-statistic` (`t = (mu_A - mu_B) / sqrt(sigma_A^2/N_A + sigma_B^2/N_B)`!). While classic `|t| > 4.5` implies `< 10^-5` false rejection for a *single* point, scanning `500,000` trace samples simultaneously invites random false spikes (`Look-Elsewhere Effect`)—requiring strict **`Bonferroni / Šidák` significance adjustments (`|t| > ~5.5–6.0`)** AND independent reproducible cross-capture confirmation!",
+        "learningObjectives": [
+          "Implement Welford one-pass running mean/variance accumulators computing fast numeric `TVLA` Welch curves cleanly across huge trace files!",
+          "Adjust `|t|` rejection thresholds accurately via `Šidák/Bonferroni` corrections across multi-sample oscilloscope sweeps cleanly."
+        ],
+        "sections": [
+          {
+            "id": "sec-tvlarep",
+            "heading": "Independent Confirmation Run",
+            "bodyMarkdown": "True hardware side-channel leaks reproduce reliably at exact matching clock offsets cleanly across two independent fresh capture sets!",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Fixed `|t| > 4.5` TVLA thresholds guarantee high confidence for ONE time sample yet trigger spurious noise spikes on dense million-sample oscilloscope traces unless adjusted!\n\n**Key engineering focus areas for Welch's `t-Test` (`TVLA`) Math & Bonferroni Multiple-Hypothesis Pitfalls:**\n- Implement Welford one-pass running mean/variance accumulators computing fast numeric `TVLA` Welch curves cleanly across huge trace files!\n- Adjust `|t|` rejection thresholds accurately via `Šidák/Bonferroni` corrections across multi-sample oscilloscope sweeps cleanly.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:MATH:SUB-MATH-NTT-CHINESE-RING",
+      "slug": "number-theoretic-transform-ntt-primitive-roots-and-ml-kem-q3329",
+      "name": "Integer `NTT` Mechanics: Primitive `2n`-th Roots of Unity & Incomplete `ML-KEM` Rings",
+      "parentSlug": "cyclotomic-polynomial-rings-ntt-and-ml-kem-ml-dsa-algebra",
+      "shortDescription": "Why `ML-KEM` picks prime `q = 3329 = 13 * 256 + 1` (lacking a 512th root -> incomplete `7-layer NTT` leaving degree-2 `X^2 - zeta` pairs!) vs complete `8-layer NTT` in `ML-DSA` (`q = 8380417`).",
+      "secondaryDomainSlugs": ["cryptography-and-post-quantum-cryptography"],
+      "difficulty": "research",
+      "estimatedMinutes": 30,
+      "aliases": [
+        {
+          "alias": "ML-KEM Incomplete NTT Math",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "Integer `NTT` Mechanics: Primitive `2n`-th Roots of Unity & Incomplete `ML-KEM` Rings",
+        "summary": "Choosing small prime `q = 3329` trims ML-KEM ciphertext size cleanly at the cost of halting NTT recursion cleanly one layer early (`128 quadratic products` via `zeta^{2 br(i)+1}`).",
+        "bodyMarkdown": "A full negacyclic `256`-coefficient `NTT` (`X^{256} + 1`) demands prime `q = 1 mod 512` (`so primitive 512th roots split X^256+1 straight into 256 linear terms`—used cleanly by `FIPS 204 ML-DSA` with `q = 8380417`!). However, to keep 12-bit coefficients compact inside **`FIPS 203 ML-KEM`**, Kyber selected smallest `q = 3329 = 13 * 256 + 1` (`has 256th roots, NO 512th roots!`), splitting `X^{256}+1` cleanly across **7 butterfly layers (`128` degree-2 binomials `X^2 - zeta`)** multiplied fast via Karatsuba basecases cleanly!",
+        "learningObjectives": [
+          "Verify primitive `256`-th roots mod `3329` (`zeta = 17`) vs `512`-th roots mod `8380417` cleanly via Euler totient orders.",
+          "Write constant-time `Montgomery` & `Barrett` modular reductions avoiding secret division latency cleanly across `ML-KEM` butterflies."
+        ],
+        "sections": [
+          {
+            "id": "sec-mont",
+            "heading": "Montgomery Modular Arithmetic",
+            "bodyMarkdown": "Tracking values scaled cleanly by `R = 2^16 mod 3329` replaces arbitrary division cleanly with bitshifts (`>> 16`) + constant-time conditional adds!",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Choosing small prime `q = 3329` trims ML-KEM ciphertext size cleanly at the cost of halting NTT recursion cleanly one layer early (`128 quadratic products` via `zeta^{2 br(i)+1}`).\n\n**Key engineering focus areas for Integer `NTT` Mechanics: Primitive `2n`-th Roots of Unity & Incomplete `ML-KEM` Rings:**\n- Verify primitive `256`-th roots mod `3329` (`zeta = 17`) vs `512`-th roots mod `8380417` cleanly via Euler totient orders.\n- Write constant-time `Montgomery` & `Barrett` modular reductions avoiding secret division latency cleanly across `ML-KEM` butterflies.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:MATH:SUB-MATH-GAUSSIAN-LWE",
+      "slug": "centered-binomial-vs-discrete-gaussian-sampling-in-lattice-crypto",
+      "name": "Lattice Error Distributions (`Discrete Gaussian` vs `Centered Binomial CBD` Safety)",
+      "parentSlug": "cyclotomic-polynomial-rings-ntt-and-ml-kem-ml-dsa-algebra",
+      "shortDescription": "Why early lattice implementations suffered nasty timing/cache side channels inside exact Discrete Gaussian CDT tables—motivating ultra-clean constant-time `CBD` sampling in `ML-KEM`.",
+      "secondaryDomainSlugs": [
+        "cryptography-and-post-quantum-cryptography",
+        "hardware-and-silicon-security"
+      ],
+      "difficulty": "advanced",
+      "estimatedMinutes": 25,
+      "aliases": [
+        {
+          "alias": "Centered Binomial vs Gaussian LWE",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "Lattice Error Distributions (`Discrete Gaussian` vs `Centered Binomial CBD` Safety)",
+        "summary": "Sampling tiny LWE errors cleanly via `Centered Binomial Distributions` (`HW(a) - HW(b)`) runs effortlessly constant-time without the nasty CDT timing channels plaguing early Gaussian lattice samplers.",
+        "bodyMarkdown": "Reconstructing discrete Gaussians cleanly in embedded C without branching or cache-table timing leaks (`BLISS` CDT lookup attacks!) proved notoriously treacherous! **`ML-KEM`** eliminates Gaussian table lookups completely via tiny **`Centered Binomial Distributions (CBD_eta)`**: summing `eta` random PRF bits and subtracting `eta` random bits (`weight(r1) - weight(r2)`) achieves indistinguishable Module-LWE security cleanly in strictly deterministic constant-time bitwise shifts—whereas `FN-DSA (Falcon)` preserves compact trapdoor Discrete Gaussians requiring meticulous floating/FPU constant-time hygiene!",
+        "learningObjectives": [
+          "Compute sample variances of `CBD_2` and `CBD_3` noise vectors cleanly (`var = eta / 2`) vs uniform `[-eta, eta]` used in `ML-DSA`!",
+          "Contrast trivial constant-time `CBD` sampling cleanly against demanding Discrete Gaussian trapdoor side-channel hygiene (`Falcon`)."
+        ],
+        "sections": [
+          {
+            "id": "sec-rej",
+            "heading": "ML-DSA Rejection Sampling Invariant",
+            "bodyMarkdown": "`FIPS 204 ML-DSA` samples `y` uniformly and aborts (`restarts cleanly`) whenever `z = y + cs` hits sharp edge bounds (`||z||_inf >= gamma1 - beta`) so output signatures carry ZERO statistical shift correlated to secret `s`!",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Sampling tiny LWE errors cleanly via `Centered Binomial Distributions` (`HW(a) - HW(b)`) runs effortlessly constant-time without the nasty CDT timing channels plaguing early Gaussian lattice samplers.\n\n**Key engineering focus areas for Lattice Error Distributions (`Discrete Gaussian` vs `Centered Binomial CBD` Safety):**\n- Compute sample variances of `CBD_2` and `CBD_3` noise vectors cleanly (`var = eta / 2`) vs uniform `[-eta, eta]` used in `ML-DSA`!\n- Contrast trivial constant-time `CBD` sampling cleanly against demanding Discrete Gaussian trapdoor side-channel hygiene (`Falcon`).",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:MATH:SUB-MATH-SIMULATION-PROOF",
+      "slug": "cryptographic-game-hopping-hybrid-arguments-and-zk-completeness",
+      "name": "Proof Techniques: `Game-Hopping`, Hybrid Arguments, & `Zero-Knowledge` Simulators",
+      "parentSlug": "formal-cryptographic-reductions-ind-cca2-euf-cma-and-models",
+      "shortDescription": "How security proofs chain tiny computationally indistinguishable Hybrid steps (`G_0 -> G_1 -> G_ideal`) and formalize Zero-Knowledge strictly via polynomial `Simulators` lacking secrets.",
+      "secondaryDomainSlugs": ["cryptography-and-post-quantum-cryptography"],
+      "difficulty": "advanced",
+      "estimatedMinutes": 25,
+      "aliases": [
+        {
+          "alias": "Game-Hopping & ZK Simulators",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "Proof Techniques: `Game-Hopping`, Hybrid Arguments, & `Zero-Knowledge` Simulators",
+        "summary": "Provable protocols step incrementally across indistinguishable `Hybrid Games` (`reducing advantage deltas to hard math`) while Zero-Knowledge proves views leak zero info cleanly via secret-less Simulators.",
+        "bodyMarkdown": "Reading modern IETF/NIST papers requires fluent mastery of two clean proof templates: **1) `Game-Hopping` (`Shoup`)**: bridging real-world execution `G_0` toward an obviously secure random game `G_final` via intermediate steps bounded individually by `AES PRF` or `DDH`/`LWE` assumptions (`warning: watch loose multi-target/multi-user 2^k factor losses!`); **2) `Zero-Knowledge Simulation`**: proving a verifier learns nothing beyond truth validity strictly by constructing a Simulator reproducing indistinguishable transcripts *without knowing the prover's secret witness* cleanly (`using Fiat-Shamir programming in ROM!`).",
+        "learningObjectives": [
+          "Spot invalid simulation traps cleanly (`e.g. non-tight security loss reducing 128-bit concrete curves down toward 80-bit multi-user bounds`).",
+          "Explain the core 3 pillars of Zero-Knowledge systems concisely: **`Completeness`**, **`Soundness (Knowledge Extractor)`**, and **`Zero-Knowledge (Simulator)`**."
+        ],
+        "sections": [
+          {
+            "id": "sec-tight",
+            "heading": "Concrete Tightness Discipline",
+            "bodyMarkdown": "Always inspect whether proof reductions lose a square-root or `q_queries` multi-user factor—tight proofs preserve full concrete bit strength cleanly (`X-Wing` / modern multi-user `AEAD`).",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Provable protocols step incrementally across indistinguishable `Hybrid Games` (`reducing advantage deltas to hard math`) while Zero-Knowledge proves views leak zero info cleanly via secret-less Simulators.\n\n**Key engineering focus areas for Proof Techniques: `Game-Hopping`, Hybrid Arguments, & `Zero-Knowledge` Simulators:**\n- Spot invalid simulation traps cleanly (`e.g. non-tight security loss reducing 128-bit concrete curves down toward 80-bit multi-user bounds`).\n- Explain the core 3 pillars of Zero-Knowledge systems concisely: **`Completeness`**, **`Soundness (Knowledge Extractor)`**, and **`Zero-Knowledge (Simulator)`**.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:MATH:SUB-MATH-GRAD-CONVEX",
+      "slug": "loss-landscapes-targeted-cw-lagrangian-and-bpda-gradients",
+      "name": "Adversarial Optimization Math (`CW L2` Margin Loss, Lagrangian Constraints, & `BPDA`)",
+      "parentSlug": "calculus-gradients-convex-optimization-and-differential-privacy-math",
+      "shortDescription": "Reformulating non-linear constrained misclassification nicely via Carlini-Wagner `f(x')` logit margins alongside Straight-Through `BPDA` approximations bypassing non-differentiable defenses.",
+      "secondaryDomainSlugs": ["ai-and-machine-learning-security"],
+      "difficulty": "advanced",
+      "estimatedMinutes": 25,
+      "aliases": [
+        {
+          "alias": "Carlini-Wagner & BPDA Math",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "Adversarial Optimization Math (`CW L2` Margin Loss, Lagrangian Constraints, & `BPDA`)",
+        "summary": "Lagrangian logit-margin objectives (`Carlini-Wagner`) minimize subtle `L2` changes strictly, while **`BPDA`** defeats broken non-differentiable defense layers cleanly via Straight-Through gradients.",
+        "bodyMarkdown": "Simple softmax Cross-Entropy `PGD` often saturates numerically at high confidence (`gradient vanishes cleanly!`); **`Carlini-Wagner (CW)`** instead optimizes linear logit-margin losses (`max(Z_true - Z_target, -kappa)`) cleanly via smooth `tanh` box-constraints minimizing true `L2` distortion tightly! Even when heuristic papers slap non-differentiable JPEG/quantization defenses upstream (`shattered gradients`), **`Backward Pass Differentiable Approximation (BPDA)`** executes forward cleanly through the defense while substituting identity `dx/dx = 1` backward—collapsing naive obfuscation immediately!",
+        "learningObjectives": [
+          "Compare saturating softmax cross-entropy loss cleanly against well-conditioned logit-margin `CW` optimization objectives cleanly.",
+          "Explain `BPDA` (`Straight-Through Estimator`) + `EOT` (`Expectation over Transformation`) defeating stochastic/non-differentiable obfuscation defenses."
+        ],
+        "sections": [
+          {
+            "id": "sec-eot",
+            "heading": "Expectation Over Transformation (EOT)",
+            "bodyMarkdown": "Averaging gradients across randomized angles, lighting, and crops cleanly during optimization crafts physical real-world adversarial patches robust past camera distortions!",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Lagrangian logit-margin objectives (`Carlini-Wagner`) minimize subtle `L2` changes strictly, while **`BPDA`** defeats broken non-differentiable defense layers cleanly via Straight-Through gradients.\n\n**Key engineering focus areas for Adversarial Optimization Math (`CW L2` Margin Loss, Lagrangian Constraints, & `BPDA`):**\n- Compare saturating softmax cross-entropy loss cleanly against well-conditioned logit-margin `CW` optimization objectives cleanly.\n- Explain `BPDA` (`Straight-Through Estimator`) + `EOT` (`Expectation over Transformation`) defeating stochastic/non-differentiable obfuscation defenses.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:MATH:SUB-MATH-RENYI-DP-COMP",
+      "slug": "differential-privacy-composition-renyi-dp-and-subsampling-amplification",
+      "name": "`Rényi Differential Privacy (RDP)` Composition & Poisson Subsampling Amplification",
+      "parentSlug": "calculus-gradients-convex-optimization-and-differential-privacy-math",
+      "shortDescription": "Why summing `10,000` SGD batches linearly explodes `epsilon`, whereas `RDP` moment bounds scale tightly via `O(sqrt(T))` + mini-batch Privacy Amplification by Subsampling cleanly.",
+      "secondaryDomainSlugs": ["ai-and-machine-learning-security"],
+      "difficulty": "research",
+      "estimatedMinutes": 30,
+      "aliases": [
+        {
+          "alias": "Rényi DP & Subsampling Math",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "`Rényi Differential Privacy (RDP)` Composition & Poisson Subsampling Amplification",
+        "summary": "Advanced `RDP` and `Privacy by Subsampling` prove that touching small random `q = batch/N` dataset slices shrinks effective Gaussian SGD privacy cost dramatically cleanly over epochs.",
+        "bodyMarkdown": "Under naive Sequential Composition, training `T = 10,000` gradient steps with `(epsilon_0, delta_0)` noise explodes total privacy budget to useless `10,000 * epsilon_0`! **`Rényi Differential Privacy (RDP)`** tracks exact Rényi `alpha`-divergence cumulants (`D_alpha` cleanly converting strictly into `(eps, delta)` at the finish!), combined seamlessly with **Privacy Amplification by Subsampling** (`sampling fraction q ~ 0.01 multiplies Gaussian leakage roughly by ~q!`) yielding tight verifiable `(eps <= 4)` neural models cleanly.",
+        "learningObjectives": [
+          "Verify critical **`Poisson Subsampling`** requirements cleanly (`shuffled fixed epoch shuffling subtly differs from strict independent Poisson sampling assumptions in DP accounting!`).",
+          "Explain clipping sensitivity (`L2` clip bound `C`) bounding individual training outliers cleanly ahead of additive noise addition."
+        ],
+        "sections": [
+          {
+            "id": "sec-poiss",
+            "heading": "Shuffling vs Poisson Auditor Pitfall",
+            "bodyMarkdown": "Always verify DP-SGD training data loaders match the auditor's mathematical sampling assumption (`Poisson vs fixed shuffle`) so claimed `epsilon` remains rigorous cleanly!",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Advanced `RDP` and `Privacy by Subsampling` prove that touching small random `q = batch/N` dataset slices shrinks effective Gaussian SGD privacy cost dramatically cleanly over epochs.\n\n**Key engineering focus areas for `Rényi Differential Privacy (RDP)` Composition & Poisson Subsampling Amplification:**\n- Verify critical **`Poisson Subsampling`** requirements cleanly (`shuffled fixed epoch shuffling subtly differs from strict independent Poisson sampling assumptions in DP accounting!`).\n- Explain clipping sensitivity (`L2` clip bound `C`) bounding individual training outliers cleanly ahead of additive noise addition.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:MATH:SUB-MATH-QUADRATIC-RES",
+      "slug": "quadratic-residues-legendre-jacobi-symbols-and-tonelli-shanks",
+      "name": "Quadratic Residues, Legendre/Jacobi Symbols, & `Tonelli–Shanks` Modular Roots",
+      "parentSlug": "modular-arithmetic-euclid-gcd-fermat-euler-and-crt",
+      "shortDescription": "Testing square roots mod `p` fast (`Euler Criterion`), `ECC` compressed point decompression (`sqrt(x^3 + ax + b) mod p`), Goldwasser-Micali, and `Rabin` factoring.",
+      "secondaryDomainSlugs": ["cryptography-and-post-quantum-cryptography"],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 25,
+      "aliases": [
+        {
+          "alias": "Quadratic Residues & Tonelli-Shanks",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "Quadratic Residues, Legendre/Jacobi Symbols, & `Tonelli–Shanks` Modular Roots",
+        "summary": "Modular square-root computation (`Tonelli–Shanks` / `p = 3 mod 4`) unlocks compressed ECC point recovery cleanly while proving modular root extraction mod composite `N = pq` equals Integer Factoring!",
+        "bodyMarkdown": "Every compressed Elliptic Curve public key (`0x02/0x03 || x`) discards `y` completely cleanly—requiring verifiers to compute `y = +- sqrt(x^3 + ax + b) mod p` (`via a^{(p+1)/4} when p = 3 mod 4, or Tonelli–Shanks cleanly generally`) paired with Legendre checks (`(a/p) = a^{(p-1)/2} = 1`)! Conversely, modulo composite `N = pq`, finding random square roots `(x != +- y mod N with x^2 = y^2 mod N)` solves `gcd(x - y, N)` cleanly (`proving Rabin crypto equivalence AND Quadratic Sieve/NFS factoring mechanics!`).",
+        "learningObjectives": [
+          "Decompress compressed Weierstrass/Curve25519 points safely using modular square-root algorithms + parity LSB bit selection.",
+          "Explain why leaking an oracle computing arbitrary square roots mod composite `N` immediately factors `N = pq` cleanly!"
+        ],
+        "sections": [
+          {
+            "id": "sec-rabinfact",
+            "heading": "Factoring Via Congruence of Squares",
+            "bodyMarkdown": "Modern `Quadratic Sieve` and **`Number Field Sieve (GNFS)`** factor huge RSA moduli fundamentally by hunting non-trivial congruences `X^2 = Y^2 mod N` cleanly!",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Modular square-root computation (`Tonelli–Shanks` / `p = 3 mod 4`) unlocks compressed ECC point recovery cleanly while proving modular root extraction mod composite `N = pq` equals Integer Factoring!\n\n**Key engineering focus areas for Quadratic Residues, Legendre/Jacobi Symbols, & `Tonelli–Shanks` Modular Roots:**\n- Decompress compressed Weierstrass/Curve25519 points safely using modular square-root algorithms + parity LSB bit selection.\n- Explain why leaking an oracle computing arbitrary square roots mod composite `N` immediately factors `N = pq` cleanly!",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:MATH:SUB-MATH-THRESHOLD-FHE-BOOT",
+      "slug": "fhe-noise-growth-leveling-and-bootstrapping-math",
+      "name": "Fully Homomorphic Encryption (`FHE`) Algebra: Noise Growth & `Bootstrapping` Circuit",
+      "parentSlug": "threshold-math-shamir-lagrange-and-homomorphic-algebra",
+      "shortDescription": "Why encrypted LWE multiplications inflate ciphertext noise exponentially (`e1 * e2`), `Modulus Switching` noise management, and Gentry's homomorphic decryption refresh.",
+      "secondaryDomainSlugs": ["cryptography-and-post-quantum-cryptography"],
+      "difficulty": "research",
+      "estimatedMinutes": 30,
+      "aliases": [
+        {
+          "alias": "FHE Noise & Bootstrapping Math",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "Fully Homomorphic Encryption (`FHE`) Algebra: Noise Growth & `Bootstrapping` Circuit",
+        "summary": "`LWE` encryption injects tiny random noise guaranteeing security—making noise budget growth (`linear on add, multiplicative blowup on mul`) govern FHE circuit depth unless refreshed via `Bootstrapping`.",
+        "bodyMarkdown": "In Ring-LWE FHE (`BFV`/`BGV`/`CKKS`/`TFHE`), every ciphertext masks secret data behind tiny error noise `e`: adding ciphertexts adds noise harmlessly (`e1 + e2`), yet **multiplying two ciphertexts scales noise multiplicatively** (`causing decryption to collapse past `q/2` threshold cleanly!` unless managed). **`Leveled FHE`** sizes large moduli `q` ahead of bounded fixed ML inference depths (`switching moduli down between layers`), whereas true unlimited depth invokes Gentry's **`Bootstrapping`** evaluating the decryption function homomorphically inside an encrypted Circular-Security key!",
+        "learningObjectives": [
+          "Compare low-latency fast-bootstrapping bit-gate `TFHE` (`10ms gate refresh`) vs SIMD batched vectorized `BGV`/`CKKS` (`packing 4096 floats per polynomial ciphertext!`).",
+          "Assess `IND-CPA^D` security risks if decrypted FHE values leak intermediate noise magnitudes cleanly (`always keep secret keys strictly private cleanly!`)."
+        ],
+        "sections": [
+          {
+            "id": "sec-simd-fhe",
+            "heading": "SIMD Polynomial Slot Packing",
+            "bodyMarkdown": "CRT isomorphism encodes thousands of independent array elements straight inside one Ring-LWE polynomial—enabling massive batch homomorphic inference speedups!",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "`LWE` encryption injects tiny random noise guaranteeing security—making noise budget growth (`linear on add, multiplicative blowup on mul`) govern FHE circuit depth unless refreshed via `Bootstrapping`.\n\n**Key engineering focus areas for Fully Homomorphic Encryption (`FHE`) Algebra: Noise Growth & `Bootstrapping` Circuit:**\n- Compare low-latency fast-bootstrapping bit-gate `TFHE` (`10ms gate refresh`) vs SIMD batched vectorized `BGV`/`CKKS` (`packing 4096 floats per polynomial ciphertext!`).\n- Assess `IND-CPA^D` security risks if decrypted FHE values leak intermediate noise magnitudes cleanly (`always keep secret keys strictly private cleanly!`).",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:MATH:SUB-MATH-SYNDROME-MCELIECE",
+      "slug": "syndrome-decoding-np-hardness-and-code-based-cryptography",
+      "name": "Syndrome Decoding Problem (`SDP`), Goppa Codes (`McEliece`), & `QC-MDPC` / `HQC`",
+      "parentSlug": "error-correcting-codes-hamming-rs-bch-and-cryptanalysis-tie-ins",
+      "shortDescription": "Transforming linear decoding errors `y = x*G + e` (`H*y^T = H*e^T`) into one-way quantum-resistant trapdoors using scrambled binary Goppa matrices and quasi-cyclic parity checks.",
+      "secondaryDomainSlugs": [
+        "cryptography-and-post-quantum-cryptography",
+        "quantum-computing-and-quantum-security"
+      ],
+      "difficulty": "research",
+      "estimatedMinutes": 30,
+      "aliases": [
+        {
+          "alias": "Syndrome Decoding & Code PQC",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "Syndrome Decoding Problem (`SDP`), Goppa Codes (`McEliece`), & `QC-MDPC` / `HQC`",
+        "summary": "Without knowing the secret permutation disguising a binary Goppa matrix (`Classic McEliece`), decoding low-weight error vectors from `H*y^T` remains classically & quantum-intractable since 1978!",
+        "bodyMarkdown": "Proposed in **1978**—decades before lattices—`McEliece` builds asymmetric encryption directly upon general **`NP`-hard Syndrome Decoding**! Using a hidden fast-decodable **Binary Goppa Code**, Alice publishes a scrambled systematic parity-check matrix `H_pub` (`~260 KB–1 MB` key!). Bob sends merely a short fixed-weight random error vector `e` encoded cleanly as syndrome `c = H_pub * e^T` (`tiny ~96–194 byte ciphertext!`!). To diversify away from pure structured lattices cleanly, NIST standardized **`HQC`** (`Quasi-Cyclic` structured compact keys ~2–4KB!) alongside **`Classic McEliece`**.",
+        "learningObjectives": [
+          "Contrast **`Classic McEliece`** (`huge 500KB+ static public keys yet tiny ~100B ciphertexts & 45+ years cryptanalysis maturity!`) cleanly against compact **`HQC`** (`structured Quasi-Cyclic codes`).",
+          "Explain Information Set Decoding (`ISD — Prange/Stern`) exponential quantum/classical bounds sizing Code-Based PQC parameters cleanly."
+        ],
+        "sections": [
+          {
+            "id": "sec-decerr",
+            "heading": "Decryption Failure Rate (DFR) Security",
+            "bodyMarkdown": "Probabilistic decoding schemes (`QC-MDPC`/`HQC`) MUST bound Decryption Failure Rates strictly `< 2^-128` (`Fujisaki-Okamoto` check!) preventing reaction-oracle GJS key recovery!",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Without knowing the secret permutation disguising a binary Goppa matrix (`Classic McEliece`), decoding low-weight error vectors from `H*y^T` remains classically & quantum-intractable since 1978!\n\n**Key engineering focus areas for Syndrome Decoding Problem (`SDP`), Goppa Codes (`McEliece`), & `QC-MDPC` / `HQC`:**\n- Contrast **`Classic McEliece`** (`huge 500KB+ static public keys yet tiny ~100B ciphertexts & 45+ years cryptanalysis maturity!`) cleanly against compact **`HQC`** (`structured Quasi-Cyclic codes`).\n- Explain Information Set Decoding (`ISD — Prange/Stern`) exponential quantum/classical bounds sizing Code-Based PQC parameters cleanly.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:MATH:SUB-MATH-POS-GAMETHEORY",
+      "slug": "pos-nothing-at-stake-finality-gadgets-and-bribery-bounds",
+      "name": "Consensus Game Theory (`Nothing-at-Stake`, `Casper FFG` Slashing, & Bribery Bounds)",
+      "parentSlug": "cryptoeconomic-game-theory-nash-equilibria-and-incentive-compatibility",
+      "shortDescription": "Why costless virtual Proof-of-Stake forks incentivize voting on multiple competing branches cleanly unless `Equivocation Slashing` + deterministic `Accountable Safety` punish bad behavior.",
+      "secondaryDomainSlugs": ["blockchain-and-web3-security"],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 25,
+      "aliases": [
+        {
+          "alias": "PoS Consensus Game Theory",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "Consensus Game Theory (`Nothing-at-Stake`, `Casper FFG` Slashing, & Bribery Bounds)",
+        "summary": "Enforcing cryptographic `Accountable Safety` slashes `>= 1/3` bonded validator deposits provably whenever conflicting finalized checkpoints occur, deterring rational double-signing splits.",
+        "bodyMarkdown": "In Proof-of-Work (`Nakamoto`), mining competing fork branches costs physical electricity (`burn opportunity cost`), whereas naive Proof-of-Stake lets costless validators sign every fork simultaneously (`Nothing-at-Stake Problem`) cleanly collecting rewards on both! Modern BFT/Gasper consensus enforces **`Casper FFG` Slashing Rules** (`strictly slashing staked ETH deposits upon provable double-votes or surround-votes!`), guaranteeing mathematical **Accountable Safety**: NO two conflicting checkpoints finalize unless `>= 1/3` of total staked validators burn provably!",
+        "learningObjectives": [
+          "State the two exact slashable offenses in `Casper FFG` (`Double Voting` identical target epoch AND `Surround Voting` overlapping span!).",
+          "Contrast **`Safety` (`1/3` stake provably slashed on conflict!)** vs **`Liveness` (`inactivity leak` draining offline halted stakes smoothly back toward `>= 2/3`!)**."
+        ],
+        "sections": [
+          {
+            "id": "sec-inact",
+            "heading": "Inactivity Leak Liveness Recovery",
+            "bodyMarkdown": "When >1/3 of validators go catastrophically offline (`splitting internet cables cleanly`), quadratic inactivity penalties allow the remaining live honest majority to recover finality smoothly!",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Enforcing cryptographic `Accountable Safety` slashes `>= 1/3` bonded validator deposits provably whenever conflicting finalized checkpoints occur, deterring rational double-signing splits.\n\n**Key engineering focus areas for Consensus Game Theory (`Nothing-at-Stake`, `Casper FFG` Slashing, & Bribery Bounds):**\n- State the two exact slashable offenses in `Casper FFG` (`Double Voting` identical target epoch AND `Surround Voting` overlapping span!).\n- Contrast **`Safety` (`1/3` stake provably slashed on conflict!)** vs **`Liveness` (`inactivity leak` draining offline halted stakes smoothly back toward `>= 2/3`!)**.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:MATH:SUB-MATH-INFO-RATE-KL",
+      "slug": "kl-divergence-mutual-information-and-side-channel-snr-bounds",
+      "name": "Information Theory in Side-Channels: `Mutual Information`, `KL Divergence`, & `MI` Leakage Bounds",
+      "parentSlug": "probability-shannon-entropy-birthday-bounds-and-bayes-detection",
+      "shortDescription": "Using Shannon `Mutual Information I(K; L)` (`PI` / `PI_profile`) cleanly to quantify ALL linear and non-linear hardware side-channel leakage independent of fixed Hamming weight models!",
+      "secondaryDomainSlugs": ["hardware-and-silicon-security", "ai-and-machine-learning-security"],
+      "difficulty": "advanced",
+      "estimatedMinutes": 25,
+      "aliases": [
+        {
+          "alias": "Mutual Information SCA Bounds",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "Information Theory in Side-Channels: `Mutual Information`, `KL Divergence`, & `MI` Leakage Bounds",
+        "summary": "Perceived Information (`I(Key; Trace)`) captures *every* exploitable statistical dependency cleanly—avoiding blindspots of purely linear Pearson correlation (`CPA`) on masked hardware!",
+        "bodyMarkdown": "Because `CPA` checks solely linear correlation against assumed Hamming-weight models, poorly modeled or 1st-order masked circuits may read `'zero CPA'` while leaking massive non-linear second-moment variance! Measuring **Mutual Information (`I(K; L) = H(K) - H(K | L)`)** and **KL Divergence (`D_KL`)** (`commonly bounded cleanly via Perceived Information PI` / empirical Gaussian or Neural-Network cross-entropy estimators!) quantifies the theoretical worst-case information leaked *by any optimal attacker* cleanly across hardware evaluations (`Chari/Standaert framework`)!",
+        "learningObjectives": [
+          "Explain why `Mutual Information I(K; L)` bounds BOTH univariate linear leaks AND complex non-linear/masked leakage shapes cleanly.",
+          "Interpret positive vs converged `Perceived Information` curves avoiding model-overfitting illusions cleanly during SCA lab benchmarks."
+        ],
+        "sections": [
+          {
+            "id": "sec-overfit",
+            "heading": "Holdout Cross-Validation Discipline",
+            "bodyMarkdown": "Always compute Perceived Information (`PI`) strictly on unseen holdout validation traces so deep neural templates don't overfit trace-acquisition quirks!",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Perceived Information (`I(Key; Trace)`) captures *every* exploitable statistical dependency cleanly—avoiding blindspots of purely linear Pearson correlation (`CPA`) on masked hardware!\n\n**Key engineering focus areas for Information Theory in Side-Channels: `Mutual Information`, `KL Divergence`, & `MI` Leakage Bounds:**\n- Explain why `Mutual Information I(K; L)` bounds BOTH univariate linear leaks AND complex non-linear/masked leakage shapes cleanly.\n- Interpret positive vs converged `Perceived Information` curves avoiding model-overfitting illusions cleanly during SCA lab benchmarks.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:MATH:SUB-MATH-MARKOV-CONVERGE",
+      "slug": "random-walks-markov-chains-and-mixing-time-in-prng-shuffles",
+      "name": "Markov Chains, Mixing Times, & Fisher–Yates vs Broken `sort()` Shuffling Math",
+      "parentSlug": "probability-shannon-entropy-birthday-bounds-and-bayes-detection",
+      "shortDescription": "Proving exact uniformity of `O(n)` Knuth/Fisher–Yates permutations (`n!`) cleanly vs biased `O(n log n)` naive comparator shuffles (`Casino`/`Lottery`/NFT reveal bias traps!).",
+      "secondaryDomainSlugs": [
+        "computer-science-fundamentals",
+        "cryptography-and-post-quantum-cryptography"
+      ],
+      "difficulty": "beginner",
+      "estimatedMinutes": 20,
+      "aliases": [
+        {
+          "alias": "Fisher-Yates Uniform Shuffle Math",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "Markov Chains, Mixing Times, & Fisher–Yates vs Broken `sort()` Shuffling Math",
+        "summary": "Using naive `array.sort(() => Math.random() - 0.5)` or `n^n` modulo swap loops skews card/prize distributions severely—mandating CSPRNG `Fisher–Yates` + unbiased rejection sampling!",
+        "bodyMarkdown": "Online card games, CTF challenges, and cryptographic NFT reveal raffles break repeatedly over elementary combinatorics: **1) Naive swap `for i in 0..n-1: swap(a[i], a[rand(0..n-1)])`** yields `n^n` equally weighted paths mapping nonuniformly onto `n!` permutations (`since n! does not divide n^n cleanly for n >= 3!` — subtle bias exploitable at scale!); **2) `sort(random - 0.5)`** breaks strict weak ordering completely! Correct uniform shuffling runs backward **`Fisher–Yates`** (`swap(a[i], a[unbiased_csprng(0..i)])`) cleanly over exact `n!` equiprobable branches backed by sufficient `>= log2(n!)` seed entropy!",
+        "learningObjectives": [
+          "Prove cleanly via `n=3` enumeration (`3^3 = 27` vs `3! = 6` -> some outcomes appear `5/27`, others `4/27`!) why naive swap `[0..n-1]` is non-uniform!",
+          "Implement unbiased `CSPRNG` **`Fisher–Yates`** paired with modulo rejection sampling cleanly for games/selection raffles cleanly (`note 52-card deck requires >= log2(52!) ~ 226 bits of CSPRNG entropy!`)."
+        ],
+        "sections": [
+          {
+            "id": "sec-52fact",
+            "heading": "52! Seed Space Trap",
+            "bodyMarkdown": "Seeding a 52-card shuffle from a tiny 32-bit `time()` integer generates merely 4 billion decks out of `8 * 10^67` possibilities—broken within seconds after seeing 4 dealt cards (`classic ASF Poker exploit!`).",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Using naive `array.sort(() => Math.random() - 0.5)` or `n^n` modulo swap loops skews card/prize distributions severely—mandating CSPRNG `Fisher–Yates` + unbiased rejection sampling!\n\n**Key engineering focus areas for Markov Chains, Mixing Times, & Fisher–Yates vs Broken `sort()` Shuffling Math:**\n- Prove cleanly via `n=3` enumeration (`3^3 = 27` vs `3! = 6` -> some outcomes appear `5/27`, others `4/27`!) why naive swap `[0..n-1]` is non-uniform!\n- Implement unbiased `CSPRNG` **`Fisher–Yates`** paired with modulo rejection sampling cleanly for games/selection raffles cleanly (`note 52-card deck requires >= log2(52!) ~ 226 bits of CSPRNG entropy!`).",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:MATH:SUB-MATH-ANF-RESILIENCE",
+      "slug": "boolean-functions-algebraic-normal-form-and-bent-nonlinearity",
+      "name": "Cryptographic Boolean Functions: Algebraic Normal Form (`ANF`), Correlation Immunity, & `Bent` Functions",
+      "parentSlug": "discrete-math-boolean-logic-sat-smt-and-attack-graphs",
+      "shortDescription": "Representing bit logic strictly as multivariate polynomials over `GF(2)` (`ANF`), balancedness vs maximum-nonlinearity `Bent` tradeoffs, and defending stream-cipher LFSRs (`Siegenthaler` bounds).",
+      "secondaryDomainSlugs": ["cryptography-and-post-quantum-cryptography"],
+      "difficulty": "advanced",
+      "estimatedMinutes": 25,
+      "aliases": [
+        {
+          "alias": "Cryptographic Boolean Functions & ANF",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "Cryptographic Boolean Functions: Algebraic Normal Form (`ANF`), Correlation Immunity, & `Bent` Functions",
+        "summary": "Stream cipher combiners balance Algebraic Degree (`d`), Balancedness, Non-Linearity, and Correlation Immunity constrained tightly by Siegenthaler's trade-off `d + m <= n - 1`.",
+        "bodyMarkdown": "Any Boolean hardware gate network maps uniquely onto a multilinear polynomial over `GF(2)` (**`Algebraic Normal Form — ANF`** via Möbius/XOR transforms): low algebraic degree succumbs fast to linearization/algebraic attacks (`Courtois–Meier`), unbalanced truth tables (`!= 50%` 1s) leak bit bias instantly, and **`Bent` functions** achieve mathematically peak non-linearity (`yet are ALWAYS unbalanced — unsuitable directly as raw single-bit keystream outputs cleanly!`). Furthermore, **`Siegenthaler's Theorem`** (`deg(f) + Resiliency <= n - 1`) forces designers carefully to balance correlation immunity against algebraic degree cleanly.",
+        "learningObjectives": [
+          "Convert small truth tables cleanly into unique `GF(2)` `ANF` XOR polynomials and extract algebraic degree cleanly.",
+          "Explain why non-linear LFSR combiners fail cleanly under Correlation Attacks (`Siegenthaler`) when resiliency order `m = 0`."
+        ],
+        "sections": [
+          {
+            "id": "sec-grain",
+            "heading": "Modern Sponge & ARX Alternates",
+            "bodyMarkdown": "Because classic LFSR filter ciphers suffered repeated algebraic/correlation breaks, modern lightweight/embedded systems favor **`Ascon` SPN/permutation** (`NIST LWC`!) cleanly!",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Stream cipher combiners balance Algebraic Degree (`d`), Balancedness, Non-Linearity, and Correlation Immunity constrained tightly by Siegenthaler's trade-off `d + m <= n - 1`.\n\n**Key engineering focus areas for Cryptographic Boolean Functions: Algebraic Normal Form (`ANF`), Correlation Immunity, & `Bent` Functions:**\n- Convert small truth tables cleanly into unique `GF(2)` `ANF` XOR polynomials and extract algebraic degree cleanly.\n- Explain why non-linear LFSR combiners fail cleanly under Correlation Attacks (`Siegenthaler`) when resiliency order `m = 0`.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:MATH:SUB-MATH-POLY-COMMIT-KZG",
+      "slug": "polynomial-commitments-kzg-fri-and-schwartz-zippel-lemma",
+      "name": "Zero-Knowledge Building Blocks: `Schwartz–Zippel` Lemma, `KZG`, & `FRI` Low-Degree Testing",
+      "parentSlug": "formal-cryptographic-reductions-ind-cca2-euf-cma-and-models",
+      "shortDescription": "Why evaluating two distinct degree-`d` polynomials at ONE random verifier point `z in F_p` detects cheating cleanly with `1 - d/|F_p|` certainty (`Schwartz–Zippel`) behind all SNARKs/STARKs.",
+      "secondaryDomainSlugs": [
+        "blockchain-and-web3-security",
+        "cryptography-and-post-quantum-cryptography"
+      ],
+      "difficulty": "research",
+      "estimatedMinutes": 30,
+      "aliases": [
+        {
+          "alias": "Schwartz-Zippel & KZG/FRI Math",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "Zero-Knowledge Building Blocks: `Schwartz–Zippel` Lemma, `KZG`, & `FRI` Low-Degree Testing",
+        "summary": "Both pairing-based `KZG` commitments (`EIP-4844`) and quantum-safe `FRI` (`ZK-STARKs`) compress massive execution traces into tiny cryptographic checks grounded in the Schwartz–Zippel Lemma.",
+        "bodyMarkdown": "How does a verifier check 10,000,000 arithmetic trace steps inside milliseconds without re-running them? **`Arithmetic Encoding + Schwartz–Zippel Lemma`**! Encoding computation identities into low-degree polynomials `P(X) == Q(X)` over a large `256-bit` finite field `F_p`, two non-identical degree-`d` curves (`d ~ 10^6`) collide across at most `d` roots—so checking ONE random challenge `z` gives soundness error **`<= d / |F_p| ~ 2^-236`**! **`KZG`** evaluates `z` cleanly in 1 elliptic-curve pairing (`48-byte commitment`!), while **`FRI`** proves low-degree soundness via purely logarithmic folded Merkle hashes (`Post-Quantum STARKs!`).",
+        "learningObjectives": [
+          "Explain `Schwartz–Zippel` soundness error scaling cleanly (`never execute proofs over small 32-bit fields without boosting into 128/256-bit extension fields F_{p^k}`!).",
+          "Distinguish **`KZG` (`48B` pairing proof, needs Powers-of-Tau setup + broken by Shor!)** cleanly against **`FRI` (`larger KB Merkle hashes, transparent & PQC-safe!`)**."
+        ],
+        "sections": [
+          {
+            "id": "sec-goldilocks",
+            "heading": "Small-Field Extension Pitfalls (Frozen Heart!)",
+            "bodyMarkdown": "Remember using small primes (`Goldilocks 64-bit` / `BabyBear 31-bit`) REQUIRES sampling challenge `z` inside high-bit quadratic/quartic field extensions (`>= 128 bits`) AND binding public inputs strictly into Fiat-Shamir transcripts (`Frozen Heart` bug fixed strictly!).",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Both pairing-based `KZG` commitments (`EIP-4844`) and quantum-safe `FRI` (`ZK-STARKs`) compress massive execution traces into tiny cryptographic checks grounded in the Schwartz–Zippel Lemma.\n\n**Key engineering focus areas for Zero-Knowledge Building Blocks: `Schwartz–Zippel` Lemma, `KZG`, & `FRI` Low-Degree Testing:**\n- Explain `Schwartz–Zippel` soundness error scaling cleanly (`never execute proofs over small 32-bit fields without boosting into 128/256-bit extension fields F_{p^k}`!).\n- Distinguish **`KZG` (`48B` pairing proof, needs Powers-of-Tau setup + broken by Shor!)** cleanly against **`FRI` (`larger KB Merkle hashes, transparent & PQC-safe!`)**.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    }
+  ]
+}

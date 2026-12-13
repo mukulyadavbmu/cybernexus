@@ -1,0 +1,1978 @@
+{
+  "domainSlug": "iot-and-embedded-systems-security",
+  "wave": "m12.3",
+  "concepts": [
+    {
+      "canonicalId": "CNX:IOT:EMBEDDED-THREAT-MODEL",
+      "slug": "iot-embedded-system-architecture-and-mitre-emb3d-threat-model",
+      "name": "Embedded System Architecture & MITRE `EMB3D` Threat Model",
+      "parentSlug": null,
+      "shortDescription": "Deconstructing microcontroller/SoC boot chains, physical bus exposure, RTOS/Linux firmware stacks, and MITRE EMB3D device-property threats.",
+      "secondaryDomainSlugs": ["hardware-and-silicon-security", "computer-architecture"],
+      "difficulty": "beginner",
+      "estimatedMinutes": 35,
+      "aliases": [
+        {
+          "alias": "MITRE EMB3D",
+          "aliasType": "acronym"
+        }
+      ],
+      "revision": {
+        "title": "Embedded System Architecture & MITRE `EMB3D` Threat Model",
+        "summary": "Unlike enterprise IT servers, IoT and embedded devices face direct physical bus probing, constrained memory, and multi-year OTA lifecycle requirements.",
+        "bodyMarkdown": "Embedded security spans bare-metal RTOS nodes (`FreeRTOS`, `Zephyr`), Embedded Linux appliances (`Buildroot`, `Yocto`, `OpenWrt`), and cellular/RF gateways. Unlike cloud VMs locked inside cages, fielded IoT systems expose UART/JTAG headers, SPI flash packages, CAN/BLE interfaces, and unguarded bootloaders straight to adversaries—structured systematically inside the MITRE `EMB3D` device-property threat framework and `NISTIR 8259` baselines.",
+        "learningObjectives": [
+          "Map embedded attack surfaces cleanly across physical hardware, system software, application logic, and wireless interfaces.",
+          "Apply MITRE EMB3D Device Properties (`PID`) and mitigations (`MID`) to new embedded designs."
+        ],
+        "sections": [
+          {
+            "id": "sec-layers",
+            "heading": "Fielded Physical Exposure",
+            "bodyMarkdown": "Threat modeling embedded products must assume attackers can purchase identical units, decap ICs, and inspect flash storage offline.",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Unlike enterprise IT servers, IoT and embedded devices face direct physical bus probing, constrained memory, and multi-year OTA lifecycle requirements.\n\n**Key engineering focus areas for Embedded System Architecture & MITRE `EMB3D` Threat Model:**\n- Map embedded attack surfaces cleanly across physical hardware, system software, application logic, and wireless interfaces.\n- Apply MITRE EMB3D Device Properties (`PID`) and mitigations (`MID`) to new embedded designs.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:IOT:UART-JTAG-SWD-BUSES",
+      "slug": "embedded-debug-interfaces-uart-jtag-and-arm-swd-exploitation",
+      "name": "Debug & Serial Interfaces (`UART`, `JTAG`, `ARM SWD`) Extraction & Locking",
+      "parentSlug": "iot-embedded-system-architecture-and-mitre-emb3d-threat-model",
+      "shortDescription": "Pinout identification, baud-rate probing, unauthenticated root U-Boot/Linux UART shells, JTAG/SWD boundary scan dumps, and SRP/RDP locking.",
+      "secondaryDomainSlugs": ["hardware-and-silicon-security"],
+      "difficulty": "beginner",
+      "estimatedMinutes": 35,
+      "aliases": [
+        {
+          "alias": "UART & JTAG Hacking",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "Debug & Serial Interfaces (`UART`, `JTAG`, `ARM SWD`) Extraction & Locking",
+        "summary": "Open UART headers leak bootloader menus or root consoles while enabled JTAG/SWD ports expose full internal SRAM/flash dumps unless silicon-locked.",
+        "bodyMarkdown": "Hardware security assessments inspect PCB headers cleanly via multimeter voltage sensing, logic analyzers (`Saleae`), and `UART`/`SWD` adapters: active `UART` ports frequently drop directly into `U-Boot` (`bootdelay`) or unauthenticated `getty` root shells, while un-fused `JTAG`/`ARM SWD` TAP pins permit halting CPUs, dumping protected internal flash, and bypassing password routines directly in silicon.",
+        "learningObjectives": [
+          "Identify `VCC`, `GND`, `TX`, and `RX` pins safely without frying interfaces and measure baud rates cleanly.",
+          "Configure microcontroller readout protection (`STM32 RDP`, `nRF52 APPROTECT`, eFuses) and remove/authenticate UART consoles."
+        ],
+        "sections": [
+          {
+            "id": "sec-rdp",
+            "heading": "Readout Protection Reality",
+            "bodyMarkdown": "Leaving debug interfaces populated without silicon protection fuses nullifies software encryption and OS authentication completely.",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Open UART headers leak bootloader menus or root consoles while enabled JTAG/SWD ports expose full internal SRAM/flash dumps unless silicon-locked.\n\n**Key engineering focus areas for Debug & Serial Interfaces (`UART`, `JTAG`, `ARM SWD`) Extraction & Locking:**\n- Identify `VCC`, `GND`, `TX`, and `RX` pins safely without frying interfaces and measure baud rates cleanly.\n- Configure microcontroller readout protection (`STM32 RDP`, `nRF52 APPROTECT`, eFuses) and remove/authenticate UART consoles.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:IOT:SPI-I2C-EMMC-DUMP",
+      "slug": "flash-memory-dumping-spi-nor-nand-nand-oob-and-emmc-isp",
+      "name": "Non-Volatile Flash Acquisition (`SPI NOR`, `Raw NAND OOB`, `eMMC ISP`)",
+      "parentSlug": "iot-embedded-system-architecture-and-mitre-emb3d-threat-model",
+      "shortDescription": "Clip-on SOIC-8 SPI reads, raw parallel NAND wear-leveling/ECC OOB stripping, BGA chip-off, and In-System Programming (`eMMC ISP`).",
+      "secondaryDomainSlugs": [
+        "digital-forensics-and-incident-response",
+        "hardware-and-silicon-security"
+      ],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 35,
+      "aliases": [
+        {
+          "alias": "SPI & eMMC Acquisition",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "Non-Volatile Flash Acquisition (`SPI NOR`, `Raw NAND OOB`, `eMMC ISP`)",
+        "summary": "Reading external flash chips offline via SOIC-8 SPI clips, eMMC ISP micro-soldering, or raw NAND sockets exposes unencrypted firmware and secrets.",
+        "bodyMarkdown": "Whenever microcontrollers rely on external SPI NOR, raw NAND, or high-capacity eMMC chips, physical attackers attach `SOIC-8` test clips, solder `CMD/CLK/DAT0` In-System Programming (`ISP`) micro-wires, or hot-air desolder BGA packages (`chip-off`) to extract raw images. Note raw parallel NAND dumps preserve extra `OOB` ECC spare bytes alongside scattered Flash Translation Layer (`FTL`) blocks requiring ECC stripping before mounting UBIFS/SquashFS.",
+        "learningObjectives": [
+          "Differentiate clean linear SPI NOR dumps vs raw NAND spare/OOB ECC bytes vs managed eMMC FTL layouts.",
+          "Protect external flash confidentiality via inline hardware flash encryption and rootfs authentication."
+        ],
+        "sections": [
+          {
+            "id": "sec-isp",
+            "heading": "Hold-in-Reset Safety",
+            "bodyMarkdown": "Holding the host SoC cleanly in reset during ISP/SOIC clipping stops bus contention and prevents corrupting flash sectors.",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Reading external flash chips offline via SOIC-8 SPI clips, eMMC ISP micro-soldering, or raw NAND sockets exposes unencrypted firmware and secrets.\n\n**Key engineering focus areas for Non-Volatile Flash Acquisition (`SPI NOR`, `Raw NAND OOB`, `eMMC ISP`):**\n- Differentiate clean linear SPI NOR dumps vs raw NAND spare/OOB ECC bytes vs managed eMMC FTL layouts.\n- Protect external flash confidentiality via inline hardware flash encryption and rootfs authentication.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:IOT:FIRMWARE-RE-UNPACK",
+      "slug": "firmware-extraction-binwalk-squashfs-and-uboot-analysis",
+      "name": "Firmware Extraction, Entropy Scans, SquashFS/UBIFS, and Filesystem Auditing",
+      "parentSlug": null,
+      "shortDescription": "Analyzing OTA bundles and flash dumps cleanly with `binwalk`, custom header parsing, entropy detection for encryption, and emulation prep.",
+      "secondaryDomainSlugs": ["malware-analysis-and-reverse-engineering"],
+      "difficulty": "beginner",
+      "estimatedMinutes": 35,
+      "aliases": [
+        {
+          "alias": "Firmware Reverse Engineering",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "Firmware Extraction, Entropy Scans, SquashFS/UBIFS, and Filesystem Auditing",
+        "summary": "Firmware analysis detects compression/encryption via Shannon entropy curves, unpacks embedded filesystems safely, and audits hardcoded creds or custom daemons.",
+        "bodyMarkdown": "Analyzing router, camera, and controller firmware images relies systematically on signature scanning (`binwalk`, `unblob`), Shannon entropy plots (distinguishing flat high-entropy AES encryption from compressed `LZMA`/`SquashFS`/`UBIFS` chunks), recovering custom bootloader memory base addresses (`rbasefind`), and triaging `rcS` startup scripts, weak CGI/HTTP handlers, hardcoded SSH keys, and NVRAM secrets.",
+        "learningObjectives": [
+          "Interpret entropy graphs cleanly to distinguish compressed XZ/LZMA images from encrypted/obfuscated images.",
+          "Unpack SquashFS, CramFS, JFFS2, YAFFS2, and UBIFS partitions cleanly without executing untrusted firmware hosts."
+        ],
+        "sections": [
+          {
+            "id": "sec-unblob",
+            "heading": "Safe Extraction Discipline",
+            "bodyMarkdown": "Inspect and unpack untrusted firmware images purely in isolated VMs while rejecting symlink path-traversal (`../`) archive payloads.",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Firmware analysis detects compression/encryption via Shannon entropy curves, unpacks embedded filesystems safely, and audits hardcoded creds or custom daemons.\n\n**Key engineering focus areas for Firmware Extraction, Entropy Scans, SquashFS/UBIFS, and Filesystem Auditing:**\n- Interpret entropy graphs cleanly to distinguish compressed XZ/LZMA images from encrypted/obfuscated images.\n- Unpack SquashFS, CramFS, JFFS2, YAFFS2, and UBIFS partitions cleanly without executing untrusted firmware hosts.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:IOT:QEMU-FIRM-EMULATION",
+      "slug": "firmware-emulation-qemu-user-full-system-and-nvram-shims",
+      "name": "Embedded Firmware Emulation (`QEMU` User/System, `FirmAE`, `NVRAM` Shims)",
+      "parentSlug": "firmware-extraction-binwalk-squashfs-and-uboot-analysis",
+      "shortDescription": "Running cross-architecture ARM/MIPS Linux binaries via `qemu-arm-static` or whole-system `FirmAE`/`Qiling` with mocked SoC peripherals.",
+      "secondaryDomainSlugs": [
+        "vulnerability-research",
+        "malware-analysis-and-reverse-engineering"
+      ],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 35,
+      "aliases": [
+        {
+          "alias": "Firmware Emulation",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "Embedded Firmware Emulation (`QEMU` User/System, `FirmAE`, `NVRAM` Shims)",
+        "summary": "Dynamic emulation boots cross-architecture router daemons under GDB/AFL++ by preloading `LD_PRELOAD` `nvram_get` shims and QEMU kernel adapters.",
+        "bodyMarkdown": "Embedded daemons frequently crash in standard Linux VMs when calling proprietary `/dev/nvram` ioctls, missing SoC GPIO hardware, or MIPS/ARM syscalls. Engineers solve this in user-mode via `qemu-<arch>-static` + `LD_PRELOAD` NVRAM stubs (`Qiling`), or full-system via `FirmAE`/`Emba` using generalized MIPS/ARM QEMU kernels to expose web CGI/UPnP surfaces straight to fuzzers.",
+        "learningObjectives": [
+          "Configure `qemu-mipsel-static` + `chroot` with `gdb-multiarch` to attach cleanly to cross-compiled HTTP daemons.",
+          "Hook missing `/dev/nvram` / hardware checks cleanly via `LD_PRELOAD` or `FirmAE` arbitration."
+        ],
+        "sections": [
+          {
+            "id": "sec-mmio",
+            "heading": "Peripheral Stubbing Challenges",
+            "bodyMarkdown": "For bare-metal RTOS firmware missing OS abstractions, rehosting tools (`Fuzzware`, `P2IM`) model hardware MMIO registers automatically during fuzzing.",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Dynamic emulation boots cross-architecture router daemons under GDB/AFL++ by preloading `LD_PRELOAD` `nvram_get` shims and QEMU kernel adapters.\n\n**Key engineering focus areas for Embedded Firmware Emulation (`QEMU` User/System, `FirmAE`, `NVRAM` Shims):**\n- Configure `qemu-mipsel-static` + `chroot` with `gdb-multiarch` to attach cleanly to cross-compiled HTTP daemons.\n- Hook missing `/dev/nvram` / hardware checks cleanly via `LD_PRELOAD` or `FirmAE` arbitration.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:IOT:SECURE-BOOT-OTA-IOT",
+      "slug": "iot-secure-boot-mcuboot-signed-ota-and-ab-rollback",
+      "name": "IoT Secure Boot (`MCUboot`), Signed OTA Updates, & A/B Atomic Rollback",
+      "parentSlug": null,
+      "shortDescription": "Cryptographic ECDSA/Ed25519 firmware validation, encrypted update envelopes (`SUIT`), A/B partition atomic fail-safe swaps, and brick-proof recovery.",
+      "secondaryDomainSlugs": [
+        "cryptography-and-post-quantum-cryptography",
+        "computer-architecture"
+      ],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 35,
+      "aliases": [
+        {
+          "alias": "Signed OTA & MCUboot",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "IoT Secure Boot (`MCUboot`), Signed OTA Updates, & A/B Atomic Rollback",
+        "summary": "Safe connected devices require hardware-anchored ECDSA/Ed25519 image signing, monotonic anti-rollback versions, and atomic A/B update fail-safes.",
+        "bodyMarkdown": "Insecure OTA remains a pervasive embedded flaw (plain HTTP updates, hardcoded symmetric XOR keys, zero version monotonicity checks). Modern designs build upon open `MCUboot` or `RAUC`/`SWUpdate` deploying IETF `SUIT` asymmetric signatures verified against Mask-ROM immutable keys, coupled with dual A/B flash slots marking updates permanent only after healthy self-test post-boot.",
+        "learningObjectives": [
+          "Design fail-safe A/B partition OTA swap states resisting power loss mid-flash without bricking.",
+          "Explain IETF `SUIT` manifest fields enforcing sequence numbers, hardware compatibility, and multi-signer signatures."
+        ],
+        "sections": [
+          {
+            "id": "sec-rollback",
+            "heading": "Rollback vs Anti-Rollback",
+            "bodyMarkdown": "Automatic A/B rescue reverts *failed* new updates cleanly while OTP eFuse security-version checks block *malicious downgrades* back onto older vulnerable revisions.",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Safe connected devices require hardware-anchored ECDSA/Ed25519 image signing, monotonic anti-rollback versions, and atomic A/B update fail-safes.\n\n**Key engineering focus areas for IoT Secure Boot (`MCUboot`), Signed OTA Updates, & A/B Atomic Rollback:**\n- Design fail-safe A/B partition OTA swap states resisting power loss mid-flash without bricking.\n- Explain IETF `SUIT` manifest fields enforcing sequence numbers, hardware compatibility, and multi-signer signatures.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:IOT:RTOS-ARCHITECTURE-SEC",
+      "slug": "rtos-security-freertos-zephyr-mpu-isolation-and-trustzone-m",
+      "name": "RTOS Security (`FreeRTOS`, `Zephyr`): Cortex-M `MPU` & Memory Safety",
+      "parentSlug": null,
+      "shortDescription": "Lightweight RTOS single-address-space hazards, ARM Cortex-M Memory Protection Units (`MPU`), stack overflow traps, and Zephyr privilege drops.",
+      "secondaryDomainSlugs": [
+        "operating-systems-internals",
+        "programming-and-software-engineering"
+      ],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 35,
+      "aliases": [
+        {
+          "alias": "RTOS Security",
+          "aliasType": "acronym"
+        }
+      ],
+      "revision": {
+        "title": "RTOS Security (`FreeRTOS`, `Zephyr`): Cortex-M `MPU` & Memory Safety",
+        "summary": "Bare-metal RTOS kernels share one flat physical RAM space unless hardened via hardware MPU task regions and Rust/TrustZone-M partitioning.",
+        "bodyMarkdown": "Unlike full MMU Linux OSes isolating every app, lightweight `FreeRTOS` and `Zephyr` systems commonly execute tasks flat inside single shared privilege modes where one stack overflow in an MQTT JSON parser silently overwrites DMA keys or other threads! Enabling hardware ARM `MPU` regions, unprivileged user threads, `TrustZone-M` (`TF-M` crypto), and `configCHECK_FOR_STACK_OVERFLOW` closes flat-memory risks.",
+        "learningObjectives": [
+          "Contrast virtual MMU process isolation with microcontroller `MPU` physical-region protection (`8–16` regions).",
+          "Configure `FreeRTOS-MPU` and `Zephyr CONFIG_USERSPACE` isolation for untrusted network parsers."
+        ],
+        "sections": [
+          {
+            "id": "sec-tfm",
+            "heading": "Trusted Firmware-M",
+            "bodyMarkdown": "Combining `Trusted Firmware-M (TF-M)` at Secure Cortex-M state keeps TLS keys completely unreadable even if Wi-Fi/TCP stack threads panic.",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Bare-metal RTOS kernels share one flat physical RAM space unless hardened via hardware MPU task regions and Rust/TrustZone-M partitioning.\n\n**Key engineering focus areas for RTOS Security (`FreeRTOS`, `Zephyr`): Cortex-M `MPU` & Memory Safety:**\n- Contrast virtual MMU process isolation with microcontroller `MPU` physical-region protection (`8–16` regions).\n- Configure `FreeRTOS-MPU` and `Zephyr CONFIG_USERSPACE` isolation for untrusted network parsers.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:IOT:IOT-NETWORK-PROTOCOLS",
+      "slug": "iot-messaging-protocols-mqtt-coap-matter-and-lwip-risks",
+      "name": "IoT Messaging & Connectivity Security (`MQTT`, `CoAP`, `Matter`, `lwIP`)",
+      "parentSlug": null,
+      "shortDescription": "Broker ACLs and mTLS on MQTT, UDP DTLS/OSCORE in CoAP, Matter/Thread Fabric certificates, and classic embedded `lwIP`/`uIP` TCP bugs.",
+      "secondaryDomainSlugs": ["networking-and-network-security"],
+      "difficulty": "beginner",
+      "estimatedMinutes": 35,
+      "aliases": [
+        {
+          "alias": "MQTT & Matter Security",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "IoT Messaging & Connectivity Security (`MQTT`, `CoAP`, `Matter`, `lwIP`)",
+        "summary": "Embedded messaging stacks enforce per-device client certs/ACLs (`MQTT`/`CoAP`/`Matter`) over lightweight C TCP stacks requiring rigorous packet-bounds hygiene.",
+        "bodyMarkdown": "IoT sensors report across constrained TCP/UDP stacks (`lwIP`, `FreeRTOS+TCP`) using `MQTT` (pub/sub over TLS 1.3), `CoAP` (RESTful UDP guarded via `DTLS` or `OSCORE` object security), or `Matter` (Fabric PKI commissioning certificates over IPv6/Thread/Wi-Fi). Misconfigured wildcard `#` MQTT ACLs, missing broker mTLS, and historical C TCP packet-parsing vulnerabilities (`Urgent/11`, `Amnesia:33`) threaten whole fleets.",
+        "learningObjectives": [
+          "Lock down `MQTT` brokers using strict client-certificate Common-Name topic ACL enforcement (`%c/#`).",
+          "Describe how Matter DAC/NOC PKI validates home/commercial nodes cryptographically without shared vendor secrets."
+        ],
+        "sections": [
+          {
+            "id": "sec-tcp",
+            "heading": "Embedded TCP Parsing Risks",
+            "bodyMarkdown": "Outdated `uIP`/`lwIP`/`Nucleus` IPv4/IPv6 option and DNS parsers frequently suffer integer wraparounds exploitable across local LAN subnets.",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Embedded messaging stacks enforce per-device client certs/ACLs (`MQTT`/`CoAP`/`Matter`) over lightweight C TCP stacks requiring rigorous packet-bounds hygiene.\n\n**Key engineering focus areas for IoT Messaging & Connectivity Security (`MQTT`, `CoAP`, `Matter`, `lwIP`):**\n- Lock down `MQTT` brokers using strict client-certificate Common-Name topic ACL enforcement (`%c/#`).\n- Describe how Matter DAC/NOC PKI validates home/commercial nodes cryptographically without shared vendor secrets.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:IOT:DEVICE-IDENTITY-ATTEST",
+      "slug": "device-identity-provisioning-ieee-802-1ar-x509-and-dice",
+      "name": "Factory Device Identity (`IEEE 802.1AR`, `DICE`, Secure Elements)",
+      "parentSlug": null,
+      "shortDescription": "Eliminating default shared passwords (`admin/admin`) via unique per-unit factory hardware identities (`IDevID`), DICE CDI chaining, and secure elements.",
+      "secondaryDomainSlugs": [
+        "identity-and-access-security",
+        "cryptography-and-post-quantum-cryptography"
+      ],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 30,
+      "aliases": [
+        {
+          "alias": "DICE Hardware Identity",
+          "aliasType": "acronym"
+        }
+      ],
+      "revision": {
+        "title": "Factory Device Identity (`IEEE 802.1AR`, `DICE`, Secure Elements)",
+        "summary": "Hardware-protected per-device keys (`IDevID` / `DICE`) eliminate shared fleet credentials and allow cloud onboarding via automated cryptographic attestation.",
+        "bodyMarkdown": "Cloned default passwords enabled historic botnets (`Mirai`). Modern factory provisioning eliminates shared credentials entirely: discrete Secure Elements (`ATECC608`, `SE050`) generate non-exportable ECDSA keys signed into `IEEE 802.1AR` `IDevID` certs, while zero-Silicon-area `TCG DICE` hashes immutable Unique Device Secrets (`UDS`) with Boot ROM hashes (`CDI`) to bind unique identities tightly to verified firmware.",
+        "learningObjectives": [
+          "Explain how `TCG DICE` derives unique software-bound identity keys without requiring a full discrete TPM.",
+          "Contrast shared fleet secrets against zero-touch FDO/IDevID cloud onboarding certificates."
+        ],
+        "sections": [
+          {
+            "id": "sec-sids",
+            "heading": "Unique Per-Device Onboarding",
+            "bodyMarkdown": "Even if attackers physically open one device safely, non-shared factory identities protect the rest of the cloud fleet cleanly.",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Hardware-protected per-device keys (`IDevID` / `DICE`) eliminate shared fleet credentials and allow cloud onboarding via automated cryptographic attestation.\n\n**Key engineering focus areas for Factory Device Identity (`IEEE 802.1AR`, `DICE`, Secure Elements):**\n- Explain how `TCG DICE` derives unique software-bound identity keys without requiring a full discrete TPM.\n- Contrast shared fleet secrets against zero-touch FDO/IDevID cloud onboarding certificates.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:IOT:YOCTO-EMBEDDED-LINUX",
+      "slug": "embedded-linux-hardening-yocto-buildroot-and-readonly-rootfs",
+      "name": "Embedded Linux Hardening (`Yocto`/`Buildroot`, Read-Only Rootfs, Dropped Caps)",
+      "parentSlug": null,
+      "shortDescription": "Minimal appliance profiles stripping compilers/shells, mounting `dm-verity` read-only rootfs overlays, `SELinux`/`AppArmor`, and watchdog resets.",
+      "secondaryDomainSlugs": [
+        "operating-systems-internals",
+        "defensive-security-and-blue-teaming"
+      ],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 30,
+      "aliases": [
+        {
+          "alias": "Embedded Linux Hardening",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "Embedded Linux Hardening (`Yocto`/`Buildroot`, Read-Only Rootfs, Dropped Caps)",
+        "summary": "Hardened Embedded Linux builds boot tiny immutable `dm-verity` filesystems running non-root daemons guarded by strict `seccomp` and hardware watchdogs.",
+        "bodyMarkdown": "Default router/NVR Linux builds historically ran BusyBox httpd, UPnP, and SSH all as UID 0 over writable root filesystems. Hardened Yocto/Buildroot recipes remove interactive shells (`dropbear` debug builds disabled in prod), enforce `dm-verity` read-only SquashFS rootfs, confine web/networking daemons into dedicated non-root UIDs with seccomp/MAC rules, and run hardware watchdog health resets.",
+        "learningObjectives": [
+          "Identify common Embedded Linux configuration mistakes (exposed telnet/debug scripts, writable NVRAM paths, UID 0 daemons).",
+          "Configure Yocto `meta-security` / read-only rootfs + signed overlay configs cleanly."
+        ],
+        "sections": [
+          {
+            "id": "sec-yocto",
+            "heading": "Stripping Build Residuals",
+            "bodyMarkdown": "Automated firmware CI checks confirm zero `gdb`, `strace`, dev certificates, or build-host artifacts survive inside release images.",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Hardened Embedded Linux builds boot tiny immutable `dm-verity` filesystems running non-root daemons guarded by strict `seccomp` and hardware watchdogs.\n\n**Key engineering focus areas for Embedded Linux Hardening (`Yocto`/`Buildroot`, Read-Only Rootfs, Dropped Caps):**\n- Identify common Embedded Linux configuration mistakes (exposed telnet/debug scripts, writable NVRAM paths, UID 0 daemons).\n- Configure Yocto `meta-security` / read-only rootfs + signed overlay configs cleanly.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:IOT:IOT-REG-COMPLIANCE",
+      "slug": "iot-security-regulations-etsi-en-303-645-eu-cra-nistir-8259",
+      "name": "IoT Baseline Standards (`ETSI EN 303 645`, `EU CRA`, `NISTIR 8259`, `US Cyber Trust`)",
+      "parentSlug": null,
+      "shortDescription": "Mandatory consumer/commercial IoT baselines prohibiting universal default passwords, mandating VDP contact policies, and requiring SBOM + support timelines.",
+      "secondaryDomainSlugs": ["governance-risk-and-compliance"],
+      "difficulty": "beginner",
+      "estimatedMinutes": 25,
+      "aliases": [
+        {
+          "alias": "ETSI EN 303 645 & EU CRA",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "IoT Baseline Standards (`ETSI EN 303 645`, `EU CRA`, `NISTIR 8259`, `US Cyber Trust`)",
+        "summary": "Global baseline regulations (`ETSI EN 303 645`, UK PSTI, EU Cyber Resilience Act) mandate unique credentials, VDP processes, and active OTA patching.",
+        "bodyMarkdown": "Consumer and industrial hardware now faces binding baseline rules: `ETSI EN 303 645`, `UK PSTI`, the `EU Cyber Resilience Act (CRA)`, `US Cyber Trust Mark`, and `NISTIR 8259` require zero universal default passwords, clear vulnerability-disclosure endpoints, published security support end-dates, SBOM supply-chain transparency, and cryptographically verified security updates.",
+        "learningObjectives": [
+          "Summarize the top 3 mandatory consumer IoT obligations common across UK PSTI, ETSI EN 303 645, and EU CRA.",
+          "Plan lifecycle SBOM + VDP + OTA governance across 5–10 year hardware deployment windows."
+        ],
+        "sections": [
+          {
+            "id": "sec-cra",
+            "heading": "Software Support Windows",
+            "bodyMarkdown": "Shipping connected appliances legally obligates manufacturers to disclose and fund security updates for declared lifetimes.",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Global baseline regulations (`ETSI EN 303 645`, UK PSTI, EU Cyber Resilience Act) mandate unique credentials, VDP processes, and active OTA patching.\n\n**Key engineering focus areas for IoT Baseline Standards (`ETSI EN 303 645`, `EU CRA`, `NISTIR 8259`, `US Cyber Trust`):**\n- Summarize the top 3 mandatory consumer IoT obligations common across UK PSTI, ETSI EN 303 645, and EU CRA.\n- Plan lifecycle SBOM + VDP + OTA governance across 5–10 year hardware deployment windows.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:IOT:BOOTLOADER-UBOOT-SEC",
+      "slug": "u-boot-hardening-verified-fit-images-and-console-lockdown",
+      "name": "U-Boot Security (`Verified Boot FIT`, `bootdelay` Lockdown, Environment Signing)",
+      "parentSlug": "iot-secure-boot-mcuboot-signed-ota-and-ab-rollback",
+      "shortDescription": "Neutralizing interactive U-Boot UART interruptions (`bootdelay=-2`), preventing environment injection (`bootcmd` tamper), and FIT RSA verification.",
+      "secondaryDomainSlugs": ["hardware-and-silicon-security"],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 30,
+      "aliases": [
+        {
+          "alias": "U-Boot Verified Boot",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "U-Boot Security (`Verified Boot FIT`, `bootdelay` Lockdown, Environment Signing)",
+        "summary": "Hardening U-Boot requires Verified Boot signed FIT kernel images alongside locking UART autoboot interruptions and unauthenticated flash env vars.",
+        "bodyMarkdown": "Even if an embedded SoC verifies U-Boot itself, an unauthenticated U-Boot environment partition (`u-boot-env`) letting attackers tamper with `bootcmd` or interrupt `Hit any key to stop autoboot` over UART completely bypasses kernel validation! Verified Boot stores hashed device trees + public keys inside read-only SPL/FDT, enforces signed `FIT` kernel blobs (`CONFIG_FIT_SIGNATURE`), sets `bootdelay=-2`, and compiles out command shells (`bootmenu` / `md` / `mw`).",
+        "learningObjectives": [
+          "Identify classic U-Boot environment attacks (`init=/bin/sh`, `bootargs` injection, `md`/`mw` memory inspection).",
+          "Configure signed Flattened Image Tree (`FIT`) verification cleanly alongside `CONFIG_ENV_IS_NOWHERE`."
+        ],
+        "sections": [
+          {
+            "id": "sec-fit",
+            "heading": "Immutable Environment",
+            "bodyMarkdown": "Baking fixed immutable boot commands directly into read-only firmware (`CONFIG_ENV_IS_NOWHERE`) closes entire U-Boot tamper classes.",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Hardening U-Boot requires Verified Boot signed FIT kernel images alongside locking UART autoboot interruptions and unauthenticated flash env vars.\n\n**Key engineering focus areas for U-Boot Security (`Verified Boot FIT`, `bootdelay` Lockdown, Environment Signing):**\n- Identify classic U-Boot environment attacks (`init=/bin/sh`, `bootargs` injection, `md`/`mw` memory inspection).\n- Configure signed Flattened Image Tree (`FIT`) verification cleanly alongside `CONFIG_ENV_IS_NOWHERE`.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:IOT:EMBEDDED-CGI-CMD",
+      "slug": "iot-web-ui-and-upnp-command-injection-vulnerabilities",
+      "name": "Embedded Web UI, HNAP, TR-069, and UPnP Command Injection Flaws",
+      "parentSlug": "iot-messaging-protocols-mqtt-coap-matter-and-lwip-risks",
+      "shortDescription": "How minimal C CGI binaries pass unsanitized HTTP/UPnP parameters directly into `system()`/`popen()`, creating systemic IoT botnet vectors.",
+      "secondaryDomainSlugs": ["web-and-api-security", "vulnerability-research"],
+      "difficulty": "beginner",
+      "estimatedMinutes": 25,
+      "aliases": [
+        {
+          "alias": "Embedded CGI Command Injection",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "Embedded Web UI, HNAP, TR-069, and UPnP Command Injection Flaws",
+        "summary": "String-formatted `snprintf` + `system()` pipelines inside embedded C HTTP/UPnP handlers remain the fastest route to unauthenticated IoT botnet takeover.",
+        "bodyMarkdown": "Resource-constrained router HTTP servers (`boa`, `lighttpd`, custom GoAhead/mini_httpd handlers) commonly pass form fields (`ping_ip`, `ntp_server`, SSDP `Location`) straight into `snprintf(cmd, ...)` -> `system(cmd)` calls! Eliminating shell invocations completely in favor of `execve()`/`posix_spawn()` arrays plus unauthenticated service removal ends classic `; id` IoT command injections immediately.",
+        "learningObjectives": [
+          "Trace Ghidra decompiled cross-references directly from HTTP parameter getters (`nvram_get`/`websGetVar`) into `system()` sinks.",
+          "Replace embedded shell concatenation strictly with argument arrays (`execv`) and strict allowlist IP/hostname checks."
+        ],
+        "sections": [
+          {
+            "id": "sec-upnp",
+            "heading": "WAN vs LAN Misconceptions",
+            "bodyMarkdown": "UPnP/SSDP and DNS-rebinding bypass LAN-only assumptions whenever browsers or misconfigured NAT routers expose local admin interfaces.",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "String-formatted `snprintf` + `system()` pipelines inside embedded C HTTP/UPnP handlers remain the fastest route to unauthenticated IoT botnet takeover.\n\n**Key engineering focus areas for Embedded Web UI, HNAP, TR-069, and UPnP Command Injection Flaws:**\n- Trace Ghidra decompiled cross-references directly from HTTP parameter getters (`nvram_get`/`websGetVar`) into `system()` sinks.\n- Replace embedded shell concatenation strictly with argument arrays (`execv`) and strict allowlist IP/hostname checks.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:IOT:SE-TEE-HARDWARE-MOD",
+      "slug": "discrete-secure-elements-atecc608-tpm-and-i2c-bus-auth",
+      "name": "Discrete Secure Elements (`ATECC608`, `SE050`) & Encrypted I2C/SPI Channels",
+      "parentSlug": "device-identity-provisioning-ieee-802-1ar-x509-and-dice",
+      "shortDescription": "Tamper-resistant dedicated crypto chips storing ECC private keys—highlighting physical I2C bus man-in-the-middle replay hazards without link MACs.",
+      "secondaryDomainSlugs": [
+        "hardware-and-silicon-security",
+        "cryptography-and-post-quantum-cryptography"
+      ],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 30,
+      "aliases": [
+        {
+          "alias": "IoT Secure Elements",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "Discrete Secure Elements (`ATECC608`, `SE050`) & Encrypted I2C/SPI Channels",
+        "summary": "Discrete Secure Elements safeguard ECC private keys against microcontroller extraction but still require authenticated host-chip sessions (`SCP03`) on external I2C traces.",
+        "bodyMarkdown": "Offloading ECDSA signing to `Microchip ATECC608` or `NXP EdgeLock SE050` stops attackers reading private keys from microcontroller flash—but leaves plain external `I2C`/`SPI` PCB traces exposed between MCU and Secure Element! Unauthenticated I2C commands let bus interposers command the chip to sign arbitrary challenges or return unencrypted keys unless mutual host-element authentication (`AES` session IO protection / `SCP03`) encrypts the PCB link.",
+        "learningObjectives": [
+          "Explain I2C bus hijacking / interposition attacks against unencrypted Secure Element commands.",
+          "Configure authenticated `IO Protection Keys` (`ATECC` / GlobalPlatform `SCP03`) binding host MCU to its Secure Element cleanly."
+        ],
+        "sections": [
+          {
+            "id": "sec-scp03",
+            "heading": "Paired Chip Binding",
+            "bodyMarkdown": "Provisioning a paired IO-protection secret inside locked MCU OTP + Secure Element closes passive logic-analyzer hijacks cleanly.",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Discrete Secure Elements safeguard ECC private keys against microcontroller extraction but still require authenticated host-chip sessions (`SCP03`) on external I2C traces.\n\n**Key engineering focus areas for Discrete Secure Elements (`ATECC608`, `SE050`) & Encrypted I2C/SPI Channels:**\n- Explain I2C bus hijacking / interposition attacks against unencrypted Secure Element commands.\n- Configure authenticated `IO Protection Keys` (`ATECC` / GlobalPlatform `SCP03`) binding host MCU to its Secure Element cleanly.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:IOT:CAN-UART-SPI-SNIFF",
+      "slug": "logic-analyzer-protocol-decoding-spi-i2c-uart-swd",
+      "name": "Physical Bus Sniffing with Logic Analyzers (`SPI`, `I2C`, `UART`, `1-Wire`)",
+      "parentSlug": "embedded-debug-interfaces-uart-jtag-and-arm-swd-exploitation",
+      "shortDescription": "Capturing high-speed synchronous bus traffic (`MOSI/MISO/SCLK/CS`, `SDA/SCL`) via Saleae/sigrok PulseView to inspect boot keys and TPM sessions.",
+      "secondaryDomainSlugs": [
+        "electronics-and-electrical-engineering",
+        "hardware-and-silicon-security"
+      ],
+      "difficulty": "beginner",
+      "estimatedMinutes": 25,
+      "aliases": [
+        {
+          "alias": "Logic Analyzer Bus Decoding",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "Physical Bus Sniffing with Logic Analyzers (`SPI`, `I2C`, `UART`, `1-Wire`)",
+        "summary": "Multi-channel digital sampling uncovers plaintext encryption keys, boot commands, and discrete TPM volume-key unsealing packets across motherboard traces.",
+        "bodyMarkdown": "Connecting high-sample-rate logic analyzers (`Saleae`, `PulseView`/`sigrok`) cleanly across SMD probe clips captures plaintext boot parameters on `UART`, plaintext unsealed BitLocker VMKs passing across discrete `LPC`/`SPI` TPM traces, and EEPROM sensor parameters over `I2C`—confirming whether board-level encryption (`SCP03`, TPM HMAC transport sessions) truly protects external traces.",
+        "learningObjectives": [
+          "Apply Nyquist sampling guidelines (>= 4x bus clock rate) cleanly for `SPI` / `I2C` captures.",
+          "Decode discrete SPI NOR / TPM read sequences systematically using sigrok protocol decoders."
+        ],
+        "sections": [
+          {
+            "id": "sec-probes",
+            "heading": "Physical Voltage Matching",
+            "bodyMarkdown": "Always verify board logic levels (`1.8V`, `3.3V`, `5V`) before connecting probes to prevent latch-up damage.",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Multi-channel digital sampling uncovers plaintext encryption keys, boot commands, and discrete TPM volume-key unsealing packets across motherboard traces.\n\n**Key engineering focus areas for Physical Bus Sniffing with Logic Analyzers (`SPI`, `I2C`, `UART`, `1-Wire`):**\n- Apply Nyquist sampling guidelines (>= 4x bus clock rate) cleanly for `SPI` / `I2C` captures.\n- Decode discrete SPI NOR / TPM read sequences systematically using sigrok protocol decoders.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:IOT:BARE-METAL-BASE-FIND",
+      "slug": "bare-metal-rtos-monolithic-firmware-reversing-and-base-loading",
+      "name": "Reversing Bare-Metal Monolithic RTOS Blobs (ARM Cortex-M Vector Tables & SVD)",
+      "parentSlug": "firmware-extraction-binwalk-squashfs-and-uboot-analysis",
+      "shortDescription": "Determining Flash load base addresses from ARM Reset Vector pointers, applying CMSIS-SVD peripheral registers in Ghidra, and finding RTT/strings.",
+      "secondaryDomainSlugs": ["malware-analysis-and-reverse-engineering"],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 35,
+      "aliases": [
+        {
+          "alias": "Monolithic Firmware Reversing",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "Reversing Bare-Metal Monolithic RTOS Blobs (ARM Cortex-M Vector Tables & SVD)",
+        "summary": "Raw `.bin` microcontroller images contain zero ELF headers—requiring vector-table analysis and CMSIS-SVD peripheral annotations to recover meaningful code.",
+        "bodyMarkdown": "Unlike ELF Linux binaries carrying symbols and sections, bare-metal Cortex-M firmware blobs start straight with raw Initial Stack Pointer (`SP`) + Reset/Exception Vector tables! By inspecting vector table target MSBs (e.g., `0x0800xxxx` STM32 Flash vs `0x2000xxxx` SRAM), matching `string` pointer tables (`rbasefind`), and loading chip-vendor `CMSIS-SVD` XML memory-map definitions into Ghidra, analysts label MMIO peripherals cleanly.",
+        "learningObjectives": [
+          "Calculate raw ARM Cortex-M flash base address (`0x00000000`, `0x08000000`) cleanly from reset vectors and Thumb LSB bit masks.",
+          "Import vendor CMSIS-SVD files into Ghidra/IDA to annotate GPIO, UART, and Crypto MMIO registers automatically."
+        ],
+        "sections": [
+          {
+            "id": "sec-thumb",
+            "heading": "Thumb Bit Rules",
+            "bodyMarkdown": "ARM Cortex-M Reset Vector pointers end with LSB bit `1` (`Thumb state`), requiring bit-clearing (`addr & ~1`) when loading.",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Raw `.bin` microcontroller images contain zero ELF headers—requiring vector-table analysis and CMSIS-SVD peripheral annotations to recover meaningful code.\n\n**Key engineering focus areas for Reversing Bare-Metal Monolithic RTOS Blobs (ARM Cortex-M Vector Tables & SVD):**\n- Calculate raw ARM Cortex-M flash base address (`0x00000000`, `0x08000000`) cleanly from reset vectors and Thumb LSB bit masks.\n- Import vendor CMSIS-SVD files into Ghidra/IDA to annotate GPIO, UART, and Crypto MMIO registers automatically.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:IOT:FUZZING-REHOST-HAL",
+      "slug": "embedded-firmware-rehosting-and-mmio-guided-fuzzing",
+      "name": "MCU Firmware Rehosting & Automated MMIO Fuzzing (`Fuzzware`, `P2IM`)",
+      "parentSlug": "firmware-emulation-qemu-user-full-system-and-nvram-shims",
+      "shortDescription": "Routing unknown peripheral MMIO register reads dynamically from fuzzer bitstreams to test bare-metal BLE/USB/TCP firmware without hardware.",
+      "secondaryDomainSlugs": ["vulnerability-research"],
+      "difficulty": "research",
+      "estimatedMinutes": 35,
+      "aliases": [
+        {
+          "alias": "Firmware Rehosting",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "MCU Firmware Rehosting & Automated MMIO Fuzzing (`Fuzzware`, `P2IM`)",
+        "summary": "Firmware rehosting feeds coverage-guided AFL++ mutation streams directly into emulated microcontroller MMIO registers—fuzzing BLE/USB stacks at thousands of execs/sec.",
+        "bodyMarkdown": "Fuzzing proprietary microcontroller binaries over real JTAG or radio links creeps at a few packets per second. Rehosting engines (`Fuzzware`, `Hoedur`, `Icicle`, `P2IM`) intercept MMIO hardware reads under QEMU/Unicorn, analyze read-usage patterns symbolically to identify constants/status bits/DMA FIFOs, and inject fuzz bytes straight into packet reception paths inside headless parallel servers.",
+        "learningObjectives": [
+          "Contrast hardware-in-the-loop slow debugging vs symbolic MMIO modeling rehosting speedups.",
+          "Identify `DMA` ring buffer modeling requirements beyond simple scalar MMIO status registers."
+        ],
+        "sections": [
+          {
+            "id": "sec-dma-fuzz",
+            "heading": "HAL Hooking vs Automatic MMIO",
+            "bodyMarkdown": "When symbols exist, hooking high-level `HAL_UART_Receive` / BLE RX buffers combines easily with MMIO fuzzing for clean crash triage.",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Firmware rehosting feeds coverage-guided AFL++ mutation streams directly into emulated microcontroller MMIO registers—fuzzing BLE/USB stacks at thousands of execs/sec.\n\n**Key engineering focus areas for MCU Firmware Rehosting & Automated MMIO Fuzzing (`Fuzzware`, `P2IM`):**\n- Contrast hardware-in-the-loop slow debugging vs symbolic MMIO modeling rehosting speedups.\n- Identify `DMA` ring buffer modeling requirements beyond simple scalar MMIO status registers.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:IOT:WIFI-PROVISION-MOBILE",
+      "slug": "iot-onboarding-provisioning-softap-ble-and-qr-dpp",
+      "name": "Secure IoT Network Onboarding (`Wi-Fi DPP` QR Codes vs SoftAP/SmartConfig)",
+      "parentSlug": "iot-messaging-protocols-mqtt-coap-matter-and-lwip-risks",
+      "shortDescription": "Security pitfalls in unauthenticated SoftAP captive portals and UDP SmartConfig broadcasts vs Wi-Fi Easy Connect (`DPP`) QR bootstrapping.",
+      "secondaryDomainSlugs": ["wireless-and-rf-security", "mobile-security"],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 25,
+      "aliases": [
+        {
+          "alias": "Wi-Fi Easy Connect (DPP)",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "Secure IoT Network Onboarding (`Wi-Fi DPP` QR Codes vs SoftAP/SmartConfig)",
+        "summary": "Legacy UDP SmartConfig leaked Wi-Fi passphrases via packet lengths while modern Wi-Fi Easy Connect (DPP) and Matter QR onboarding use ephemeral PAKE/ECDH keys.",
+        "bodyMarkdown": "Onboarding headless IoT products lacking keyboards historically leaked home WPA2 passphrases: open `SoftAP` setup hotspots accepted unauthenticated local attackers, while `SmartConfig` encoded password bytes straight inside UDP frame lengths broadcast in the clear! Modern `Wi-Fi Easy Connect (DPP)`, `Matter SPAKE2+`, and BLE ECDH passphrases authenticate setup QR public keys cleanly.",
+        "learningObjectives": [
+          "Explain why UDP packet-length encoding (`SmartConfig`) leaks Wi-Fi credentials passively over encrypted links.",
+          "Trace `SPAKE2+` and `DPP` QR cryptographic bootstrapping cleanly across BLE/Wi-Fi commissioning."
+        ],
+        "sections": [
+          {
+            "id": "sec-softap",
+            "heading": "Closing Setup Windows",
+            "bodyMarkdown": "Enforce short pairing timeouts, physical button confirmation, and immediate setup-interface tear-down cleanly post-provisioning.",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Legacy UDP SmartConfig leaked Wi-Fi passphrases via packet lengths while modern Wi-Fi Easy Connect (DPP) and Matter QR onboarding use ephemeral PAKE/ECDH keys.\n\n**Key engineering focus areas for Secure IoT Network Onboarding (`Wi-Fi DPP` QR Codes vs SoftAP/SmartConfig):**\n- Explain why UDP packet-length encoding (`SmartConfig`) leaks Wi-Fi credentials passively over encrypted links.\n- Trace `SPAKE2+` and `DPP` QR cryptographic bootstrapping cleanly across BLE/Wi-Fi commissioning.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:IOT:SECURE-BOOT-ROM-SIGN",
+      "slug": "embedded-signature-bypass-patterns-rsa-pkcs1-padding-and-toctou",
+      "name": "Embedded Secure Boot Flaws (RSA Bleichenbacher `e=3`, Flash TOCTOU, Debug Glitches)",
+      "parentSlug": "iot-secure-boot-mcuboot-signed-ota-and-ab-rollback",
+      "shortDescription": "Real-world bootloader flaws bypassing verification: incomplete ASN.1 `e=3` checks, external SPI Time-of-Check/Time-of-Use swaps, and hash length bypasses.",
+      "secondaryDomainSlugs": [
+        "cryptography-and-post-quantum-cryptography",
+        "hardware-and-silicon-security"
+      ],
+      "difficulty": "advanced",
+      "estimatedMinutes": 35,
+      "aliases": [
+        {
+          "alias": "Secure Boot Bypasses",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "Embedded Secure Boot Flaws (RSA Bleichenbacher `e=3`, Flash TOCTOU, Debug Glitches)",
+        "summary": "Secure boot fails structurally if bootloaders execute external flash in place post-verification (TOCTOU) or verify PKCS#1 v1.5 RSA signatures laxly.",
+        "bodyMarkdown": "Classic embedded secure-boot failures fall into clear engineering flaws: **RSA `e=3` Bleichenbacher padding bugs** skipping trailing zero checks (`00 01 FF ... 00 ASN1 garbage`); **External SPI Flash TOCTOU** where ROM hashes external flash over SPI into nothing, then verifies and swaps SPI sectors cleanly using an FPGA before executing; and parsing unsigned metadata headers (`size=0`, negative offsets) ahead of crypto verification.",
+        "learningObjectives": [
+          "Explain external-flash Time-of-Check-to-Time-of-Use (`TOCTOU`) attacks against XiP bootloaders.",
+          "Describe loading and verifying entire authenticated images strictly inside sealed internal SRAM prior to executing a single instruction."
+        ],
+        "sections": [
+          {
+            "id": "sec-sramcopy",
+            "heading": "Load-Then-Verify Rule",
+            "bodyMarkdown": "Copy firmware payloads strictly into locked internal on-die SRAM, verify `Ed25519`/`ECDSA` cleanly over sealed bytes, and then jump.",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Secure boot fails structurally if bootloaders execute external flash in place post-verification (TOCTOU) or verify PKCS#1 v1.5 RSA signatures laxly.\n\n**Key engineering focus areas for Embedded Secure Boot Flaws (RSA Bleichenbacher `e=3`, Flash TOCTOU, Debug Glitches):**\n- Explain external-flash Time-of-Check-to-Time-of-Use (`TOCTOU`) attacks against XiP bootloaders.\n- Describe loading and verifying entire authenticated images strictly inside sealed internal SRAM prior to executing a single instruction.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:IOT:TINY-CRYPTO-RNG-IOT",
+      "slug": "embedded-entropy-deficits-prng-reuse-and-time-zero-boots",
+      "name": "Boot-Time Entropy Deficits in Headless Embedded Linux (`getrandom` Blocking & Key Clones)",
+      "parentSlug": "device-identity-provisioning-ieee-802-1ar-x509-and-dice",
+      "shortDescription": "Deterministic startup keys generated identically across identical IoT boots lacking RTC clocks, keyboards, and TRNG hardware feeds.",
+      "secondaryDomainSlugs": [
+        "cryptography-and-post-quantum-cryptography",
+        "operating-systems-internals"
+      ],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 30,
+      "aliases": [
+        {
+          "alias": "IoT Entropy Deficit",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "Boot-Time Entropy Deficits in Headless Embedded Linux (`getrandom` Blocking & Key Clones)",
+        "summary": "Headless appliances generating SSH/TLS keys on first boot before network activity often produce duplicate RSA primes (`Factorable Keys`) across fleets.",
+        "bodyMarkdown": "Diskless/headless embedded Linux devices booting identically at Epoch 0 (`1970-01-01`) with zero mouse, disk-seek, or thermal variance generated virtually identical RSA factors (`Mining Your Ps and Qs`) when calling non-blocking `/dev/urandom` prematurely. Proper platforms connect on-chip hardware TRNG drivers, block cleanly on `getrandom()`, mix unique factory `IDevID` seeds, and never pre-bake TLS keys into master flash images.",
+        "learningObjectives": [
+          "Explain why early-boot `/dev/urandom` reads across headless routers caused widespread shared RSA prime factors (`GCD` breakable).",
+          "Configure hardware TRNG drivers (`hwrng`), `GRND_RANDOM` blocking semantics cleanly in embedded init scripts."
+        ],
+        "sections": [
+          {
+            "id": "sec-gcd",
+            "heading": "Fleet Key Deduplication Hygiene",
+            "bodyMarkdown": "Generate per-device certificates uniquely post-RNG-readiness or provision unique hardware-derived keys directly in secure factory setups.",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Headless appliances generating SSH/TLS keys on first boot before network activity often produce duplicate RSA primes (`Factorable Keys`) across fleets.\n\n**Key engineering focus areas for Boot-Time Entropy Deficits in Headless Embedded Linux (`getrandom` Blocking & Key Clones):**\n- Explain why early-boot `/dev/urandom` reads across headless routers caused widespread shared RSA prime factors (`GCD` breakable).\n- Configure hardware TRNG drivers (`hwrng`), `GRND_RANDOM` blocking semantics cleanly in embedded init scripts.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:IOT:ZEPHYR-MEMORY-DOMAIN",
+      "slug": "zephyr-userspace-kobject-permissions-and-thread-isolation",
+      "name": "Zephyr `CONFIG_USERSPACE`, `k_object` Capabilities, and Syscall Validation",
+      "parentSlug": "rtos-security-freertos-zephyr-mpu-isolation-and-trustzone-m",
+      "shortDescription": "Capability-tracked kernel objects (`k_sem`, `k_msgq`), hardware MPU thread memory domains, and supervisor syscall pointer checking in Zephyr.",
+      "secondaryDomainSlugs": ["operating-systems-internals"],
+      "difficulty": "advanced",
+      "estimatedMinutes": 30,
+      "aliases": [
+        {
+          "alias": "Zephyr User Mode",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "Zephyr `CONFIG_USERSPACE`, `k_object` Capabilities, and Syscall Validation",
+        "summary": "Zephyr brings hardware-enforced thread domains and syscall capability checks onto Cortex-M/RISC-V RTOS platforms without Linux MMU overhead.",
+        "bodyMarkdown": "Unlike naive flat RTOS loops, Zephyr `CONFIG_USERSPACE` runs application tasks unprivileged (`nPRIV=1`), configures per-thread `k_mem_domain` MPU/PMP pages dynamically across context switches, tracks explicit capability bitmasks over `k_object` resources, and inspects all user-provided pointers via `K_SYSCALL_MEMORY_WRITE`/`VERIFY` before accessing them inside kernel syscalls.",
+        "learningObjectives": [
+          "Compare flat `FreeRTOS` thread memory access against Zephyr hardware `k_mem_domain` partitioning.",
+          "Inspect Zephyr syscall pointer-verification macros guarding kernel buffers from confused-deputy writes."
+        ],
+        "sections": [
+          {
+            "id": "sec-kobj",
+            "heading": "Object-Level Least Privilege",
+            "bodyMarkdown": "Binding explicit object permission flags guarantees networking threads cannot signal critical safety-motor queues.",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Zephyr brings hardware-enforced thread domains and syscall capability checks onto Cortex-M/RISC-V RTOS platforms without Linux MMU overhead.\n\n**Key engineering focus areas for Zephyr `CONFIG_USERSPACE`, `k_object` Capabilities, and Syscall Validation:**\n- Compare flat `FreeRTOS` thread memory access against Zephyr hardware `k_mem_domain` partitioning.\n- Inspect Zephyr syscall pointer-verification macros guarding kernel buffers from confused-deputy writes.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:IOT:MQTT-COAP-OSCORE",
+      "slug": "coap-dtls-oscore-vs-mqtt-tls-broker-isolation",
+      "name": "Constrained Object Security (`OSCORE`), DTLS Connection IDs, and Broker Hardening",
+      "parentSlug": "iot-messaging-protocols-mqtt-coap-matter-and-lwip-risks",
+      "shortDescription": "End-to-end CoAP payload encryption surviving untrusted intermediate proxies (`RFC 8613 OSCORE`) plus battery-friendly DTLS Connection IDs.",
+      "secondaryDomainSlugs": [
+        "cryptography-and-post-quantum-cryptography",
+        "networking-and-network-security"
+      ],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 25,
+      "aliases": [
+        {
+          "alias": "RFC 8613 OSCORE",
+          "aliasType": "acronym"
+        }
+      ],
+      "revision": {
+        "title": "Constrained Object Security (`OSCORE`), DTLS Connection IDs, and Broker Hardening",
+        "summary": "RFC 8613 OSCORE protects constrained CoAP payloads end-to-end through intermediate HTTP/LPWAN gateways while DTLS CID eliminates sleepy-node handshakes.",
+        "bodyMarkdown": "Battery sensors sleeping over NB-IoT or LoRa/6LoWPAN networks frequently change NAT IP addresses—forcing expensive asymmetric DTLS re-handshakes unless DTLS `Connection ID (CID)` identifies sessions statelessly! Where CoAP traverses untrusted protocol translation gateways (`CoAP <-> HTTP`), `RFC 8613 OSCORE` wraps COSE AEAD encryption directly around payload options end-to-end.",
+        "learningObjectives": [
+          "Explain why IP-tuple session tracking fails on NAT-roaming IoT sleep devices without `DTLS CID`.",
+          "Contrast hop-by-hop DTLS vs end-to-end `OSCORE` object confidentiality through untrusted proxies."
+        ],
+        "sections": [
+          {
+            "id": "sec-cid",
+            "heading": "Preserving Battery & Security",
+            "bodyMarkdown": "Avoiding repeat ECDSA/ECDHE handshakes preserves multi-year coin-cell battery life without dropping security assurances.",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "RFC 8613 OSCORE protects constrained CoAP payloads end-to-end through intermediate HTTP/LPWAN gateways while DTLS CID eliminates sleepy-node handshakes.\n\n**Key engineering focus areas for Constrained Object Security (`OSCORE`), DTLS Connection IDs, and Broker Hardening:**\n- Explain why IP-tuple session tracking fails on NAT-roaming IoT sleep devices without `DTLS CID`.\n- Contrast hop-by-hop DTLS vs end-to-end `OSCORE` object confidentiality through untrusted proxies.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:IOT:CHIP-OFF-BGA-RESCUE",
+      "slug": "flash-wear-leveling-ftl-reconstruction-and-bga-chip-off",
+      "name": "Managed Flash Internals (`FTL`, Wear Leveling) & Encrypted Filesystem Layout",
+      "parentSlug": "flash-memory-dumping-spi-nor-nand-nand-oob-and-emmc-isp",
+      "shortDescription": "How Flash Translation Layers scatter erased sectors—preserving deleted key residuals inside unallocated blocks—and `LUKS`/`fscrypt` defenses.",
+      "secondaryDomainSlugs": ["digital-forensics-and-incident-response"],
+      "difficulty": "advanced",
+      "estimatedMinutes": 25,
+      "aliases": [
+        {
+          "alias": "FTL Wear Leveling Forensics",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "Managed Flash Internals (`FTL`, Wear Leveling) & Encrypted Filesystem Layout",
+        "summary": "Flash wear-leveling writes updates out-of-place—leaving deleted credentials recoverable across unreferenced NAND blocks unless full disk/file encryption is active.",
+        "bodyMarkdown": "NAND/eMMC controllers cannot overwrite bytes directly cleanly without erasing large 128KiB–4MiB erase-blocks; instead, the Flash Translation Layer (`FTL`) remaps writes onto fresh spare blocks while leaving stale versions behind invisibly (`deleted secret persistence`). Securing IoT configurations requires TPM/TEE-sealed `dm-crypt`/`fscrypt` encryption rather than relying on OS `rm`/`unlink` deletion.",
+        "learningObjectives": [
+          "Explain why `rm` / `unlink()` leaves sensitive config backups intact across spare FTL NAND blocks.",
+          "Enable TPM/TEE-sealed `dm-crypt` / `fscrypt` over mutable `/data` configuration partitions in embedded designs."
+        ],
+        "sections": [
+          {
+            "id": "sec-fscrypt",
+            "heading": "Mutable Partition Protection",
+            "bodyMarkdown": "Combining read-only `dm-verity` system partitions cleanly with hardware-encrypted mutable config directories achieves both integrity and confidentiality.",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Flash wear-leveling writes updates out-of-place—leaving deleted credentials recoverable across unreferenced NAND blocks unless full disk/file encryption is active.\n\n**Key engineering focus areas for Managed Flash Internals (`FTL`, Wear Leveling) & Encrypted Filesystem Layout:**\n- Explain why `rm` / `unlink()` leaves sensitive config backups intact across spare FTL NAND blocks.\n- Enable TPM/TEE-sealed `dm-crypt` / `fscrypt` over mutable `/data` configuration partitions in embedded designs.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:IOT:ROBOTICS-ROS2-SROS2",
+      "slug": "robotics-and-autonomous-edge-security-ros2-sros2-and-dds",
+      "name": "Robotics & Autonomous Edge Security (`ROS 2` / `SROS2` & DDS-Security)",
+      "parentSlug": null,
+      "shortDescription": "Authenticating ROS 2 graph nodes cleanly via X.509 DDS-Security Enclaves (`PKI`, topic ACLs, AES-GCM RTPS) across Wi-Fi/wired buses.",
+      "secondaryDomainSlugs": ["automotive-security", "networking-and-network-security"],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 30,
+      "aliases": [
+        {
+          "alias": "SROS2 Robotics Security",
+          "aliasType": "acronym"
+        }
+      ],
+      "revision": {
+        "title": "Robotics & Autonomous Edge Security (`ROS 2` / `SROS2` & DDS-Security)",
+        "summary": "Unprotected ROS/DDS discovery broadcasts let any LAN participant spoof actuator commands unless `SROS2` enforces mutual DDS-Security certificates.",
+        "bodyMarkdown": "Legacy ROS 1 (`XML-RPC`/plain TCP) and default unconfigured ROS 2 DDS multicast networks trust any neighbor discovering topics (`cmd_vel`, LiDAR streams) anonymously—letting an insider spoof actuator velocity! Enabling `SROS2` activates OMG `DDS-Security` plugins: mutual X.509 participant authentication, per-topic XML permission access control, and AES-GCM RTPS message encryption grouped cleanly inside Security Enclaves.",
+        "learningObjectives": [
+          "Explain spoofing/eavesdropping risks on unauthenticated UDP multicast DDS discovery traffic.",
+          "Generate and bind per-node SROS2 Keystore enclaves enforcing strict publish/subscribe topic ACLs."
+        ],
+        "sections": [
+          {
+            "id": "sec-dds",
+            "heading": "Enclave Least Privilege",
+            "bodyMarkdown": "Scoping sensor camera drivers strictly to image publish topics stops lateral actuator control even if vision pipelines fail.",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Unprotected ROS/DDS discovery broadcasts let any LAN participant spoof actuator commands unless `SROS2` enforces mutual DDS-Security certificates.\n\n**Key engineering focus areas for Robotics & Autonomous Edge Security (`ROS 2` / `SROS2` & DDS-Security):**\n- Explain spoofing/eavesdropping risks on unauthenticated UDP multicast DDS discovery traffic.\n- Generate and bind per-node SROS2 Keystore enclaves enforcing strict publish/subscribe topic ACLs.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:IOT:IOT-MATTER-SMART-HOME",
+      "slug": "matter-smart-home-protocol-dac-noc-and-thread-mesh",
+      "name": "Matter Protocol Security (`DAC`/`PAA` Attestation, `CASE` Sessions, Thread Mesh)",
+      "parentSlug": "iot-messaging-protocols-mqtt-coap-matter-and-lwip-risks",
+      "shortDescription": "Decentralized PKI commissioning via Distributed Compliance Ledger (`DCL`), Device Attestation Certificates, and local encrypted Fabric ACLs.",
+      "secondaryDomainSlugs": [
+        "wireless-and-rf-security",
+        "cryptography-and-post-quantum-cryptography"
+      ],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 30,
+      "aliases": [
+        {
+          "alias": "Matter Protocol",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "Matter Protocol Security (`DAC`/`PAA` Attestation, `CASE` Sessions, Thread Mesh)",
+        "summary": "Matter removes vendor-cloud lock-in and default Wi-Fi/BLE secrets via verified DAC hardware certificates and end-to-end encrypted local Fabrics.",
+        "bodyMarkdown": "Smart-home devices built on the `Matter` specification verify authenticity against a public Distributed Compliance Ledger (`DCL`) using vendor Product Attestation Authorities (`PAA`) -> `PAI` -> per-unit `DAC` signatures during `PASE` QR commissioning, then establish Operational Node Credentials (`NOC`) communicating strictly over local authenticated `CASE` sessions across Wi-Fi and IPv6 Thread networks.",
+        "learningObjectives": [
+          "Distinguish factory attestation certs (`DAC`) cleanly from multi-admin operational Fabric certs (`NOC`).",
+          "Explain how `CASE` Sigma handshakes encrypt local smart-home automation even offline from vendor clouds."
+        ],
+        "sections": [
+          {
+            "id": "sec-acl",
+            "heading": "Multi-Admin Fabric Isolation",
+            "bodyMarkdown": "Independent Fabric NOC certificates let two ecosystems manage one smart lock safely without exposing shared admin keys.",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Matter removes vendor-cloud lock-in and default Wi-Fi/BLE secrets via verified DAC hardware certificates and end-to-end encrypted local Fabrics.\n\n**Key engineering focus areas for Matter Protocol Security (`DAC`/`PAA` Attestation, `CASE` Sessions, Thread Mesh):**\n- Distinguish factory attestation certs (`DAC`) cleanly from multi-admin operational Fabric certs (`NOC`).\n- Explain how `CASE` Sigma handshakes encrypt local smart-home automation even offline from vendor clouds.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:IOT:JTAG-SWD-LOCK-GLITCH",
+      "slug": "microcontroller-debug-lockout-mechanisms-and-voltage-bypass",
+      "name": "MCU Debug Lockout States (`STM32 RDP`, `nRF APPROTECT`) & Downgrade Resilience",
+      "parentSlug": "embedded-debug-interfaces-uart-jtag-and-arm-swd-exploitation",
+      "shortDescription": "Comparing Level-1 reversible lockouts vs Level-2 irreversible SWD deactivation and why voltage fault injection targeted historical Level-1 states.",
+      "secondaryDomainSlugs": ["hardware-and-silicon-security"],
+      "difficulty": "advanced",
+      "estimatedMinutes": 30,
+      "aliases": [
+        {
+          "alias": "STM32 RDP & nRF APPROTECT",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "MCU Debug Lockout States (`STM32 RDP`, `nRF APPROTECT`) & Downgrade Resilience",
+        "summary": "Partial debug protection states (`RDP Level 1`) historically succumbed to debug-mode race or voltage glitches unless hardened hardware disables SWD permanently (`Level 2`).",
+        "bodyMarkdown": "Mid-tier microcontrollers frequently ship with reversible `RDP Level 1` flags blocking external flash reads while leaving SWD pins enabled for mass-erase recovery—an architecture repeatedly defeated via nanosecond voltage glitches catching boot-time Option-Byte reads or `Cold-Boot` SRAM races! Production hardware requiring confidentiality mandates permanent `RDP Level 2` locks or modern hardware-locked chips (`nRF52 Rev C` OTP hardware+software gates).",
+        "learningObjectives": [
+          "Compare mass-erase recovery states (`RDP Level 1`) against permanent debug fusing (`RDP Level 2`).",
+          "Assess chip revision errata (`nRF52 APPROTECT` early silicon flaw) when auditing existing BOM components."
+        ],
+        "sections": [
+          {
+            "id": "sec-errata",
+            "heading": "BOM Silicon Audits",
+            "bodyMarkdown": "Firmware lock bits cannot rescue vulnerable early silicon steppings susceptible to single-pulse debug-enable glitches.",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Partial debug protection states (`RDP Level 1`) historically succumbed to debug-mode race or voltage glitches unless hardened hardware disables SWD permanently (`Level 2`).\n\n**Key engineering focus areas for MCU Debug Lockout States (`STM32 RDP`, `nRF APPROTECT`) & Downgrade Resilience:**\n- Compare mass-erase recovery states (`RDP Level 1`) against permanent debug fusing (`RDP Level 2`).\n- Assess chip revision errata (`nRF52 APPROTECT` early silicon flaw) when auditing existing BOM components.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:IOT:USB-GADGET-HID-ATTACKS",
+      "slug": "usb-gadget-emulation-mass-storage-and-dma-device-risks",
+      "name": "USB/USB-C Trust Boundaries, BadUSB HID Injection, & Host Stack Fuzzing",
+      "parentSlug": null,
+      "shortDescription": "Unauthenticated USB composite descriptors (`HID` keyboard + `RNDIS` NIC spoofing), host kernel parser bugs, and Linux `USBGuard` policies.",
+      "secondaryDomainSlugs": ["operating-systems-internals", "offensive-security-and-red-teaming"],
+      "difficulty": "beginner",
+      "estimatedMinutes": 25,
+      "aliases": [
+        {
+          "alias": "BadUSB & USBGuard",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "USB/USB-C Trust Boundaries, BadUSB HID Injection, & Host Stack Fuzzing",
+        "summary": "Plugging untrusted USB charging cables or peripherals exposes OS kernels directly to arbitrary descriptor parsers, spoofed HID keyboards, and rogue RNDIS NICs.",
+        "bodyMarkdown": "Any USB cable containing active microcontrollers can advertise composite `HID Keyboard` + `RNDIS Network` + `Mass Storage` descriptors regardless of printed labels—injecting automated keystrokes against unlocked workstations, redirecting local DNS traffic, or triggering kernel USB driver overflows! Enterprise hosts enforce `USBGuard` device allowlisting on locked screens while embedded kernels enable strict USB authorization rules.",
+        "learningObjectives": [
+          "Explain why composite `RNDIS`/CDC Ethernet spoofing hijacks DNS/WPAD cleanly over locked laptops unless restricted.",
+          "Configure `USBGuard` rules rejecting unknown HID/network USB descriptors while screens stay locked."
+        ],
+        "sections": [
+          {
+            "id": "sec-charger",
+            "heading": "Hardware USB Data Blockers",
+            "bodyMarkdown": "Physical power-only cables (`no D+/D-` data pins, CC-only Power Delivery carefully checked) eliminate charging-port data risks natively.",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Plugging untrusted USB charging cables or peripherals exposes OS kernels directly to arbitrary descriptor parsers, spoofed HID keyboards, and rogue RNDIS NICs.\n\n**Key engineering focus areas for USB/USB-C Trust Boundaries, BadUSB HID Injection, & Host Stack Fuzzing:**\n- Explain why composite `RNDIS`/CDC Ethernet spoofing hijacks DNS/WPAD cleanly over locked laptops unless restricted.\n- Configure `USBGuard` rules rejecting unknown HID/network USB descriptors while screens stay locked.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:IOT:MODEM-BASEBAND-EX",
+      "slug": "cellular-baseband-and-wifi-firmware-attack-surfaces",
+      "name": "Cellular Baseband (`4G/5G`) & Wi-Fi Co-Processor Firmware Attack Surfaces",
+      "parentSlug": "iot-embedded-system-architecture-and-mitre-emb3d-threat-model",
+      "shortDescription": "ASN.1 RRC/NAS zero-click cellular parsing inside RTOS baseband cores and Wi-Fi chipset firmware (`Broadcom`/`Qualcomm`) separation via IOMMU.",
+      "secondaryDomainSlugs": ["wireless-and-rf-security", "mobile-security"],
+      "difficulty": "research",
+      "estimatedMinutes": 35,
+      "aliases": [
+        {
+          "alias": "Cellular Baseband Security",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "Cellular Baseband (`4G/5G`) & Wi-Fi Co-Processor Firmware Attack Surfaces",
+        "summary": "Over-the-air ASN.1 signaling and 802.11 management-frame parsers run inside closed C RTOS chipsets requiring strict IOMMU PCIe bus isolation from main CPUs.",
+        "bodyMarkdown": "Every smartphone and cellular IoT gateway exposes two complex bare-metal C parsers directly over open RF airwaves prior to authentication: the Wi-Fi SoC firmware (`Broadpwn` heap overflows in Beacon/TDLS frames) and the `LTE/5G` Baseband RTOS (`Shannon`/`Qualcomm` `ASN.1` / `SIP` over-the-air parsing). Without strict host-side IOMMU (`SMMU`) firewalls, a compromised RF modem can read host application RAM directly across shared PCIe links.",
+        "learningObjectives": [
+          "Describe zero-click over-the-air baseband and Wi-Fi chips risks in heterogeneous mobile/IoT SoCs.",
+          "Verify strict IOMMU isolation boundaries separating wireless chipset DMA from Application Processor memory."
+        ],
+        "sections": [
+          {
+            "id": "sec-baseband",
+            "heading": "Compartmentalized Radio",
+            "bodyMarkdown": "Modern hardened platforms disable legacy 2G fallbacks, confine Wi-Fi/baseband DMA strictly via IOMMU, and enable memory-safety allocators in RTOS chips.",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Over-the-air ASN.1 signaling and 802.11 management-frame parsers run inside closed C RTOS chipsets requiring strict IOMMU PCIe bus isolation from main CPUs.\n\n**Key engineering focus areas for Cellular Baseband (`4G/5G`) & Wi-Fi Co-Processor Firmware Attack Surfaces:**\n- Describe zero-click over-the-air baseband and Wi-Fi chips risks in heterogeneous mobile/IoT SoCs.\n- Verify strict IOMMU isolation boundaries separating wireless chipset DMA from Application Processor memory.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:IOT:IOT-MEMORY-ALLOC",
+      "slug": "memory-safety-in-c-embedded-ecosystems-and-rust-embassy-adoption",
+      "name": "Embedded Memory Safety Gaps vs `Embassy`/Rust `no_std` Adoption",
+      "parentSlug": "rtos-security-freertos-zephyr-mpu-isolation-and-trustzone-m",
+      "shortDescription": "Zero-allocation `no_std` Rust embedded patterns (`Embassy`, `RTIC`), static stack-usage bounding (`stack-sizes`), and eliminating raw `strcpy` in MCUs.",
+      "secondaryDomainSlugs": ["programming-and-software-engineering"],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 25,
+      "aliases": [
+        {
+          "alias": "Embedded Rust (no_std)",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "Embedded Memory Safety Gaps vs `Embassy`/Rust `no_std` Adoption",
+        "summary": "Async `no_std` Rust frameworks (`Embassy`, `TockOS`) achieve deterministic zero-heap static buffers while wiping out spatial overflows and ISR race conditions at compile time.",
+        "bodyMarkdown": "Bare-metal C parsers (`AT commands`, `TLV packets`, `CoAP options`) have historically lacked MMUs, ASLR, and even heap guard pages. Modern embedded architectures adopt Rust `#![no_std]` (`Embassy` async tasks, `Tock` capsule isolation, `RTIC` priority-ceiling mutexes), guaranteeing bounded fixed buffers, safe type-state peripheral pin ownership (`GPIO`), and static race-free interrupt synchronization cleanly on 64KiB microcontrollers.",
+        "learningObjectives": [
+          "Explain how Rust Type-State pin abstractions prevent pin-conflict configuration bugs at compile time.",
+          "Contrast classic dynamic `malloc` heap exhaustion risks in MCUs with static compile-time `heapless` buffer pools."
+        ],
+        "sections": [
+          {
+            "id": "sec-tock",
+            "heading": "Dual-Boundary Safety",
+            "bodyMarkdown": "Security chips such as Google OpenTitan and Tock OS run untrusted C/Rust capsules securely above statically checked microkernels.",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Async `no_std` Rust frameworks (`Embassy`, `TockOS`) achieve deterministic zero-heap static buffers while wiping out spatial overflows and ISR race conditions at compile time.\n\n**Key engineering focus areas for Embedded Memory Safety Gaps vs `Embassy`/Rust `no_std` Adoption:**\n- Explain how Rust Type-State pin abstractions prevent pin-conflict configuration bugs at compile time.\n- Contrast classic dynamic `malloc` heap exhaustion risks in MCUs with static compile-time `heapless` buffer pools.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:IOT:CAMERA-RTSP-P2P",
+      "slug": "smart-camera-rtsp-p2p-relay-and-weak-encryption-risks",
+      "name": "IoT Camera/NVR `RTSP`, Proprietary P2P UDP Hole-Punching, and Replay Risks",
+      "parentSlug": "iot-messaging-protocols-mqtt-coap-matter-and-lwip-risks",
+      "shortDescription": "Auditing unauthenticated local `RTSP`/`ONVIF` ports, predictable UDP P2P UIDs in budget cameras, and missing DTLS-SRTP media confidentiality.",
+      "secondaryDomainSlugs": ["networking-and-network-security"],
+      "difficulty": "beginner",
+      "estimatedMinutes": 25,
+      "aliases": [
+        {
+          "alias": "IoT P2P Camera Risks",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "IoT Camera/NVR `RTSP`, Proprietary P2P UDP Hole-Punching, and Replay Risks",
+        "summary": "Budget IP cameras frequently leak raw video streams via unauthenticated RTSP or predictable P2P UDP relays missing strong WebRTC/SRTP authentication.",
+        "bodyMarkdown": "Consumer and physical-security NVR systems regularly bind custom unauthenticated UDP peer-to-peer relays (relying solely on sequential 20-character device UIDs + static XOR scrambling!) alongside local cleartext `RTSP`/HTTP snapshot APIs. Engineering compliant cameras enforces standards-based `WebRTC` (`DTLS-SRTP`) with random per-session certificates and unique device credentials.",
+        "learningObjectives": [
+          "Detect custom-XOR / static-AES UDP P2P relay flaws vs standards-compliant DTLS-SRTP media encryption.",
+          "Enforce VLAN microsegmentation isolating legacy NVR/ONVIF cameras cleanly away from untrusted WAN/guest subnets."
+        ],
+        "sections": [
+          {
+            "id": "sec-vlan",
+            "heading": "IoT Network Containment",
+            "bodyMarkdown": "Separating cameras onto blocked outbound-restricted VLANs prevents rogue proprietary P2P cloud leaks.",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Budget IP cameras frequently leak raw video streams via unauthenticated RTSP or predictable P2P UDP relays missing strong WebRTC/SRTP authentication.\n\n**Key engineering focus areas for IoT Camera/NVR `RTSP`, Proprietary P2P UDP Hole-Punching, and Replay Risks:**\n- Detect custom-XOR / static-AES UDP P2P relay flaws vs standards-compliant DTLS-SRTP media encryption.\n- Enforce VLAN microsegmentation isolating legacy NVR/ONVIF cameras cleanly away from untrusted WAN/guest subnets.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:IOT:IOT-HARDWARE-WATCHDOG",
+      "slug": "hardware-watchdogs-tamper-zeroization-and-safe-failure-states",
+      "name": "Fail-Safe Hardware Watchdogs, Intrusion Zeroization, and Recovery Paths",
+      "parentSlug": "embedded-linux-hardening-yocto-buildroot-and-readonly-rootfs",
+      "shortDescription": "Hardware watchdog timers, active case-intrusion key wiping, and fail-safe vs fail-closed embedded state recovery.",
+      "secondaryDomainSlugs": ["electronics-and-electrical-engineering"],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 25,
+      "aliases": [
+        {
+          "alias": "Hardware Watchdog Timer",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "Fail-Safe Hardware Watchdogs, Intrusion Zeroization, and Recovery Paths",
+        "summary": "Hardware watchdog timers and fail-closed safety interlocks keep remote IoT units recoverable past software panics while wiping keys on physical tamper.",
+        "bodyMarkdown": "Deployed sensors atop towers or pipelines cannot depend on manual power-cycling after an exploit DoS hangs a network daemon. Dedicated independent hardware watchdogs (`WDT` clocked off isolated low-speed oscillators) automatically hard-reset frozen units cleanly—switching OTA slots backward on boot failure—while battery-backed tamper switches wipe volatile key RAM instantly if enclosures open unauthorized.",
+        "learningObjectives": [
+          "Configure independent window watchdogs integrated cleanly with `systemd` / RTOS health heartbeats.",
+          "Explain fail-closed vs fail-safe engineering choices for smart locks versus industrial emergency stops."
+        ],
+        "sections": [
+          {
+            "id": "sec-fail",
+            "heading": "Resilient Fail States",
+            "bodyMarkdown": "Security designs evaluate explicitly whether loss of network or power must fail open (life-safety egress) or fail closed (vault lock).",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Hardware watchdog timers and fail-closed safety interlocks keep remote IoT units recoverable past software panics while wiping keys on physical tamper.\n\n**Key engineering focus areas for Fail-Safe Hardware Watchdogs, Intrusion Zeroization, and Recovery Paths:**\n- Configure independent window watchdogs integrated cleanly with `systemd` / RTOS health heartbeats.\n- Explain fail-closed vs fail-safe engineering choices for smart locks versus industrial emergency stops.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:IOT:BLE-OTA-PROVISION-L2",
+      "slug": "embedded-linux-systemd-seccomp-and-capability-sandboxing",
+      "name": "Embedded `systemd` Sandboxing, `DynamicUser`, and Capability Stripping",
+      "parentSlug": "embedded-linux-hardening-yocto-buildroot-and-readonly-rootfs",
+      "shortDescription": "Constraining appliance C daemons cleanly via `NoNewPrivileges`, `ProtectSystem=strict`, `CapabilityBoundingSet`, and `SystemCallFilter`.",
+      "secondaryDomainSlugs": ["operating-systems-internals"],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 25,
+      "aliases": [
+        {
+          "alias": "Embedded Systemd Hardening",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "Embedded `systemd` Sandboxing, `DynamicUser`, and Capability Stripping",
+        "summary": "Declarative `systemd` service sandboxing shrinks root blast radius dramatically across legacy embedded C daemons with zero source rewrites.",
+        "bodyMarkdown": "Even when embedded Linux fleets run legacy vendor C daemons internally, wrapping unit files strictly with `DynamicUser=yes`, `ProtectSystem=strict`, `PrivateTmp=yes`, `NoNewPrivileges=yes`, `CapabilityBoundingSet=CAP_NET_BIND_SERVICE`, and `SystemCallFilter=@system-service` blocks privilege escalation, filesystem tampering, and lateral shell execution cleanly even upon memory corruption.",
+        "learningObjectives": [
+          "Audit service exposures cleanly with `systemd-analyze security` across Embedded Linux images.",
+          "Drop unneeded root file/network capabilities cleanly via `AmbientCapabilities` and `SystemCallFilter`."
+        ],
+        "sections": [
+          {
+            "id": "sec-sd",
+            "heading": "Zero-Rewrite Containment",
+            "bodyMarkdown": "Confining third-party proprietary binary blobs inside tight namespace + seccomp sandboxes delivers instant defense-in-depth.",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Declarative `systemd` service sandboxing shrinks root blast radius dramatically across legacy embedded C daemons with zero source rewrites.\n\n**Key engineering focus areas for Embedded `systemd` Sandboxing, `DynamicUser`, and Capability Stripping:**\n- Audit service exposures cleanly with `systemd-analyze security` across Embedded Linux images.\n- Drop unneeded root file/network capabilities cleanly via `AmbientCapabilities` and `SystemCallFilter`.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:IOT:OTA-DIFF-SIG-CHECK",
+      "slug": "ota-firmware-downgrade-and-differential-patch-risks",
+      "name": "OTA Differential Patching Integrity, Metadata Spoofing, and Cloud Relay Auth",
+      "parentSlug": "iot-secure-boot-mcuboot-signed-ota-and-ab-rollback",
+      "shortDescription": "Ensuring delta patches verify pre- and post-apply cryptographic hashes, guarding update manifest URLs against MitM, and checking hardware IDs.",
+      "secondaryDomainSlugs": ["application-security-engineering"],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 25,
+      "aliases": [
+        {
+          "alias": "OTA Delta Integrity",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "OTA Differential Patching Integrity, Metadata Spoofing, and Cloud Relay Auth",
+        "summary": "Differential/delta firmware patches must verify signed target-image digests strictly *after* reconstruction inside protected A/B slots prior to marking images bootable.",
+        "bodyMarkdown": "Bandwidth-constrained LPWAN and cellular fleets push small binary deltas (`bsdiff`/`courgette`) instead of 50MiB images. Insecure updaters sometimes verify only the delta patch container signature—or skip checking target hardware SKU/board-ID fields inside the manifest—enabling cross-model firmware flashes or corrupted state reconstruction unless full post-patch image hashes verify against signed manifest digests.",
+        "learningObjectives": [
+          "Specify full pre-patch SHA-256 + post-apply full-image cryptographic verification inside A/B slots.",
+          "Require strict `vendor_id` / `hardware_revision` matching inside signed `TUF` / `SUIT` update manifests."
+        ],
+        "sections": [
+          {
+            "id": "sec-tuf",
+            "heading": "The Update Framework (TUF) / Uptane",
+            "bodyMarkdown": "Separating online timestamp/snapshot keys from offline root signing keys prevents compromised CDN servers from freezing or rolling back device updates.",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Differential/delta firmware patches must verify signed target-image digests strictly *after* reconstruction inside protected A/B slots prior to marking images bootable.\n\n**Key engineering focus areas for OTA Differential Patching Integrity, Metadata Spoofing, and Cloud Relay Auth:**\n- Specify full pre-patch SHA-256 + post-apply full-image cryptographic verification inside A/B slots.\n- Require strict `vendor_id` / `hardware_revision` matching inside signed `TUF` / `SUIT` update manifests.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:IOT:UART-INJECT-CONSOLE",
+      "slug": "boot-uart-rx-grounding-and-production-console-authentication",
+      "name": "Production Serial Port Hardening, Authenticated Field Debug, & Pin Stripping",
+      "parentSlug": "embedded-debug-interfaces-uart-jtag-and-arm-swd-exploitation",
+      "shortDescription": "Disabling `console=ttyS0` runtime shells in production builds, gating RMA diagnostics behind signed challenges, and disabling internal pull-ups.",
+      "secondaryDomainSlugs": ["defensive-security-and-blue-teaming"],
+      "difficulty": "beginner",
+      "estimatedMinutes": 20,
+      "aliases": [
+        {
+          "alias": "UART Production Lockdown",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "Production Serial Port Hardening, Authenticated Field Debug, & Pin Stripping",
+        "summary": "Leaving unpopulated silk-screen PCB pads still leaks UART consoles unless kernel/bootloader cmdlines disable TTY logins and mask output cleanly.",
+        "bodyMarkdown": "Simply omitting 2.54mm header pins from production PCBs never stops pogo-pin probing along labeled test pads (`TP_TX`, `TP_RX`)! Production builds must strip interactive shells from `/etc/inittab` & kernel `console=null` arguments, disable `U-Boot` console inputs cleanly, and require signed device-unique unlock challenges before enabling RMA field logging.",
+        "learningObjectives": [
+          "Configure Linux kernel `quiet loglevel=0` + disabled `serial-getty` safely in production Yocto images.",
+          "Explain why physical PCB solder-mask omission alone fails basic hardware security reviews."
+        ],
+        "sections": [
+          {
+            "id": "sec-rma-auth",
+            "heading": "Signed Field Diagnostics",
+            "bodyMarkdown": "Time-limited ECDSA RMA tokens bound to device serial numbers support legitimate field repair safely without fleet-wide backdoors.",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Leaving unpopulated silk-screen PCB pads still leaks UART consoles unless kernel/bootloader cmdlines disable TTY logins and mask output cleanly.\n\n**Key engineering focus areas for Production Serial Port Hardening, Authenticated Field Debug, & Pin Stripping:**\n- Configure Linux kernel `quiet loglevel=0` + disabled `serial-getty` safely in production Yocto images.\n- Explain why physical PCB solder-mask omission alone fails basic hardware security reviews.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:IOT:EMBED-SUB-FLASH-ENC",
+      "slug": "inline-flash-encryption-aes-xts-and-otfad-controllers",
+      "name": "On-the-Fly External Flash Encryption (`OTFAD`, `XIP-AES`, `ESP32 Flash Enc`)",
+      "parentSlug": "flash-memory-dumping-spi-nor-nand-nand-oob-and-emmc-isp",
+      "shortDescription": "Hardware bus-encryption engines decrypting XiP instructions from external QSPI flash silently inside SoCs while defeating static flash-clip cloning.",
+      "secondaryDomainSlugs": [
+        "hardware-and-silicon-security",
+        "cryptography-and-post-quantum-cryptography"
+      ],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 30,
+      "aliases": [
+        {
+          "alias": "Inline Flash Encryption",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "On-the-Fly External Flash Encryption (`OTFAD`, `XIP-AES`, `ESP32 Flash Enc`)",
+        "summary": "SoC inline encryption engines (`OTFAD`/`ESP-AES`) encrypt external SPI flash transparently per device so physical chip dumps yield uncloneable ciphertext.",
+        "bodyMarkdown": "When firmware must Execute-in-Place (`XiP`) straight from external QSPI NOR flash too small to fit on-die, hardware `OTFAD` (NXP), `OCTOSPI` encryption (STM32), or `ESP32` Flash Encryption blocks insert transparent AES-CTR/XTS engines directly on the SPI controller path keyed by OTP eFuses—stopping static IP theft and offline credential dumps, while requiring separate signatures (`Secure Boot`) for integrity.",
+        "learningObjectives": [
+          "Explain why AES-CTR/XTS external flash encryption preserves confidentiality yet STILL requires cryptographic Secure Boot for ciphertext-integrity protection.",
+          "Verify eFuse key-read-disable locks so software bugs cannot dump flash encryption keys directly from fused memory."
+        ],
+        "sections": [
+          {
+            "id": "sec-enc-vs-sig",
+            "heading": "Confidentiality vs Integrity",
+            "bodyMarkdown": "Malleable AES-CTR external flash bits without ECDSA verification still permit bit-flip attacks unless paired cleanly with Secure Boot.",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "SoC inline encryption engines (`OTFAD`/`ESP-AES`) encrypt external SPI flash transparently per device so physical chip dumps yield uncloneable ciphertext.\n\n**Key engineering focus areas for On-the-Fly External Flash Encryption (`OTFAD`, `XIP-AES`, `ESP32 Flash Enc`):**\n- Explain why AES-CTR/XTS external flash encryption preserves confidentiality yet STILL requires cryptographic Secure Boot for ciphertext-integrity protection.\n- Verify eFuse key-read-disable locks so software bugs cannot dump flash encryption keys directly from fused memory.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:IOT:IOT-BLE-GATT-HARDEN",
+      "slug": "embedded-usb-gadget-emulation-and-cdc-ecm-attacks",
+      "name": "USB Gadget (`FunctionFS`/`GadgetFS`) Surfaces & RNDIS/CDC-ECM Hijacking",
+      "parentSlug": "usb-gadget-emulation-mass-storage-and-dma-device-risks",
+      "shortDescription": "Abusing embedded Linux `libcomposite` gadgets or malicious Ethernet-over-USB adapters delivering rogue DHCPv4/v6 routes onto unlocked workstations.",
+      "secondaryDomainSlugs": ["networking-and-network-security"],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 25,
+      "aliases": [
+        {
+          "alias": "USB Ethernet Spoofing",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "USB Gadget (`FunctionFS`/`GadgetFS`) Surfaces & RNDIS/CDC-ECM Hijacking",
+        "summary": "Linux/Windows auto-provisioning of plugged Ethernet-over-USB gadgets creates silent rogue DHCP gateways capable of capturing WPAD/NTLM creds cleanly.",
+        "bodyMarkdown": "Hardware testers plugging single-board microcomputers running Linux `libcomposite` `g_ether`/`RNDIS` gadgets into locked corporate laptops trigger instant DHCP/SLAAC auto-configuration over a brand-new high-priority virtual NIC—advertising rogue `/1` routes and capturing NTLMv2 hashes cleanly unless USB Ethernet auto-enable policies and locked-screen USB blocks are configured.",
+        "learningObjectives": [
+          "Describe automated DHCP `/1` route hijacking and LLMNR/WPAD traps over rogue RNDIS USB interfaces.",
+          "Harden embedded Linux USB Gadget device profiles (`g_serial`/printer) cleanly against host traversal bugs."
+        ],
+        "sections": [
+          {
+            "id": "sec-usbnet",
+            "heading": "Endpoint USB Policy",
+            "bodyMarkdown": "Restricting unknown USB CDC/RNDIS network drivers on lockscreens breaks silent network-capture implants immediately.",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Linux/Windows auto-provisioning of plugged Ethernet-over-USB gadgets creates silent rogue DHCP gateways capable of capturing WPAD/NTLM creds cleanly.\n\n**Key engineering focus areas for USB Gadget (`FunctionFS`/`GadgetFS`) Surfaces & RNDIS/CDC-ECM Hijacking:**\n- Describe automated DHCP `/1` route hijacking and LLMNR/WPAD traps over rogue RNDIS USB interfaces.\n- Harden embedded Linux USB Gadget device profiles (`g_serial`/printer) cleanly against host traversal bugs.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:IOT:IOT-CERT-ZERO-TRUST",
+      "slug": "iot-mtls-est-scep-automated-certificate-rotation",
+      "name": "Automated Device Certificate Enrollment (`EST`, `BRSKI`, `ACME` for IoT)",
+      "parentSlug": "device-identity-provisioning-ieee-802-1ar-x509-and-dice",
+      "shortDescription": "Rotating short-lived operational X.509 device certs (`LDevID`) cleanly over HTTPS (`RFC 7030 EST` / `BRSKI`) anchored to factory `IDevID` roots.",
+      "secondaryDomainSlugs": [
+        "identity-and-access-security",
+        "cryptography-and-post-quantum-cryptography"
+      ],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 25,
+      "aliases": [
+        {
+          "alias": "RFC 7030 EST & BRSKI",
+          "aliasType": "acronym"
+        }
+      ],
+      "revision": {
+        "title": "Automated Device Certificate Enrollment (`EST`, `BRSKI`, `ACME` for IoT)",
+        "summary": "Factory `IDevID` hardware identities bootstrap automated local operational certificates (`LDevID`) securely via `BRSKI` and `RFC 7030 EST` without human admins.",
+        "bodyMarkdown": "Hardcoded 20-year TLS client certificates inevitably expire or stay immutable when compromised. Standards-based IoT PKI separates a factory-implanted `IDevID` solely for automated onboarding (`RFC 8995 BRSKI` voucher handshakes) and then issues short-lived, rotatable site-specific `LDevID` certificates cleanly over `RFC 7030 Enrollment over Secure Transport (EST)`.",
+        "learningObjectives": [
+          "Separate lifelong factory `IDevID` provisioning keys cleanly from rotatable site-operational `LDevID` keys.",
+          "Trace zero-touch `BRSKI` cryptographic MASA voucher validation during unattended branch/factory deployments."
+        ],
+        "sections": [
+          {
+            "id": "sec-rotation",
+            "heading": "Avoiding Expiration Outages",
+            "bodyMarkdown": "Automated short-lived cert renewals prevent sudden 5-year fleet outages caused by expired embedded root/client CAs.",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Factory `IDevID` hardware identities bootstrap automated local operational certificates (`LDevID`) securely via `BRSKI` and `RFC 7030 EST` without human admins.\n\n**Key engineering focus areas for Automated Device Certificate Enrollment (`EST`, `BRSKI`, `ACME` for IoT):**\n- Separate lifelong factory `IDevID` provisioning keys cleanly from rotatable site-operational `LDevID` keys.\n- Trace zero-touch `BRSKI` cryptographic MASA voucher validation during unattended branch/factory deployments.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:IOT:IOT-MATTER-THREAD",
+      "slug": "ieee-802-15-4-thread-and-6lowpan-mesh-border-routing",
+      "name": "Thread (`IEEE 802.15.4`) Low-Power IPv6 Mesh & Border Router Security",
+      "parentSlug": "iot-messaging-protocols-mqtt-coap-matter-and-lwip-risks",
+      "shortDescription": "AES-CCM link framing, MLE network keys, MeshCoP commissioning passphrases, and firewalling Border Routers bridging LAN/WAN onto 802.15.4.",
+      "secondaryDomainSlugs": ["wireless-and-rf-security", "networking-and-network-security"],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 25,
+      "aliases": [
+        {
+          "alias": "Thread 802.15.4 Mesh",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "Thread (`IEEE 802.15.4`) Low-Power IPv6 Mesh & Border Router Security",
+        "summary": "Thread encrypts low-power IPv6 mesh routing with AES-128-CCM keys and routes packets securely via Border Routers enforcing strict IPv6 ingress ACLs.",
+        "bodyMarkdown": "Built directly over `IEEE 802.15.4` + `6LoWPAN`, `Thread` establishes self-healing IPv6 low-power meshes encrypted via MAC-layer `AES-128-CCM` (`MLE` frame counters thwarting replay). Because every Thread child gains a routable IPv6 address through `Thread Border Routers`, border nodes must strictly enforce NAT64/IPv6 stateful firewalling blocking unsolicited external access straight onto constrained endpoints.",
+        "learningObjectives": [
+          "Explain AES-128-CCM frame counter anti-replay protection in IEEE 802.15.4 / Thread meshes.",
+          "Audit Thread Border Router IPv6 routing filters so public WAN/untrusted Wi-Fi clients cannot scan constrained sleepy sensors."
+        ],
+        "sections": [
+          {
+            "id": "sec-border",
+            "heading": "Border Firewall Rules",
+            "bodyMarkdown": "Allowing global unsolicited ICMPv6/UDP floods across Border Routers drains mesh batteries and overflows constrained stacks.",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Thread encrypts low-power IPv6 mesh routing with AES-128-CCM keys and routes packets securely via Border Routers enforcing strict IPv6 ingress ACLs.\n\n**Key engineering focus areas for Thread (`IEEE 802.15.4`) Low-Power IPv6 Mesh & Border Router Security:**\n- Explain AES-128-CCM frame counter anti-replay protection in IEEE 802.15.4 / Thread meshes.\n- Audit Thread Border Router IPv6 routing filters so public WAN/untrusted Wi-Fi clients cannot scan constrained sleepy sensors.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:IOT:IOT-SBOM-CYCLONEDX-FW",
+      "slug": "firmware-sbom-extraction-and-binary-component-scanning",
+      "name": "Embedded Binary SCA, Firmware SBOM Generation, and CVE Matching (`EMBA`)",
+      "parentSlug": "iot-security-regulations-etsi-en-303-645-eu-cra-nistir-8259",
+      "shortDescription": "Extracting BusyBox/OpenSSL/kernel component versions automatically from vendor firmware binaries and scanning against NVD/KEV gaps.",
+      "secondaryDomainSlugs": [
+        "application-security-engineering",
+        "governance-risk-and-compliance"
+      ],
+      "difficulty": "beginner",
+      "estimatedMinutes": 25,
+      "aliases": [
+        {
+          "alias": "Firmware SCA & SBOM",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "Embedded Binary SCA, Firmware SBOM Generation, and CVE Matching (`EMBA`)",
+        "summary": "Automated binary firmware scanners fingerprint OpenSSL, BusyBox, and custom kernel components inside opaque images to reconstruct SBOMs and exposed CVEs.",
+        "bodyMarkdown": "Buyers and regulators auditing third-party hardware rarely receive source trees. Tools such as `EMBA` and `cve-bin-tool` unpack firmware binaries, fingerprint linked OpenSSL/curl/dnsmasq/Dropbear version banners inside compiled ELFs, check stripped binary mitigation profiles (`NX`, `PIE`, `RELRO`, `Canaries`), and emit CycloneDX/SPDX Software Bills of Materials highlighting backported or end-of-life packages cleanly.",
+        "learningObjectives": [
+          "Run automated binary version fingerprinting across extracted SquashFS root partitions cleanly.",
+          "Distinguish false-positive NVD CPE matches (backported fixes) from genuinely vulnerable EOL packages (`OpenSSL 1.0.2`)."
+        ],
+        "sections": [
+          {
+            "id": "sec-yocto-sbom",
+            "heading": "Build-Time vs Binary SBOM",
+            "bodyMarkdown": "Generating verified `SPDX`/`CycloneDX` SBOMs natively during Yocto/Buildroot builds complements independent buyer binary scans.",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Automated binary firmware scanners fingerprint OpenSSL, BusyBox, and custom kernel components inside opaque images to reconstruct SBOMs and exposed CVEs.\n\n**Key engineering focus areas for Embedded Binary SCA, Firmware SBOM Generation, and CVE Matching (`EMBA`):**\n- Run automated binary version fingerprinting across extracted SquashFS root partitions cleanly.\n- Distinguish false-positive NVD CPE matches (backported fixes) from genuinely vulnerable EOL packages (`OpenSSL 1.0.2`).",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:IOT:SUB-IOT-ROS2-SROS-PKI",
+      "slug": "industrial-ros2-dds-network-segmentation-and-latency-budgets",
+      "name": "Real-Time DDS-Security Latency Budgets & Robot Sensor Partitioning",
+      "parentSlug": "robotics-and-autonomous-edge-security-ros2-sros2-and-dds",
+      "shortDescription": "Balancing AES-GCM cryptographic overhead across high-bandwidth LiDAR/camera streams with critical deterministic control-loop deadlines.",
+      "secondaryDomainSlugs": ["industrial-and-ot-security", "automotive-security"],
+      "difficulty": "advanced",
+      "estimatedMinutes": 25,
+      "aliases": [
+        {
+          "alias": "Real-Time DDS Security",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "Real-Time DDS-Security Latency Budgets & Robot Sensor Partitioning",
+        "summary": "Robotics systems separate high-rate local sensor feeds onto physically isolated internal VLANs while enforcing AES-GCM auth strictly on control commands.",
+        "bodyMarkdown": "Blindly enabling software AES-256-GCM across 10Gbps raw point-cloud LiDAR streams can induce real-time control jitter or CPU thermal throttling on edge ARM boards. Robotic security architectures partition trusted sensor backplanes onto physical isolated CAN/Ethernet interfaces, utilize hardware ARMv8 AES-CE acceleration, and enforce full DDS-Security authentication + encryption across all wireless, fleet-API, and actuation topics.",
+        "learningObjectives": [
+          "Benchmark AES-GCM DDS-Security latency overhead across edge ARMv8 boards with/without CE crypto extensions.",
+          "Separate internal real-time sensor subnets safely from wireless fleet-orchestration interfaces."
+        ],
+        "sections": [
+          {
+            "id": "sec-dds-part",
+            "heading": "Deterministic Actuation",
+            "bodyMarkdown": "Never allow unauthenticated wireless telemetry or OTA pipelines to block hard real-time safety-stop microcontrollers.",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Robotics systems separate high-rate local sensor feeds onto physically isolated internal VLANs while enforcing AES-GCM auth strictly on control commands.\n\n**Key engineering focus areas for Real-Time DDS-Security Latency Budgets & Robot Sensor Partitioning:**\n- Benchmark AES-GCM DDS-Security latency overhead across edge ARMv8 boards with/without CE crypto extensions.\n- Separate internal real-time sensor subnets safely from wireless fleet-orchestration interfaces.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:IOT:SUB-IOT-HARDW-TAMPER",
+      "slug": "physical-tamper-switches-active-enclosures-and-potting-limits",
+      "name": "Enclosure Tamper Switches, Epoxy Potting Limits, & Key Zeroization",
+      "parentSlug": "hardware-watchdogs-tamper-zeroization-and-safe-failure-states",
+      "shortDescription": "Zeroizing battery-backed keys on unauthorized case intrusion vs evaluating chemical/CNC epoxy decapsulation threats accurately.",
+      "secondaryDomainSlugs": ["hardware-and-silicon-security"],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 25,
+      "aliases": [
+        {
+          "alias": "Physical Tamper Zeroization",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "Enclosure Tamper Switches, Epoxy Potting Limits, & Key Zeroization",
+        "summary": "Battery-backed active tamper detection erases sensitive cryptographic RAM reliably while epoxy potting alone merely slows skilled hardware decapsulation.",
+        "bodyMarkdown": "Security-critical payment terminals (`PCI PTS`) and defense sensors wrap PCBs with conductive flex tamper meshes (`wire-mesh membranes`) wired straight to always-on battery-backed tamper ICs (`MAX36010`) zeroizing internal KEK SRAM in nanoseconds if breached—whereas passive opaque epoxy potting merely buys delay time against thermal or acid milling unless reinforced by active electrical guards.",
+        "learningObjectives": [
+          "Contrast passive epoxy potting obscurity against active FIPS 140-3 Level 3/4 continuous-power tamper meshes.",
+          "Inspect coin-cell holdover failure cases (`dead battery`) to ensure devices fail safe without bricking normal boots permanently."
+        ],
+        "sections": [
+          {
+            "id": "sec-tamper-resp",
+            "heading": "Sub-Microsecond Zeroization",
+            "bodyMarkdown": "Always test active tamper responses under cold temperatures and partial capacitor power-drain edge scenarios.",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Battery-backed active tamper detection erases sensitive cryptographic RAM reliably while epoxy potting alone merely slows skilled hardware decapsulation.\n\n**Key engineering focus areas for Enclosure Tamper Switches, Epoxy Potting Limits, & Key Zeroization:**\n- Contrast passive epoxy potting obscurity against active FIPS 140-3 Level 3/4 continuous-power tamper meshes.\n- Inspect coin-cell holdover failure cases (`dead battery`) to ensure devices fail safe without bricking normal boots permanently.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:IOT:SUB-IOT-SPI-WRITE-PROT",
+      "slug": "spi-nor-status-register-locking-wp-pin-and-rpmc",
+      "name": "SPI Flash Status Register Protection (`SRP`, `/WP` Pin) & `RPMC` Replay Protection",
+      "parentSlug": "flash-memory-dumping-spi-nor-nand-nand-oob-and-emmc-isp",
+      "shortDescription": "Hardware Status Register Protection (`SRP0`/`SRP1`), Replay Protected Monotonic Counters (`RPMC`) inside SPI flash, and physical pin-strap bypass risks.",
+      "secondaryDomainSlugs": ["hardware-and-silicon-security", "computer-architecture"],
+      "difficulty": "advanced",
+      "estimatedMinutes": 25,
+      "aliases": [
+        {
+          "alias": "SPI RPMC & SRP",
+          "aliasType": "acronym"
+        }
+      ],
+      "revision": {
+        "title": "SPI Flash Status Register Protection (`SRP`, `/WP` Pin) & `RPMC` Replay Protection",
+        "summary": "RPMC cryptographic monotonic counters inside modern SPI NOR chips stop offline flash-chip rollback cloning attacks.",
+        "bodyMarkdown": "Even when external SPI flash carries signed encrypted blobs, an attacker holding physical access can copy an older valid version onto a fresh chip to roll back security patches! Modern authenticated SPI NOR flash adds hardware `RPMC` HMAC-SHA256 monotonic counters coupled cleanly with board-locked `/WP` pins and SPI `SRP` locks shielding bootloader sectors against software overwrites.",
+        "learningObjectives": [
+          "Explain why signed external flash images remain vulnerable to physical older-dump rollback without monotonic `RPMC` or on-die fuses.",
+          "Configure SPI block-protect bits (`BP0–BP3`) and hardware `/WP` pin grounding cleanly on bootloader regions."
+        ],
+        "sections": [
+          {
+            "id": "sec-rpmc",
+            "heading": "HMAC-Bound Counters",
+            "bodyMarkdown": "Synchronizing a host-chip secret root key with the SPI flash RPMC counter binds rollback resistance tightly to both chips.",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "RPMC cryptographic monotonic counters inside modern SPI NOR chips stop offline flash-chip rollback cloning attacks.\n\n**Key engineering focus areas for SPI Flash Status Register Protection (`SRP`, `/WP` Pin) & `RPMC` Replay Protection:**\n- Explain why signed external flash images remain vulnerable to physical older-dump rollback without monotonic `RPMC` or on-die fuses.\n- Configure SPI block-protect bits (`BP0–BP3`) and hardware `/WP` pin grounding cleanly on bootloader regions.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:IOT:SUB-IOT-BASEBAND-SIM",
+      "slug": "esim-uicc-and-private-cellular-iot-apn-isolation",
+      "name": "eSIM (`eUICC`), UICC Applet Risks, and Private Cellular IoT `APN` Isolation",
+      "parentSlug": "cellular-baseband-and-wifi-firmware-attack-surfaces",
+      "shortDescription": "Over-the-air SIM Toolkit (`STK`/`S@T`) legacy traps, embedded `eUICC` RSP provisioning (`GSMA SGP.22`/`SGP.32`), and carrier-isolated private APNs.",
+      "secondaryDomainSlugs": ["wireless-and-rf-security", "networking-and-network-security"],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 25,
+      "aliases": [
+        {
+          "alias": "eSIM eUICC & IoT APN",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "eSIM (`eUICC`), UICC Applet Risks, and Private Cellular IoT `APN` Isolation",
+        "summary": "Deploying cellular IoT securely requires Private APNs stripping public inbound IPs, disabling legacy SIM Toolkit SMS execution, and authenticating `eUICC` SGP.32 provisioning.",
+        "bodyMarkdown": "Placing thousands of smart utility meters onto standard public consumer SIM APNs exposes devices directly to WAN scanning and carrier data bills! Enterprise cellular IoT enforces `Private APNs` terminating straight over IPsec/VPNs into private clouds, disables obsolete vulnerable JavaCard SIM Toolkit (`Simjacker`) SMS commands, and leverages GSMA `SGP.32` eUICC IoT profiles for remote carrier rotation.",
+        "learningObjectives": [
+          "Configure carrier Private APNs with IMEI locking and strict zero public-internet inbound routing.",
+          "Describe legacy `Simjacker` SIM-application SMS risks and disable unnecessary OTA binary-SMS applets."
+        ],
+        "sections": [
+          {
+            "id": "sec-apn",
+            "heading": "Zero-Public-IP Fleet Posture",
+            "bodyMarkdown": "Restricting SIM traffic strictly to corporate VPN tunnel endpoints kills external botnet recruitment completely.",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Deploying cellular IoT securely requires Private APNs stripping public inbound IPs, disabling legacy SIM Toolkit SMS execution, and authenticating `eUICC` SGP.32 provisioning.\n\n**Key engineering focus areas for eSIM (`eUICC`), UICC Applet Risks, and Private Cellular IoT `APN` Isolation:**\n- Configure carrier Private APNs with IMEI locking and strict zero public-internet inbound routing.\n- Describe legacy `Simjacker` SIM-application SMS risks and disable unnecessary OTA binary-SMS applets.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:IOT:SUB-IOT-GNSS-TIME-SYNC",
+      "slug": "embedded-ntp-nts-and-gnss-time-dependency-hazards",
+      "name": "Time-Sync Trust Hazards (`NTS` vs Plain NTP & GPS Spoofing on Cert Expiry)",
+      "parentSlug": "embedded-entropy-deficits-prng-reuse-and-time-zero-boots",
+      "shortDescription": "Exploiting unauthenticated UDP NTP or spoofed GPS NMEA strings to push device clocks backward past revoked CA/CRL dates to accept expired certs.",
+      "secondaryDomainSlugs": ["wireless-and-rf-security", "networking-and-network-security"],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 25,
+      "aliases": [
+        {
+          "alias": "Network Time Security (NTS)",
+          "aliasType": "acronym"
+        }
+      ],
+      "revision": {
+        "title": "Time-Sync Trust Hazards (`NTS` vs Plain NTP & GPS Spoofing on Cert Expiry)",
+        "summary": "Devices lacking battery-backed RTCs trust unauthenticated NTP/GNSS clocks blindly—letting attackers roll time backward to reuse revoked or expired certificates.",
+        "bodyMarkdown": "Many cheap IoT boards omit coin-cell RTC batteries, fetching time over unauthenticated UDP port 123 (`NTP`) before validating TLS server certs! An on-path attacker spoofing an `NTP` packet back to 2019 enables expired/compromised certificates to verify as valid! Always enforce `RFC 8915 Network Time Security (NTS)`, reject steps before build-timestamp epoch (`BUILD_DATE` monotonicity), or sync via verified HTTPS headers.",
+        "learningObjectives": [
+          "Trace time-rollback spoofing attacks bypassing TLS expiration and CRL checks on RTC-less boards.",
+          "Enforce monotonic minimum-compile-epoch sanity floors and RFC 8915 `NTS` / Roughtime authenticated synchronization."
+        ],
+        "sections": [
+          {
+            "id": "sec-epoch",
+            "heading": "Compile-Epoch Lower Bound",
+            "bodyMarkdown": "No fielded hardware can legitimately jump backward before its own firmware compilation timestamp—making a simple sanity floor vital defense-in-depth.",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Devices lacking battery-backed RTCs trust unauthenticated NTP/GNSS clocks blindly—letting attackers roll time backward to reuse revoked or expired certificates.\n\n**Key engineering focus areas for Time-Sync Trust Hazards (`NTS` vs Plain NTP & GPS Spoofing on Cert Expiry):**\n- Trace time-rollback spoofing attacks bypassing TLS expiration and CRL checks on RTC-less boards.\n- Enforce monotonic minimum-compile-epoch sanity floors and RFC 8915 `NTS` / Roughtime authenticated synchronization.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:IOT:SUB-IOT-TRUSTZONE-M",
+      "slug": "arm-cortex-m-trustzone-sau-idau-and-tfm-crypto-isolation",
+      "name": "Cortex-M `TrustZone-M` (`SAU`/`IDAU`) & Secure-Gateway Isolation",
+      "parentSlug": "rtos-security-freertos-zephyr-mpu-isolation-and-trustzone-m",
+      "shortDescription": "Isolating crypto keys and attestation inside Secure-world Cortex-M flash via hardware `SAU`/`IDAU` firewalls + Non-Secure Callable (`NSC`) `SG` veneers.",
+      "secondaryDomainSlugs": ["computer-architecture", "hardware-and-silicon-security"],
+      "difficulty": "advanced",
+      "estimatedMinutes": 30,
+      "aliases": [
+        {
+          "alias": "TrustZone-M / TF-M",
+          "aliasType": "acronym"
+        }
+      ],
+      "revision": {
+        "title": "Cortex-M `TrustZone-M` (`SAU`/`IDAU`) & Secure-Gateway Isolation",
+        "summary": "Armv8-M TrustZone partitions MCUs into hardware-enforced Secure and Non-Secure states bridged strictly via Non-Secure Callable (`SG`) entry veneers.",
+        "bodyMarkdown": "Unlike Cortex-A EL3 monitors requiring MMUs, Armv8-M `TrustZone-M` partitions memory directly via physical-address `SAU`/`IDAU` rules at zero context-switch latency! Non-Secure network stacks invoke crypto keys exclusively via `Non-Secure Callable (NSC)` `SG` entry veneers, where Secure handlers must verify caller pointers via `cmse_check_address_range` (`TT` instruction) so attackers cannot trick Secure code into overwriting itself.",
+        "learningObjectives": [
+          "Audit Non-Secure Callable (`NSC`) API functions strictly with `cmse_check_address_range(..., CMSE_NONSECURE)`.",
+          "Contrast Cortex-M physical SAU memory partitioning with Cortex-A virtual TrustZone worlds."
+        ],
+        "sections": [
+          {
+            "id": "sec-cmse",
+            "heading": "Preventing Confused-Deputy Writes",
+            "bodyMarkdown": "Forgetting `CMSE_NONSECURE` pointer validation inside a single `SG` function allows any NS caller to dump or corrupt Secure flash.",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Armv8-M TrustZone partitions MCUs into hardware-enforced Secure and Non-Secure states bridged strictly via Non-Secure Callable (`SG`) entry veneers.\n\n**Key engineering focus areas for Cortex-M `TrustZone-M` (`SAU`/`IDAU`) & Secure-Gateway Isolation:**\n- Audit Non-Secure Callable (`NSC`) API functions strictly with `cmse_check_address_range(..., CMSE_NONSECURE)`.\n- Contrast Cortex-M physical SAU memory partitioning with Cortex-A virtual TrustZone worlds.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:IOT:SUB-IOT-UPNP-SSDP",
+      "slug": "upnp-igmp-mdns-local-discovery-and-lan-pivoting",
+      "name": "Local Service Discovery (`UPnP`, `SSDP`, `mDNS`, `WS-Discovery`) Exposure & Abuse",
+      "parentSlug": "iot-web-ui-and-upnp-command-injection-vulnerabilities",
+      "shortDescription": "Unauthenticated UPnP IGD port-forwarding abuse (`CallStranger`), DNS rebinding onto localhost/LAN UPnP SOAP servers, and UDP DDoS reflection.",
+      "secondaryDomainSlugs": ["networking-and-network-security"],
+      "difficulty": "beginner",
+      "estimatedMinutes": 25,
+      "aliases": [
+        {
+          "alias": "UPnP / SSDP Exposure",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "Local Service Discovery (`UPnP`, `SSDP`, `mDNS`, `WS-Discovery`) Exposure & Abuse",
+        "summary": "Unauthenticated UPnP/SSDP services open corporate firewall ports internally, assist DNS-rebinding LAN pivots, and amplify WAN UDP reflection floods.",
+        "bodyMarkdown": "Legacy UPnP (`IGD` port mapping, `SOAP` actions) exposes devices across local broadcast domains with zero credentials—allowing internal malware or browser `DNS Rebinding` pages to punch arbitrary WAN port forwards straight through SOHO routers (`CallStranger`) or abuse exposed UDP ports (`1900`, `3702`) for massive reflection DDoS unless bound strictly offline and verified via Host headers.",
+        "learningObjectives": [
+          "Identify DNS Rebinding vectors targeting local embedded HTTP/UPnP SOAP APIs missing `Host` allowlists.",
+          "Disable unauthenticated UPnP IGD WAN port mapping across gateway firewalls completely."
+        ],
+        "sections": [
+          {
+            "id": "sec-hosthdr",
+            "heading": "Validating Local HTTP Host Headers",
+            "bodyMarkdown": "Checking strict `Host` header values and enforcing CSRF/session auth defeats browser-driven LAN device rebinding cleanly.",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Unauthenticated UPnP/SSDP services open corporate firewall ports internally, assist DNS-rebinding LAN pivots, and amplify WAN UDP reflection floods.\n\n**Key engineering focus areas for Local Service Discovery (`UPnP`, `SSDP`, `mDNS`, `WS-Discovery`) Exposure & Abuse:**\n- Identify DNS Rebinding vectors targeting local embedded HTTP/UPnP SOAP APIs missing `Host` allowlists.\n- Disable unauthenticated UPnP IGD WAN port mapping across gateway firewalls completely.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:IOT:SUB-IOT-DEVICETREE-PINMUX",
+      "slug": "linux-device-tree-overlays-and-pinmux-tamper-risks",
+      "name": "Embedded Linux Device Trees (`DTB`), Overlays, and `sysfs`/GPIO Hazards",
+      "parentSlug": "u-boot-hardening-verified-fit-images-and-console-lockdown",
+      "shortDescription": "Why unsigned Device Tree Blobs (`fdt`) alter kernel IRQ/memory/DMA maps equivalently to executable code and guarding `/dev/mem` + legacy GPIO sysfs.",
+      "secondaryDomainSlugs": ["operating-systems-internals"],
+      "difficulty": "advanced",
+      "estimatedMinutes": 25,
+      "aliases": [
+        {
+          "alias": "Device Tree (DTB) Security",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "Embedded Linux Device Trees (`DTB`), Overlays, and `sysfs`/GPIO Hazards",
+        "summary": "Modifying an unsigned Device Tree Blob (`DTB`) or `/dev/mem` maps arbitrary physical hardware registers directly—subverting Verified Boot seamlessly.",
+        "bodyMarkdown": "ARM/RISC-V Embedded Linux kernels discover physical RAM bases, DMA apertures, UART addresses, and pinmux roles dynamically from binary `Device Tree Blobs (.dtb)`. If Verified Boot signs `Image` while leaving the `.dtb` file or dynamic runtime DT overlays unsigned, attackers remap physical hardware onto rootfs memory trivially! Always sign DTBs strictly inside sealed `FIT` images and disable `CONFIG_STRICT_DEVMEM=y` / `CONFIG_DEVMEM=n`.",
+        "learningObjectives": [
+          "Explain why unsigned `.dtb` device trees break signed-kernel integrity cleanly on ARM SoCs.",
+          "Migrate legacy deprecated `/sys/class/gpio` access toward clean scoped character-device `libgpiod` (`gpiochip`) permissions."
+        ],
+        "sections": [
+          {
+            "id": "sec-devmem",
+            "heading": "Closing /dev/mem Backdoors",
+            "bodyMarkdown": "Even under Strict DevMem, hardware diagnostics should run via dedicated minimal drivers rather than raw physical `/dev/mem` exposure.",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Modifying an unsigned Device Tree Blob (`DTB`) or `/dev/mem` maps arbitrary physical hardware registers directly—subverting Verified Boot seamlessly.\n\n**Key engineering focus areas for Embedded Linux Device Trees (`DTB`), Overlays, and `sysfs`/GPIO Hazards:**\n- Explain why unsigned `.dtb` device trees break signed-kernel integrity cleanly on ARM SoCs.\n- Migrate legacy deprecated `/sys/class/gpio` access toward clean scoped character-device `libgpiod` (`gpiochip`) permissions.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    }
+  ]
+}

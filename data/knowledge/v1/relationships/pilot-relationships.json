@@ -1,0 +1,704 @@
+{
+  "relationships": [
+    {
+      "sourceSlug": "binary-and-hexadecimal-encoding",
+      "targetSlug": "boolean-logic-and-bitwise-operations",
+      "relationshipType": "part_of",
+      "description": "Hexadecimal nibble grouping simplifies reading raw bitwise registers and byte masks.",
+      "wave": "m12.1"
+    },
+    {
+      "sourceSlug": "boolean-logic-and-bitwise-operations",
+      "targetSlug": "ipv4-addressing-and-subnetting",
+      "relationshipType": "prerequisite",
+      "description": "Bitwise AND/OR masking calculates IPv4 network prefixes and host bounds cleanly.",
+      "wave": "m12.1"
+    },
+    {
+      "sourceSlug": "bitwise-masks-and-shifts",
+      "targetSlug": "cidr-notation-and-prefix-aggregation",
+      "relationshipType": "prerequisite",
+      "description": "Prefix mask lengths translate directly to contiguous bitmask bit shifts.",
+      "wave": "m12.1"
+    },
+    {
+      "sourceSlug": "ascii-encoding",
+      "targetSlug": "unicode-and-utf-8",
+      "relationshipType": "prerequisite",
+      "description": "UTF-8 stays strictly backward-compatible with single-byte 7-bit US-ASCII.",
+      "wave": "m12.1"
+    },
+    {
+      "sourceSlug": "unicode-and-utf-8",
+      "targetSlug": "utf-8-security-normalization-risks",
+      "relationshipType": "prerequisite",
+      "description": "Understanding multi-byte code-point encoding is required before preventing NFKC/overlong bypasses.",
+      "wave": "m12.1"
+    },
+    {
+      "sourceSlug": "ascii-encoding",
+      "targetSlug": "hypertext-transfer-protocol-http",
+      "relationshipType": "prerequisite",
+      "description": "HTTP/1.1 start-lines and headers encode protocol structure in ASCII lines.",
+      "wave": "m12.1"
+    },
+    {
+      "sourceSlug": "utf-8-security-normalization-risks",
+      "targetSlug": "cross-site-scripting-xss",
+      "relationshipType": "related_to",
+      "description": "Post-validation NFKC normalization can reintroduce angle brackets and quotes into HTML sinks.",
+      "wave": "m12.1"
+    },
+    {
+      "sourceSlug": "utf-8-security-normalization-risks",
+      "targetSlug": "url-validation-and-egress-allowlisting",
+      "relationshipType": "related_to",
+      "description": "IDNA/Punycode and Unicode canonicalization prevent host-check parser discrepancies.",
+      "wave": "m12.1"
+    },
+    {
+      "sourceSlug": "discrete-logic-and-state-machines",
+      "targetSlug": "finite-state-machines",
+      "relationshipType": "prerequisite",
+      "description": "Finite state machines formalize discrete transition graphs cleanly.",
+      "wave": "m12.1"
+    },
+    {
+      "sourceSlug": "finite-state-machines",
+      "targetSlug": "regular-expressions-and-automata",
+      "relationshipType": "prerequisite",
+      "description": "Regular expression engines execute deterministic/non-deterministic finite automata underneath.",
+      "wave": "m12.1"
+    },
+    {
+      "sourceSlug": "regular-expressions-and-automata",
+      "targetSlug": "algorithmic-complexity-and-big-o",
+      "relationshipType": "related_to",
+      "description": "Catastrophic NFA backtracking demonstrates exponential O(2^n) denial of service on short inputs.",
+      "wave": "m12.1"
+    },
+    {
+      "sourceSlug": "memory-representation-and-addressing",
+      "targetSlug": "stack-memory-architecture",
+      "relationshipType": "prerequisite",
+      "description": "Understanding virtual segment permissions precedes stack frame overflow exploitation and defenses.",
+      "wave": "m12.1"
+    },
+    {
+      "sourceSlug": "memory-representation-and-addressing",
+      "targetSlug": "heap-allocation-and-fragmentation",
+      "relationshipType": "prerequisite",
+      "description": "Dynamic allocator arenas reside within process virtual heap mappings.",
+      "wave": "m12.1"
+    },
+    {
+      "sourceSlug": "virtual-memory-and-paging",
+      "targetSlug": "page-tables-and-mmu",
+      "relationshipType": "prerequisite",
+      "description": "Hardware page walks enforce virtual-to-physical permissions cleanly.",
+      "wave": "m12.1"
+    },
+    {
+      "sourceSlug": "endianness-big-vs-little-endian",
+      "targetSlug": "transmission-control-protocol",
+      "relationshipType": "prerequisite",
+      "description": "TCP headers transmit multi-byte ports and sequence numbers in big-endian network byte order.",
+      "wave": "m12.1"
+    },
+    {
+      "sourceSlug": "endianness-big-vs-little-endian",
+      "targetSlug": "pcap-capture-architecture",
+      "relationshipType": "prerequisite",
+      "description": "Libpcap global headers indicate endianness via magic byte order markers.",
+      "wave": "m12.1"
+    },
+    {
+      "sourceSlug": "number-representation-in-computing",
+      "targetSlug": "signed-twos-complement-arithmetic",
+      "relationshipType": "prerequisite",
+      "description": "Two's complement defines signed fixed-width register boundaries.",
+      "wave": "m12.1"
+    },
+    {
+      "sourceSlug": "signed-twos-complement-arithmetic",
+      "targetSlug": "integer-overflow-and-underflow",
+      "relationshipType": "prerequisite",
+      "description": "Asymmetric signed bounds and sign-extension drive subtle numeric wrap-around bugs.",
+      "wave": "m12.1"
+    },
+    {
+      "sourceSlug": "integer-overflow-and-underflow",
+      "targetSlug": "arrays-and-dynamic-arrays",
+      "relationshipType": "related_to",
+      "description": "Checked allocation multiplication prevents undersized heap array buffers.",
+      "wave": "m12.1"
+    },
+    {
+      "sourceSlug": "operating-system-execution-primitives",
+      "targetSlug": "processes-and-isolation",
+      "relationshipType": "prerequisite",
+      "description": "Processes implement fundamental OS memory and credential isolation.",
+      "wave": "m12.1"
+    },
+    {
+      "sourceSlug": "processes-and-isolation",
+      "targetSlug": "threads-and-concurrency",
+      "relationshipType": "prerequisite",
+      "description": "Threads execute concurrently inside a shared owning process address space.",
+      "wave": "m12.1"
+    },
+    {
+      "sourceSlug": "processes-and-isolation",
+      "targetSlug": "browser-security-model",
+      "relationshipType": "related_to",
+      "description": "Browser Site Isolation maps distinct web origins into separate OS sandbox processes.",
+      "wave": "m12.1"
+    },
+    {
+      "sourceSlug": "threads-and-concurrency",
+      "targetSlug": "concurrency-synchronization-primitives",
+      "relationshipType": "prerequisite",
+      "description": "Concurrent shared-memory threads demand locks or atomic ordering invariants.",
+      "wave": "m12.1"
+    },
+    {
+      "sourceSlug": "concurrency-synchronization-primitives",
+      "targetSlug": "race-conditions-and-deadlocks",
+      "relationshipType": "prerequisite",
+      "description": "Missing or misordered synchronization introduces race hazards and circular lock freezes.",
+      "wave": "m12.1"
+    },
+    {
+      "sourceSlug": "file-systems-and-permissions",
+      "targetSlug": "time-of-check-to-time-of-use-toctou",
+      "relationshipType": "related_to",
+      "description": "Filesystem path lookups between check and open calls expose symlink TOCTOU races.",
+      "wave": "m12.1"
+    },
+    {
+      "sourceSlug": "file-systems-and-permissions",
+      "targetSlug": "posix-permissions-and-inodes",
+      "relationshipType": "prerequisite",
+      "description": "POSIX rwx and SUID semantics govern directory and inode access rights.",
+      "wave": "m12.1"
+    },
+    {
+      "sourceSlug": "linux-shell-and-cli-fundamentals",
+      "targetSlug": "os-command-injection",
+      "relationshipType": "prerequisite",
+      "description": "Understanding shell word-splitting and metacharacters clarifies OS Command Injection defenses.",
+      "wave": "m12.1"
+    },
+    {
+      "sourceSlug": "posix-permissions-and-inodes",
+      "targetSlug": "unrestricted-file-upload-mitigations",
+      "relationshipType": "related_to",
+      "description": "Removing execute permissions on uploaded object directories enforces OS-level containment.",
+      "wave": "m12.1"
+    },
+    {
+      "sourceSlug": "system-calls-and-privilege-rings",
+      "targetSlug": "processes-and-isolation",
+      "relationshipType": "part_of",
+      "description": "Syscalls mediate process creation (`fork`/`execve`) and sandboxing (`seccomp`).",
+      "wave": "m12.1"
+    },
+    {
+      "sourceSlug": "data-structures-fundamentals",
+      "targetSlug": "hash-tables-and-collision-handling",
+      "relationshipType": "prerequisite",
+      "description": "Associative bucket indexing relies on core array addressing and linked/probed collision handling.",
+      "wave": "m12.1"
+    },
+    {
+      "sourceSlug": "graphs-and-adjacency-representations",
+      "targetSlug": "graph-traversal-bfs-and-dfs",
+      "relationshipType": "prerequisite",
+      "description": "Adjacency representations directly power O(V + E) BFS/DFS cycle and path detection.",
+      "wave": "m12.1"
+    },
+    {
+      "sourceSlug": "algorithmic-complexity-and-big-o",
+      "targetSlug": "sorting-and-searching-algorithms",
+      "relationshipType": "prerequisite",
+      "description": "Asymptotic analysis classifies O(n log n) sorting and O(log n) binary search guarantees.",
+      "wave": "m12.1"
+    },
+    {
+      "sourceSlug": "sorting-and-searching-algorithms",
+      "targetSlug": "binary-search",
+      "relationshipType": "prerequisite",
+      "description": "Sorted order guarantees monotonic binary bisection.",
+      "wave": "m12.1"
+    },
+    {
+      "sourceSlug": "abstract-syntax-trees",
+      "targetSlug": "sql-injection-sqli",
+      "relationshipType": "related_to",
+      "description": "Parameterized queries lock user values into leaf nodes without mutating the SQL AST.",
+      "wave": "m12.1"
+    },
+    {
+      "sourceSlug": "abstract-syntax-trees",
+      "targetSlug": "stored-xss",
+      "relationshipType": "related_to",
+      "description": "Rendering Markdown cleanly via AST nodes prevents HTML/XSS sink injection.",
+      "wave": "m12.1"
+    },
+    {
+      "sourceSlug": "json-schema-and-serialization",
+      "targetSlug": "rest-api-security-design",
+      "relationshipType": "prerequisite",
+      "description": "Strict JSON schema validation prevents prototype pollution and BOPLA mass assignment in REST APIs.",
+      "wave": "m12.1"
+    },
+    {
+      "sourceSlug": "json-schema-and-serialization",
+      "targetSlug": "nosql-injection",
+      "relationshipType": "related_to",
+      "description": "Scalar JSON type validation rejects nested query operator objects (`$ne`, `$gt`).",
+      "wave": "m12.1"
+    },
+    {
+      "sourceSlug": "xml-and-dtd-risks",
+      "targetSlug": "xml-external-entity-xxe-injection",
+      "relationshipType": "prerequisite",
+      "description": "Unrestricted XML DOCTYPE evaluation directly enables XXE file reads and SSRF.",
+      "wave": "m12.1"
+    },
+    {
+      "sourceSlug": "logging-and-observability-basics",
+      "targetSlug": "structured-logging-principles",
+      "relationshipType": "prerequisite",
+      "description": "Typed schemas realize structured tamper-evident audit trails.",
+      "wave": "m12.1"
+    },
+    {
+      "sourceSlug": "structured-logging-principles",
+      "targetSlug": "syslog-network-event-collection",
+      "relationshipType": "related_to",
+      "description": "RFC 5424 standardizes structured event delivery from network infrastructure.",
+      "wave": "m12.1"
+    },
+    {
+      "sourceSlug": "osi-seven-layer-model",
+      "targetSlug": "tcp-ip-protocol-suite",
+      "relationshipType": "alternative_to",
+      "description": "Both describe layered internet protocols; OSI uses 7 formal layers while TCP/IP uses 4 practical layers.",
+      "wave": "m12.1"
+    },
+    {
+      "sourceSlug": "ethernet-frames-and-mac-addressing",
+      "targetSlug": "address-resolution-protocol-arp",
+      "relationshipType": "prerequisite",
+      "description": "ARP maps IPv4 destinations onto 48-bit Ethernet MAC frame addresses.",
+      "wave": "m12.1"
+    },
+    {
+      "sourceSlug": "address-resolution-protocol-arp",
+      "targetSlug": "arp-spoofing-and-mitigation",
+      "relationshipType": "prerequisite",
+      "description": "Understanding stateless ARP request/reply caching clarifies how forged replies poison LAN paths.",
+      "wave": "m12.1"
+    },
+    {
+      "sourceSlug": "dhcp-lease-lifecycle",
+      "targetSlug": "dhcp-starvation-and-snooping",
+      "relationshipType": "prerequisite",
+      "description": "DORA message flow explains how trusted uplink switch snooping halts rogue offers.",
+      "wave": "m12.1"
+    },
+    {
+      "sourceSlug": "dhcp-starvation-and-snooping",
+      "targetSlug": "arp-spoofing-and-mitigation",
+      "relationshipType": "related_to",
+      "description": "Switches derive the trusted binding table for Dynamic ARP Inspection cleanly from DHCP Snooping.",
+      "wave": "m12.1"
+    },
+    {
+      "sourceSlug": "ipv4-addressing-and-subnetting",
+      "targetSlug": "cidr-notation-and-prefix-aggregation",
+      "relationshipType": "prerequisite",
+      "description": "IPv4 subnetting masks generalize naturally into variable-length CIDR prefixes.",
+      "wave": "m12.1"
+    },
+    {
+      "sourceSlug": "ipv4-addressing-and-subnetting",
+      "targetSlug": "url-validation-and-egress-allowlisting",
+      "relationshipType": "prerequisite",
+      "description": "Validating private, loopback, and shorthand IPv4 addresses blocks internal SSRF destinations.",
+      "wave": "m12.1"
+    },
+    {
+      "sourceSlug": "ipv6-addressing-architecture",
+      "targetSlug": "url-validation-and-egress-allowlisting",
+      "relationshipType": "prerequisite",
+      "description": "Handling `::1`, link-local `fe80::/10`, and `::ffff:0:0/96` prevents IPv6 SSRF bypasses.",
+      "wave": "m12.1"
+    },
+    {
+      "sourceSlug": "internet-protocol-addressing-and-routing",
+      "targetSlug": "border-gateway-protocol-bgp",
+      "relationshipType": "prerequisite",
+      "description": "BGP exchanges CIDR network reachability announcements across global Autonomous Systems.",
+      "wave": "m12.1"
+    },
+    {
+      "sourceSlug": "border-gateway-protocol-bgp",
+      "targetSlug": "rpki-route-origin-validation",
+      "relationshipType": "prerequisite",
+      "description": "RPKI ROV cryptographically validates BGP prefix origin AS claims.",
+      "wave": "m12.1"
+    },
+    {
+      "sourceSlug": "transmission-control-protocol",
+      "targetSlug": "tcp-three-way-handshake",
+      "relationshipType": "prerequisite",
+      "description": "Synchronizing ISNs via SYN/SYN-ACK/ACK initializes TCP stream state.",
+      "wave": "m12.1"
+    },
+    {
+      "sourceSlug": "tcp-three-way-handshake",
+      "targetSlug": "syn-flood-mechanics-and-syn-cookies",
+      "relationshipType": "prerequisite",
+      "description": "SYN floods exhaust server half-open `SYN_RCVD` tables created during three-way setup.",
+      "wave": "m12.1"
+    },
+    {
+      "sourceSlug": "tcp-three-way-handshake",
+      "targetSlug": "tcp-flags-syn-ack-fin-rst",
+      "relationshipType": "related_to",
+      "description": "Control flags track setup, flush, abort, and close across TCP segments.",
+      "wave": "m12.1"
+    },
+    {
+      "sourceSlug": "user-datagram-protocol",
+      "targetSlug": "amplification-attacks-and-bcp-38",
+      "relationshipType": "prerequisite",
+      "description": "Stateless unverified UDP sources enable reflection amplification without BCP 38 egress filters.",
+      "wave": "m12.1"
+    },
+    {
+      "sourceSlug": "user-datagram-protocol",
+      "targetSlug": "domain-name-system-dns",
+      "relationshipType": "prerequisite",
+      "description": "Traditional DNS relies primarily on stateless UDP/53 datagrams with TCP fallback.",
+      "wave": "m12.1"
+    },
+    {
+      "sourceSlug": "domain-name-system-dns",
+      "targetSlug": "dns-recursive-resolution-hierarchy",
+      "relationshipType": "prerequisite",
+      "description": "Zone delegation from Root through TLD powers recursive name lookups.",
+      "wave": "m12.1"
+    },
+    {
+      "sourceSlug": "domain-name-system-dns",
+      "targetSlug": "dnssec-cryptographic-validation",
+      "relationshipType": "prerequisite",
+      "description": "DNSSEC layers RRSIG/DS integrity atop standard DNS records.",
+      "wave": "m12.1"
+    },
+    {
+      "sourceSlug": "dns-cache-poisoning",
+      "targetSlug": "dnssec-cryptographic-validation",
+      "relationshipType": "related_to",
+      "description": "DNSSEC cryptographic signatures neutralize UDP cache-poisoning forgery completely.",
+      "wave": "m12.1"
+    },
+    {
+      "sourceSlug": "transport-layer-security-tls",
+      "targetSlug": "tls-1-3-handshake",
+      "relationshipType": "prerequisite",
+      "description": "TLS 1.3 modernizes X.509/ECDHE key establishment to 1-RTT with encrypted certificates.",
+      "wave": "m12.1"
+    },
+    {
+      "sourceSlug": "transport-layer-security-tls",
+      "targetSlug": "mutual-tls-mtls",
+      "relationshipType": "prerequisite",
+      "description": "mTLS extends TLS server verification with mandatory client certificate proof.",
+      "wave": "m12.1"
+    },
+    {
+      "sourceSlug": "transport-layer-security-tls",
+      "targetSlug": "encrypted-dns-doh-and-dot",
+      "relationshipType": "prerequisite",
+      "description": "DoT and DoH protect DNS lookups from passive wire snooping using TLS.",
+      "wave": "m12.1"
+    },
+    {
+      "sourceSlug": "tls-1-3-handshake",
+      "targetSlug": "quic-transport-protocol",
+      "relationshipType": "prerequisite",
+      "description": "QUIC integrates TLS 1.3 key schedule directly inside its UDP transport handshake.",
+      "wave": "m12.1"
+    },
+    {
+      "sourceSlug": "wireguard-cryptography-and-design",
+      "targetSlug": "ipsec-ah-esp-and-ikev2",
+      "relationshipType": "alternative_to",
+      "description": "Both provide authenticated encrypted L3 IP tunnels with contrasting key agility vs minimalist Noise design.",
+      "wave": "m12.1"
+    },
+    {
+      "sourceSlug": "stateless-packet-filters",
+      "targetSlug": "stateful-inspection-firewalls",
+      "relationshipType": "prerequisite",
+      "description": "Stateful conntrack tables address stateless ACL return-port blind spots.",
+      "wave": "m12.1"
+    },
+    {
+      "sourceSlug": "network-segmentation-and-dmz",
+      "targetSlug": "microsegmentation-and-zero-trust-zones",
+      "relationshipType": "prerequisite",
+      "description": "Microsegmentation refines perimeter DMZ isolation down to individual identity-bound workloads.",
+      "wave": "m12.1"
+    },
+    {
+      "sourceSlug": "intrusion-detection-and-prevention-ids-ips",
+      "targetSlug": "inline-prevention-vs-passive-taps",
+      "relationshipType": "prerequisite",
+      "description": "Sensor placement determines passive visibility vs inline drop latency and bypass failure modes.",
+      "wave": "m12.1"
+    },
+    {
+      "sourceSlug": "network-packet-capture-and-analysis",
+      "targetSlug": "pcap-capture-architecture",
+      "relationshipType": "prerequisite",
+      "description": "Understanding PCAP/PCAPng binary record structure prevents parser errors during forensic triage.",
+      "wave": "m12.1"
+    },
+    {
+      "sourceSlug": "transmission-control-protocol",
+      "targetSlug": "hypertext-transfer-protocol-http",
+      "relationshipType": "prerequisite",
+      "description": "HTTP/1.1 and HTTP/2 exchange text/binary frames over reliable TCP connections.",
+      "wave": "m12.1"
+    },
+    {
+      "sourceSlug": "transport-layer-security-tls",
+      "targetSlug": "strict-transport-security-hsts",
+      "relationshipType": "prerequisite",
+      "description": "HSTS mandates HTTPS/TLS connections strictly across subsequent browser visits.",
+      "wave": "m12.1"
+    },
+    {
+      "sourceSlug": "hypertext-transfer-protocol-http",
+      "targetSlug": "http-request-methods-and-idempotency",
+      "relationshipType": "prerequisite",
+      "description": "Method semantics dictate caching, retry safety, and CSRF susceptibility.",
+      "wave": "m12.1"
+    },
+    {
+      "sourceSlug": "hypertext-transfer-protocol-http",
+      "targetSlug": "http-2-multiplexing-and-hpack",
+      "relationshipType": "extends",
+      "description": "HTTP/2 preserves RFC 9110 semantics while changing wire framing cleanly to multiplexed streams.",
+      "wave": "m12.1"
+    },
+    {
+      "sourceSlug": "forward-vs-reverse-proxies",
+      "targetSlug": "http-request-smuggling-and-parsing",
+      "relationshipType": "prerequisite",
+      "description": "Shared keepalive TCP sockets between reverse proxies and backends make HTTP smuggling exploitable.",
+      "wave": "m12.1"
+    },
+    {
+      "sourceSlug": "http-request-smuggling-and-parsing",
+      "targetSlug": "cl-te-and-te-cl-desynchronization",
+      "relationshipType": "prerequisite",
+      "description": "Conflicting Content-Length and Transfer-Encoding parsing causes stream desynchronization.",
+      "wave": "m12.1"
+    },
+    {
+      "sourceSlug": "browser-security-model",
+      "targetSlug": "same-origin-policy-sop",
+      "relationshipType": "prerequisite",
+      "description": "Same-Origin isolation enforces strict boundaries across scheme, host, and port.",
+      "wave": "m12.1"
+    },
+    {
+      "sourceSlug": "same-origin-policy-sop",
+      "targetSlug": "cross-origin-resource-sharing-cors",
+      "relationshipType": "prerequisite",
+      "description": "CORS provides controlled opt-in exceptions allowing trusted foreign origins to read responses.",
+      "wave": "m12.1"
+    },
+    {
+      "sourceSlug": "cross-origin-resource-sharing-cors",
+      "targetSlug": "cors-preflight-and-wildcard-misconfigurations",
+      "relationshipType": "prerequisite",
+      "description": "Understanding `Access-Control-*` headers exposes origin-reflection and wildcard flaws.",
+      "wave": "m12.1"
+    },
+    {
+      "sourceSlug": "cross-site-scripting-xss",
+      "targetSlug": "content-security-policy-csp",
+      "relationshipType": "related_to",
+      "description": "Strict nonce CSP serves as defense-in-depth containment mitigating injected scripts.",
+      "wave": "m12.1"
+    },
+    {
+      "sourceSlug": "content-security-policy-csp",
+      "targetSlug": "csp-nonces-and-strict-dynamic",
+      "relationshipType": "prerequisite",
+      "description": "Per-response nonces upgrade brittle CSP host allowlists cleanly.",
+      "wave": "m12.1"
+    },
+    {
+      "sourceSlug": "cross-site-scripting-xss",
+      "targetSlug": "reflected-xss",
+      "relationshipType": "prerequisite",
+      "description": "Reflected payloads execute immediately from request inputs.",
+      "wave": "m12.1"
+    },
+    {
+      "sourceSlug": "cross-site-scripting-xss",
+      "targetSlug": "stored-xss",
+      "relationshipType": "prerequisite",
+      "description": "Stored XSS persists malicious markup in backend records across all readers.",
+      "wave": "m12.1"
+    },
+    {
+      "sourceSlug": "cross-site-scripting-xss",
+      "targetSlug": "dom-based-xss",
+      "relationshipType": "prerequisite",
+      "description": "DOM XSS flows untrusted client-side sources directly into executable DOM sinks.",
+      "wave": "m12.1"
+    },
+    {
+      "sourceSlug": "context-aware-output-encoding",
+      "targetSlug": "cross-site-scripting-xss",
+      "relationshipType": "related_to",
+      "description": "Context-matched escaping and strict URI allowlists remain primary XSS prevention.",
+      "wave": "m12.1"
+    },
+    {
+      "sourceSlug": "same-origin-policy-sop",
+      "targetSlug": "cross-site-request-forgery-csrf",
+      "relationshipType": "prerequisite",
+      "description": "SOP permits cross-origin writes sending ambient cookies, enabling CSRF without explicit defense.",
+      "wave": "m12.1"
+    },
+    {
+      "sourceSlug": "session-management-and-http-cookies",
+      "targetSlug": "cookie-flags-httponly-secure-samesite",
+      "relationshipType": "prerequisite",
+      "description": "Cookie flags protect session IDs in transit, in DOM access, and across cross-site requests.",
+      "wave": "m12.1"
+    },
+    {
+      "sourceSlug": "cookie-flags-httponly-secure-samesite",
+      "targetSlug": "samesite-cookie-mitigations",
+      "relationshipType": "implements",
+      "description": "SameSite=Lax/Strict enforces cookie scoping cleanly across navigation contexts.",
+      "wave": "m12.1"
+    },
+    {
+      "sourceSlug": "web-authentication-foundations",
+      "targetSlug": "password-storage-and-verification",
+      "relationshipType": "prerequisite",
+      "description": "Salted memory-hard KDFs safeguard stored credential hashes.",
+      "wave": "m12.1"
+    },
+    {
+      "sourceSlug": "web-authentication-foundations",
+      "targetSlug": "session-management-and-http-cookies",
+      "relationshipType": "prerequisite",
+      "description": "Authentication mints protected session bindings spanning subsequent requests.",
+      "wave": "m12.1"
+    },
+    {
+      "sourceSlug": "web-authentication-foundations",
+      "targetSlug": "token-based-auth-and-federation",
+      "relationshipType": "prerequisite",
+      "description": "Federated tokens extend core identity proof safely across distributed APIs.",
+      "wave": "m12.1"
+    },
+    {
+      "sourceSlug": "token-based-auth-and-federation",
+      "targetSlug": "json-web-tokens-jwt",
+      "relationshipType": "prerequisite",
+      "description": "Signed JWTs carry standard claims across stateless service boundaries.",
+      "wave": "m12.1"
+    },
+    {
+      "sourceSlug": "json-web-tokens-jwt",
+      "targetSlug": "jwt-algorithm-confusion-risks",
+      "relationshipType": "prerequisite",
+      "description": "Understanding JWS headers exposes dangerous `alg` trust flaws.",
+      "wave": "m12.1"
+    },
+    {
+      "sourceSlug": "oauth-2-0-authorization-framework",
+      "targetSlug": "authorization-code-flow-with-pkce",
+      "relationshipType": "prerequisite",
+      "description": "PKCE hardens OAuth Authorization Code flows cleanly against redirect capture.",
+      "wave": "m12.1"
+    },
+    {
+      "sourceSlug": "openid-connect-oidc",
+      "targetSlug": "oauth-2-0-authorization-framework",
+      "relationshipType": "extends",
+      "description": "OIDC layers identity authentication cleanly atop OAuth 2.0.",
+      "wave": "m12.1"
+    },
+    {
+      "sourceSlug": "sql-injection-sqli",
+      "targetSlug": "parameterized-queries-and-orm-safety",
+      "relationshipType": "related_to",
+      "description": "Prepared statements bind inputs structurally separating SQL syntax from parameters.",
+      "wave": "m12.1"
+    },
+    {
+      "sourceSlug": "server-side-request-forgery-ssrf",
+      "targetSlug": "cloud-metadata-ssrf-targets",
+      "relationshipType": "prerequisite",
+      "description": "SSRF frequently targets cloud IMDS (`169.254.169.254`) credentials unless IMDSv2 + egress checks block it.",
+      "wave": "m12.1"
+    },
+    {
+      "sourceSlug": "server-side-request-forgery-ssrf",
+      "targetSlug": "url-validation-and-egress-allowlisting",
+      "relationshipType": "related_to",
+      "description": "Allowlisting and DNS-pinned egress proxies mitigate SSRF reliably.",
+      "wave": "m12.1"
+    },
+    {
+      "sourceSlug": "http-status-codes-and-redirects",
+      "targetSlug": "server-side-request-forgery-ssrf",
+      "relationshipType": "related_to",
+      "description": "Unchecked HTTP `3xx` redirects allow public URLs to bounce requests into internal SSRF targets.",
+      "wave": "m12.1"
+    },
+    {
+      "sourceSlug": "broken-access-control",
+      "targetSlug": "broken-object-level-authorization-bola-idor",
+      "relationshipType": "prerequisite",
+      "description": "BOLA represents per-object enforcement failure within access control design.",
+      "wave": "m12.1"
+    },
+    {
+      "sourceSlug": "broken-access-control",
+      "targetSlug": "broken-function-level-authorization",
+      "relationshipType": "prerequisite",
+      "description": "BFLA represents missing server-side role/privilege guards on sensitive operations.",
+      "wave": "m12.1"
+    },
+    {
+      "sourceSlug": "api-security-architecture-and-hardening",
+      "targetSlug": "rest-api-security-design",
+      "relationshipType": "prerequisite",
+      "description": "REST guidelines operationalize API schema, projection, and pagination bounds.",
+      "wave": "m12.1"
+    },
+    {
+      "sourceSlug": "api-security-architecture-and-hardening",
+      "targetSlug": "graphql-security-risks",
+      "relationshipType": "prerequisite",
+      "description": "GraphQL endpoints demand query depth/complexity budgeting and resolver-level authorization.",
+      "wave": "m12.1"
+    }
+  ]
+}

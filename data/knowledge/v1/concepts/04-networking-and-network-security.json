@@ -1,0 +1,2450 @@
+{
+  "domainSlug": "networking-and-network-security",
+  "wave": "m12.1",
+  "concepts": [
+    {
+      "canonicalId": "CNX:NET:REF-MODELS",
+      "slug": "networking-reference-models",
+      "name": "Networking Reference Models",
+      "parentSlug": null,
+      "shortDescription": "Layered encapsulation abstractions decomposing physical links, routing, transport sessions, and application semantics.",
+      "secondaryDomainSlugs": ["computer-science-fundamentals"],
+      "difficulty": "beginner",
+      "estimatedMinutes": 35,
+      "aliases": [{ "alias": "Protocol Stack", "aliasType": "common_term" }],
+      "revision": {
+        "title": "Networking Reference Models",
+        "summary": "Layered networking architectures encapsulate headers across independent boundaries so switching, IP routing, transport reliability, and application protocols evolve cleanly.",
+        "bodyMarkdown": "Modern computer networks isolate concerns through strict encapsulation layers: frames wrap packets, packets wrap transport segments, and segments carry application streams. Each layer adds a header on transmit and inspects or strips only its matching header on receive.\n\nFrom a security perspective, attackers routinely abuse **cross-layer mismatches**—for example, Layer 2 ARP spoofing below IP routing, fragmented IP headers confusing stateless firewalls, or HTTP desynchronization across TLS proxies.",
+        "learningObjectives": [
+          "Trace packet encapsulation cleanly from application payload down to physical frames.",
+          "Explain why firewalls operating at lower layers miss higher-layer application attacks."
+        ],
+        "sections": [
+          {
+            "id": "encapsulation",
+            "heading": "Encapsulation and Protocol Data Units",
+            "bodyMarkdown": "Data descends through segments/datagrams (L4), IP packets (L3), Ethernet frames (L2), and electrical/optical/RF symbols (L1).",
+            "order": 0
+          },
+          {
+            "id": "layer-security",
+            "heading": "Defense Controls Mapped by Layer",
+            "bodyMarkdown": "Switch port security protects L2, ACLs/routing filters protect L3, stateful firewalls track L4 flows, and WAFs/mTLS protect L7.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.1 Pilot dataset v1.0.0 baseline entry."
+      }
+    },
+    {
+      "canonicalId": "CNX:NET:OSI-MODEL",
+      "slug": "osi-seven-layer-model",
+      "name": "OSI Seven-Layer Model",
+      "parentSlug": "networking-reference-models",
+      "shortDescription": "ISO/IEC 7498 conceptual seven-layer vocabulary separating Physical through Application functions.",
+      "secondaryDomainSlugs": [],
+      "difficulty": "beginner",
+      "estimatedMinutes": 25,
+      "aliases": [{ "alias": "OSI Model", "aliasType": "common_term" }],
+      "revision": {
+        "title": "OSI Seven-Layer Model",
+        "summary": "The Open Systems Interconnection (OSI) model defines seven abstract layers—Physical, Data Link, Network, Transport, Session, Presentation, and Application.",
+        "bodyMarkdown": "Although actual internet software implements TCP/IP rather than strict ISO protocols, engineers universally refer to OSI layer numbers (`L2 MAC`, `L3 IP routing`, `L4 TCP/UDP`, `L7 HTTP`) to locate failure domains and security boundaries.\n\nNotice how TLS spans conceptual L5/L6 concerns (session resumption, cipher negotiation, ASN.1 presentation) wrapped neatly inside L4 TCP streams beneath L7 HTTP.",
+        "learningObjectives": [
+          "Name all seven OSI layers in order alongside representative protocols and PDUs.",
+          "Identify which OSI layer security controls (VLANs, IPsec, TLS, WAF) inspect."
+        ],
+        "sections": [
+          {
+            "id": "seven-layers",
+            "heading": "Layer Breakdown (L1 through L7)",
+            "bodyMarkdown": "L1 Physical (bits), L2 Link (frames/MAC), L3 Network (IP packets), L4 Transport (TCP/UDP segments), L5 Session, L6 Presentation, L7 Application.",
+            "order": 0
+          },
+          {
+            "id": "practical-triage",
+            "heading": "Bottom-Up Fault and Threat Isolation",
+            "bodyMarkdown": "Diagnosing connectivity cleanly distinguishes L1 link carrier, L2 ARP/VLAN, L3 routing/ACL, L4 port/state, and L7 DNS/TLS failures.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.1 Pilot dataset v1.0.0 baseline entry."
+      }
+    },
+    {
+      "canonicalId": "CNX:NET:TCPIP-SUITE",
+      "slug": "tcp-ip-protocol-suite",
+      "name": "TCP/IP Protocol Suite",
+      "parentSlug": "networking-reference-models",
+      "shortDescription": "Four-layer practical internet architecture linking Link, Internet (IP), Transport (TCP/UDP), and Application protocols.",
+      "secondaryDomainSlugs": [],
+      "difficulty": "beginner",
+      "estimatedMinutes": 25,
+      "aliases": [{ "alias": "Internet Protocol Suite", "aliasType": "synonym" }],
+      "revision": {
+        "title": "TCP/IP Protocol Suite",
+        "summary": "Defined across RFC 1122/1123, TCP/IP consolidates OSI Session/Presentation concerns into applications and spans Link, Internet, Transport, and Application layers.",
+        "bodyMarkdown": "TCP/IP follows an 'hourglass' architecture: myriad Link media below (Ethernet, Wi-Fi, LTE, fiber) and countless Application protocols above (HTTP, DNS, SSH, SMTP) converge tightly onto the slim IPv4/IPv6 waist.\n\nEnd-to-end security requires compensating for the suite's original trust assumptions, layering DNSSEC, RPKI, TLS, and BCP 38 anti-spoofing filtering cleanly onto the core.",
+        "learningObjectives": [
+          "Compare TCP/IP's four practical layers directly against the seven-layer OSI reference.",
+          "Explain the internet hourglass design and its historic trust assumptions."
+        ],
+        "sections": [
+          {
+            "id": "hourglass",
+            "heading": "The IP Waist Architecture",
+            "bodyMarkdown": "Routers forward datagrams statelessly using destination IP prefixes while end hosts recover lost/reordered segments.",
+            "order": 0
+          },
+          {
+            "id": "modern-hardening",
+            "heading": "Retrofitting Cryptographic Authenticity",
+            "bodyMarkdown": "Because vanilla IPv4/TCP headers carry no cryptographic integrity, TLS, IPsec, and DNSSEC authenticate endpoints above or alongside IP.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.1 Pilot dataset v1.0.0 baseline entry."
+      }
+    },
+    {
+      "canonicalId": "CNX:NET:LINK-LAYER",
+      "slug": "link-layer-and-local-area-networking",
+      "name": "Link Layer and Local Area Networking",
+      "parentSlug": null,
+      "shortDescription": "Broadcast-domain switching, MAC framing, ARP resolution, VLAN segmentation, and port access control.",
+      "secondaryDomainSlugs": ["defensive-security-and-blue-teaming"],
+      "difficulty": "beginner",
+      "estimatedMinutes": 35,
+      "aliases": [{ "alias": "Layer 2 Switching", "aliasType": "common_term" }],
+      "revision": {
+        "title": "Link Layer and Local Area Networking",
+        "summary": "Data-link protocols deliver frames across local broadcast segments via 48-bit MAC tables, Ethernet VLAN tags, and ARP neighbor mappings.",
+        "bodyMarkdown": "Inside a local Ethernet broadcast domain, switches learn hardware MAC addresses dynamically via source-address inspection on ingress ports. While switches limit passive eavesdropping compared to legacy hubs, unhardened Layer 2 switches expose severe local attacks: ARP cache poisoning, MAC flooding, DHCP starvation, and VLAN hopping.\n\nEnterprise switch hardening enforces 802.1X port authentication, DHCP snooping, Dynamic ARP Inspection (DAI), and isolated management VLANs.",
+        "learningObjectives": [
+          "Trace how switches populate CAM tables and forward unicast vs broadcast frames.",
+          "Identify major Layer 2 LAN threats and corresponding switch port mitigations."
+        ],
+        "sections": [
+          {
+            "id": "switching",
+            "heading": "Broadcast Domains and MAC Learning",
+            "bodyMarkdown": "Switches flood unknown unicast and `FF:FF:FF:FF:FF:FF` broadcast frames across all active ports in the same VLAN.",
+            "order": 0
+          },
+          {
+            "id": "port-hardening",
+            "heading": "First-Hop Switch Security Controls",
+            "bodyMarkdown": "Static/sticky port-security limits, BPDU Guard, DHCP Snooping, and DAI bind trusted IP-to-MAC mappings at access switches.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.1 Pilot dataset v1.0.0 baseline entry."
+      }
+    },
+    {
+      "canonicalId": "CNX:NET:ETHERNET-MAC",
+      "slug": "ethernet-frames-and-mac-addressing",
+      "name": "Ethernet Frames and MAC Addressing",
+      "parentSlug": "link-layer-and-local-area-networking",
+      "shortDescription": "IEEE 802.3 framing, 48-bit OUI/NIC MAC identifiers, EtherType multiplexing, and CRC error detection.",
+      "secondaryDomainSlugs": [],
+      "difficulty": "beginner",
+      "estimatedMinutes": 20,
+      "aliases": [{ "alias": "MAC Address", "aliasType": "common_term" }],
+      "revision": {
+        "title": "Ethernet Frames and MAC Addressing",
+        "summary": "Ethernet (IEEE 802.3) encapsulates upper-layer packets using 6-byte destination/source MAC addresses, 2-byte EtherType tags, and 32-bit FCS checksums.",
+        "bodyMarkdown": "Each Ethernet frame specifies `Destination MAC`, `Source MAC`, optional `802.1Q` VLAN tag, `EtherType` (`0x0800` IPv4, `0x0806` ARP, `0x86DD` IPv6), payload (`46–1500` bytes standard MTU), and Frame Check Sequence (`FCS`). Note that Ethernet MAC addresses are strictly link-local—routers replace L2 headers at every hop.\n\nBecause MAC addresses can be spoofed in software cleanly, MAC filtering never provides real authentication by itself.",
+        "learningObjectives": [
+          "Read Ethernet header fields including EtherType values for IPv4, ARP, and IPv6.",
+          "Explain why MAC allowlists alone fail as an authentication boundary."
+        ],
+        "sections": [
+          {
+            "id": "frame-fields",
+            "heading": "Header Anatomy and MTU Constraints",
+            "bodyMarkdown": "Standard 1500-byte Ethernet MTU determines maximum unfragmented IP packet length across links.",
+            "order": 0
+          },
+          {
+            "id": "mac-privacy",
+            "heading": "Randomized MACs and Spoofing Limits",
+            "bodyMarkdown": "Modern mobile/laptop OSes randomize MACs during Wi-Fi scanning to curb device tracking while reminding defenders not to trust hardware IDs.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.1 Pilot dataset v1.0.0 baseline entry."
+      }
+    },
+    {
+      "canonicalId": "CNX:NET:ARP",
+      "slug": "address-resolution-protocol-arp",
+      "name": "Address Resolution Protocol (ARP)",
+      "parentSlug": "link-layer-and-local-area-networking",
+      "shortDescription": "Stateless broadcast resolution mapping local IPv4 addresses onto 48-bit link-layer MAC addresses.",
+      "secondaryDomainSlugs": [],
+      "difficulty": "beginner",
+      "estimatedMinutes": 20,
+      "aliases": [{ "alias": "ARP", "aliasType": "acronym" }],
+      "revision": {
+        "title": "Address Resolution Protocol (ARP)",
+        "summary": "ARP (RFC 826) resolves next-hop IPv4 addresses to Ethernet MAC addresses via broadcast 'Who has?' queries cached temporarily by hosts.",
+        "bodyMarkdown": "Before transmitting an IPv4 packet onto Ethernet, a host checks its local ARP cache (`arp -a` / `ip neigh`). On cache misses, it broadcasts an ARP Request asking which MAC owns the target IP (either the peer host or the default gateway). Hosts reply unicast and cache results cleanly for minutes.\n\nNote that IPv6 replaces ARP entirely with ICMPv6 Neighbor Discovery Protocol (`NDP`).",
+        "learningObjectives": [
+          "Trace an ARP Request broadcast and unicast Reply resolution sequence.",
+          "Explain why ARP only operates inside a single local Layer 2 broadcast domain."
+        ],
+        "sections": [
+          {
+            "id": "arp-flow",
+            "heading": "ARP Request, Reply, and Gratuitous ARP",
+            "bodyMarkdown": "Gratuitous ARP announces an IP-to-MAC binding unsolicited during interface startup or HA gateway failover.",
+            "order": 0
+          },
+          {
+            "id": "arp-vs-ndp",
+            "heading": "IPv4 ARP vs IPv6 Neighbor Discovery",
+            "bodyMarkdown": "IPv6 embeds neighbor resolution inside ICMPv6 multicast Router/Neighbor Solicitations (`SLAAC`/`NDP`).",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.1 Pilot dataset v1.0.0 baseline entry."
+      }
+    },
+    {
+      "canonicalId": "CNX:NET:ARP-SPOOFING",
+      "slug": "arp-spoofing-and-mitigation",
+      "name": "ARP Spoofing and Mitigation",
+      "parentSlug": "address-resolution-protocol-arp",
+      "shortDescription": "Forged gratuitous/unsolicited ARP replies intercepting local traffic via on-path MITM positioning.",
+      "secondaryDomainSlugs": [
+        "offensive-security-and-red-teaming",
+        "defensive-security-and-blue-teaming"
+      ],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 25,
+      "aliases": [{ "alias": "ARP Cache Poisoning", "aliasType": "synonym" }],
+      "revision": {
+        "title": "ARP Spoofing and Mitigation",
+        "summary": "Because standard ARP is stateless and unauthenticated, attackers on a LAN can emit forged ARP replies poisoning victim and gateway neighbor caches.",
+        "bodyMarkdown": "When a host blindly updates its ARP table upon receiving unsolicited ARP Replies ('I am 192.168.1.1 at attacker-MAC'), the attacker silently receives frames destined for the default gateway, forwarding packets onward (`IP forwarding`) to execute transparent on-path sniffing.\n\nSwitches stop ARP poisoning via **DHCP Snooping** (building an authoritative IP-MAC-Port lease table) paired with **Dynamic ARP Inspection (DAI)** dropping unmatching ARP frames, alongside end-to-end TLS encryption.",
+        "learningObjectives": [
+          "Demonstrate how two forged ARP replies position an on-path attacker between host and gateway.",
+          "Configure switch mitigations (DHCP Snooping + Dynamic ARP Inspection) conceptually."
+        ],
+        "sections": [
+          {
+            "id": "poisoning-mechanics",
+            "heading": "Stateless Reply Acceptance",
+            "bodyMarkdown": "Hosts accept replies even without sending prior queries unless explicitly restricted or cross-checked.",
+            "order": 0
+          },
+          {
+            "id": "dai-defense",
+            "heading": "Dynamic ARP Inspection and Static Bindings",
+            "bodyMarkdown": "DAI inspects every untrusted switch-port ARP packet against the trusted DHCP snooping binding table cleanly.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.1 Pilot dataset v1.0.0 baseline entry."
+      }
+    },
+    {
+      "canonicalId": "CNX:NET:VLANS-TRUNKING",
+      "slug": "vlans-and-802-1q-trunking",
+      "name": "VLANs and 802.1Q Trunking",
+      "parentSlug": "link-layer-and-local-area-networking",
+      "shortDescription": "Logically partitioning physical switches into isolated Layer 2 broadcast domains with 4-byte 802.1Q tags.",
+      "secondaryDomainSlugs": ["defensive-security-and-blue-teaming"],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 25,
+      "aliases": [
+        { "alias": "802.1Q", "aliasType": "common_term" },
+        { "alias": "VLAN Hopping", "aliasType": "common_term" }
+      ],
+      "revision": {
+        "title": "VLANs and 802.1Q Trunking",
+        "summary": "IEEE 802.1Q VLANs partition switch ports into separate virtual LANs so traffic stays isolated unless explicitly routed across Layer 3 policy gateways.",
+        "bodyMarkdown": "Virtual LANs insert a 4-byte `802.1Q` header (`VID` 1–4094) inside Ethernet frames crossing trunk links between switches or routers-on-a-stick. Separating guest, workstation, IoT, server, and out-of-band management traffic into distinct VLANs prevents direct L2 ARP/broadcast lateral reachability.\n\nTo eliminate **VLAN hopping** (switch spoofing via DTP or double-tagging across default VLAN 1), disable Dynamic Trunking Protocol (`switchport nonegotiate`), force end-user ports to `access` mode, move unused ports to a parking VLAN, and tag native VLAN traffic.",
+        "learningObjectives": [
+          "Distinguish access ports from tagged 802.1Q trunk ports cleanly.",
+          "Mitigate DTP switch spoofing and double-tagged native VLAN hopping attacks."
+        ],
+        "sections": [
+          {
+            "id": "tagging",
+            "heading": "Access vs Trunk Ports and Native VLANs",
+            "bodyMarkdown": "Access switches strip 802.1Q tags cleanly before delivering frames to workstations.",
+            "order": 0
+          },
+          {
+            "id": "vlan-hardening",
+            "heading": "Preventing VLAN Hopping",
+            "bodyMarkdown": "Avoid leaving user ports in VLAN 1 or dynamic trunk negotiation mode.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.1 Pilot dataset v1.0.0 baseline entry."
+      }
+    },
+    {
+      "canonicalId": "CNX:NET:802-1X-NAC",
+      "slug": "802-1x-port-based-network-access-control",
+      "name": "802.1X Port-Based Network Access Control",
+      "parentSlug": "link-layer-and-local-area-networking",
+      "shortDescription": "Authenticating physical Ethernet and Wi-Fi supplicants via EAP and RADIUS before opening L2 traffic.",
+      "secondaryDomainSlugs": ["identity-and-access-security", "wireless-and-rf-security"],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 25,
+      "aliases": [
+        { "alias": "802.1X", "aliasType": "common_term" },
+        { "alias": "NAC", "aliasType": "acronym" }
+      ],
+      "revision": {
+        "title": "802.1X Port-Based Network Access Control",
+        "summary": "IEEE 802.1X blocks non-authentication traffic at switch ports or Wi-Fi APs until supplicant mutual authentication succeeds against a RADIUS/AAA server.",
+        "bodyMarkdown": "Unauthenticated wall jacks or conference room Ethernet drops expose physical corporate LANs to rogue laptop plugs. With 802.1X, three roles interact: **Supplicant** (endpoint), **Authenticator** (switch/AP), and **Authentication Server** (RADIUS/PKI).\n\nUntil EAP-TLS certificate exchange succeeds cleanly, the port restricts traffic strictly to EAPOL frames, optionally assigning dynamic VLANs or quarantining unknown devices.",
+        "learningObjectives": [
+          "Identify Supplicant, Authenticator, and Authentication Server roles in 802.1X.",
+          "Prefer certificate-backed EAP-TLS over weak MAC Authentication Bypass (MAB)."
+        ],
+        "sections": [
+          {
+            "id": "eap-flow",
+            "heading": "EAPOL Port Gatekeeper Flow",
+            "bodyMarkdown": "Controlled virtual port states shift from unauthorized (EAPOL-only) to authorized upon RADIUS Accept.",
+            "order": 0
+          },
+          {
+            "id": "mab-limits",
+            "heading": "Why MAC Authentication Bypass Must Be Tightly Isolated",
+            "bodyMarkdown": "Legacy printers lacking 802.1X fall back to MAB, requiring narrow ACLs and restricted device VLANs so spoofed printer MACs stay contained.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.1 Pilot dataset v1.0.0 baseline entry."
+      }
+    },
+    {
+      "canonicalId": "CNX:NET:IP-ROUTING",
+      "slug": "internet-protocol-addressing-and-routing",
+      "name": "Internet Protocol Addressing and Routing",
+      "parentSlug": null,
+      "shortDescription": "Global Layer 3 packet addressing, CIDR prefixes, IPv4/IPv6 headers, NAT boundaries, and BGP routing security.",
+      "secondaryDomainSlugs": ["defensive-security-and-blue-teaming"],
+      "difficulty": "beginner",
+      "estimatedMinutes": 45,
+      "aliases": [{ "alias": "Layer 3 Routing", "aliasType": "common_term" }],
+      "revision": {
+        "title": "Internet Protocol Addressing and Routing",
+        "summary": "IP provides connectionless best-effort global host addressing and hop-by-hop longest-prefix packet forwarding across autonomous networks.",
+        "bodyMarkdown": "Where Ethernet moves frames across local links, the Internet Protocol (`IPv4` / `IPv6`) identifies source and destination endpoints globally and passes packets across router hops via routing tables and Time-to-Live (`TTL`/`Hop Limit`) counters.\n\nSecurity architecture hinges directly on IP boundaries: RFC 1918 private addresses, cloud link-local metadata (`169.254.169.254`), SSRF IP allow/block validation, and BGP inter-domain route verification.",
+        "learningObjectives": [
+          "Trace hop-by-hop longest-prefix IP packet forwarding and TTL decrementing.",
+          "Identify special-purpose reserved, loopback, private, and link-local IP ranges."
+        ],
+        "sections": [
+          {
+            "id": "longest-prefix",
+            "heading": "Longest-Prefix Matching Forwarding",
+            "bodyMarkdown": "Routers select the most specific matching CIDR route (`/28` beats `/24` which beats `0.0.0.0/0` default route).",
+            "order": 0
+          },
+          {
+            "id": "special-ranges",
+            "heading": "Reserved & SSRF-Sensitive IP Ranges",
+            "bodyMarkdown": "RFC 6890 registers non-globally-routable IPv4/IPv6 ranges (`127.0.0.0/8`, `10.0.0.0/8`, `169.254.0.0/16`, `::1`, `fc00::/7`).",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.1 Pilot dataset v1.0.0 baseline entry."
+      }
+    },
+    {
+      "canonicalId": "CNX:NET:IPV4-SUBNETTING",
+      "slug": "ipv4-addressing-and-subnetting",
+      "name": "IPv4 Addressing and Subnetting",
+      "parentSlug": "internet-protocol-addressing-and-routing",
+      "shortDescription": "32-bit dotted-decimal addresses, network/host masks, broadcast bounds, and RFC 1918 private space.",
+      "secondaryDomainSlugs": [],
+      "difficulty": "beginner",
+      "estimatedMinutes": 30,
+      "aliases": [{ "alias": "Subnetting", "aliasType": "common_term" }],
+      "revision": {
+        "title": "IPv4 Addressing and Subnetting",
+        "summary": "IPv4 assigns 32-bit identifiers split cleanly by a subnet mask into shared network prefix bits and local host bits.",
+        "bodyMarkdown": "An IPv4 address comprises 4 octets (`32` bits). Performing bitwise AND between IP and subnet mask isolates the network ID; the all-zero host address identifies the network and all-ones identifies the subnet broadcast (yielding `2^h - 2` usable hosts per traditional subnet, except RFC 3021 `/31` point-to-point links).\n\nNotice also alternative IPv4 parser pitfalls: legacy `inet_aton` accepts decimal integer (`2130706433`), octal (`0177.0.0.1`), and shorthand (`127.1`) forms that often bypass naive dotted-quad SSRF filters!",
+        "learningObjectives": [
+          "Compute network address, broadcast address, first/last host, and host count for any IPv4 mask.",
+          "Explain alternative IPv4 numeric representations (`0177`, `127.1`, `2130706433`) that evade weak SSRF regexes."
+        ],
+        "sections": [
+          {
+            "id": "binary-boundaries",
+            "heading": "Network, Host, and Broadcast Calculation",
+            "bodyMarkdown": "Subtracting mask bits from 32 leaves `h` host bits; e.g., `/26` leaves 6 host bits -> 64 total addresses (62 usable hosts).",
+            "order": 0
+          },
+          {
+            "id": "rfc1918",
+            "heading": "Private Address Allocation and SSRF Bypass Parsing",
+            "bodyMarkdown": "Use RFC 1918 blocks (`10.0.0.0/8`, `172.16.0.0/12`, `192.168.0.0/16`) internally and reject shorthand/octal IP literals cleanly before validation.",
+            "order": 1
+          }
+        ],
+        "examples": [
+          {
+            "title": "IPv4 /26 Subnet Calculation (192.0.2.64/26)",
+            "description": "Block size = 2^(32-26) = 64 addresses.",
+            "code": "Network ID : 192.0.2.64\nFirst Host : 192.0.2.65\nLast Host  : 192.0.2.126\nBroadcast  : 192.0.2.127\nMask       : 255.255.255.192",
+            "language": "text"
+          }
+        ],
+        "changeSummary": "M12.1 Pilot dataset v1.0.0 baseline entry."
+      }
+    },
+    {
+      "canonicalId": "CNX:NET:CIDR",
+      "slug": "cidr-notation-and-prefix-aggregation",
+      "name": "CIDR Notation and Prefix Aggregation",
+      "parentSlug": "internet-protocol-addressing-and-routing",
+      "shortDescription": "Variable-length `/prefix` routing eliminating rigid Class A/B/C boundaries and summarizing BGP prefixes.",
+      "secondaryDomainSlugs": [],
+      "difficulty": "beginner",
+      "estimatedMinutes": 20,
+      "aliases": [{ "alias": "CIDR", "aliasType": "acronym" }],
+      "revision": {
+        "title": "CIDR Notation and Prefix Aggregation",
+        "summary": "Classless Inter-Domain Routing (RFC 4632) uses bit-length prefixes (`/0`–`/32`, `/0`–`/128`) for flexible Variable-Length Subnet Masking and route summarization.",
+        "bodyMarkdown": "CIDR replaced wasteful legacy Class A/B/C boundaries so networks allocate exact power-of-two blocks (`/29` for 6 servers, `/27` for 30, `/24` for 254) and routers aggregate adjacent blocks into single supernet routes.\n\nIn firewall ACLs and cloud security groups, overly broad CIDRs (`0.0.0.0/0` on SSH/RDP or admin ports) expose management planes directly across the public internet.",
+        "learningObjectives": [
+          "Summarize contiguous subnets cleanly into minimal covering CIDR supernets.",
+          "Audit cloud security-group ingress rules against overly broad CIDR prefixes."
+        ],
+        "sections": [
+          {
+            "id": "vlsm",
+            "heading": "Variable-Length Subnet Masking (VLSM)",
+            "bodyMarkdown": "Allocating largest subnets first cleanly avoids overlapping CIDR blocks inside a VPC or campus network.",
+            "order": 0
+          },
+          {
+            "id": "acl-hygiene",
+            "heading": "Least-Privilege Prefix Rules",
+            "bodyMarkdown": "Restrict sensitive admin subnets cleanly (`10.20.4.0/28` or explicit bastion `/32`) rather than whole `/16` VPCs.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.1 Pilot dataset v1.0.0 baseline entry."
+      }
+    },
+    {
+      "canonicalId": "CNX:NET:IPV6",
+      "slug": "ipv6-addressing-architecture",
+      "name": "IPv6 Addressing Architecture",
+      "parentSlug": "internet-protocol-addressing-and-routing",
+      "shortDescription": "128-bit hexadecimal internet addressing, SLAAC, extension headers, and IPv4-mapped SSRF risks.",
+      "secondaryDomainSlugs": [],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 30,
+      "aliases": [{ "alias": "IPv6", "aliasType": "acronym" }],
+      "revision": {
+        "title": "IPv6 Addressing Architecture",
+        "summary": "RFC 8200 defines 128-bit IPv6 headers removing checksums and router fragmentation while adding ::/128, ::1, Link-Local fe80::/10, ULA fc00::/7, and Global 2000::/3.",
+        "bodyMarkdown": "Even organizations running 'IPv4-only' networks often enable dual-stack link-local `fe80::/10` or localhost `::1` silently on every OS interface. Ignoring IPv6 exposes critical blind spots: unmonitored rogue ICMPv6 Router Advertisements (mitigated by RA Guard) and SSRF bypasses using `[::1]`, `[0:0::1]`, `[::ffff:127.0.0.1]`, or NAT64 `[64:ff9b::169.254.169.254]`!\n\nSecurity validators must canonicalize and inspect all IPv6 transition prefixes explicitly.",
+        "learningObjectives": [
+          "Recognize core IPv6 address scopes (`::1`, `fe80::/10`, `fc00::/7`, `2000::/3`).",
+          "Identify dual-stack IPv6 blind spots and IPv4-mapped/NAT64 SSRF bypass payloads."
+        ],
+        "sections": [
+          {
+            "id": "address-compression",
+            "heading": "Hextet Notation, Zero Compression, and Scopes",
+            "bodyMarkdown": "Double-colon `::` compresses contiguous zero hextets once per address (`2001:db8::1`).",
+            "order": 0
+          },
+          {
+            "id": "dual-stack-risks",
+            "heading": "Dual-Stack Firewalls and IPv6-Encoded IPv4 SSRF",
+            "bodyMarkdown": "Filtering only dotted IPv4 strings while resolving `AAAA` or `::ffff:127.0.0.1` allows trivial perimeter escapes.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.1 Pilot dataset v1.0.0 baseline entry."
+      }
+    },
+    {
+      "canonicalId": "CNX:NET:ICMP",
+      "slug": "icmp-diagnostics-and-risks",
+      "name": "ICMP Diagnostics and Risks",
+      "parentSlug": "internet-protocol-addressing-and-routing",
+      "shortDescription": "Layer 3 control/diagnostic signaling (`ping`, `traceroute`, Path MTU) and covert tunneling/flood considerations.",
+      "secondaryDomainSlugs": ["defensive-security-and-blue-teaming"],
+      "difficulty": "beginner",
+      "estimatedMinutes": 20,
+      "aliases": [{ "alias": "ICMP", "aliasType": "acronym" }],
+      "revision": {
+        "title": "ICMP Diagnostics and Risks",
+        "summary": "ICMP reports routing unreachability, TTL expiry, and fragmentation-needed errors cleanly while supporting `ping` (`Echo Request/Reply`).",
+        "bodyMarkdown": "Blocking ALL ICMP blindly breaks Path MTU Discovery (`Packet Too Big` / Type 3 Code 4 in IPv4, Type 2 in IPv6), causing silent TCP blackholing across VPN tunnels.\n\nInstead of blanket drops, permit essential error types (`Destination Unreachable`, `Time Exceeded`, IPv6 `NDP`) rate-limited cleanly at borders while blocking legacy dangerous types (`ICMP Redirect`) and monitoring oversized ICMP payload tunneling.",
+        "learningObjectives": [
+          "Explain why blindly dropping all ICMP breaks Path MTU Discovery.",
+          "Mitigate ICMP Redirect attacks and detect anomalous ICMP covert data tunneling."
+        ],
+        "sections": [
+          {
+            "id": "pmtud",
+            "heading": "Diagnostics and Path MTU Discovery",
+            "bodyMarkdown": "When a Don't-Fragment packet exceeds a hop link's MTU, routers return ICMP Fragmentation Needed so senders shrink MSS cleanly.",
+            "order": 0
+          },
+          {
+            "id": "icmp-security",
+            "heading": "Filtering Redirects vs Essential Error Messages",
+            "bodyMarkdown": "Drop unsolicited ICMP Type 5 Redirects globally while permitting rate-limited Echo and PMTUD errors.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.1 Pilot dataset v1.0.0 baseline entry."
+      }
+    },
+    {
+      "canonicalId": "CNX:NET:NAT",
+      "slug": "network-address-translation-nat",
+      "name": "Network Address Translation (NAT)",
+      "parentSlug": "internet-protocol-addressing-and-routing",
+      "shortDescription": "Rewriting private source/destination IPs and ports across boundary routers cleanly with state tables.",
+      "secondaryDomainSlugs": [],
+      "difficulty": "beginner",
+      "estimatedMinutes": 20,
+      "aliases": [
+        { "alias": "NAT", "aliasType": "acronym" },
+        { "alias": "PAT", "aliasType": "acronym" }
+      ],
+      "revision": {
+        "title": "Network Address Translation (NAT)",
+        "summary": "NAT and Port Address Translation (PAT/NAPT) map private internal endpoints onto shared public IPs via stateful translation tables.",
+        "bodyMarkdown": "Conserving scarce IPv4 addresses, enterprise routers and cloud NAT gateways map internal `(private_ip, src_port)` tuples onto `(public_ip, mapped_port)` outbound flows. Crucially: **NAT is NOT a firewall substitute**—though unsolicited inbound traffic finds no mapping, misconfigured hairpinning/UPnP or outbound C2 channels traverse NAT effortlessly.\n\nLog NAT translation bindings cleanly (`src_ip:port -> translated_ip:port + timestamp`) so DFIR teams can attribute shared-gateway activity back to specific internal hosts.",
+        "learningObjectives": [
+          "Trace outbound NAPT source rewriting and return-packet destination restoration.",
+          "Explain why NAT logging is critical for internal DFIR attribution behind shared gateways."
+        ],
+        "sections": [
+          {
+            "id": "pat-tables",
+            "heading": "Many-to-One Port Address Translation",
+            "bodyMarkdown": "Tracking both port and 5-tuple permits thousands of internal clients to share one egress IP cleanly.",
+            "order": 0
+          },
+          {
+            "id": "nat-forensics",
+            "heading": "NAT vs Firewall Security & Telemetry",
+            "bodyMarkdown": "Always log egress NAT bindings and disable UPnP/NAT-PMP auto-port-forwarding inside enterprise environments.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.1 Pilot dataset v1.0.0 baseline entry."
+      }
+    },
+    {
+      "canonicalId": "CNX:NET:BGP",
+      "slug": "border-gateway-protocol-bgp",
+      "name": "Border Gateway Protocol (BGP)",
+      "parentSlug": "internet-protocol-addressing-and-routing",
+      "shortDescription": "Inter-Autonomous System path-vector routing unifying the global internet backbone over TCP port 179.",
+      "secondaryDomainSlugs": ["defensive-security-and-blue-teaming"],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 30,
+      "aliases": [{ "alias": "BGP", "aliasType": "acronym" }],
+      "revision": {
+        "title": "Border Gateway Protocol (BGP)",
+        "summary": "BGP-4 (RFC 4271) exchanges network reachability prefixes (`AS_PATH`) across independent Autonomous Systems, forming the routing fabric of the internet.",
+        "bodyMarkdown": "Operating over reliable TCP port 179, BGP peers advertise CIDR prefixes paired with Autonomous System paths (`AS_PATH`) and local routing policies rather than raw link speeds. Because classic BGP trusted peer announcements unconditionally, accidental fat-finger leaks or malicious announcements ('BGP hijacks') can silently blackhole or divert global internet traffic through an unauthorized AS.\n\nSession hardening combines TCP-AO / GTSM (TTL security), IRR prefix-list filtering, and cryptographic RPKI validation.",
+        "learningObjectives": [
+          "Explain Autonomous Systems, AS_PATH loop prevention, and best-path selection cleanly.",
+          "Distinguish BGP route leaks from deliberate more-specific prefix hijacks."
+        ],
+        "sections": [
+          {
+            "id": "ebgp-ibgp",
+            "heading": "Autonomous Systems and Path-Vector Rules",
+            "bodyMarkdown": "Routers discard any received BGP update containing their own AS number inside `AS_PATH`, guaranteeing loop-free inter-domain routing.",
+            "order": 0
+          },
+          {
+            "id": "bgp-hijacks",
+            "heading": "Prefix Hijacking Mechanics",
+            "bodyMarkdown": "Because routers favor longer prefixes (`/24` over legitimate `/22`), an attacker announcing a `/24` sub-prefix attracts global traffic effortlessly.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.1 Pilot dataset v1.0.0 baseline entry."
+      }
+    },
+    {
+      "canonicalId": "CNX:NET:RPKI",
+      "slug": "rpki-route-origin-validation",
+      "name": "RPKI Route Origin Validation",
+      "parentSlug": "border-gateway-protocol-bgp",
+      "shortDescription": "Cryptographically binding IP prefixes to authorized originating AS numbers via Regional Internet Registry ROAs.",
+      "secondaryDomainSlugs": ["cryptography-and-post-quantum-cryptography"],
+      "difficulty": "advanced",
+      "estimatedMinutes": 25,
+      "aliases": [
+        { "alias": "RPKI", "aliasType": "acronym" },
+        { "alias": "ROA", "aliasType": "acronym" }
+      ],
+      "revision": {
+        "title": "RPKI Route Origin Validation",
+        "summary": "Resource Public Key Infrastructure (RPKI) lets prefix holders sign Route Origin Authorizations (ROAs) so routers drop invalid BGP hijacks automatically.",
+        "bodyMarkdown": "Under RPKI (RFC 6480 / RFC 6811), prefix owners publish cryptographically signed Route Origin Authorizations (`ROAs`) linking exact prefixes (`maxLength`) to valid originating AS numbers. Edge routers synchronize validated cache payloads (`RTR`) cleanly and classify BGP announcements as `Valid`, `NotFound`, or `Invalid`.\n\nDropping RPKI-`Invalid` announcements rejects unauthorized prefix-origin hijacks globally while maintaining compatibility via `NotFound`.",
+        "learningObjectives": [
+          "Describe ROAs and how BGP routers evaluate Valid, Invalid, and NotFound states.",
+          "Recognize that ROV checks origin AS integrity while BGPsec/ASPA address full AS_PATH validation."
+        ],
+        "sections": [
+          {
+            "id": "roa-validation",
+            "heading": "Route Origin Authorizations and ROV Enforcement",
+            "bodyMarkdown": "Setting exact `maxLength` in ROAs closes sub-prefix hijacking gaps (`announced /24` rejected against strict `/22` ROA).",
+            "order": 0
+          },
+          {
+            "id": "path-limits",
+            "heading": "Limits of Origin-Only Validation",
+            "bodyMarkdown": "ROV validates the rightmost origin AS; protecting full intermediate AS paths motivates complementary mechanisms such as ASPA.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.1 Pilot dataset v1.0.0 baseline entry."
+      }
+    },
+    {
+      "canonicalId": "CNX:NET:TRANSPORT-PROTOCOLS",
+      "slug": "transport-layer-protocols",
+      "name": "Transport Layer Protocols",
+      "parentSlug": null,
+      "shortDescription": "End-to-end host multiplexing via ports across connection-oriented TCP, stateless UDP, and encrypted QUIC.",
+      "secondaryDomainSlugs": [],
+      "difficulty": "beginner",
+      "estimatedMinutes": 35,
+      "aliases": [{ "alias": "Layer 4 Transport", "aliasType": "common_term" }],
+      "revision": {
+        "title": "Transport Layer Protocols",
+        "summary": "Transport protocols multiplex concurrent network applications using 16-bit port numbers (`0–65535`) and provide either reliable ordered delivery or low-latency datagrams.",
+        "bodyMarkdown": "While IP addresses identify network interfaces, transport protocols address individual operating-system sockets cleanly via 5-tuples `(proto, src_ip, src_port, dst_ip, dst_port)`.\n\nWell-known ports (`0–1023`), registered ports (`1024–49151`), and dynamic ephemeral ports (`49152–65535`) organize service endpoints while CyberNexus's Port Reference utility covers security auditing of exposed TCP/UDP services.",
+        "learningObjectives": [
+          "Define a transport 5-tuple and distinguish well-known vs ephemeral port ranges.",
+          "Select cleanly between TCP, UDP, and QUIC based on reliability, ordering, and latency constraints."
+        ],
+        "sections": [
+          {
+            "id": "multiplexing",
+            "heading": "Port Multiplexing and Ephemeral Ports",
+            "bodyMarkdown": "OS kernels randomly pick ephemeral source ports cleanly during outbound connections to frustrate off-path spoofing.",
+            "order": 0
+          },
+          {
+            "id": "comparison",
+            "heading": "Choosing TCP vs UDP vs QUIC",
+            "bodyMarkdown": "TCP offers ordered reliable byte streams, UDP sends bare minimal datagrams, and QUIC unifies multiplexed congestion-controlled streams inside mandatory TLS 1.3.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.1 Pilot dataset v1.0.0 baseline entry."
+      }
+    },
+    {
+      "canonicalId": "CNX:NET:TCP",
+      "slug": "transmission-control-protocol",
+      "name": "Transmission Control Protocol (TCP)",
+      "parentSlug": "transport-layer-protocols",
+      "shortDescription": "Connection-oriented reliable full-duplex byte stream standard (RFC 9293) with flow and congestion control.",
+      "secondaryDomainSlugs": ["defensive-security-and-blue-teaming"],
+      "difficulty": "beginner",
+      "estimatedMinutes": 40,
+      "aliases": [
+        { "alias": "TCP", "aliasType": "acronym" },
+        { "alias": "RFC 9293", "aliasType": "common_term" }
+      ],
+      "revision": {
+        "title": "Transmission Control Protocol (TCP)",
+        "summary": "TCP provides reliable, ordered, full-duplex byte-stream transport over IP networks using Initial Sequence Numbers, ACKs, flow control windows, and state machines.",
+        "bodyMarkdown": "Updated in RFC 9293 (obsoleting historic RFC 793), TCP guarantees applications see an uncorrupted ordered byte stream despite underlying packet loss, duplication, or reordering. Notice TCP exposes no explicit message boundaries—application protocols (`HTTP`, `TLS`, length-prefixed framing) must frame messages explicitly across consecutive `recv()` buffers.\n\nRandomizing Initial Sequence Numbers (`ISNs` per RFC 6528) prevents blind off-path TCP injection and session hijacking.",
+        "learningObjectives": [
+          "Explain TCP byte-stream semantics (absence of preserved `send()` message boundaries).",
+          "Connect ISN cryptographic randomization cleanly to off-path spoofing resistance."
+        ],
+        "sections": [
+          {
+            "id": "header-semantics",
+            "heading": "Byte Streams vs Preserved Datagram Boundaries",
+            "bodyMarkdown": "Two `send()` calls on a TCP socket may merge cleanly into one segment or split across three `recv()` buffers.",
+            "order": 0
+          },
+          {
+            "id": "flow-congestion",
+            "heading": "Flow Control vs Congestion Control",
+            "bodyMarkdown": "Receiver `rwnd` protects receiver buffers from overflow while sender `cwnd` adapts dynamically to intermediate bottleneck packet loss.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.1 Pilot dataset v1.0.0 baseline entry."
+      }
+    },
+    {
+      "canonicalId": "CNX:NET:TCP-HANDSHAKE",
+      "slug": "tcp-three-way-handshake",
+      "name": "TCP Three-Way Handshake",
+      "parentSlug": "transmission-control-protocol",
+      "shortDescription": "Three-packet `SYN -> SYN-ACK -> ACK` exchange synchronizing bidirectional Initial Sequence Numbers before data transfer.",
+      "secondaryDomainSlugs": [],
+      "difficulty": "beginner",
+      "estimatedMinutes": 20,
+      "aliases": [{ "alias": "SYN-ACK Handshake", "aliasType": "common_term" }],
+      "revision": {
+        "title": "TCP Three-Way Handshake",
+        "summary": "The TCP three-way handshake (`SYN`, `SYN+ACK`, `ACK`) verifies bidirectional reachability and exchanges initial sequence numbers prior to `ESTABLISHED` state.",
+        "bodyMarkdown": "A client initiates connection from `CLOSED` -> `SYN_SENT` with a randomized `ISN_c`. The server enters `SYN_RCVD`, returning `SYN+ACK` carrying `ack = ISN_c + 1` and its own `ISN_s`. Receiving the final `ACK` (`ack = ISN_s + 1`) proves the client genuinely owns its claimed source IP (stopping blind source-spoofing unless on-path!), transitioning both peers to `ESTABLISHED`.\n\nWait: port scanners (`nmap -sS`) leverage SYN-only half-open probes—detecting `SYN+ACK` (`open`) vs `RST` (`closed`) without completing the handshake!",
+        "learningObjectives": [
+          "Trace sequence and acknowledgment numbers cleanly through `SYN`, `SYN+ACK`, and `ACK`.",
+          "Explain why completing the three-way handshake confirms return-path IP ownership."
+        ],
+        "sections": [
+          {
+            "id": "state-walk",
+            "heading": "Sequence Number Synchronization",
+            "bodyMarkdown": "Both `SYN` and `FIN` consume exactly 1 logical sequence number even with zero payload bytes.",
+            "order": 0
+          },
+          {
+            "id": "port-scanning",
+            "heading": "Half-Open Scanning and SYN Backlog",
+            "bodyMarkdown": "Half-open `SYN_RCVD` entries consume listen backlog (`somaxconn`) until ACKed, motivating SYN Cookies under flood.",
+            "order": 1
+          }
+        ],
+        "examples": [
+          {
+            "title": "TCP Three-Way Sequence Progression",
+            "description": "Synchronizing ISN_c = 1000 and ISN_s = 5000.",
+            "code": "Client -> Server : SYN     (Seq=1000)\nServer -> Client : SYN+ACK (Seq=5000, Ack=1001)\nClient -> Server : ACK     (Seq=1001, Ack=5001)  [ESTABLISHED]",
+            "language": "text"
+          }
+        ],
+        "changeSummary": "M12.1 Pilot dataset v1.0.0 baseline entry."
+      }
+    },
+    {
+      "canonicalId": "CNX:NET:TCP-SEQ-WINDOW",
+      "slug": "tcp-sequence-numbers-and-windowing",
+      "name": "TCP Sequence Numbers and Windowing",
+      "parentSlug": "transmission-control-protocol",
+      "shortDescription": "32-bit byte-offset tracking, cumulative acknowledgments, sliding windows, and SACK recovery.",
+      "secondaryDomainSlugs": [],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 25,
+      "aliases": [{ "alias": "Sliding Window", "aliasType": "common_term" }],
+      "revision": {
+        "title": "TCP Sequence Numbers and Windowing",
+        "summary": "Sequence and cumulative ACK numbers order bytes cleanly, while advertised Window Size and Window Scale let senders pipeline megabytes in flight.",
+        "bodyMarkdown": "Rather than stopping for an ACK per packet, TCP uses a sliding window (`Window Size * 2^WindowScale`) allowing multiple segments in flight simultaneously across high bandwidth-delay links.\n\nIf an attacker injects segments guessing valid `(Seq, Ack)` within the current receive window, peers reset or accept spoofed payloads—making cryptographically unpredictable ISNs and exact sequence validation inside firewalls mandatory.",
+        "learningObjectives": [
+          "Interpret TCP Window Size, Window Scaling options, and Selective ACKs (SACK) in PCAPs.",
+          "Identify out-of-window drops vs in-window RST injection threats."
+        ],
+        "sections": [
+          {
+            "id": "sliding-window",
+            "heading": "Window Scaling and In-Flight Bytes",
+            "bodyMarkdown": "RFC 7323 window scale shifts extend 16-bit windows up to 1 GiB for high-latency WAN links.",
+            "order": 0
+          },
+          {
+            "id": "sack",
+            "heading": "Fast Retransmit and Selective Acknowledgments",
+            "bodyMarkdown": "SACK blocks pinpoint missing segments explicitly so only dropped chunks retransmit instead of entire windows.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.1 Pilot dataset v1.0.0 baseline entry."
+      }
+    },
+    {
+      "canonicalId": "CNX:NET:TCP-FLAGS",
+      "slug": "tcp-flags-syn-ack-fin-rst",
+      "name": "TCP Flags (SYN, ACK, FIN, RST)",
+      "parentSlug": "transmission-control-protocol",
+      "shortDescription": "Control bitfield managing session lifecycle (`SYN`, `ACK`, `FIN`, `RST`, `PSH`, `URG`, `ECE`, `CWR`).",
+      "secondaryDomainSlugs": ["defensive-security-and-blue-teaming"],
+      "difficulty": "beginner",
+      "estimatedMinutes": 20,
+      "aliases": [{ "alias": "TCP Control Bits", "aliasType": "synonym" }],
+      "revision": {
+        "title": "TCP Flags (SYN, ACK, FIN, RST)",
+        "summary": "TCP header control bits govern connection setup (`SYN`), acknowledgment (`ACK`), flush (`PSH`), graceful close (`FIN`), and immediate abort (`RST`).",
+        "bodyMarkdown": "Inspecting flag combinations in packet captures or firewall rules rapidly reveals abnormal traffic: normal sessions use `SYN`, `SYN+ACK`, `ACK`, `PSH+ACK`, `FIN+ACK`, or `RST`. Unusual malformed combinations (`FIN+URG+PSH` Xmas scans, flagless `NULL` packets, or `SYN+FIN`) signal reconnaissance probes or firewall evasion attempts.\n\nStateful firewalls and IDS rules routinely flag impossible flag combinations cleanly as invalid.",
+        "learningObjectives": [
+          "Explain normal semantics of `SYN`, `ACK`, `PSH`, `FIN`, and `RST` packets.",
+          "Spot anomalous scan combinations (`NULL`, `FIN`, `Xmas`, `SYN+FIN`) during PCAP analysis."
+        ],
+        "sections": [
+          {
+            "id": "flag-roles",
+            "heading": "Lifecycle Control Bit Roles",
+            "bodyMarkdown": "`PSH` signals receivers to push buffered bytes upstream immediately; `RST` drops connection state instantaneously.",
+            "order": 0
+          },
+          {
+            "id": "evasion-scans",
+            "heading": "Abnormal Flag Signatures in Recon",
+            "bodyMarkdown": "RFC 793 probes (`FIN`-only or Xmas against non-stateful systems) elicit `RST` from closed ports while open ports stay silent.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.1 Pilot dataset v1.0.0 baseline entry."
+      }
+    },
+    {
+      "canonicalId": "CNX:NET:TCP-TERMINATION",
+      "slug": "tcp-graceful-termination",
+      "name": "TCP Graceful Termination",
+      "parentSlug": "transmission-control-protocol",
+      "shortDescription": "Four-way half-close `FIN/ACK` teardown, `CLOSE_WAIT` leaks, and `TIME_WAIT` duplicate protection.",
+      "secondaryDomainSlugs": [],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 20,
+      "aliases": [{ "alias": "TIME_WAIT", "aliasType": "common_term" }],
+      "revision": {
+        "title": "TCP Graceful Termination",
+        "summary": "TCP tears down full-duplex directions independently using four-way `FIN`/`ACK` steps and enforces `TIME_WAIT` (`2*MSL`) to prevent stale delayed duplicates.",
+        "bodyMarkdown": "Because TCP carries two independent half-duplex streams, either side calls `shutdown(SHUT_WR)` emitting `FIN`. The peer responds `ACK` (`CLOSE_WAIT`) until finishing pending writes and sending its own `FIN`.\n\nThe active closer holds `TIME_WAIT` for `2 * MSL` (`60–120s`) ensuring late in-flight packets from the old 5-tuple never corrupt a newly opened connection reusing identical ports—explaining why high-churn reverse proxies enable `SO_REUSEADDR` carefully.",
+        "learningObjectives": [
+          "Trace the four-way `FIN -> ACK -> FIN -> ACK` state transitions cleanly.",
+          "Diagnose `CLOSE_WAIT` socket leaks vs benign `TIME_WAIT` port reuse protection."
+        ],
+        "sections": [
+          {
+            "id": "half-close",
+            "heading": "Four-Way Teardown and CLOSE_WAIT Bugs",
+            "bodyMarkdown": "Hundreds of sockets stuck in `CLOSE_WAIT` almost always signal application code forgetting to call `.close()` after peer EOF.",
+            "order": 0
+          },
+          {
+            "id": "time-wait",
+            "heading": "TIME_WAIT Purpose",
+            "bodyMarkdown": "Active connection closers retain `TIME_WAIT` cleanly for two Maximum Segment Lifetimes (`2*MSL`).",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.1 Pilot dataset v1.0.0 baseline entry."
+      }
+    },
+    {
+      "canonicalId": "CNX:NET:UDP",
+      "slug": "user-datagram-protocol",
+      "name": "User Datagram Protocol (UDP)",
+      "parentSlug": "transport-layer-protocols",
+      "shortDescription": "Minimal stateless 8-byte datagram transport preserving message boundaries for DNS, NTP, QUIC, and media.",
+      "secondaryDomainSlugs": [],
+      "difficulty": "beginner",
+      "estimatedMinutes": 20,
+      "aliases": [{ "alias": "UDP", "aliasType": "acronym" }],
+      "revision": {
+        "title": "User Datagram Protocol (UDP)",
+        "summary": "UDP (RFC 768) wraps application messages in an 8-byte header (`src port`, `dst port`, `length`, `checksum`) without connections, ordering, or congestion control.",
+        "bodyMarkdown": "Each UDP packet corresponds 1:1 with a discrete message (`sendmsg`/`recvmsg`) cleanly avoiding head-of-line blocking and handshake latency. However, because UDP maintains zero return-path handshake, unauthenticated UDP services easily fall prey to **source IP spoofing** and **DRDoS reflection/amplification** when short queries elicit huge replies (e.g., open DNS resolvers, NTP `monlist`, Memcached).\n\nApplications building atop UDP must implement explicit pacing, amplification limits (`3x` unvalidated response cap as in QUIC!), and timeouts.",
+        "learningObjectives": [
+          "Contrast UDP's 8-byte stateless datagram model with TCP connection state.",
+          "Explain why UDP enables source-spoofed amplification attacks unless mitigated."
+        ],
+        "sections": [
+          {
+            "id": "udp-header",
+            "heading": "Minimal Header and Boundary Preservation",
+            "bodyMarkdown": "Note UDP checksums are optional in legacy IPv4 yet **strictly mandatory** across IPv6 packets.",
+            "order": 0
+          },
+          {
+            "id": "amplification-risk",
+            "heading": "Source Spoofing and Amplification Hazard",
+            "bodyMarkdown": "Never reflect huge multi-packet replies back to unverified UDP source addresses.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.1 Pilot dataset v1.0.0 baseline entry."
+      }
+    },
+    {
+      "canonicalId": "CNX:NET:QUIC",
+      "slug": "quic-transport-protocol",
+      "name": "QUIC Transport Protocol",
+      "parentSlug": "transport-layer-protocols",
+      "shortDescription": "Encrypted, stream-multiplexed UDP transport standard (RFC 9000) eliminating head-of-line blocking and powering HTTP/3.",
+      "secondaryDomainSlugs": [
+        "web-and-api-security",
+        "cryptography-and-post-quantum-cryptography"
+      ],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 30,
+      "aliases": [{ "alias": "RFC 9000", "aliasType": "common_term" }],
+      "revision": {
+        "title": "QUIC Transport Protocol",
+        "summary": "QUIC runs cleanly atop UDP port 443, integrating TLS 1.3 key exchange in 1-RTT while multiplexing independent loss-isolated streams and connection migration.",
+        "bodyMarkdown": "TCP encrypts only payload data inside TLS while leaving sequence numbers and headers cleartext and coupling multiple HTTP/2 streams behind a single packet-loss queue. QUIC (RFC 9000 + RFC 9001) embeds TLS 1.3 directly into transport setup, encrypts nearly all transport headers against ossification/tampering, eliminates cross-stream head-of-line blocking, and caps unvalidated pre-handshake server replies to `3x` received bytes to kill amplification.\n\nNotice enterprise firewalls inspecting strictly TCP 443 may either fail to apply L7 policies to HTTP/3 UDP 443 or drop QUIC unless explicitly configured.",
+        "learningObjectives": [
+          "Explain how QUIC solves HTTP/2 TCP head-of-line blocking cleanly over UDP.",
+          "Describe QUIC's mandatory TLS 1.3 handshake integration and 3x anti-amplification rule."
+        ],
+        "sections": [
+          {
+            "id": "stream-independence",
+            "heading": "Independent Streams and Connection IDs",
+            "bodyMarkdown": "Opaque Connection IDs keep connections alive transparently when laptops roam cleanly between Wi-Fi and cellular NATs.",
+            "order": 0
+          },
+          {
+            "id": "ops-visibility",
+            "heading": "Security Telemetry Impact of Encrypted Transport Headers",
+            "bodyMarkdown": "NetOps teams adjust visibility strategies cleanly using endpoint/proxy logs since wire-level packet numbers are encrypted.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.1 Pilot dataset v1.0.0 baseline entry."
+      }
+    },
+    {
+      "canonicalId": "CNX:NET:DNS",
+      "slug": "domain-name-system-dns",
+      "name": "Domain Name System (DNS)",
+      "parentSlug": null,
+      "shortDescription": "Distributed hierarchical naming directory resolving domains to IPs, mail exchangers, and security policies.",
+      "secondaryDomainSlugs": [
+        "defensive-security-and-blue-teaming",
+        "threat-intelligence-and-osint",
+        "web-and-api-security"
+      ],
+      "difficulty": "beginner",
+      "estimatedMinutes": 40,
+      "aliases": [
+        { "alias": "DNS", "aliasType": "acronym" },
+        { "alias": "RFC 1034", "aliasType": "common_term" }
+      ],
+      "revision": {
+        "title": "Domain Name System (DNS)",
+        "summary": "DNS translates hierarchical domain names into network records (`A`, `AAAA`, `CNAME`, `MX`, `TXT`, `NS`) via distributed caching resolvers and authoritative zones.",
+        "bodyMarkdown": "Specified originally across RFC 1034/1035, DNS underlies virtually every network connection, certificate ACME challenge (`_acme-challenge`), email authentication (`SPF`, `DKIM`, `DMARC`), and C2 beacon channel. Traditional plaintext DNS runs over UDP/TCP port 53 without integrity or privacy.\n\nDefenders monitor passive/recursive DNS logs closely for DGA domains, newly observed domains, fast-flux IPs, and DNS exfiltration tunnels, while deploying DNSSEC and DoH/DoT.",
+        "learningObjectives": [
+          "Differentiate stub resolvers, recursive caching resolvers, and authoritative nameservers.",
+          "Explain DNS roles in service discovery, email security, and network detection telemetry."
+        ],
+        "sections": [
+          {
+            "id": "zone-delegation",
+            "heading": "Delegation Hierarchy (Root -> TLD -> Authoritative)",
+            "bodyMarkdown": "Each zone authority delegates subdomains cleanly via `NS` records with caching bound by per-record `TTL`.",
+            "order": 0
+          },
+          {
+            "id": "dns-telemetry",
+            "heading": "DNS as a Critical Defender Telemetry Plane",
+            "bodyMarkdown": "Protective DNS resolvers (`PDNS`) block known malware and phishing resolutions at resolution time cleanly across endpoints.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.1 Pilot dataset v1.0.0 baseline entry."
+      }
+    },
+    {
+      "canonicalId": "CNX:NET:DNS-RECURSIVE",
+      "slug": "dns-recursive-resolution-hierarchy",
+      "name": "DNS Recursive Resolution Hierarchy",
+      "parentSlug": "domain-name-system-dns",
+      "shortDescription": "Step-by-step iterative referrals from root `.` to TLD and authoritative servers.",
+      "secondaryDomainSlugs": [],
+      "difficulty": "beginner",
+      "estimatedMinutes": 20,
+      "aliases": [{ "alias": "Recursive Resolver", "aliasType": "common_term" }],
+      "revision": {
+        "title": "DNS Recursive Resolution Hierarchy",
+        "summary": "Stub clients delegate full resolution cleanly to recursive caching resolvers, which follow iterative referrals starting at root `.` down to authoritative zones.",
+        "bodyMarkdown": "When a browser looks up `api.example.org`, the local OS stub queries its configured recursive resolver. On cache miss, the recursive resolver iteratively queries a Root server (referral to `.org`), then `.org` TLD servers (referral to `ns1.example.org`), and finally fetches the exact answer.\n\nNotice **QNAME Minimization (RFC 9156)**: privacy-hardened resolvers send only minimal labels (`org` to root, not the full subdomain!) at upper tiers.",
+        "learningObjectives": [
+          "Trace iterative root -> TLD -> authoritative queries vs stub recursive lookups.",
+          "Explain QNAME Minimization privacy benefits at upper DNS tiers."
+        ],
+        "sections": [
+          {
+            "id": "recursion-vs-iteration",
+            "heading": "Stub Recursion vs Resolver Iteration",
+            "bodyMarkdown": "Authoritative servers must refuse public recursive lookups (`open resolver` hardening) to prevent reflection abuse.",
+            "order": 0
+          },
+          {
+            "id": "qname-minimization",
+            "heading": "QNAME Minimization",
+            "bodyMarkdown": "Sending full FQDNs unnecessarily to root/TLD servers leaks browsing subpaths across infrastructure.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.1 Pilot dataset v1.0.0 baseline entry."
+      }
+    },
+    {
+      "canonicalId": "CNX:NET:DNS-RECORDS",
+      "slug": "dns-resource-records",
+      "name": "DNS Resource Records (A, AAAA, MX, TXT, CNAME)",
+      "parentSlug": "domain-name-system-dns",
+      "shortDescription": "Typed DNS zone entries (`A`, `AAAA`, `CNAME`, `MX`, `TXT`, `NS`, `PTR`, `CAA`) and subdomain takeover hazards.",
+      "secondaryDomainSlugs": ["web-and-api-security"],
+      "difficulty": "beginner",
+      "estimatedMinutes": 25,
+      "aliases": [{ "alias": "DNS Records", "aliasType": "common_term" }],
+      "revision": {
+        "title": "DNS Resource Records (A, AAAA, MX, TXT, CNAME)",
+        "summary": "DNS zones publish typed Resource Records mapping names to IP addresses (`A`/`AAAA`), canonical aliases (`CNAME`), mail exchangers (`MX`), policies (`TXT`), and CA authorization (`CAA`).",
+        "bodyMarkdown": "Each record serves specialized infrastructure roles: `A` (`IPv4`), `AAAA` (`IPv6`), `CNAME` (alias delegation), `MX` (SMTP routing), `NS` (zone authority), `PTR` (reverse IP lookup), `TXT` (SPF/DMARC/verification tokens), and `CAA` (restricting which Certificate Authorities may issue TLS certs!).\n\nLeaving a **dangling `CNAME`** pointing to an unclaimed cloud SaaS endpoint (`*.github.io`, S3 bucket, Azure endpoint) causes **Subdomain Takeover** allowing attackers to serve valid XSS/phishing under your trusted domain.",
+        "learningObjectives": [
+          "Explain the purpose of `A`, `AAAA`, `CNAME`, `MX`, `TXT`, `NS`, `PTR`, and `CAA` records.",
+          "Prevent dangling-DNS subdomain takeovers cleanly during cloud resource decommissioning."
+        ],
+        "sections": [
+          {
+            "id": "core-types",
+            "heading": "Core Record Types and CAA Hardening",
+            "bodyMarkdown": "Publishing `CAA 0 issue \"letsencrypt.org\"` blocks unauthorized CAs from issuing certs for your domain cleanly.",
+            "order": 0
+          },
+          {
+            "id": "dangling-cname",
+            "heading": "Subdomain Takeover Hygiene",
+            "bodyMarkdown": "Always remove `CNAME`/`A` records *before* deleting the downstream cloud bucket, CDN distribution, or SaaS app.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.1 Pilot dataset v1.0.0 baseline entry."
+      }
+    },
+    {
+      "canonicalId": "CNX:NET:DNSSEC",
+      "slug": "dnssec-cryptographic-validation",
+      "name": "DNSSEC Cryptographic Validation",
+      "parentSlug": "domain-name-system-dns",
+      "shortDescription": "Chain-of-trust asymmetric signatures (`RRSIG`, `DNSKEY`, `DS`) authenticating DNS data origin and integrity.",
+      "secondaryDomainSlugs": ["cryptography-and-post-quantum-cryptography"],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 30,
+      "aliases": [{ "alias": "DNSSEC", "aliasType": "acronym" }],
+      "revision": {
+        "title": "DNSSEC Cryptographic Validation",
+        "summary": "DNSSEC signs DNS Resource Record sets (`RRSIG`) anchored via parent `DS` hashes up to the Root Trust Anchor, stopping cache poisoning cleanly.",
+        "bodyMarkdown": "Following NIST SP 800-81-2, DNSSEC protects **origin authenticity and integrity** (note: NOT confidentiality—queries remain visible without DoH/DoT). Authoritative zones sign records with a Zone Signing Key (`ZSK`), sign `DNSKEY`s with a Key Signing Key (`KSK`), and publish `DS` hashes inside parent zones.\n\nNon-existence proofs (`NSEC` / `NSEC3`) prevent attackers from forging `NXDOMAIN` downgrades, though plain `NSEC` allows zone walking unless mitigated with `NSEC3` / minimally covering records.",
+        "learningObjectives": [
+          "Trace the DNSSEC verification chain (`Root KSK -> TLD DS -> Zone DNSKEY -> RRSIG`).",
+          "Distinguish DNSSEC integrity authentication from DoH/DoT transport privacy."
+        ],
+        "sections": [
+          {
+            "id": "ksk-zsk",
+            "heading": "KSK, ZSK, DS, and RRSIG Mechanics",
+            "bodyMarkdown": "Validating resolvers return `SERVFAIL` immediately when tampered signatures fail verification.",
+            "order": 0
+          },
+          {
+            "id": "privacy-distinction",
+            "heading": "Integrity Without Encryption",
+            "bodyMarkdown": "Pair DNSSEC integrity with DoH/DoT transport confidentiality cleanly.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.1 Pilot dataset v1.0.0 baseline entry."
+      }
+    },
+    {
+      "canonicalId": "CNX:NET:ENCRYPTED-DNS",
+      "slug": "encrypted-dns-doh-and-dot",
+      "name": "Encrypted DNS (DoH and DoT)",
+      "parentSlug": "domain-name-system-dns",
+      "shortDescription": "Protecting stub-to-resolver DNS confidentiality and anti-tampering via TLS (port 853) or HTTPS (port 443).",
+      "secondaryDomainSlugs": [
+        "cryptography-and-post-quantum-cryptography",
+        "web-and-api-security"
+      ],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 25,
+      "aliases": [
+        { "alias": "DoH", "aliasType": "acronym" },
+        { "alias": "DoT", "aliasType": "acronym" }
+      ],
+      "revision": {
+        "title": "Encrypted DNS (DoH and DoT)",
+        "summary": "DNS over TLS (RFC 7858, port 853) and DNS over HTTPS (RFC 8484, port 443) encrypt DNS lookups between stub clients and recursive resolvers.",
+        "bodyMarkdown": "Unencrypted UDP/53 queries reveal every hostname visited to on-path ISPs, Wi-Fi hotspots, and network observers while permitting transparent response interception. DoT wraps DNS wire frames over dedicated TLS on TCP/853, whereas DoH carries wire or JSON DNS payloads inside HTTPS/2/3 streams on port 443.\n\nNotice enterprise trade-offs: uncontrolled browser DoH can bypass corporate protective DNS visibility unless organizations configure trusted enterprise DoH resolvers via MDM/DHCP discovery.",
+        "learningObjectives": [
+          "Contrast DoT (TCP/853) and DoH (HTTPS/443) protocol encapsulation and firewall detectability.",
+          "Explain why encrypted DNS complements rather than replaces DNSSEC validation."
+        ],
+        "sections": [
+          {
+            "id": "dot-vs-doh",
+            "heading": "Dedicated Port 853 vs Port 443 Coexistence",
+            "bodyMarkdown": "DoT exposes explicit TLS handshake metadata on port 853 while DoH blends cleanly inside normal TLS 443 web traffic.",
+            "order": 0
+          },
+          {
+            "id": "upstream-privacy",
+            "heading": "Stub-to-Resolver Scope",
+            "bodyMarkdown": "Encryption terminates at the recursive resolver unless upstream authoritative servers support encrypted recursive-to-authoritative transport.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.1 Pilot dataset v1.0.0 baseline entry."
+      }
+    },
+    {
+      "canonicalId": "CNX:NET:DNS-THREATS",
+      "slug": "dns-security-threats",
+      "name": "DNS Security Threats",
+      "parentSlug": "domain-name-system-dns",
+      "shortDescription": "Taxonomies of naming hijacks, resolver cache poisoning, tunneling exfiltration, and reflection attacks.",
+      "secondaryDomainSlugs": [
+        "defensive-security-and-blue-teaming",
+        "threat-intelligence-and-osint"
+      ],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 25,
+      "aliases": [],
+      "revision": {
+        "title": "DNS Security Threats",
+        "summary": "Attackers exploit unauthenticated DNS responses, high-bandwidth caching resolvers, and ubiquitous port 53 reachability for cache poisoning, C2, and amplification.",
+        "bodyMarkdown": "Because nearly all firewalls allow outbound resolution directly or via internal resolvers, DNS presents a high-trust channel exploited both to hijack sessions (Kaminsky poisoning, BGP/registrar account compromise) and establish covert channels.\n\nMitigations layer source-port + transaction-ID entropy (RFC 5452), DNSSEC, Response Policy Zones (`RPZ`), and strict egress port-53 blocking from endpoints forcing resolution through monitored internal resolvers.",
+        "learningObjectives": [
+          "Summarize major DNS attack classes across spoofing, hijacking, tunneling, and reflection.",
+          "Enforce egress UDP/TCP 53 centralization cleanly toward internal protective resolvers."
+        ],
+        "sections": [
+          {
+            "id": "hijack-vs-poison",
+            "heading": "Registrar Hijacking vs Resolver Poisoning",
+            "bodyMarkdown": "Protecting registrar accounts with hardware FIDO2 MFA prevents unauthorized `NS` changes even when DNSSEC is configured cleanly.",
+            "order": 0
+          },
+          {
+            "id": "egress-controls",
+            "heading": "Preventing Rogue External DNS Resolvers",
+            "bodyMarkdown": "Workstations bypassing internal resolvers skip RPZ malware blocking and passive DNS audit logs.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.1 Pilot dataset v1.0.0 baseline entry."
+      }
+    },
+    {
+      "canonicalId": "CNX:NET:DNS-POISONING",
+      "slug": "dns-cache-poisoning",
+      "name": "DNS Cache Poisoning",
+      "parentSlug": "dns-security-threats",
+      "shortDescription": "Injecting spoofed DNS replies into a recursive resolver cache before legitimate upstream answers return.",
+      "secondaryDomainSlugs": ["defensive-security-and-blue-teaming"],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 25,
+      "aliases": [{ "alias": "Kaminsky Attack", "aliasType": "common_term" }],
+      "revision": {
+        "title": "DNS Cache Poisoning",
+        "summary": "In cache poisoning (famously accelerated by Kaminsky's 2008 attack), forged UDP replies race genuine authoritative responses to poison shared resolver caches.",
+        "bodyMarkdown": "Older resolvers reused predictable UDP source ports and 16-bit Transaction IDs (`TXID`). By querying non-existent random subdomains (`rand1.example.com`) continuously, an off-path attacker forced unlimited cache misses—racing forged answers returning glue records for `ns.example.com`.\n\nModern resolvers randomize ephemeral source ports (`~16 bits` + `16-bit TXID = ~32 bits` entropy per query, RFC 5452) + `0x20` case randomization and verify DNSSEC signatures.",
+        "learningObjectives": [
+          "Explain how randomized subdomain queries unlocked Kaminsky's cache-poisoning bypass.",
+          "Describe source-port randomization and DNSSEC defenses against off-path spoofing."
+        ],
+        "sections": [
+          {
+            "id": "race-condition",
+            "heading": "UDP Response Race and Glue Injection",
+            "bodyMarkdown": "Authoritative-only responses validated via bailiwick checking discard out-of-zone spoofed Additional records.",
+            "order": 0
+          },
+          {
+            "id": "entropy-mitigation",
+            "heading": "Port Entropy, Bailiwick Checks, and DNSSEC",
+            "bodyMarkdown": "Only DNSSEC provides cryptographic proof; port randomization increases guessing cost from thousands to billions of packets.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.1 Pilot dataset v1.0.0 baseline entry."
+      }
+    },
+    {
+      "canonicalId": "CNX:NET:DNS-TUNNELING",
+      "slug": "dns-tunneling",
+      "name": "DNS Tunneling",
+      "parentSlug": "dns-security-threats",
+      "shortDescription": "Encoding C2 traffic or exfiltrated secrets inside subdomain labels of `TXT`/`NULL`/`CNAME` DNS queries.",
+      "secondaryDomainSlugs": [
+        "defensive-security-and-blue-teaming",
+        "threat-intelligence-and-osint"
+      ],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 25,
+      "aliases": [{ "alias": "DNS Exfiltration", "aliasType": "synonym" }],
+      "revision": {
+        "title": "DNS Tunneling",
+        "summary": "DNS tunneling abuses recursive resolvers as unwitting proxies carrying Base32/Hex-encoded outbound data inside high-entropy subdomain queries to attacker nameservers.",
+        "bodyMarkdown": "When outbound HTTP/SSH proxies are blocked at a captive portal or air-gapped enclave, compromised hosts issue uncached lookups (`4f8a9c22e1.c2.attacker.test`). Internal resolvers dutifully recurse outward directly to the attacker's authoritative nameserver, returning Base64 commands inside `TXT` answers.\n\nBlue teams detect DNS tunneling cleanly via label Shannon entropy spikes, unusually long FQDN lengths (`>50` chars), high query counts to single parent domains, and high `NXDOMAIN`/`TXT` ratios.",
+        "learningObjectives": [
+          "Trace how internal recursive resolvers unwittingly proxy DNS tunnel payloads outward.",
+          "Identify behavioral telemetry indicators of DNS tunneling (subdomain entropy, length, frequency)."
+        ],
+        "sections": [
+          {
+            "id": "tunnel-mechanics",
+            "heading": "Uncached Label Encoding",
+            "bodyMarkdown": "Adding unique per-packet counters/hashes forces cache misses so every query reaches the attacker's authoritative zone cleanly.",
+            "order": 0
+          },
+          {
+            "id": "detection",
+            "heading": "Detection Signatures in Passive DNS",
+            "bodyMarkdown": "Evaluate subdomain character entropy, distinct-subdomain cardinality per apex domain, and payload record distribution.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.1 Pilot dataset v1.0.0 baseline entry."
+      }
+    },
+    {
+      "canonicalId": "CNX:NET:DHCP-NTP",
+      "slug": "dynamic-host-and-discovery-services",
+      "name": "Dynamic Host and Discovery Services",
+      "parentSlug": null,
+      "shortDescription": "Core automated LAN onboarding and infrastructure synchronization protocols (`DHCP`, `NTP`).",
+      "secondaryDomainSlugs": ["defensive-security-and-blue-teaming"],
+      "difficulty": "beginner",
+      "estimatedMinutes": 25,
+      "aliases": [],
+      "revision": {
+        "title": "Dynamic Host and Discovery Services",
+        "summary": "Infrastructure services assign IP leases (`DHCP`) and maintain synchronized UTC clocks (`NTP`) required by Kerberos, TLS expiry checks, and forensic correlation.",
+        "bodyMarkdown": "Before communicating securely on enterprise LANs, endpoints receive IP parameters via DHCP and synchronize system clocks via NTP. Compromising either foundation weakens the whole stack: rogue DHCP servers hijack default gateways/DNS (`MITM`), while skewed NTP clocks defeat X.509 certificate expiration checks, Kerberos replay windows, and TOTP validation.\n\nProtect both protocols using DHCP Snooping and authenticated NTP (`NTS` / RFC 8915).",
+        "learningObjectives": [
+          "Explain operational dependencies of TLS, Kerberos, and SIEM logs on accurate time.",
+          "Identify network hijack vectors targeting unauthenticated LAN discovery services."
+        ],
+        "sections": [
+          {
+            "id": "onboarding",
+            "heading": "Automated Onboarding Trust Risks",
+            "bodyMarkdown": "Clients accept first-responder broadcast leases/advertisements unless switch first-hop security guards untrusted ports.",
+            "order": 0
+          },
+          {
+            "id": "time-integrity",
+            "heading": "Cryptographic Clock Integrity",
+            "bodyMarkdown": "Network Time Security (`NTS`) prevents off-path attackers from rolling client clocks backwards to re-enable revoked/expired certificates.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.1 Pilot dataset v1.0.0 baseline entry."
+      }
+    },
+    {
+      "canonicalId": "CNX:NET:DHCP-LEASE",
+      "slug": "dhcp-lease-lifecycle",
+      "name": "DHCP Lease Lifecycle",
+      "parentSlug": "dynamic-host-and-discovery-services",
+      "shortDescription": "Four-step DORA (`Discover`, `Offer`, `Request`, `Ack`) IP/gateway/DNS lease provisioning over UDP 67/68.",
+      "secondaryDomainSlugs": [],
+      "difficulty": "beginner",
+      "estimatedMinutes": 20,
+      "aliases": [{ "alias": "DORA", "aliasType": "acronym" }],
+      "revision": {
+        "title": "DHCP Lease Lifecycle",
+        "summary": "DHCP (RFC 2131) provisions ephemeral IP addresses, subnet masks, default gateways, and DNS resolvers automatically via `Discover -> Offer -> Request -> Ack`.",
+        "bodyMarkdown": "Broadcast clients emit `DHCP Discover` from `0.0.0.0:68` to `255.255.255.255:67`. Servers respond with `DHCP Offer` leases, clients pick one via `DHCP Request`, and the chosen server commits with `DHCP Ack`.\n\nBecause DHCP leases record exact `(MAC, IP, start, end)` mappings cleanly, DHCP logs provide indispensable forensic mapping connecting alerts back to hostnames/MACs.",
+        "learningObjectives": [
+          "Walk through all four DORA messages including source/destination ports and IPs.",
+          "Use DHCP lease logs cleanly for host attribution alongside NAT/DNS telemetry."
+        ],
+        "sections": [
+          {
+            "id": "dora",
+            "heading": "DORA Discovery and Lease Renewal",
+            "bodyMarkdown": "Clients renew unicast directly at T1 (50% lease) before falling back to broadcast rebinding at T2 (87.5%).",
+            "order": 0
+          },
+          {
+            "id": "option-risks",
+            "heading": "DHCP Options (DNS, WPAD Option 252)",
+            "bodyMarkdown": "Rogue DHCP answers injecting `Option 252 (WPAD)` redirect corporate browser proxies transparently.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.1 Pilot dataset v1.0.0 baseline entry."
+      }
+    },
+    {
+      "canonicalId": "CNX:NET:DHCP-STARVATION-SNOOPING",
+      "slug": "dhcp-starvation-and-snooping",
+      "name": "DHCP Starvation and Snooping",
+      "parentSlug": "dhcp-lease-lifecycle",
+      "shortDescription": "Exhausting DHCP pools via randomized MAC leases and stopping rogue offers via switch port trust rules.",
+      "secondaryDomainSlugs": ["defensive-security-and-blue-teaming"],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 20,
+      "aliases": [{ "alias": "DHCP Snooping", "aliasType": "common_term" }],
+      "revision": {
+        "title": "DHCP Starvation and Snooping",
+        "summary": "Switch DHCP Snooping permits `DHCP Offer/Ack` strictly on trusted uplink ports while rate-limiting requests to defeat starvation and rogue DHCP servers.",
+        "bodyMarkdown": "An attacker flooding `DHCP Discover` packets with forged client hardware (`CHADDR`) MACs quickly drains an entire `/24` pool (starvation DoS) and immediately stands up a **rogue DHCP server** distributing attacker-controlled gateway and DNS IP addresses.\n\nEnabling **DHCP Snooping** cleanly fixes both: switches mark user ports `untrusted` (dropping any server `Offer`/`Ack`), verify `CHADDR == frame source MAC`, rate-limit DHCP packets, and build the trusted binding table consumed by Dynamic ARP Inspection.",
+        "learningObjectives": [
+          "Explain how DHCP starvation chains into rogue DHCP gateway/DNS hijacking.",
+          "Describe trusted vs untrusted switch port rules in DHCP Snooping."
+        ],
+        "sections": [
+          {
+            "id": "starvation",
+            "heading": "Pool Exhaustion and Rogue Offers",
+            "bodyMarkdown": "Switch port-security maximum MAC limits block single ports from requesting hundreds of MAC leases.",
+            "order": 0
+          },
+          {
+            "id": "snooping-db",
+            "heading": "Trusted Uplinks and Binding Tables",
+            "bodyMarkdown": "Trusted status is configured strictly on uplinks toward legitimate DHCP servers/relays.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.1 Pilot dataset v1.0.0 baseline entry."
+      }
+    },
+    {
+      "canonicalId": "CNX:NET:NTP",
+      "slug": "network-time-protocol-ntp",
+      "name": "Network Time Protocol (NTP)",
+      "parentSlug": "dynamic-host-and-discovery-services",
+      "shortDescription": "Hierarchical Stratum clock synchronization over UDP 123, Network Time Security (NTS), and `monlist` abuse.",
+      "secondaryDomainSlugs": ["digital-forensics-and-incident-response"],
+      "difficulty": "beginner",
+      "estimatedMinutes": 20,
+      "aliases": [{ "alias": "NTP", "aliasType": "acronym" }],
+      "revision": {
+        "title": "Network Time Protocol (NTP)",
+        "summary": "NTPv4 (RFC 5905) synchronizes clocks across Stratum hierarchies over UDP/123, with RFC 8915 NTS adding TLS/AEAD authentication.",
+        "bodyMarkdown": "In DFIR timeline reconstruction and authentication (`Kerberos` +/- 5 min skew), unsynchronized clocks break log correlation and lockout authentication. Historically, exposed legacy NTP servers running `mode 7 monlist` amplified 234-byte UDP probes into 40+ KiB client lists (>200x DRDoS amplification).\n\nHarden NTP servers with `restrict ... nomodify notrap nopeer noquery`, disable `monlist`, and configure Network Time Security (`NTS`) where supported.",
+        "learningObjectives": [
+          "Explain NTP Stratum levels (`Stratum 0` atomic/GPS -> `Stratum 1/2/3`).",
+          "Mitigate legacy NTP reflection amplification (`noquery` / disabling `monlist`) and adopt NTS."
+        ],
+        "sections": [
+          {
+            "id": "stratum",
+            "heading": "Stratum Hierarchy and Skew Tolerance",
+            "bodyMarkdown": "Stratum 1 references connect directly to Stratum 0 GPS/atomic hardware; internal servers sync cleanly against diverse external peers.",
+            "order": 0
+          },
+          {
+            "id": "nts-hardening",
+            "heading": "NTS Security and Amplification Controls",
+            "bodyMarkdown": "Block external `UDP/123` queries unless intentionally operating public hardened pool servers.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.1 Pilot dataset v1.0.0 baseline entry."
+      }
+    },
+    {
+      "canonicalId": "CNX:NET:PERIMETER-FILTERING",
+      "slug": "network-perimeter-and-filtering",
+      "name": "Network Perimeter and Filtering",
+      "parentSlug": null,
+      "shortDescription": "Firewall architectures, stateful connection tables, microsegmentation, and zero-trust enclave boundaries.",
+      "secondaryDomainSlugs": ["defensive-security-and-blue-teaming"],
+      "difficulty": "beginner",
+      "estimatedMinutes": 35,
+      "aliases": [{ "alias": "Firewalls", "aliasType": "common_term" }],
+      "revision": {
+        "title": "Network Perimeter and Filtering",
+        "summary": "Network filtering enforces explicit allow/deny traffic policies across security zones, transitioning from stateless packet ACLs to stateful and microsegmented zero-trust fabrics.",
+        "bodyMarkdown": "Following NIST SP 800-41 Rev. 1, effective firewall policy defaults to **deny-all**, explicitly permitting only required protocols, source/destination zones, and ports. Relying solely on a hard outer shell with flat internal trust ('M&M security') lets a single phished laptop traverse laterally across database and OT subnets.\n\nModern defense combines perimeter firewalls, DMZ isolation, host-based firewalls, and microsegmentation.",
+        "learningObjectives": [
+          "Design default-deny firewall rulebases ordered cleanly by specificity.",
+          "Explain defense-in-depth combining perimeter, internal zone, and host firewalls."
+        ],
+        "sections": [
+          {
+            "id": "default-deny",
+            "heading": "Default-Deny Principle and Rule Ordering",
+            "bodyMarkdown": "Rules evaluate top-down first-match cleanly; shadow rules or overly broad early permits negate later tighter drops.",
+            "order": 0
+          },
+          {
+            "id": "egress-filtering",
+            "heading": "Egress Filtering Discipline",
+            "bodyMarkdown": "Restricting outbound traffic from database and server VLANs stops reverse shells and unauthorized C2 exfiltration immediately.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.1 Pilot dataset v1.0.0 baseline entry."
+      }
+    },
+    {
+      "canonicalId": "CNX:NET:STATELESS-FILTERS",
+      "slug": "stateless-packet-filters",
+      "name": "Stateless Packet Filters",
+      "parentSlug": "network-perimeter-and-filtering",
+      "shortDescription": "Per-packet L3/L4 header inspection ACLs lacking connection-state memory.",
+      "secondaryDomainSlugs": [],
+      "difficulty": "beginner",
+      "estimatedMinutes": 20,
+      "aliases": [{ "alias": "Stateless ACL", "aliasType": "synonym" }],
+      "revision": {
+        "title": "Stateless Packet Filters",
+        "summary": "Stateless packet filters evaluate each individual packet's IP/port/flag headers independently in hardware TCAM without tracking TCP flow state.",
+        "bodyMarkdown": "High-speed router Access Control Lists (ACLs) and cloud Network ACLs (`NACLs`) execute statelessly in line-rate ASICs. Because a stateless filter has zero memory of previous outbound SYNs, administrators must explicitly allow ephemeral return ports (`1024–65535`)—unintentionally allowing arbitrary inbound packets matching `TCP ACK` unless matched strictly alongside `established` or stateful firewalls downstream.\n\nUse stateless ACLs cleanly for high-throughput border anti-spoofing (BCP 38) and coarse DDoS drops.",
+        "learningObjectives": [
+          "Explain why stateless ACLs require symmetric explicit rules for request and response directions.",
+          "Identify stateless ACL TCP `ACK`-flag bypass risks without state tracking."
+        ],
+        "sections": [
+          {
+            "id": "hardware-speed",
+            "heading": "Line-Rate ACL Execution",
+            "bodyMarkdown": "TCAM hardware evaluates ACL rules cleanly in single clock cycles before traffic hits software firewalls.",
+            "order": 0
+          },
+          {
+            "id": "ack-blindspot",
+            "heading": "Ephemeral Return Port Blind Spots",
+            "bodyMarkdown": "An attacker setting arbitrary source port `443` and `ACK` bit traverses naive stateless `permit tcp any eq 443 any gt 1023` rules effortlessly.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.1 Pilot dataset v1.0.0 baseline entry."
+      }
+    },
+    {
+      "canonicalId": "CNX:NET:STATEFUL-FIREWALLS",
+      "slug": "stateful-inspection-firewalls",
+      "name": "Stateful Inspection Firewalls",
+      "parentSlug": "network-perimeter-and-filtering",
+      "shortDescription": "Connection-table tracking verifying sequence numbers, handshake state, and related return flows.",
+      "secondaryDomainSlugs": ["defensive-security-and-blue-teaming"],
+      "difficulty": "beginner",
+      "estimatedMinutes": 25,
+      "aliases": [{ "alias": "Conntrack", "aliasType": "common_term" }],
+      "revision": {
+        "title": "Stateful Inspection Firewalls",
+        "summary": "Stateful firewalls maintain connection state tables (`conntrack`) ensuring inbound packets belong strictly to valid active connections rather than unsolicited probes.",
+        "bodyMarkdown": "Unlike stateless filters, a stateful firewall (`nftables`, `pf`, AWS Security Groups) remembers `(src, dst, proto, state, sequence window)` cleanly for active flows. Return traffic matching an established outbound connection is permitted automatically without opening blanket ephemeral inbound ranges, while unsolicited `ACK`/`FIN` packets trigger immediate drops.\n\nNotice state tables themselves consume memory—making finite table limits vulnerable to SYN/state-table exhaustion unless timeouts and SYN proxies are tuned cleanly.",
+        "learningObjectives": [
+          "Describe how `conntrack` validates TCP handshakes and return flows automatically.",
+          "Recognize state-table exhaustion DoS risks and asymmetric routing breaks."
+        ],
+        "sections": [
+          {
+            "id": "conntrack",
+            "heading": "Connection State Tables",
+            "bodyMarkdown": "Inspecting actual L4 sequence windows stops naive out-of-window spoofed RST or ACK traversal.",
+            "order": 0
+          },
+          {
+            "id": "asymmetric-drops",
+            "heading": "Asymmetric Routing Pitfalls",
+            "bodyMarkdown": "If outbound SYNs exit Firewall A while return SYN-ACKs enter Firewall B without state sync, Firewall B drops them as invalid.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.1 Pilot dataset v1.0.0 baseline entry."
+      }
+    },
+    {
+      "canonicalId": "CNX:NET:NGFW",
+      "slug": "next-generation-firewalls-ngfw",
+      "name": "Next-Generation Firewalls (NGFW)",
+      "parentSlug": "network-perimeter-and-filtering",
+      "shortDescription": "Application-aware deep inspection firewalls enforcing App-ID, identity mapping, IPS, and TLS inspection.",
+      "secondaryDomainSlugs": ["defensive-security-and-blue-teaming"],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 25,
+      "aliases": [{ "alias": "NGFW", "aliasType": "acronym" }],
+      "revision": {
+        "title": "Next-Generation Firewalls (NGFW)",
+        "summary": "NGFWs extend stateful L4 inspection with Layer 7 application identification, user identity integration, URL filtering, and inline IPS threat prevention.",
+        "bodyMarkdown": "Traditional port rules (`allow TCP 443`) cannot tell normal HTTPS web browsing apart from SSH, Tor, or arbitrary C2 channels tunneled over port 443. NGFWs identify actual L7 protocols (`App-ID`), bind flows to directory identities (`User-ID`), and optionally decrypt permitted TLS streams using an enterprise root CA.\n\nPrivacy and compliance policies govern TLS decryption explicitly—never decrypt banking, healthcare, or legally exempt traffic.",
+        "learningObjectives": [
+          "Contrast port-based stateful firewalling with NGFW Layer 7 App-ID enforcement.",
+          "Evaluate security benefits vs privacy/TLS pinning breaks of enterprise TLS interception."
+        ],
+        "sections": [
+          {
+            "id": "app-id",
+            "heading": "Layer 7 App-ID vs Port Trust",
+            "bodyMarkdown": "Permitting `ssl`/`web-browsing` explicitly on `tcp/443` blocks non-HTTP protocols evading port checks.",
+            "order": 0
+          },
+          {
+            "id": "tls-inspection",
+            "heading": "Controlled TLS Decryption Trade-offs",
+            "bodyMarkdown": "Forward-proxy TLS inspection uses a short-lived managed enterprise CA and bypasses pinned system updaters cleanly.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.1 Pilot dataset v1.0.0 baseline entry."
+      }
+    },
+    {
+      "canonicalId": "CNX:NET:SEGMENTATION-DMZ",
+      "slug": "network-segmentation-and-dmz",
+      "name": "Network Segmentation and DMZ",
+      "parentSlug": "network-perimeter-and-filtering",
+      "shortDescription": "Isolating internet-exposed services inside buffer zones (`DMZ`) separated from internal corporate and data tiers.",
+      "secondaryDomainSlugs": [
+        "defensive-security-and-blue-teaming",
+        "cloud-and-container-security"
+      ],
+      "difficulty": "beginner",
+      "estimatedMinutes": 25,
+      "aliases": [
+        { "alias": "DMZ", "aliasType": "acronym" },
+        { "alias": "Screened Subnet", "aliasType": "synonym" }
+      ],
+      "revision": {
+        "title": "Network Segmentation and DMZ",
+        "summary": "A Demilitarized Zone (DMZ) isolates public-facing proxies and web hosts in an untrusted perimeter subnet lacking direct unrestricted reachability into core internal tiers.",
+        "bodyMarkdown": "When an external user connects to a public web application, the browser hits reverse proxies sitting inside the DMZ—never touching internal database servers directly. Firewalls strictly restrict DMZ-to-Internal flows down to single narrow application ports (e.g., DMZ proxy -> App server, App server -> Postgres `5432`) and block arbitrary DMZ-initiated connections to domain controllers or employee workstations.\n\nIf a public server is compromised, lateral movement halts cleanly at the internal tier boundary.",
+        "learningObjectives": [
+          "Design a classic three-tier DMZ topology isolating public, app, and data enclaves.",
+          "Enforce strict asymmetric trust rules (External -> DMZ allowed; DMZ -> Core LAN restricted)."
+        ],
+        "sections": [
+          {
+            "id": "dmz-rules",
+            "heading": "DMZ Traffic Matrix Discipline",
+            "bodyMarkdown": "Never terminate Active Directory domain joins or place shared admin jump boxes directly inside internet-exposed DMZs.",
+            "order": 0
+          },
+          {
+            "id": "east-west",
+            "heading": "Containing East-West Lateral Movement",
+            "bodyMarkdown": "Segment backups, management interfaces (`iDRAC`/`iLO`), and OT/IoT systems completely away from corporate office Wi-Fi.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.1 Pilot dataset v1.0.0 baseline entry."
+      }
+    },
+    {
+      "canonicalId": "CNX:NET:MICROSEGMENTATION",
+      "slug": "microsegmentation-and-zero-trust-zones",
+      "name": "Microsegmentation and Zero Trust Zones",
+      "parentSlug": "network-segmentation-and-dmz",
+      "shortDescription": "Workload-granular east-west policy enforcement tying service identity directly to allowed network peers.",
+      "secondaryDomainSlugs": [
+        "cloud-and-container-security",
+        "defensive-security-and-blue-teaming"
+      ],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 25,
+      "aliases": [{ "alias": "Microsegmentation", "aliasType": "common_term" }],
+      "revision": {
+        "title": "Microsegmentation and Zero Trust Zones",
+        "summary": "Microsegmentation applies granular firewall and identity rules down to individual VMs, containers, and processes rather than coarse campus VLANs.",
+        "bodyMarkdown": "In cloud and Kubernetes clusters, multiple workloads share identical flat subnets where perimeter VLANs miss east-west attacks completely. Microsegmentation (`Cilium eBPF`, Kubernetes `NetworkPolicy`, host firewall automation, mTLS service meshes) prevents Peer A inside a cluster from opening arbitrary sockets to Database B unless explicit workload labels and cryptographic identities permit that exact flow.\n\nImplementing NIST SP 800-207 Zero Trust replaces implicit subnet trust with per-flow authorization.",
+        "learningObjectives": [
+          "Contrast coarse VLAN perimeter isolation with identity-driven workload microsegmentation.",
+          "Explain how Kubernetes NetworkPolicies and mTLS work together cleanly."
+        ],
+        "sections": [
+          {
+            "id": "east-west-zero-trust",
+            "heading": "Zero Trust East-West Policy",
+            "bodyMarkdown": "Assume the local network segment is already compromised; authenticate and authorize every microservice connection explicitly.",
+            "order": 0
+          },
+          {
+            "id": "ebpf-k8s",
+            "heading": "Host-Level eBPF and NetworkPolicy",
+            "bodyMarkdown": "By default Kubernetes pods accept traffic from all sibling pods until explicit default-deny NetworkPolicies take effect.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.1 Pilot dataset v1.0.0 baseline entry."
+      }
+    },
+    {
+      "canonicalId": "CNX:NET:IDS-IPS",
+      "slug": "intrusion-detection-and-prevention-ids-ips",
+      "name": "Intrusion Detection and Prevention (IDS/IPS)",
+      "parentSlug": null,
+      "shortDescription": "Real-time network payload and flow inspection identifying/blocking exploitation, C2 beacons, and lateral abuse.",
+      "secondaryDomainSlugs": ["defensive-security-and-blue-teaming"],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 35,
+      "aliases": [
+        { "alias": "IDS", "aliasType": "acronym" },
+        { "alias": "IPS", "aliasType": "acronym" },
+        { "alias": "NIDS", "aliasType": "acronym" }
+      ],
+      "revision": {
+        "title": "Intrusion Detection and Prevention (IDS/IPS)",
+        "summary": "Following NIST SP 800-94, Network IDS monitors traffic copies passively to alert SOC teams, whereas IPS sits inline to drop matching malicious flows immediately.",
+        "bodyMarkdown": "While firewalls enforce coarse port and protocol boundaries, attacks frequently ride straight over permitted channels (HTTP 80/443, SMB 445, DNS 53). Engines like **Suricata**, **Snort**, and **Zeek** inspect decoded application protocols, match rulesets (`ET Open`, `Snort rules`), emit structured flow metadata, and track multi-packet attack patterns.\n\nDeployment balances false positives (`IPS` accidental outages) against detection delay (`IDS` alerts firing post-compromise).",
+        "learningObjectives": [
+          "Contrast passive out-of-band IDS alerting with inline IPS active blocking.",
+          "Explain why protocol parsing engines (Zeek, Suricata) outperform raw byte matching."
+        ],
+        "sections": [
+          {
+            "id": "engines",
+            "heading": "Suricata/Snort Rule Matching vs Zeek Telemetry",
+            "bodyMarkdown": "Pairing signature alerts (Suricata) with rich behavioral protocol logs (`conn.log`, `dns.log`, `ssl.log` from Zeek) powers both immediate alerting and threat hunting.",
+            "order": 0
+          },
+          {
+            "id": "tuning",
+            "heading": "Managing False Positives Safely",
+            "bodyMarkdown": "Run new IPS signatures initially in alert-only mode before flipping critical business segments to drop mode.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.1 Pilot dataset v1.0.0 baseline entry."
+      }
+    },
+    {
+      "canonicalId": "CNX:NET:IDS-SIGNATURE",
+      "slug": "signature-based-detection",
+      "name": "Signature-Based Detection",
+      "parentSlug": "intrusion-detection-and-prevention-ids-ips",
+      "shortDescription": "Matching known exploit byte sequences, regex patterns, and protocol-specific header anomalies.",
+      "secondaryDomainSlugs": ["defensive-security-and-blue-teaming"],
+      "difficulty": "beginner",
+      "estimatedMinutes": 20,
+      "aliases": [],
+      "revision": {
+        "title": "Signature-Based Detection",
+        "summary": "Signature engines scan decoded traffic buffers against curated rules targeting known CVEs, C2 user-agents, and shellcode indicators.",
+        "bodyMarkdown": "Modern Suricata/Snort rules (`alert http $HOME_NET any -> $EXTERNAL_NET any ...`) pre-filter via fast multi-pattern `fast_pattern` Aho-Corasick matching before verifying protocol fields (`http.uri`, `http.header`, `tls.sni`) and PCRE matches.\n\nSignature detection delivers very low false-positive precision for known threats yet misses zero-day exploits and obfuscated payloads unless continuously updated alongside behavioral monitoring.",
+        "learningObjectives": [
+          "Read core Suricata rule components (`header`, `content`, `http.*` sticky buffers, `sid`, `rev`).",
+          "Recognize blind spots around zero-days, custom C2 encryption, and polymorphism."
+        ],
+        "sections": [
+          {
+            "id": "rule-anatomy",
+            "heading": "Rule Buffers and Protocol Keywords",
+            "bodyMarkdown": "Protocol-normalized keywords (`http.uri`) evaluate URL-decoded normalized text cleanly to foil `%2e%2e` encoding evasion.",
+            "order": 0
+          },
+          {
+            "id": "evasion",
+            "heading": "Overcoming Fragmentation and Normalization Evasion",
+            "bodyMarkdown": "Stream reassembly (`stream5` / Suricata stream engine) must match target OS TCP reassembly semantics cleanly.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.1 Pilot dataset v1.0.0 baseline entry."
+      }
+    },
+    {
+      "canonicalId": "CNX:NET:IDS-ANOMALY",
+      "slug": "anomaly-and-behavioral-detection",
+      "name": "Anomaly and Behavioral Detection",
+      "parentSlug": "intrusion-detection-and-prevention-ids-ips",
+      "shortDescription": "Baselining normal traffic distributions and protocol state violations to uncover novel C2 and exfiltration.",
+      "secondaryDomainSlugs": [
+        "defensive-security-and-blue-teaming",
+        "ai-and-machine-learning-security"
+      ],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 20,
+      "aliases": [{ "alias": "NBA", "aliasType": "acronym" }],
+      "revision": {
+        "title": "Anomaly and Behavioral Detection",
+        "summary": "Behavioral detection flags deviations from established host baselines—such as periodic C2 beaconing, unprecedented egress volumes, or novel internal SMB fan-out.",
+        "bodyMarkdown": "Where signatures hunt exact bytes, behavioral Network Traffic Analysis (`NTA`) tracks statistical time-series and graph patterns: new internal hosts scanning `tcp/445` across subnets, periodic HTTPS calls every 60s with identical JA4/SNI fingerprints, or huge off-hours database egress bursts.\n\nBecause dynamic cloud environments drift continuously, high-signal behavioral detections pair baseline anomalies tightly with host/identity context to control alert fatigue.",
+        "learningObjectives": [
+          "Identify behavioral C2 beacon periodicity and east-west scanning signatures.",
+          "Explain base-rate false-positive trade-offs inherent to statistical anomaly models."
+        ],
+        "sections": [
+          {
+            "id": "beaconing",
+            "heading": "Beaconing, Fan-Out, and Volume Anomalies",
+            "bodyMarkdown": "Detecting regular jittered callback intervals and unprecedented internal port sweeps catches unknown malware.",
+            "order": 0
+          },
+          {
+            "id": "context-enrichment",
+            "heading": "Enriching Behavioral Alerts",
+            "bodyMarkdown": "Joining anomalies cleanly with asset criticality, user identity, and EDR process trees eliminates noisy false positives.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.1 Pilot dataset v1.0.0 baseline entry."
+      }
+    },
+    {
+      "canonicalId": "CNX:NET:INLINE-VS-TAP",
+      "slug": "inline-prevention-vs-passive-taps",
+      "name": "Inline Prevention vs Passive TAPs",
+      "parentSlug": "intrusion-detection-and-prevention-ids-ips",
+      "shortDescription": "Physical SPAN/optical-TAP mirroring deployment vs inline fail-open/fail-closed IPS choke points.",
+      "secondaryDomainSlugs": ["defensive-security-and-blue-teaming"],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 20,
+      "aliases": [{ "alias": "SPAN Port", "aliasType": "common_term" }],
+      "revision": {
+        "title": "Inline Prevention vs Passive TAPs",
+        "summary": "Passive optical TAPs and switch SPAN mirrors capture copies without introducing link outage risk, whereas inline IPS sits directly in the forwarding path.",
+        "bodyMarkdown": "Deploying sensors passively via optical network TAPs preserves full-duplex line fidelity without packet drops (unlike overloaded switch SPAN ports that silently drop bursts!) and guarantees zero outage if the sensor reboots. Conversely, active prevention (`IPS`) must sit inline—requiring hardware bypass relays (`fail-open` vs `fail-closed` depending on availability vs confidentiality requirements).\n\nHigh-availability designs place optical bypass TAPs in front of redundant inline appliances.",
+        "learningObjectives": [
+          "Compare optical/passive network TAPs against switch SPAN/mirror ports cleanly.",
+          "Select fail-open vs fail-closed inline behavior based on risk and business continuity."
+        ],
+        "sections": [
+          {
+            "id": "tap-vs-span",
+            "heading": "Dedicated TAPs vs Switch SPAN Fidelity",
+            "bodyMarkdown": "SPAN ports drop congested bursts and malformed L1/L2 frames; optical TAPs copy exact physical traffic safely.",
+            "order": 0
+          },
+          {
+            "id": "fail-modes",
+            "heading": "Fail-Open vs Fail-Closed Engineering",
+            "bodyMarkdown": "High-availability transit links often choose fail-open bypass relays, whereas strict high-security enclaves fail closed.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.1 Pilot dataset v1.0.0 baseline entry."
+      }
+    },
+    {
+      "canonicalId": "CNX:NET:VPN-TUNNELING",
+      "slug": "virtual-private-networks-and-tunneling",
+      "name": "Virtual Private Networks and Tunneling",
+      "parentSlug": null,
+      "shortDescription": "Authenticated encrypted IP encapsulation across untrusted networks using IPsec and WireGuard.",
+      "secondaryDomainSlugs": ["cryptography-and-post-quantum-cryptography"],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 35,
+      "aliases": [{ "alias": "VPN", "aliasType": "acronym" }],
+      "revision": {
+        "title": "Virtual Private Networks and Tunneling",
+        "summary": "VPNs encapsulate private packets inside cryptographically authenticated outer IP/UDP payloads across untrusted public infrastructure.",
+        "bodyMarkdown": "Site-to-site and remote-access VPNs extend private corporate enclaves securely across untrusted ISP networks by creating virtual tunnel interfaces (`tun0`). Wrapping inner IP packets adds outer headers that shrink path MTU (`~1280–1420` bytes), requiring clean MSS clamping and PMTUD.\n\nSplit-tunnel policies (routing only corporate subnets through the VPN vs full-tunnel routing all traffic) represent a critical enterprise trade-off between bandwidth load and uniform egress monitoring.",
+        "learningObjectives": [
+          "Trace packet encapsulation and MTU overhead across virtual tunnel interfaces.",
+          "Contrast split-tunnel vs full-tunnel enterprise VPN security trade-offs."
+        ],
+        "sections": [
+          {
+            "id": "split-vs-full",
+            "heading": "Split-Tunnel vs Full-Tunnel Exposure",
+            "bodyMarkdown": "Split tunnels let a compromised endpoint bridge untrusted local Wi-Fi straight into corporate subnets simultaneously unless strictly host-firewalled.",
+            "order": 0
+          },
+          {
+            "id": "gateway-hardening",
+            "heading": "Zero-Day Surface on Edge VPN Gateways",
+            "bodyMarkdown": "Internet-exposed SSL VPN portals are top ransomware initial-access targets—prefer phishing-resistant MFA and rapid patching.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.1 Pilot dataset v1.0.0 baseline entry."
+      }
+    },
+    {
+      "canonicalId": "CNX:NET:IPSEC",
+      "slug": "ipsec-ah-esp-and-ikev2",
+      "name": "IPsec (AH, ESP, and IKEv2)",
+      "parentSlug": "virtual-private-networks-and-tunneling",
+      "shortDescription": "IETF Layer 3 cryptographic suite providing ESP confidentiality/integrity and IKEv2 key negotiation.",
+      "secondaryDomainSlugs": ["cryptography-and-post-quantum-cryptography"],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 30,
+      "aliases": [
+        { "alias": "IPsec", "aliasType": "acronym" },
+        { "alias": "IKEv2", "aliasType": "acronym" }
+      ],
+      "revision": {
+        "title": "IPsec (AH, ESP, and IKEv2)",
+        "summary": "IPsec (RFC 4301) secures IP packets via IKEv2 key agreement and Encapsulating Security Payload (ESP) using AEAD ciphers in Tunnel or Transport mode.",
+        "bodyMarkdown": "IPsec decouples control-plane key negotiation (**IKEv2**, UDP/500 & NAT-T UDP/4500) from data-plane encapsulation (**ESP**, IP protocol 50). ESP encrypts and authenticates payloads cleanly using AES-GCM or ChaCha20-Poly1305 (whereas legacy AH authenticates without confidentiality and breaks behind NAT!).\n\n**Tunnel mode** protects site-to-site gateways by wrapping the entire original IP packet; **Transport mode** encrypts only L4+ payloads between two hosts.",
+        "learningObjectives": [
+          "Distinguish IKEv2, ESP, Tunnel mode, and Transport mode cleanly.",
+          "Explain why modern deployments prefer ESP AEAD + IKEv2 over deprecated IKEv1/AH."
+        ],
+        "sections": [
+          {
+            "id": "tunnel-vs-transport",
+            "heading": "Tunnel vs Transport Encapsulation",
+            "bodyMarkdown": "Site-to-site VPNs run ESP Tunnel mode with NAT traversal (UDP/4500) cleanly across intermediate carrier NATs.",
+            "order": 0
+          },
+          {
+            "id": "ikev2",
+            "heading": "IKEv2 Security Associations and PFS",
+            "bodyMarkdown": "Enable Perfect Forward Secrecy (ECDH Diffie-Hellman groups) cleanly on both Phase 1/IKE_SA and Child_SA rekeying.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.1 Pilot dataset v1.0.0 baseline entry."
+      }
+    },
+    {
+      "canonicalId": "CNX:NET:WIREGUARD",
+      "slug": "wireguard-cryptography-and-design",
+      "name": "WireGuard Cryptography and Design",
+      "parentSlug": "virtual-private-networks-and-tunneling",
+      "shortDescription": "Minimal stateful-free Noise-protocol kernel VPN routing cryptographically bound `Cryptokey` peers.",
+      "secondaryDomainSlugs": ["cryptography-and-post-quantum-cryptography"],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 25,
+      "aliases": [{ "alias": "WireGuard", "aliasType": "common_term" }],
+      "revision": {
+        "title": "WireGuard Cryptography and Design",
+        "summary": "WireGuard replaces complex cipher negotiation with ~4,000-line Cryptokey Routing using Curve25519, ChaCha20-Poly1305, BLAKE2s, and silent UDP packets.",
+        "bodyMarkdown": "Built directly into Linux kernel (`>=5.6`) around the Noise_IKpsk2 handshake framework, WireGuard maps each peer's static public key explicitly to its `AllowedIPs` routing list (`Cryptokey Routing`). Unlike IKEv2/OpenVPN, WireGuard remains **completely silent** to unauthenticated scanners on UDP/51820 unless packets carry valid handshake MACs.\n\nNotice fixed modern cipher suites simplify auditing cleanly while optional pre-shared keys (`PSK`) harden sessions against future quantum harvests.",
+        "learningObjectives": [
+          "Explain Cryptokey Routing binding peer public keys to AllowedIPs.",
+          "Contrast WireGuard's Noise opinionated crypto suite and silence against IPsec agility complexity."
+        ],
+        "sections": [
+          {
+            "id": "cryptokey-routing",
+            "heading": "Cryptokey Routing & AllowedIPs",
+            "bodyMarkdown": "Source IP spoofing inside tunnels is impossible because decrypted inner packets must match that exact peer key's `AllowedIPs` prefix.",
+            "order": 0
+          },
+          {
+            "id": "key-management",
+            "heading": "Static Peer Identity & Control Planes",
+            "bodyMarkdown": "Enterprise mesh overlays (Tailscale, NetBird) coordinate WireGuard key distribution and rotation cleanly atop central identity providers.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.1 Pilot dataset v1.0.0 baseline entry."
+      }
+    },
+    {
+      "canonicalId": "CNX:NET:TLS-TRANSPORT",
+      "slug": "transport-layer-security-tls",
+      "name": "Transport Layer Security (TLS)",
+      "parentSlug": null,
+      "shortDescription": "Ubiquitous encrypted transport protocol protecting authenticity, integrity, and forward secrecy over TCP.",
+      "secondaryDomainSlugs": [
+        "cryptography-and-post-quantum-cryptography",
+        "web-and-api-security"
+      ],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 40,
+      "aliases": [
+        { "alias": "TLS", "aliasType": "acronym" },
+        { "alias": "SSL", "aliasType": "former_name" }
+      ],
+      "revision": {
+        "title": "Transport Layer Security (TLS)",
+        "summary": "TLS establishes authenticated, confidential, integrity-protected channels atop TCP (RFC 8446), protecting HTTPS, SMTPS, DoT, and microservice APIs.",
+        "bodyMarkdown": "Modern TLS 1.2 (strict AEAD ECDHE subsets per NIST SP 800-52 Rev. 2) and TLS 1.3 rely on X.509 certificate chains rooted in trusted CAs, ephemeral Diffie-Hellman key agreement providing **Forward Secrecy**, and AEAD framing (`AES-GCM`, `ChaCha20-Poly1305`).\n\nCommon implementation pitfalls—disabling certificate hostname/chain verification (`rejectUnauthorized: false`) in clients or keeping deprecated SSLv3/TLS 1.0 enabled—completely neutralize transport security against active MITM attackers.",
+        "learningObjectives": [
+          "Verify essential server certificate validation steps (chain, expiry, revocation, exact hostname SAN).",
+          "Explain Forward Secrecy and disable insecure legacy SSL/TLS 1.0/1.1 protocols."
+        ],
+        "sections": [
+          {
+            "id": "x509-verification",
+            "heading": "Hostname and Certificate Chain Verification",
+            "bodyMarkdown": "Validating trust chains *and* Subject Alternative Name (`SAN`) hostname match stops attackers using legitimate certs for different domains.",
+            "order": 0
+          },
+          {
+            "id": "protocol-deprecation",
+            "heading": "Eliminating Legacy SSL/TLS Downgrades",
+            "bodyMarkdown": "Enforce TLS 1.2+ minimum (preferring TLS 1.3) and remove weak RC4, 3DES, CBC-padding, and static RSA key exchanges.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.1 Pilot dataset v1.0.0 baseline entry."
+      }
+    },
+    {
+      "canonicalId": "CNX:NET:TLS-13",
+      "slug": "tls-1-3-handshake",
+      "name": "TLS 1.3 Handshake",
+      "parentSlug": "transport-layer-security-tls",
+      "shortDescription": "Streamlined 1-RTT RFC 8446 key exchange mandating AEAD ciphers, ephemeral PFS, and encrypted server certificates.",
+      "secondaryDomainSlugs": ["cryptography-and-post-quantum-cryptography"],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 30,
+      "aliases": [{ "alias": "RFC 8446", "aliasType": "common_term" }],
+      "revision": {
+        "title": "TLS 1.3 Handshake",
+        "summary": "TLS 1.3 (RFC 8446) cuts full handshakes to 1-RTT, removes broken legacy ciphers/compression/renegotiation, mandates ECDHE Forward Secrecy, and encrypts server certificates.",
+        "bodyMarkdown": "In TLS 1.3, the client's very first `ClientHello` already embeds speculative `key_share` ECDHE public keys. The server computes shared secrets immediately and responds `ServerHello` followed directly by *encrypted* `EncryptedExtensions`, `Certificate`, `CertificateVerify`, and `Finished`.\n\nWatch carefully for `0-RTT Early Data`: while faster on resumptions, 0-RTT early data lacks replay protection and must NEVER execute state-mutating non-idempotent API writes.",
+        "learningObjectives": [
+          "Trace the 1-RTT TLS 1.3 handshake and explain why server certificates are encrypted.",
+          "Explain why 0-RTT Early Data cannot be permitted on non-idempotent `POST`/mutation endpoints."
+        ],
+        "sections": [
+          {
+            "id": "one-rtt",
+            "heading": "Speculative Key Shares and Encrypted Certificates",
+            "bodyMarkdown": "By encrypting `Certificate` frames cleanly, passive network observers cannot even read client-auth certificate identities.",
+            "order": 0
+          },
+          {
+            "id": "zero-rtt-replay",
+            "heading": "0-RTT Replay Risk",
+            "bodyMarkdown": "Restrict 0-RTT Early Data strictly to safe idempotent read routes—or disable it cleanly for sensitive APIs.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.1 Pilot dataset v1.0.0 baseline entry."
+      }
+    },
+    {
+      "canonicalId": "CNX:NET:MTLS",
+      "slug": "mutual-tls-mtls",
+      "name": "Mutual TLS (mTLS)",
+      "parentSlug": "transport-layer-security-tls",
+      "shortDescription": "Bidirectional X.509 client+server certificate authentication securing APIs, service meshes, and zero-trust backends.",
+      "secondaryDomainSlugs": [
+        "identity-and-access-security",
+        "web-and-api-security",
+        "cloud-and-container-security"
+      ],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 25,
+      "aliases": [{ "alias": "mTLS", "aliasType": "acronym" }],
+      "revision": {
+        "title": "Mutual TLS (mTLS)",
+        "summary": "Mutual TLS verifies both server and client X.509 certificates during handshake via `CertificateRequest`, authenticating workload identity at transport setup.",
+        "bodyMarkdown": "Standard browser HTTPS proves server identity solely (`one-way TLS`). In backend microservice meshes, Open Banking FAPI APIs, and Zero Trust device access, the server additionally sends `CertificateRequest` requiring the client to prove possession of its private key via `CertificateVerify`.\n\nPairing short-lived automated X.509 certificates (`SPIFFE/SPIRE` or private CAs) with mTLS removes brittle long-lived static API keys.",
+        "learningObjectives": [
+          "Trace the `CertificateRequest` + client `CertificateVerify` steps inside an mTLS handshake.",
+          "Design workload identity rotation using short-lived private CA certificates."
+        ],
+        "sections": [
+          {
+            "id": "client-verify",
+            "heading": "Client Identity Cryptographic Proof",
+            "bodyMarkdown": "Authorizing callers strictly based on verified client cert SAN/SPIFFE URI + dedicated internal CA trust roots blocks forged headers completely.",
+            "order": 0
+          },
+          {
+            "id": "lifecycle",
+            "heading": "Short-Lived Certs vs CRL Revocation Lag",
+            "bodyMarkdown": "Using 1–24 hour short-lived automated workload certs reduces reliance on fragile OCSP/CRL checks cleanly.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.1 Pilot dataset v1.0.0 baseline entry."
+      }
+    },
+    {
+      "canonicalId": "CNX:NET:PACKET-ANALYSIS",
+      "slug": "network-packet-capture-and-analysis",
+      "name": "Network Packet Capture and Analysis",
+      "parentSlug": null,
+      "shortDescription": "Recording and dissecting raw network frames cleanly via Wireshark, tcpdump, BPF filters, and PCAP metadata.",
+      "secondaryDomainSlugs": [
+        "digital-forensics-and-incident-response",
+        "defensive-security-and-blue-teaming"
+      ],
+      "difficulty": "beginner",
+      "estimatedMinutes": 35,
+      "aliases": [{ "alias": "Packet Sniffing", "aliasType": "common_term" }],
+      "revision": {
+        "title": "Network Packet Capture and Analysis",
+        "summary": "Packet capture (`libpcap`/`PCAPng`) records exact wire frames for forensic root-cause troubleshooting, protocol auditing, and incident reconstruction.",
+        "bodyMarkdown": "Every byte crossing an interface reveals truth applications sometimes mislog. Analysts combine lightweight CLI capture (`tcpdump` + Berkeley Packet Filters) on servers with deep interactive dissection (`Wireshark` / `tshark`) locally, inspecting retransmissions, TLS SNI/JA4 handshakes, DNS anomalies, and covert flows.\n\nNever upload sensitive internal PCAPs—which may carry plaintext credentials, session cookies, and internal network maps—to untrusted third-party analyzers; inspect metadata locally cleanly (matching CyberNexus's browser-local PCAP Metadata Analyzer).",
+        "learningObjectives": [
+          "Capture filtered packets cleanly with `tcpdump` BPF capture filters without overflowing disks.",
+          "Protect confidential secrets inside PCAP files during triage and analysis."
+        ],
+        "sections": [
+          {
+            "id": "capture-vs-display",
+            "heading": "Capture Filters (BPF) vs Display Filters",
+            "bodyMarkdown": "Apply kernel BPF filters (`host 192.0.2.10 and tcp port 443`) early to drop irrelevant flows before writing disk.",
+            "order": 0
+          },
+          {
+            "id": "pcap-privacy",
+            "heading": "PCAP Confidentiality Risks",
+            "bodyMarkdown": "Raw full-packet captures preserve plaintext API payloads, cookies, and internal usernames.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.1 Pilot dataset v1.0.0 baseline entry."
+      }
+    },
+    {
+      "canonicalId": "CNX:NET:PCAP-ARCH",
+      "slug": "pcap-capture-architecture",
+      "name": "PCAP Capture Architecture",
+      "parentSlug": "network-packet-capture-and-analysis",
+      "shortDescription": "Binary global headers (`0xa1b2c3d4`), link-type framing, PCAPng blocks, and ring-buffer retention.",
+      "secondaryDomainSlugs": ["digital-forensics-and-incident-response"],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 25,
+      "aliases": [
+        { "alias": "PCAP", "aliasType": "acronym" },
+        { "alias": "PCAPng", "aliasType": "acronym" }
+      ],
+      "revision": {
+        "title": "PCAP Capture Architecture",
+        "summary": "Classic libpcap files open with a 24-byte global header identifying magic byte-order, precision, `snaplen`, and link-layer type followed by per-packet timestamped records.",
+        "bodyMarkdown": "Understanding PCAP binary layout enables safe static inspection of capture metadata (`magic number` endianness, nanosecond vs microsecond timestamps, truncated `snaplen` vs original `origlen`, Ethernet vs raw IP linktypes) without parsing untrusted dissectors carelessly.\n\nModern `PCAPng` (`0x0A0D0D0A` Section Header Block) extends classic libpcap cleanly to support multiple interfaces, inline comments, and embedded decryption key logs cleanly inside one capture archive.",
+        "learningObjectives": [
+          "Identify classic PCAP endian magic bytes (`0xa1b2c3d4` / `0xd4c3b2a1`) vs PCAPng block headers.",
+          "Explain `snaplen` truncation implications during forensic payload extraction."
+        ],
+        "sections": [
+          {
+            "id": "pcap-layout",
+            "heading": "24-Byte Global Header and Per-Packet Records",
+            "bodyMarkdown": "Each packet record stores 16-byte timestamps (`ts_sec`, `ts_usec`), captured length (`incl_len`), and original wire length (`orig_len`).",
+            "order": 0
+          },
+          {
+            "id": "parser-safety",
+            "heading": "Dissector Attack Surface Hardening",
+            "bodyMarkdown": "Historical Wireshark CVEs hit complex L7 dissectors—keep dissectors updated and run unprivileged isolated dumpcap/tshark processes.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.1 Pilot dataset v1.0.0 baseline entry."
+      }
+    },
+    {
+      "canonicalId": "CNX:NET:DPI-TRIAGE",
+      "slug": "deep-packet-inspection-and-triage",
+      "name": "Deep Packet Inspection and Triage",
+      "parentSlug": "network-packet-capture-and-analysis",
+      "shortDescription": "Reassembling TCP streams, extracting wire artifacts, and interpreting TLS handshake metadata without payload keys.",
+      "secondaryDomainSlugs": [
+        "digital-forensics-and-incident-response",
+        "defensive-security-and-blue-teaming"
+      ],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 25,
+      "aliases": [{ "alias": "DPI", "aliasType": "acronym" }],
+      "revision": {
+        "title": "Deep Packet Inspection and Triage",
+        "summary": "Packet triage isolates anomalous flows via protocol hierarchy statistics, conversation endpoints, TCP stream reassembly, and unencrypted TLS metadata.",
+        "bodyMarkdown": "Effective PCAP triage skips scrolling packet #1-by-1: examine Protocol Hierarchy and Conversations first to spot top talkers, strange ports, DNS errors, and long-lived sessions. Reassemble plain streams (`tshark -z follow,tcp,ascii`) or analyze TLS client fingerprints (`SNI`, `ALPN`, cipher preferences, `JA3`/`JA4`) when traffic is encrypted.\n\nAuthorized lab debugging leverages ephemeral `SSLKEYLOGFILE` dumps locally—never in production hosts.",
+        "learningObjectives": [
+          "Triage large captures rapidly via Protocol Hierarchy, Endpoints, and Conversations statistics.",
+          "Extract insights cleanly from encrypted TLS sessions via SNI, timing, and client fingerprinting."
+        ],
+        "sections": [
+          {
+            "id": "triage-workflow",
+            "heading": "Top-Down Statistics Before Packet Reading",
+            "bodyMarkdown": "Filtering out benign bulk transfers reveals outlier DNS queries, RST storms, and suspicious periodic flows rapidly.",
+            "order": 0
+          },
+          {
+            "id": "encrypted-triage",
+            "heading": "Encrypted Session Triage",
+            "bodyMarkdown": "JA4 client fingerprints group malware HTTP/TLS stacks despite randomized SNI domains.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.1 Pilot dataset v1.0.0 baseline entry."
+      }
+    },
+    {
+      "canonicalId": "CNX:NET:ACCESS-PROXYING",
+      "slug": "network-access-and-proxying",
+      "name": "Network Access and Proxying",
+      "parentSlug": null,
+      "shortDescription": "Intermediary traffic termination, egress control, TLS offloading, and proxy trust boundaries.",
+      "secondaryDomainSlugs": ["web-and-api-security", "defensive-security-and-blue-teaming"],
+      "difficulty": "beginner",
+      "estimatedMinutes": 30,
+      "aliases": [{ "alias": "Proxy Server", "aliasType": "common_term" }],
+      "revision": {
+        "title": "Network Access and Proxying",
+        "summary": "Proxies terminate client connections at network trust edges—enforcing egress allowlists (forward) or WAF/TLS/rate-limit protection (reverse).",
+        "bodyMarkdown": "Almost all modern web applications run behind one or more reverse proxies (`Cloudflare`, `Nginx`, `Envoy`, `ALB`). Because backend servers receive TCP sockets directly from the proxy IP rather than the user's real IP, proxies forward client context via `Forwarded` or `X-Forwarded-For` headers.\n\n**Trust Boundary Rule:** Backends must strip or ignore `X-Forwarded-*` headers unless arriving strictly from verified internal proxy IPs—otherwise attackers spoof `X-Forwarded-For: 127.0.0.1` cleanly to bypass rate limits and IP ACLs!",
+        "learningObjectives": [
+          "Distinguish forward egress proxy security from reverse ingress proxy architectures.",
+          "Prevent client IP spoofing across `X-Forwarded-For` proxy hops."
+        ],
+        "sections": [
+          {
+            "id": "proxy-trust",
+            "heading": "Terminating Connections and Rewriting Context",
+            "bodyMarkdown": "Explicitly define trusted proxy hops; always read client IP from the last untrusted hop cleanly.",
+            "order": 0
+          },
+          {
+            "id": "header-consistency",
+            "heading": "Proxy-Backend Desynchronization Hazards",
+            "bodyMarkdown": "Normalize HTTP framing, path traversal sequences, and duplicate headers consistently across proxy and upstream servers.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.1 Pilot dataset v1.0.0 baseline entry."
+      }
+    },
+    {
+      "canonicalId": "CNX:NET:FORWARD-REVERSE-PROXY",
+      "slug": "forward-vs-reverse-proxies",
+      "name": "Forward vs Reverse Proxies",
+      "parentSlug": "network-access-and-proxying",
+      "shortDescription": "Client-side outbound HTTP CONNECT gateways (`forward`) vs origin-protecting server edges (`reverse`).",
+      "secondaryDomainSlugs": ["web-and-api-security"],
+      "difficulty": "beginner",
+      "estimatedMinutes": 20,
+      "aliases": [],
+      "revision": {
+        "title": "Forward vs Reverse Proxies",
+        "summary": "Forward proxies mediate outbound client access across external internet destinations, while reverse proxies mediate external internet requests inbound toward origin servers.",
+        "bodyMarkdown": "Enterprise networks route employee outbound traffic via an authenticating forward proxy (`HTTP CONNECT` tunnels + domain category filtering), preventing arbitrary outbound direct sockets. By contrast, CDNs and API gateways run as reverse proxies protecting backend servers against DDoS, terminating TLS cleanly, caching static assets, and injecting security headers (`Strict-Transport-Security`, `CSP`).\n\nCrucially, misconfigured forward proxies acting as unauthenticated **Open Proxies** enable anonymous SSRF pivots into internal corporate targets!",
+        "learningObjectives": [
+          "Diagram client -> proxy -> origin connectivity clearly for forward vs reverse modes.",
+          "Explain open-proxy misconfiguration risks cleanly."
+        ],
+        "sections": [
+          {
+            "id": "forward-mode",
+            "heading": "Forward Proxying and Egress Governance",
+            "bodyMarkdown": "Forward proxies reject `CONNECT` requests toward internal RFC 1918 or link-local IP ranges cleanly.",
+            "order": 0
+          },
+          {
+            "id": "reverse-mode",
+            "heading": "Reverse Proxy Origin Protection",
+            "bodyMarkdown": "Lock origin backend firewall ACLs exclusively to reverse-proxy CDN IP ranges so attackers cannot bypass WAF edges directly.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.1 Pilot dataset v1.0.0 baseline entry."
+      }
+    },
+    {
+      "canonicalId": "CNX:NET:LOAD-BALANCING",
+      "slug": "layer-4-and-layer-7-load-balancing",
+      "name": "Layer 4 and Layer 7 Load Balancing",
+      "parentSlug": "network-access-and-proxying",
+      "shortDescription": "Distributing incoming traffic across backend pools at TCP/UDP packet forwarding vs HTTP request routing.",
+      "secondaryDomainSlugs": ["cloud-and-container-security"],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 20,
+      "aliases": [{ "alias": "Load Balancer", "aliasType": "common_term" }],
+      "revision": {
+        "title": "Layer 4 and Layer 7 Load Balancing",
+        "summary": "L4 load balancers forward raw TCP/UDP 5-tuple streams rapidly at near wire speed, whereas L7 load balancers terminate HTTP/TLS to inspect paths, cookies, and hosts.",
+        "bodyMarkdown": "An L4 balancer (`NLB`, `IPVS`, `Maglev`) routes flows without terminating TLS or parsing HTTP—minimizing latency and CPU while preserving end-to-end client-to-backend TLS. An L7 balancer (`ALB`, `Nginx`, `HAProxy`) terminates HTTP connections, supports path-based routing (`/api -> backend`), enforces WAF/rate limits, and pools HTTP/2 keepalives.\n\nSecurity note: L7 balancers re-using backend persistent TCP pools across distinct external clients must be audited tightly against **HTTP Request Smuggling** and response caching leaks!",
+        "learningObjectives": [
+          "Compare L4 pass-through load balancing vs L7 TLS-terminating HTTP load balancing.",
+          "Explain cross-client connection pool risks behind L7 reverse proxies."
+        ],
+        "sections": [
+          {
+            "id": "l4-l7-tradeoffs",
+            "heading": "Throughput vs Inspection Capabilities",
+            "bodyMarkdown": "Use L4 pass-through cleanly for mTLS end-to-end services or non-HTTP TCP/UDP services; use L7 for HTTP routing and WAF enforcement.",
+            "order": 0
+          },
+          {
+            "id": "health-checks",
+            "heading": "Pool Isolation and Session Stickiness",
+            "bodyMarkdown": "Keep sessions stateless in DB/signed stores rather than fragile sticky cookies whenever autoscaling.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.1 Pilot dataset v1.0.0 baseline entry."
+      }
+    },
+    {
+      "canonicalId": "CNX:NET:DOS-RESILIENCE",
+      "slug": "network-denial-of-service-resilience",
+      "name": "Network Denial-of-Service Resilience",
+      "parentSlug": null,
+      "shortDescription": "Mitigating volumetric link floods, protocol state exhaustion, and asymmetric amplification attacks.",
+      "secondaryDomainSlugs": ["defensive-security-and-blue-teaming"],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 30,
+      "aliases": [
+        { "alias": "DDoS", "aliasType": "acronym" },
+        { "alias": "DoS", "aliasType": "acronym" }
+      ],
+      "revision": {
+        "title": "Network Denial-of-Service Resilience",
+        "summary": "DDoS defenses classify threats across volumetric bandwidth saturation, L3/L4 protocol exhaustion, and L7 resource starvation—countered via Anycast scrubbing, SYN cookies, and edge rate limits.",
+        "bodyMarkdown": "Availability is a core CIA triad pillar. Volumetric attacks flood link capacity with multi-Gbps amplification packets (`UDP/DNS/NTP`), requiring upstream ISP filtering (`RTBH`, `FlowSpec`) or global Anycast scrubbing (`Cloudflare`/`CDN`). Protocol attacks exhaust stateful firewall/OS `SYN` tables (`SYN flood`), whereas L7 floods hammer expensive unauthenticated search/auth DB endpoints with small legitimate HTTP requests.\n\nResilience pairs edge caching/Anycast scrubbing with stateless early drops (`XDP`) and strict backend query timeouts.",
+        "learningObjectives": [
+          "Classify DoS attacks cleanly across Volumetric, Protocol State, and Application Layer vectors.",
+          "Explain why upstream Anycast scrubbing is needed for link-saturating volumetric floods."
+        ],
+        "sections": [
+          {
+            "id": "taxonomy",
+            "heading": "Volumetric, Protocol, and Application Floods",
+            "bodyMarkdown": "A local host firewall drops traffic *after* packets have already saturated your ISP ingress pipe—upstream scrubbing handles volumetric loads.",
+            "order": 0
+          },
+          {
+            "id": "l7-timeouts",
+            "heading": "Slowloris and Database Timeout Hygiene",
+            "bodyMarkdown": "Strict header timeouts, connection caps, and `3s` DB query statement limits stop tiny L7 clients from pinning server workers.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.1 Pilot dataset v1.0.0 baseline entry."
+      }
+    },
+    {
+      "canonicalId": "CNX:NET:SYN-COOKIES",
+      "slug": "syn-flood-mechanics-and-syn-cookies",
+      "name": "SYN Flood Mechanics and SYN Cookies",
+      "parentSlug": "network-denial-of-service-resilience",
+      "shortDescription": "Exhausting half-open `SYN_RCVD` socket queues and mitigating statelessly via RFC 4987 SYN cookies.",
+      "secondaryDomainSlugs": ["operating-systems-internals"],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 25,
+      "aliases": [{ "alias": "SYN Cookies", "aliasType": "common_term" }],
+      "revision": {
+        "title": "SYN Flood Mechanics and SYN Cookies",
+        "summary": "SYN floods fill kernel `SYN_RCVD` memory with spoofed half-open handshakes; SYN cookies encode connection state inside the server ISN cleanly without allocating RAM.",
+        "bodyMarkdown": "Normally a server reserves ~300+ bytes in its SYN backlog queue per incoming `SYN`. Spoofed source IPs never reply `ACK`, quickly starving legitimate users when the backlog fills.\n\nUnder **SYN Cookies** (RFC 4987), the server drops backlog allocation and instead sets `ISN_s = hash(secret, src, dst, t) + MSS_bits`. Genuine clients echo `ack = ISN_s + 1`, letting the kernel verify the hash cleanly and reconstruct socket state only *after* valid return-path proof arrives.",
+        "learningObjectives": [
+          "Explain why spoofed `SYN` floods exhaust stateful listen backlogs cleanly.",
+          "Describe how SYN cookies shift state validation into the server Initial Sequence Number."
+        ],
+        "sections": [
+          {
+            "id": "stateless-isn",
+            "heading": "Cryptographic ISN Encoding",
+            "bodyMarkdown": "Notice classic SYN cookies discard some extra TCP options (`Window Scale` or `SACK` when timestamps aren't active) cleanly in exchange for survival under attack.",
+            "order": 0
+          },
+          {
+            "id": "xdp-syncache",
+            "heading": "Kernel syncache and XDP Acceleration",
+            "bodyMarkdown": "High-performance eBPF/XDP SYN proxies verify cookies cleanly at NIC driver speed.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.1 Pilot dataset v1.0.0 baseline entry."
+      }
+    },
+    {
+      "canonicalId": "CNX:NET:AMPLIFICATION-BCP38",
+      "slug": "amplification-attacks-and-bcp-38",
+      "name": "Amplification Attacks and BCP 38",
+      "parentSlug": "network-denial-of-service-resilience",
+      "shortDescription": "Exploiting stateless UDP services via forged victim source IPs and stopping spoofing via network ingress filtering.",
+      "secondaryDomainSlugs": [],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 25,
+      "aliases": [
+        { "alias": "BCP 38", "aliasType": "common_term" },
+        { "alias": "DRDoS", "aliasType": "acronym" }
+      ],
+      "revision": {
+        "title": "Amplification Attacks and BCP 38",
+        "summary": "Distributed Reflection Denial of Service abuses spoofed UDP queries against open amplifiers, while BCP 38 (RFC 2827) stops forged source IPs at network edges.",
+        "bodyMarkdown": "Because UDP has zero three-way handshake, an attacker on a non-filtered ISP transmits small 60-byte queries carrying the **victim's IP** as source toward thousands of misconfigured open resolvers/NTP/SSDP amplifiers—generating 50x–200x flood bandwidth toward the victim while hiding attacker identity.\n\n**BCP 38 / RFC 2827 (`uRPF` / Source Address Validation)** requires every edge ISP router to drop egress packets whose source IP does not belong to that customer port's assigned CIDR prefix.",
+        "learningObjectives": [
+          "Compute bandwidth amplification ratios cleanly and identify UDP reflection vectors.",
+          "Explain how BCP 38 / uRPF ingress filtering eliminates source-IP spoofing at origin ISPs."
+        ],
+        "sections": [
+          {
+            "id": "reflection-math",
+            "heading": "Reflection + Amplification Multiplication",
+            "bodyMarkdown": "Combining spoofed targeting (reflection) with huge asymmetric payloads (amplification) lets small botnets saturate 100 Gbps edges.",
+            "order": 0
+          },
+          {
+            "id": "urpf",
+            "heading": "Strict vs Loose uRPF Deployment",
+            "bodyMarkdown": "Strict uRPF checks exact ingress interface matches, cleanly preventing spoofing across customer stub networks.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.1 Pilot dataset v1.0.0 baseline entry."
+      }
+    },
+    {
+      "canonicalId": "CNX:NET:MONITORING",
+      "slug": "enterprise-network-monitoring",
+      "name": "Enterprise Network Monitoring",
+      "parentSlug": null,
+      "shortDescription": "Scalable continuous flow telemetry (`NetFlow`/`IPFIX`) and centralized event logging (`Syslog`).",
+      "secondaryDomainSlugs": [
+        "defensive-security-and-blue-teaming",
+        "digital-forensics-and-incident-response"
+      ],
+      "difficulty": "beginner",
+      "estimatedMinutes": 30,
+      "aliases": [{ "alias": "NSM", "aliasType": "acronym" }],
+      "revision": {
+        "title": "Enterprise Network Monitoring",
+        "summary": "Scalable monitoring blends lightweight flow headers (`NetFlow`/`IPFIX`), DNS/proxy logs, and centralized syslog collection to spot compromises months after occurrence.",
+        "bodyMarkdown": "Retaining full raw packet captures (`PCAP`) across multi-gigabit corporate backbones is rarely affordable beyond days. Instead, Network Security Monitoring (`NSM`) tiers telemetry cleanly: keep compact flow metadata (`NetFlow`/`IPFIX`) and DNS/Syslog/Zeek summaries for 90–365 days while keeping rolling short-term ring buffers of PCAP where needed.\n\nEven when payloads are TLS-encrypted, who talked to whom, on which ports, for how long, and transferring how many bytes exposes covert activity cleanly.",
+        "learningObjectives": [
+          "Balance full PCAP retention costs cleanly against NetFlow/IPFIX and protocol logs.",
+          "Design centralized time-synced monitoring across north-south and east-west boundaries."
+        ],
+        "sections": [
+          {
+            "id": "telemetry-pyramid",
+            "heading": "Tiered Telemetry Retention",
+            "bodyMarkdown": "Compact flow records occupy <1% of raw PCAP storage while maintaining multi-month incident investigation visibility.",
+            "order": 0
+          },
+          {
+            "id": "management-plane",
+            "heading": "Securing Monitoring Infrastructure",
+            "bodyMarkdown": "Encrypt telemetry collectors over TLS and isolate sensor management NICs onto strict out-of-band management VLANs.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.1 Pilot dataset v1.0.0 baseline entry."
+      }
+    },
+    {
+      "canonicalId": "CNX:NET:NETFLOW-IPFIX",
+      "slug": "netflow-and-ipfix-telemetry",
+      "name": "NetFlow and IPFIX Telemetry",
+      "parentSlug": "enterprise-network-monitoring",
+      "shortDescription": "Summary session metadata (`5-tuple`, bytes, packets, duration, TCP flags) exported cleanly by routers/switches.",
+      "secondaryDomainSlugs": ["defensive-security-and-blue-teaming"],
+      "difficulty": "beginner",
+      "estimatedMinutes": 20,
+      "aliases": [
+        { "alias": "NetFlow", "aliasType": "common_term" },
+        { "alias": "IPFIX", "aliasType": "acronym" }
+      ],
+      "revision": {
+        "title": "NetFlow and IPFIX Telemetry",
+        "summary": "NetFlow and standardized IPFIX (RFC 7011) export flow connection summaries cleanly (`src/dst IP`, ports, byte/packet counts, TCP flags, timestamps) without payload overhead.",
+        "bodyMarkdown": "Routers summarize identical 5-tuple packets into flow records exported to central collectors (`SiLK`, `ElastiFlow`). Note sampling trade-offs: `1:1000` sampled flow misses low-volume C2 beacons cleanly whereas `1:1` unsampled NetFlow on internal links catches single-packet lateral scans and rare exfiltration spikes reliably.\n\nIncident responders query NetFlow retroactively to determine whether compromised hosts transmitted gigabytes outbound before detection.",
+        "learningObjectives": [
+          "List fields captured inside NetFlow/IPFIX flow tuples vs omitted L7 payloads.",
+          "Explain sampled vs unsampled flow collection implications for intrusion triage."
+        ],
+        "sections": [
+          {
+            "id": "flow-fields",
+            "heading": "Session Summarization and OR-Cumulative TCP Flags",
+            "bodyMarkdown": "Bitwise-OR TCP flags inside flows distinguish real established handshakes (`SYN+ACK+PSH+FIN`) from blind unanswered `SYN`-only scans.",
+            "order": 0
+          },
+          {
+            "id": "exfiltration-sizing",
+            "heading": "Exfiltration Byte Attribution",
+            "bodyMarkdown": "High outbound/inbound byte asymmetry to unfamiliar ASNs signals potential data exfiltration.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.1 Pilot dataset v1.0.0 baseline entry."
+      }
+    },
+    {
+      "canonicalId": "CNX:NET:SYSLOG",
+      "slug": "syslog-network-event-collection",
+      "name": "Syslog Network Event Collection",
+      "parentSlug": "enterprise-network-monitoring",
+      "shortDescription": "Standardized RFC 5424 severity/facility event forwarding over TLS (`TCP/6514`) toward central SIEM pipelines.",
+      "secondaryDomainSlugs": ["defensive-security-and-blue-teaming"],
+      "difficulty": "beginner",
+      "estimatedMinutes": 20,
+      "aliases": [{ "alias": "Syslog", "aliasType": "common_term" }],
+      "revision": {
+        "title": "Syslog Network Event Collection",
+        "summary": "Syslog (RFC 5424) standardizes network appliance, firewall, and Linux event transport using Facility, Severity (`0–7`), structured headers, and TLS over TCP/6514.",
+        "bodyMarkdown": "Legacy UDP/514 syslog sends clear-text logs unauthenticated with zero delivery guarantee—allowing network drops under DDoS or spoofed log injection. Modern deployments forward RFC 5424 events reliably over mutual TLS (`TCP/6514`, RFC 5425) with UTC millisecond timestamps (`ISO 8601`).\n\nAlert prioritization maps syslog Severity (`0 Emergency` .. `7 Debug`) alongside device authentication and firewall deny events cleanly into SIEM pipelines.",
+        "learningObjectives": [
+          "Replace plaintext UDP/514 syslog cleanly with reliable TLS over TCP/6514 (RFC 5425).",
+          "Decode RFC 5424 Facility, Severity codes, and structured timestamp fields."
+        ],
+        "sections": [
+          {
+            "id": "rfc5424",
+            "heading": "RFC 5424 Headers and Facility/Severity",
+            "bodyMarkdown": "Consistent UTC timestamps prevent multi-timezone confusion during incident reconstruction.",
+            "order": 0
+          },
+          {
+            "id": "tls-syslog",
+            "heading": "Authenticated Reliable Log Transport",
+            "bodyMarkdown": "Mutual TLS guarantees only authorized switches, firewalls, and hosts append events cleanly to central log stores.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.1 Pilot dataset v1.0.0 baseline entry."
+      }
+    }
+  ]
+}

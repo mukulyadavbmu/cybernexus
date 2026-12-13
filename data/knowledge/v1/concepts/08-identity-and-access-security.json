@@ -1,0 +1,1530 @@
+{
+  "domainSlug": "identity-and-access-security",
+  "wave": "m12.2",
+  "concepts": [
+    {
+      "canonicalId": "CNX:IAM:AUTHN-AUTHZ-CORE",
+      "slug": "authentication-vs-authorization-and-identity-lifecycle",
+      "name": "Authentication, Authorization, and Identity Lifecycle (IGA)",
+      "parentSlug": null,
+      "shortDescription": "Separating identity proof (Authentication), entitlement enforcement (Authorization), accounting logs, and Joiner-Mover-Leaver provisioning.",
+      "secondaryDomainSlugs": ["governance-risk-and-compliance", "web-and-api-security"],
+      "difficulty": "beginner",
+      "estimatedMinutes": 40,
+      "aliases": [
+        { "alias": "IAM Core", "aliasType": "common_term" },
+        { "alias": "JML Lifecycle", "aliasType": "common_term" }
+      ],
+      "revision": {
+        "title": "Authentication, Authorization, and Identity Lifecycle (IGA)",
+        "summary": "Identity Security connects strong credential assurance (`AuthN`), policy enforcement (`AuthZ`), immutable auditing, and timely Joiner-Mover-Leaver (`JML`) deprovisioning.",
+        "bodyMarkdown": "Many breaches persist cleanly simply because former employees or moved contractors retain stale VPN, SaaS, or SSH privileges (`privilege creep`). Robust **Identity Governance and Administration (IGA)** binds HR/SCIM source-of-truth systems directly cleanly to automated onboarding, transfer pruning, and immediate offboarding revocation.",
+        "learningObjectives": [
+          "Differentiate Authentication (`who you are`), Authorization (`what you can touch`), and Accounting (`what you did`).",
+          "Eliminate orphaned accounts and privilege creep via automated SCIM Joiner-Mover-Leaver workflows."
+        ],
+        "sections": [
+          {
+            "id": "jml-flow",
+            "heading": "Joiner-Mover-Leaver Automation",
+            "bodyMarkdown": "When personnel change departments ('Mover'), strip old team entitlements automatically instead of stacking permissions additively.",
+            "order": 0
+          },
+          {
+            "id": "scim-sync",
+            "heading": "SCIM 2.0 Provisioning & Instant Kill Switches",
+            "bodyMarkdown": "SCIM pushes instant account disable events cleanly across downstream SaaS directories alongside session-revocation webhooks (`CAEP`).",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:IAM:SCIM-PROVISIONING",
+      "slug": "scim-2-0-directory-provisioning-and-sync",
+      "name": "SCIM 2.0 Automated User & Group Provisioning",
+      "parentSlug": "authentication-vs-authorization-and-identity-lifecycle",
+      "shortDescription": "Standardized REST/JSON identity lifecycle schema (`RFC 7643`/`7644`) automating group sync, role attribute mapping, and prompt deprovisioning.",
+      "secondaryDomainSlugs": ["web-and-api-security"],
+      "difficulty": "beginner",
+      "estimatedMinutes": 30,
+      "aliases": [{ "alias": "SCIM 2.0", "aliasType": "acronym" }],
+      "revision": {
+        "title": "SCIM 2.0 Automated User & Group Provisioning",
+        "summary": "SCIM decouples identity directories (`Okta`/`Entra ID`) cleanly from SaaS apps, revoking disabled users before inactive SAML sessions linger.",
+        "bodyMarkdown": "SSO alone handles login time cleanly—if a user already holds a valid 30-day SaaS cookie after termination, disabling SAML fails to kill that live cookie immediately unless **SCIM (`active: false`)** disables their account and triggers downstream token invalidation cleanly!",
+        "learningObjectives": [
+          "Configure SCIM bearer authentication and prevent untrusted group-name takeover collisions.",
+          "Explain why SCIM deprovisioning complements login-time SAML/OIDC checks."
+        ],
+        "sections": [
+          {
+            "id": "just-in-time-risk",
+            "heading": "JIT Provisioning vs Explicit SCIM",
+            "bodyMarkdown": "JIT creates accounts on first SSO login cleanly yet leaves deleted employees lingering as active SaaS users forever without SCIM sync.",
+            "order": 0
+          },
+          {
+            "id": "external-id",
+            "heading": "Immutable `externalId` Reconciliation",
+            "bodyMarkdown": "Never correlate enterprise users solely by mutable email strings cleanly—bind immutable IdP `externalId`/UUID claims cleanly to defeat email-reuse account takeover.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:IAM:ACCESS-MODELS",
+      "slug": "rbac-abac-and-rebac-authorization-models",
+      "name": "Authorization Models: RBAC, ABAC, and ReBAC",
+      "parentSlug": null,
+      "shortDescription": "Comparing Role-Based (`RBAC`), Attribute-Based (`ABAC` / OPA / Cedar), and Google Zanzibar Relationship-Based (`ReBAC`) access control engines.",
+      "secondaryDomainSlugs": ["application-security-engineering"],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 45,
+      "aliases": [
+        { "alias": "RBAC and ABAC", "aliasType": "common_term" },
+        { "alias": "ReBAC (Zanzibar)", "aliasType": "common_term" }
+      ],
+      "revision": {
+        "title": "Authorization Models: RBAC, ABAC, and ReBAC",
+        "summary": "Select RBAC for clear coarse duties, ABAC for dynamic context policies (device/geo/time/owner tags), and ReBAC for fine-grained shared resource graphs.",
+        "bodyMarkdown": "**RBAC** scales cleanly for coarse system roles (`learner`, `administrator`, `billing_manager`), yet explodes into thousands of fragile roles when modeling document ownership (`repo-123-editor`). **ABAC** (Cedar, OPA Rego) evaluates dynamic user/resource/environment attributes, while **ReBAC** (Zanzibar, OpenFGA, SpiceDB) evaluates transitive sharing graphs (`folder -> parent -> org -> member`) cleanly.",
+        "learningObjectives": [
+          "Avoid role explosion by pairing coarse RBAC cleanly with ABAC conditions or ReBAC relationship tuples.",
+          "Prevent authorization cache stale-allow windows (`Zookies`) in distributed ReBAC checks."
+        ],
+        "sections": [
+          {
+            "id": "rebac-zanzibar",
+            "heading": "Google Zanzibar Relationship Tuples",
+            "bodyMarkdown": "Stores tuples `<object>#<relation>@<subject>` (`doc:budget#viewer@group:finance#member`) enabling sub-millisecond hierarchical permission checks.",
+            "order": 0
+          },
+          {
+            "id": "cedar-opa",
+            "heading": "Externalized Policy Engines (OPA & Cedar)",
+            "bodyMarkdown": "Decouple complex ABAC rules into tested declarative policies enforced consistently across gateways and microservices.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:IAM:PHISH-RESIST-MFA",
+      "slug": "fido2-webauthn-and-phishing-resistant-mfa",
+      "name": "FIDO2, WebAuthn, Passkeys, and Phishing-Resistant MFA",
+      "parentSlug": null,
+      "shortDescription": "Origin-bound asymmetric WebAuthn challenges (`rpId` binding) neutralizing AitM reverse-proxy phishing (Evilginx), SMS SIM-swapping, and push fatigue.",
+      "secondaryDomainSlugs": [
+        "web-and-api-security",
+        "cryptography-and-post-quantum-cryptography"
+      ],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 45,
+      "aliases": [
+        { "alias": "WebAuthn / FIDO2", "aliasType": "common_term" },
+        { "alias": "Passkeys", "aliasType": "common_term" }
+      ],
+      "revision": {
+        "title": "FIDO2, WebAuthn, Passkeys, and Phishing-Resistant MFA",
+        "summary": "TOTP codes and Push notifications fail cleanly against Adversary-in-the-Middle reverse proxies (`Evilginx`), whereas WebAuthn cryptographically binds keys to exact TLS origins.",
+        "bodyMarkdown": "When a victim enters password + 6-digit TOTP into `login.company-evil.com`, an AitM reverse proxy replays both cleanly to real `login.company.com` and hijacks the session cookie! By contrast, **FIDO2/WebAuthn** browsers extract `window.location.origin` cleanly directly from TLS and reject any credential unless `rpId` matches `login.company.com` authentically.",
+        "learningObjectives": [
+          "Explain cryptographically why WebAuthn `rpId` origin binding breaks Evilginx AitM proxies completely.",
+          "Configure NIST SP 800-63B / AAL3 phishing-resistant passkeys and account recovery without weak SMS fallbacks."
+        ],
+        "sections": [
+          {
+            "id": "mfa-hierarchy",
+            "heading": "MFA Strength Hierarchy",
+            "bodyMarkdown": "SMS/Voice OTP < Push Approval (fatigue/number-matching) < App TOTP (phishable via AitM) < FIDO2/WebAuthn Hardware/Synced Passkeys (phishing-resistant).",
+            "order": 0
+          },
+          {
+            "id": "recovery-weak-link",
+            "heading": "Securing Recovery Fallbacks",
+            "bodyMarkdown": "An account guarded by YubiKeys stays only as phishing-resistant as its weakest enabled fallback (`Disable SMS fallback` cleanly on admin accounts!).",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:IAM:SAML-FEDERATION",
+      "slug": "saml-2-0-sso-assertions-and-signature-wrapping",
+      "name": "SAML 2.0 Federation and XML Signature Wrapping Defenses",
+      "parentSlug": null,
+      "shortDescription": "IdP-to-SP XML SAML assertions, `InResponseTo` CSRF/replay defenses, strict IdP cert pinning, and eliminating XSW XML parsing differentials.",
+      "secondaryDomainSlugs": ["web-and-api-security", "application-security-engineering"],
+      "difficulty": "advanced",
+      "estimatedMinutes": 45,
+      "aliases": [
+        { "alias": "SAML 2.0", "aliasType": "acronym" },
+        { "alias": "XSW Attack", "aliasType": "common_term" }
+      ],
+      "revision": {
+        "title": "SAML 2.0 Federation and XML Signature Wrapping Defenses",
+        "summary": "XML SAML SSO demands strict signature reference verification against extracted elements plus canonical DOM validation—otherwise XML Signature Wrapping (`XSW`) spoofs admin logins.",
+        "bodyMarkdown": "Because SAML 2.0 embeds digital XMLDSig signatures *inside* the untrusted XML document, flawed SP libraries validate `<ds:Signature>` cleanly over an authentic signed `<Assertion>` while downstream user-lookup extractors (`getElementsByTagName`) pull forged `<NameID>admin@corp</NameID>` injected elsewhere in the DOM tree (**XSW**)!",
+        "learningObjectives": [
+          "Trace XML Signature Wrapping (`XSW 1–8`) bypasses caused by XMLDSig vs consumer XPath mismatches.",
+          "Mandate SAML metadata validation, `AudienceRestriction`, `Recipient`, timestamps, and assertion ID replay caches."
+        ],
+        "sections": [
+          {
+            "id": "signed-subtree",
+            "heading": "Extract Strictly From Verified Signed Subtrees",
+            "bodyMarkdown": "Never re-query the raw XML DOM cleanly by tag name after validating signatures—read claims strictly from the single verified node element.",
+            "order": 0
+          },
+          {
+            "id": "xml-comments",
+            "heading": "XML Comment Truncation Bugs",
+            "bodyMarkdown": "Forging `attacker@corp.com<!--comment-->.evil.com` bypassed legacy SAML text extraction bugs; inspect canonical text consolidation carefully.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:IAM:AD-KERBEROS",
+      "slug": "active-directory-kerberos-and-ntlm-internals",
+      "name": "Active Directory Security, Kerberos, and NTLM Risks",
+      "parentSlug": null,
+      "shortDescription": "Enterprise Active Directory forests, Kerberos AS-REQ/TGS-REQ/AP-REQ ticket mechanics, delegation (`Unconstrained`/`Constrained`/`RBCD`), and disabling NTLM.",
+      "secondaryDomainSlugs": [
+        "offensive-security-and-red-teaming",
+        "defensive-security-and-blue-teaming"
+      ],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 50,
+      "aliases": [
+        { "alias": "Active Directory Security", "aliasType": "common_term" },
+        { "alias": "Kerberos", "aliasType": "common_term" }
+      ],
+      "revision": {
+        "title": "Active Directory Security, Kerberos, and NTLM Risks",
+        "summary": "Kerberos provides mutual domain authentication via KDC-signed TGT/TGS tickets—requiring AES-only encryption, `krbtgt` dual-rotation, PAC validation, and disabling legacy NTLM.",
+        "bodyMarkdown": "Enterprise Active Directory security centers cleanly around preventing NTLM relay coercion, protecting **`krbtgt`** (Golden Ticket) and privileged accounts inside **Tier-0 Domain Controller isolation** (Protected Users group, Authentication Policy Silos), eliminating Kerberoastable weak-password SPNs (`RC4` deprecation -> long gMSA/AES256 keys), and auditing delegation.",
+        "learningObjectives": [
+          "Trace the 3-step Kerberos TGT/TGS/Service Ticket flow cleanly against Domain Controllers.",
+          "Eliminate Golden/Silver Tickets, Kerberoasting, AS-REP Roasting, Unconstrained Delegation, and NTLM Relay."
+        ],
+        "sections": [
+          {
+            "id": "tiering-ad",
+            "heading": "Active Directory Enterprise Tiering Model",
+            "bodyMarkdown": "Domain Admins must NEVER sign interactively onto Tier-1 servers or Tier-2 workstations cleanly (`LSASS credential harvest`), enforcing strict PAM jump hosts and Protected Users.",
+            "order": 0
+          },
+          {
+            "id": "gmsa-aes",
+            "heading": "gMSA Service Accounts & Protected Users Group",
+            "bodyMarkdown": "Group Managed Service Accounts rotate 240-byte random AES passwords automatically cleanly neutralizing Kerberoasting.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:IAM:KERBEROASTING",
+      "slug": "kerberoasting-as-rep-roasting-and-delegation",
+      "name": "Kerberoasting, AS-REP Roasting, and Kerberos Delegation",
+      "parentSlug": "active-directory-kerberos-and-ntlm-internals",
+      "shortDescription": "Offline cracking of SPN TGS tickets (`Kerberoasting`), disabling pre-auth (`AS-REP`), and auditing Unconstrained vs Constrained vs RBCD delegation.",
+      "secondaryDomainSlugs": ["offensive-security-and-red-teaming"],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 40,
+      "aliases": [{ "alias": "Kerberoasting", "aliasType": "common_term" }],
+      "revision": {
+        "title": "Kerberoasting, AS-REP Roasting, and Kerberos Delegation",
+        "summary": "Any ordinary domain user can legally request an encrypted TGS ticket for any SPN service account (`Kerberoasting`) cleanly for offline GPU cracking.",
+        "bodyMarkdown": "When a human-configured user account holds a `servicePrincipalName`, any domain principal requests an encrypted TGS ticket encrypted with that service's NTLM/RC4 or AES key (`EType 23` RC4 downgrades crack orders of magnitude faster than AES-256!). Remediate using **gMSAs**, long 25+ char randomized service passwords, disabling RC4, and strictly banning `TRUSTED_FOR_DELEGATION` (Unconstrained).",
+        "learningObjectives": [
+          "Detect abnormal `4769` Kerberos TGS bursts encrypting under `0x17` (RC4-HMAC) vs AES (`0x12`).",
+          "Distinguish Unconstrained Delegation (caches plaintext user TGTs!) cleanly from scoped RBCD/Constrained delegation."
+        ],
+        "sections": [
+          {
+            "id": "delegation-types",
+            "heading": "Unconstrained vs Constrained vs RBCD",
+            "bodyMarkdown": "Unconstrained delegation caches incoming user TGTs on the server (`PrinterBug`/`PetitPotam` coercion -> DC admin compromise!); disable it everywhere except Domain Controllers.",
+            "order": 0
+          },
+          {
+            "id": "asrep-preauth",
+            "heading": "Enforcing Kerberos Pre-Authentication",
+            "bodyMarkdown": "Never set `DONT_REQ_PREAUTH` on accounts cleanly; pre-auth stops unauthenticated offline AS-REP ticket cracking.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:IAM:AD-CS-ESC",
+      "slug": "active-directory-certificate-services-adcs-security",
+      "name": "Active Directory Certificate Services (AD CS) & ESC1–ESC13",
+      "parentSlug": "active-directory-kerberos-and-ntlm-internals",
+      "shortDescription": "Securing PKI enterprise templates cleanly against `ENROLLEE_SUPPLIES_SUBJECT` (`ESC1`), low-priv template ACLs (`ESC4`), and HTTP NTLM Web Enrollment relay (`ESC8`).",
+      "secondaryDomainSlugs": [
+        "offensive-security-and-red-teaming",
+        "cryptography-and-post-quantum-cryptography"
+      ],
+      "difficulty": "advanced",
+      "estimatedMinutes": 45,
+      "aliases": [{ "alias": "AD CS Security", "aliasType": "common_term" }],
+      "revision": {
+        "title": "Active Directory Certificate Services (AD CS) & ESC1–ESC13",
+        "summary": "Permissive AD CS templates allow low-privilege domain users to mint smartcard/client-authentication certificates cleanly impersonating Domain Admins (`ESC1`/`ESC8`).",
+        "bodyMarkdown": "Active Directory trusts issued X.509 certificates carrying Client Authentication EKU (`1.3.6.1.5.5.7.3.2`) for Kerberos **PKINIT** domain logon cleanly! If any template enables **`CT_FLAG_ENROLLEE_SUPPLIES_SUBJECT` (`ESC1`)** without Manager Approval OR exposes plain HTTP Web Enrollment (`ESC8`), attackers coerce DC accounts over NTLM to obtain Domain Admin PKINIT TGTs immediately.",
+        "learningObjectives": [
+          "Audit AD CS templates cleanly for ESC1 (`Enrollee Supplies Subject`), ESC4 (ACL abuse), and ESC6 (`EDITF_ATTRIBUTESUBJECTALTNAME2`).",
+          "Eliminate ESC8 by requiring Extended Protection for Authentication (EPA) + HTTPS or disabling Web Enrollment."
+        ],
+        "sections": [
+          {
+            "id": "strong-cert-map",
+            "heading": "Strong Certificate SID Mapping (`szOID_NTDS_CA_SECURITY_EXT`)",
+            "bodyMarkdown": "Modern Windows enforces strong immutable user SID extensions cleanly inside certificates, closing legacy weak UPN SAN impersonation paths.",
+            "order": 0
+          },
+          {
+            "id": "esc8-epa",
+            "heading": "Neutralizing ESC8 Relay Coercion",
+            "bodyMarkdown": "Disable HTTP-only `/certsrv` endpoints and enforce SMB/LDAP/HTTP channel binding (`EPA`) across enterprise CA servers.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:IAM:PAM-JIT",
+      "slug": "privileged-access-management-pam-and-jit",
+      "name": "Privileged Access Management (PAM) & Just-in-Time Elevation",
+      "parentSlug": null,
+      "shortDescription": "Zero-standing-privilege workflows granting audited, time-bound, MFA/approval-gated elevation (`JIT`/`PIM`) plus Privileged Access Workstations (`PAW`).",
+      "secondaryDomainSlugs": ["cloud-and-container-security", "governance-risk-and-compliance"],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 35,
+      "aliases": [
+        { "alias": "PAM and JIT", "aliasType": "common_term" },
+        { "alias": "Zero Standing Privileges", "aliasType": "common_term" }
+      ],
+      "revision": {
+        "title": "Privileged Access Management (PAM) & Just-in-Time Elevation",
+        "summary": "Zero Standing Privileges ensure administrator accounts hold zero active admin rights during daily work until an explicit time-boxed JIT request is approved cleanly.",
+        "bodyMarkdown": "Static `Domain Admin`, AWS `AdministratorAccess`, or production DB superuser roles assigned 24/7 cleanly expand compromise windows dramatically. **PAM + JIT** isolates emergency break-glass secrets cleanly inside audited vaults while requiring peer approval + MFA + clean PAW hardware for temporary 1–4 hour admin sessions.",
+        "learningObjectives": [
+          "Design Zero-Standing-Privilege elevation with audited justification tickets and auto-expiry.",
+          "Protect high-impact cloud/identity plane admins cleanly using dedicated hardened PAW devices."
+        ],
+        "sections": [
+          {
+            "id": "break-glass",
+            "heading": "Emergency Break-Glass Accounts",
+            "bodyMarkdown": "Maintain two cloud-only non-federated break-glass accounts locked behind physical FIDO2 keys cleanly stored in physical safes and excluded safely from federated SSO outages—yet alerting Page-1 immediately on ANY sign-in.",
+            "order": 0
+          },
+          {
+            "id": "paw-isolation",
+            "heading": "Clean-Source / PAW Principle",
+            "bodyMarkdown": "Administer Tier-0 identity planes cleanly from PAWs lacking arbitrary corporate email, web browsing, and untrusted local admin tools.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:IAM:OAUTH-OIDC-DEEP",
+      "slug": "oauth-2-1-and-oidc-enterprise-hardening",
+      "name": "OAuth 2.1 Consolidation & Enterprise Token Architecture",
+      "parentSlug": null,
+      "shortDescription": "Deprecating Implicit/ROPC flows cleanly, mandatory `S256` PKCE for all clients, BFF session proxy architectures, and Sender-Constrained tokens (`DPoP`/`mTLS`).",
+      "secondaryDomainSlugs": ["web-and-api-security", "application-security-engineering"],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 40,
+      "aliases": [{ "alias": "OAuth 2.1", "aliasType": "common_term" }],
+      "revision": {
+        "title": "OAuth 2.1 Consolidation & Enterprise Token Architecture",
+        "summary": "OAuth 2.1 prohibits Implicit (`token` fragment) and Password (`ROPC`) grants cleanly, requires strict redirect URI exact matching, and promotes Sender-Constrained DPoP/BFF patterns.",
+        "bodyMarkdown": "Traditional SPA apps storing OAuth refresh tokens inside `localStorage` expose long-lived tokens directly to any XSS payload. Enterprise modern architecture shifts token storage completely out of browsers using **Backend-for-Frontend (`BFF`)** opaque HttpOnly/SameSite cookies—or pairs tokens cleanly with **DPoP (Demonstrating Proof-of-Possession)** cryptographic client bindings.",
+        "learningObjectives": [
+          "Migrate legacy Implicit/ROPC flows cleanly onto Authorization Code + mandatory `S256` PKCE.",
+          "Eliminate browser token theft risk via Backend-for-Frontend (`BFF`) or DPoP token binding."
+        ],
+        "sections": [
+          {
+            "id": "bff-pattern",
+            "heading": "Backend-for-Frontend (BFF) Proxy Pattern",
+            "bodyMarkdown": "A confidential thin API handles OAuth codes/refresh tokens securely server-side and issues only `__Host-` HttpOnly/SameSite cookies to browsers.",
+            "order": 0
+          },
+          {
+            "id": "dpop-binding",
+            "heading": "Sender-Constrained Tokens (`DPoP` RFC 9449)",
+            "bodyMarkdown": "DPoP binds access/refresh tokens cryptographically onto an asymmetric client key so stolen bearer tokens fail replay from attacker machines.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:IAM:CONDITIONAL-ACCESS",
+      "slug": "conditional-access-caep-and-continuous-evaluation",
+      "name": "Zero-Trust Conditional Access and Continuous Evaluation (CAE)",
+      "parentSlug": null,
+      "shortDescription": "Risk-aware access policies evaluating user risk, phishing-resistant auth strength, managed/compliant device posture, and real-time Continuous Access Evaluation.",
+      "secondaryDomainSlugs": [
+        "cloud-and-container-security",
+        "defensive-security-and-blue-teaming"
+      ],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 35,
+      "aliases": [
+        { "alias": "Conditional Access", "aliasType": "common_term" },
+        { "alias": "CAE", "aliasType": "acronym" }
+      ],
+      "revision": {
+        "title": "Zero-Trust Conditional Access and Continuous Evaluation (CAE)",
+        "summary": "Continuous Access Evaluation (`CAE`/`CAEP`) revokes active cloud tokens within seconds upon password resets, user disablement, or risky IP location shifts.",
+        "bodyMarkdown": "Classical stateless 1-hour JWTs remain trusted until `exp` even after an employee's account is disabled or breached! **Continuous Access Evaluation (`CAE`)** and OpenID Shared Signals (`CAEP`) notify resource APIs near real-time cleanly while **Conditional Access** gates logins behind compliant MDM/TPM hardware health + authentication strength policies.",
+        "learningObjectives": [
+          "Design layered Conditional Access baselines combining Authentication Strength + Device Compliance.",
+          "Solve delayed session revocation windows using CAE / Shared Signals (`CAEP`) or short token TTLs."
+        ],
+        "sections": [
+          {
+            "id": "device-posture",
+            "heading": "Managed Device Attestation Over Static IPs",
+            "bodyMarkdown": "IP VPN checks alone break remotely and miss stolen laptops; verify MDM compliance certificates cleanly over TLS/IdP device tokens.",
+            "order": 0
+          },
+          {
+            "id": "legacy-auth-block",
+            "heading": "Blocking Legacy Basic/IMAP/SMTP Auth",
+            "bodyMarkdown": "Legacy protocols (`POP/IMAP/Basic Auth`) ignore MFA prompts silently unless explicitly denied globally at the Conditional Access plane!",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:IAM:PASSWORD-POLICY-NIST",
+      "slug": "modern-password-policy-breached-lists-and-lockouts",
+      "name": "NIST SP 800-63B Password Guidance and Breach Screening",
+      "parentSlug": null,
+      "shortDescription": "Supporting 64+ char passphrases, eliminating pointless periodic expiry & forced complexity symbols, screening against HIBP/breach dictionaries, and safe lockouts.",
+      "secondaryDomainSlugs": ["web-and-api-security", "governance-risk-and-compliance"],
+      "difficulty": "beginner",
+      "estimatedMinutes": 30,
+      "aliases": [{ "alias": "NIST 800-63B Passwords", "aliasType": "common_term" }],
+      "revision": {
+        "title": "NIST SP 800-63B Password Guidance and Breach Screening",
+        "summary": "Modern NIST 800-63B guidance abandons arbitrary 90-day rotations and symbol rules cleanly in favor of length (>=15 chars MFA-less), paste support, and compromised-password blocklists.",
+        "bodyMarkdown": "Forcing users to change complex passwords every 90 days reliably degrades passwords into predictable `Spring2026! -> Summer2026!` patterns while punishing password manager workflows! Always allow copy-paste (`>= 64 chars`), never strip/truncate passwords silently, screen choices via **k-anonymity breach dictionaries (`HIBP`)**, and apply per-IP+account progressive throttling cleanly.",
+        "learningObjectives": [
+          "Replace outdated complexity/expiry rules cleanly with NIST SP 800-63B Rev. 4 recommendations.",
+          "Prevent credential-stuffing and password-spraying without triggering trivial attacker DoS lockouts."
+        ],
+        "sections": [
+          {
+            "id": "hibp-k-anon",
+            "heading": "Checking Breach Lists Privacy-Preservingly",
+            "bodyMarkdown": "Query 5-char SHA-1 prefix ranges via Have I Been Pwned k-anonymity APIs without ever transmitting user plaintext or full hashes remotely.",
+            "order": 0
+          },
+          {
+            "id": "spraying-vs-bruteforce",
+            "heading": "Password Spraying Defenses",
+            "bodyMarkdown": "Attackers bypass naive 5-attempt per-account lockouts by testing 1–2 common passwords across 10,000 usernames slowly; apply smart rate limits and ban common breached lists.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:IAM:TOKEN-THEFT-AITM",
+      "slug": "session-cookie-theft-aitm-and-token-binding",
+      "name": "Session Hijacking, AitM Proxies, and Token-Bound Sessions (DBSC)",
+      "parentSlug": "fido2-webauthn-and-phishing-resistant-mfa",
+      "shortDescription": "How infostealers and AitM reverse proxies bypass standard TOTP MFA cleanly via stolen session cookies, plus W3C Device Bound Session Credentials & Windows Token Protection.",
+      "secondaryDomainSlugs": [
+        "offensive-security-and-red-teaming",
+        "defensive-security-and-blue-teaming"
+      ],
+      "difficulty": "advanced",
+      "estimatedMinutes": 35,
+      "aliases": [{ "alias": "Token Theft", "aliasType": "common_term" }],
+      "revision": {
+        "title": "Session Hijacking, AitM Proxies, and Token-Bound Sessions (DBSC)",
+        "summary": "Even strong MFA fails post-login if an infostealer extracts raw browser cookies (`Cookie Hijacking`), motivating hardware-bound refresh tokens (`DBSC` / PRT Token Binding).",
+        "bodyMarkdown": "Infostealer malware (`RedLine`, `Lumma`) grabs Chrome/Edge session cookies cleanly so attackers never even touch a login screen! Modern defenses combine **WebAuthn** (defeating AitM credential relay pre-login) with **Device Bound Session Credentials (`DBSC`)** and **Entra/Okta Token Protection**, binding short-lived browser/refresh cookies onto non-exportable TPM asymmetric keys.",
+        "learningObjectives": [
+          "Compare AitM phishing interception vs endpoint cookie infostealer replay.",
+          "Explain how hardware TPM session binding neutralizes cross-host session cookie replay."
+        ],
+        "sections": [
+          {
+            "id": "dbsc-browser",
+            "heading": "Device Bound Session Credentials (DBSC)",
+            "bodyMarkdown": "Short-TTL session cookies refresh seamlessly ONLY when browsers sign proof challenges via a local TPM-bound key.",
+            "order": 0
+          },
+          {
+            "id": "detecting-replay",
+            "heading": "Session Anomaly Teleportation Alerts",
+            "bodyMarkdown": "Monitor sudden ASN/OS/device changes reusing active session/PRT tokens outside expected corporate networks.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:IAM:ACCESS-REVIEWS",
+      "slug": "periodic-entitlement-certification-and-sod",
+      "name": "Entitlement Reviews and Segregation of Duties (SoD)",
+      "parentSlug": "authentication-vs-authorization-and-identity-lifecycle",
+      "shortDescription": "Scheduled manager access certifications, Toxic-Combination SoD rules (preventing requester=approver fraud), and pruning dormant privileges.",
+      "secondaryDomainSlugs": ["governance-risk-and-compliance"],
+      "difficulty": "beginner",
+      "estimatedMinutes": 30,
+      "aliases": [{ "alias": "Segregation of Duties", "aliasType": "common_term" }],
+      "revision": {
+        "title": "Entitlement Reviews and Segregation of Duties (SoD)",
+        "summary": "Segregation of Duties prohibits a single identity from holding conflicting sensitive powers (e.g., vendor creation + invoice approval), verified quarterly by entitlement reviews.",
+        "bodyMarkdown": "SOC 2, ISO 27001, and SOX require periodic **Access Reviews** certifying that database, production SSH, and finance admins still genuinely require every granted permission. Pair certification campaigns with automated **Toxic Combination (`SoD`)** blocks stopping conflicting dual roles cleanly.",
+        "learningObjectives": [
+          "Define automated Segregation of Duties conflict matrices across engineering and financial roles.",
+          "Eliminate rubber-stamped reviews by surfacing last-used telemetry during certification campaigns."
+        ],
+        "sections": [
+          {
+            "id": "last-used-data",
+            "heading": "Combating Certification Rubber-Stamping",
+            "bodyMarkdown": "Display usage timestamps next to every role grant (`unused for 180 days`) and default stale unused privileges cleanly to auto-revoke.",
+            "order": 0
+          },
+          {
+            "id": "service-accounts",
+            "heading": "Non-Human Machine Account Owners",
+            "bodyMarkdown": "Every automated API token and service principal must register an accountable human owner and active security contact cleanly.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:IAM:ORPHAN-NHI",
+      "slug": "non-human-identities-nhi-and-service-principals",
+      "name": "Non-Human Identities (NHI): API Keys, Bots, and Workload Secrets",
+      "parentSlug": "authentication-vs-authorization-and-identity-lifecycle",
+      "shortDescription": "Inventorying and hardening service principals, GitHub Deploy Keys, CI/CD PATs, webhook tokens, and OAuth machine-to-machine client credentials.",
+      "secondaryDomainSlugs": ["cloud-and-container-security", "application-security-engineering"],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 35,
+      "aliases": [{ "alias": "NHI Security", "aliasType": "acronym" }],
+      "revision": {
+        "title": "Non-Human Identities (NHI): API Keys, Bots, and Workload Secrets",
+        "summary": "Non-human identities routinely outnumber workforce accounts 20:1 cleanly yet lack interactive MFA, making automated expiration, secret vaulting, and OIDC essential.",
+        "bodyMarkdown": "Machine tokens, CI service accounts, Stripe keys, and automated integrations often run forever without password expiry, bypassing MFA completely! Enforce continuous **NHI lifecycle governance**: eliminate shared developer PATs in favor of scoped GitHub Apps, set hard TTL expirations, bind IPs/OIDC conditions where supported, and disable personal tokens when owners leave.",
+        "learningObjectives": [
+          "Audit stale non-human PATs, service principals, and OAuth machine credentials continuously.",
+          "Replace static client secrets cleanly with mTLS certificate auth or OIDC client assertions."
+        ],
+        "sections": [
+          {
+            "id": "pat-sprawl",
+            "heading": "Stopping Personal Token Sprawl",
+            "bodyMarkdown": "When a developer integrates production automation via their Personal Access Token, offboarding either breaks production or tempts exceptions cleanly; require dedicated machine identities.",
+            "order": 0
+          },
+          {
+            "id": "m2m-mtls",
+            "heading": "Short-Lived OAuth2 Client Assertions",
+            "bodyMarkdown": "Authenticate M2M backends using signed short-TTL asymmetric JWT client assertions (`private_key_jwt` RFC 7523) rather than static shared client secrets.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:IAM:OPA-REGO-CEDAR",
+      "slug": "policy-engines-opa-rego-and-aws-cedar",
+      "name": "Policy-as-Code Engines: OPA Rego and Cedar",
+      "parentSlug": "rbac-abac-and-rebac-authorization-models",
+      "shortDescription": "Decoupling complex ABAC/RBAC authorization evaluations cleanly into declarative unit-tested Rego or formally-analyzed Cedar policy bundles.",
+      "secondaryDomainSlugs": ["application-security-engineering", "cloud-and-container-security"],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 35,
+      "aliases": [{ "alias": "Policy-Based Access Control", "aliasType": "common_term" }],
+      "revision": {
+        "title": "Policy-Based Access Control (OPA & Cedar)",
+        "summary": "Externalizing authorization logic into declarative OPA Rego or AWS Cedar lets microservices share audited default-deny access policies with deterministic unit tests.",
+        "bodyMarkdown": "Duplicating brittle `if (user.role === 'admin' || resource.owner === user.id)` across ten backend languages introduces subtle authorization divergence bugs! **OPA** (`Rego`) and **Cedar** (`forbid` > `permit` semantics) centralize tested policy verification near sub-millisecond evaluation speed.",
+        "learningObjectives": [
+          "Contrast OPA's general-purpose JSON policy logic cleanly with Cedar's authorization-specific forbid-wins semantics.",
+          "Integrate negative and positive policy unit tests directly into CI PR verification."
+        ],
+        "sections": [
+          {
+            "id": "default-deny",
+            "heading": "Always Default-Deny (`allow := false`)",
+            "bodyMarkdown": "Policies must explicitly authorize specific principal-action-resource matches and enforce unambiguous deny-overrides on conflict.",
+            "order": 0
+          },
+          {
+            "id": "decision-logs",
+            "heading": "Immutable Decision Audit Streams",
+            "bodyMarkdown": "Emit cryptographic authorization decision logs recording evaluated principal claims, resource attributes, policy version, and allow/deny verdicts.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:IAM:ZANZIBAR-REBAC",
+      "slug": "zanzibar-relationship-graphs-and-zookies",
+      "name": "Fine-Grained ReBAC Graphs and Consistency (`Zookies`)",
+      "parentSlug": "rbac-abac-and-rebac-authorization-models",
+      "shortDescription": "Modeling recursive Drive/GitHub permissions (`org -> folder -> file`), DAG cycle guards, and bounded-staleness `Zookie` consistency tokens.",
+      "secondaryDomainSlugs": ["application-security-engineering"],
+      "difficulty": "advanced",
+      "estimatedMinutes": 35,
+      "aliases": [{ "alias": "OpenFGA / SpiceDB", "aliasType": "common_term" }],
+      "revision": {
+        "title": "Fine-Grained ReBAC Graphs and Consistency (`Zookies`)",
+        "summary": "Distributed ReBAC databases traverse nested folder/team membership graphs rapidly while preventing \"New Enemy\" stale-cache authorization leaks via Zookies.",
+        "bodyMarkdown": "Consider revoking Bob from a confidential folder right before uploading a secret document into it! In replicated systems, caching an outdated read could permit Bob's concurrent read (**New Enemy Problem**). Zanzibar **Zookies** encode causal minimum-snapshot timestamps tying ACL updates atomically to subsequent content reads.",
+        "learningObjectives": [
+          "Model multi-hop team/folder sharing graphs cleanly in ReBAC tuple schemas.",
+          "Mitigate distributed authorization New-Enemy cache staleness via consistency tokens (`Zookies`)."
+        ],
+        "sections": [
+          {
+            "id": "list-objects",
+            "heading": "Authorized Search Filtering (`ListObjects`)",
+            "bodyMarkdown": "Never fetch 10,000 raw DB records and loop `check()` in app memory; integrate reverse-index expansion or SQL RLS joins cleanly.",
+            "order": 0
+          },
+          {
+            "id": "new-enemy",
+            "heading": "Closing Causal Revocation Windows",
+            "bodyMarkdown": "Pass the write mutation token alongside document updates so evaluation waits cleanly for replication catch-up past the revocation timestamp.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:IAM:PASSKEY-SYNC",
+      "slug": "synced-passkeys-vs-device-bound-hardware-keys",
+      "name": "Device-Bound Hardware Keys vs Synced Cloud Passkeys",
+      "parentSlug": "fido2-webauthn-and-phishing-resistant-mfa",
+      "shortDescription": "Enterprise assurance trade-offs between hardware-resident FIDO2 (`AAGUID` verified, AAL3 non-exportable) and multi-device synced passkeys (`iCloud`/`Google`).",
+      "secondaryDomainSlugs": ["governance-risk-and-compliance"],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 30,
+      "aliases": [{ "alias": "AAGUID Attestation", "aliasType": "common_term" }],
+      "revision": {
+        "title": "Device-Bound Hardware Keys vs Synced Cloud Passkeys",
+        "summary": "Consumer synced passkeys boost adoption by preventing lockouts across phones, whereas high-assurance admins require FIDO2 AAGUID-verified hardware tokens.",
+        "bodyMarkdown": "Synced passkeys back up FIDO2 private keys securely into the user's personal Apple/Google/1Password cloud keychain—great for broad consumer security! For corporate Tier-0 admin logins, however, FIDO2 attestation policies check **`AAGUID` & Backup Eligible (`BE=0`) flags** cleanly to mandate strictly non-exportable hardware tokens (YubiKey FIPS / TPM Windows Hello).",
+        "learningObjectives": [
+          "Check WebAuthn authenticator flags (`UV`, `BE`, `BS`) and hardware `AAGUID` allowlists server-side.",
+          "Select synced vs device-bound keys appropriately by risk tier."
+        ],
+        "sections": [
+          {
+            "id": "aaguid-policy",
+            "heading": "Enforcing Hardware Attestation",
+            "bodyMarkdown": "Verify X.509 attestation batches against FIDO Metadata Service (`MDS`) when regulating hardware-only enterprise MFA enrollment.",
+            "order": 0
+          },
+          {
+            "id": "resident-keys",
+            "heading": "Discoverable Credentials & User Verification",
+            "bodyMarkdown": "Always require User Verification (`UV=1` PIN/biometric) so lost unattended hardware keys alone cannot grant access.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:IAM:SAML-CONF",
+      "slug": "saml-assertion-verification-and-clock-skew",
+      "name": "SAML Binding Verification, Conditions, and RelayState",
+      "parentSlug": "saml-2-0-sso-assertions-and-signature-wrapping",
+      "shortDescription": "Validating `NotBefore`/`NotOnOrAfter`, strict `AudienceRestriction` SP EntityID, `InResponseTo` anti-CSRF binding, and Open Redirect prevention in `RelayState`.",
+      "secondaryDomainSlugs": ["web-and-api-security"],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 30,
+      "aliases": [{ "alias": "SAML RelayState", "aliasType": "common_term" }],
+      "revision": {
+        "title": "SAML Binding Verification, Conditions, and RelayState",
+        "summary": "Beyond signature validation, SAML Service Providers must enforce Audience, Recipient, clock windows, single-use Assertion ID caches, and safe `RelayState` redirect checks.",
+        "bodyMarkdown": "Accepting an unpinned `Audience` lets an attacker replay a valid IdP token intended for an external partner app cleanly onto your SaaS SP! Additionally, SP endpoints blindly redirecting to `RelayState` without checking local relative/allowlisted paths expose users to post-login Open Redirects.",
+        "learningObjectives": [
+          "Verify every mandatory SAML SP validation check (`Issuer`, `Recipient`, `Audience`, `InResponseTo`, `NotOnOrAfter`).",
+          "Prevent post-SSO `RelayState` open-redirect vulnerabilities safely."
+        ],
+        "sections": [
+          {
+            "id": "multi-tenant-idp",
+            "heading": "Isolating Multi-Tenant SAML Issuers",
+            "bodyMarkdown": "Verify the verified signing certificate explicitly matches the target tenant's configured IdP `Issuer`—never look up trusted certs globally across all tenants!",
+            "order": 0
+          },
+          {
+            "id": "id-replay",
+            "heading": "Assertion ID Replay Cache",
+            "bodyMarkdown": "Track recently consumed Assertion `_ID` attributes in Redis until `NotOnOrAfter` passes cleanly.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:IAM:AD-BLOODHOUND",
+      "slug": "active-directory-acl-attack-paths-and-tiering",
+      "name": "Active Directory ACL Attack Paths & Enterprise Tiering",
+      "parentSlug": "active-directory-kerberos-and-ntlm-internals",
+      "shortDescription": "Auditing dangerous AD DACLs (`GenericAll`, `WriteDacl`, `WriteOwner`, `ForceChangePassword`, `DCSync`), Protected Users, and Tier-0 separation.",
+      "secondaryDomainSlugs": [
+        "offensive-security-and-red-teaming",
+        "defensive-security-and-blue-teaming"
+      ],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 40,
+      "aliases": [{ "alias": "AD Attack Paths", "aliasType": "common_term" }],
+      "revision": {
+        "title": "Active Directory ACL Attack Paths & Enterprise Tiering",
+        "summary": "Graph analysis (BloodHound) exposes indirect Active Directory privilege escalation chains via delegated group ACLs, `WriteDacl`, and GPO editing rights.",
+        "bodyMarkdown": "Active Directory permissions form a dense directed graph: even a helpdesk account holding `WriteOwner` over one nested admin group or `WriteProperty` over an Organizational Unit Group Policy Object (`GPO`) escalates straight to **DCSync (`DS-Replication-Get-Changes-All`)** Domain Admin unless cleaned continuously.",
+        "learningObjectives": [
+          "Audit risky Active Directory permissions (`DCSync`, `GenericAll`, `WriteDacl`, `AddMember`, `GPO Edit`).",
+          "Enforce strict Tier-0 / Tier-1 / Tier-2 logon separation via Authentication Policy Silos."
+        ],
+        "sections": [
+          {
+            "id": "dcsync-rights",
+            "heading": "Guarding Replication Extended Rights (`DCSync`)",
+            "bodyMarkdown": "Inspect root domain DACLs regularly cleanly to verify ONLY legitimate Domain Controllers hold `Replicating Directory Changes All` permissions.",
+            "order": 0
+          },
+          {
+            "id": "adminsdholder",
+            "heading": "AdminSDHolder Protected ACL Loops",
+            "bodyMarkdown": "Understand how `SDProp` resets ACLs hourly on protected admin groups—forcing remediation of legacy stale accounts removed from admins (`adminCount=1`).",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:IAM:NTLM-RELAY-MITM",
+      "slug": "ntlm-relay-smb-signing-and-channel-binding",
+      "name": "NTLM Authentication, Coercion Relays, and Channel Binding",
+      "parentSlug": "active-directory-kerberos-and-ntlm-internals",
+      "shortDescription": "Eliminating NTLMv1/v2 pass-the-hash/relay paths via required SMB/LDAP signing, LDAPS EPA Channel Binding (`LdapEnforceChannelBinding`), and PetitPotam guards.",
+      "secondaryDomainSlugs": [
+        "offensive-security-and-red-teaming",
+        "networking-and-network-security"
+      ],
+      "difficulty": "advanced",
+      "estimatedMinutes": 40,
+      "aliases": [{ "alias": "NTLM Relay", "aliasType": "common_term" }],
+      "revision": {
+        "title": "NTLM Authentication, Coercion Relays, and Channel Binding",
+        "summary": "NTLM challenge-response hashes cannot prove client identity across relays unless cryptographically bound to signed SMB/LDAP/TLS sessions.",
+        "bodyMarkdown": "Whenever SMB hosts omit **SMB Signing** or domain controllers allow unsigned LDAP, intercepting/coercing any host (`PetitPotam`, `Responder`, `PrinterBug`) cleanly relays its live Net-NTLMv2 challenge straight into Domain Controller LDAP (`RBCD` creation) or AD CS (`ESC8`)! Enforce `RequireSecuritySignature=1`, `LDAPServerIntegrity=2`, `LdapEnforceChannelBinding=2`, and audit NTLM removal toward Kerberos.",
+        "learningObjectives": [
+          "Explain how SMB/LDAP signing and TLS Channel Binding (`EPA`) completely break cross-protocol NTLM relays.",
+          "Audit network traffic for legacy NTLMv1 and unsigned LDAP binds cleanly before enforcing strict denials."
+        ],
+        "sections": [
+          {
+            "id": "signing-vs-epa",
+            "heading": "Packet Signing vs TLS Extended Protection (`EPA`)",
+            "bodyMarkdown": "Signing fails over plain TLS tunnels (`SMB -> LDAPS`) unless the server validates TLS Channel Binding Tokens (`EPA`) tying the NTLM negotiation cleanly to the outer TLS server cert.",
+            "order": 0
+          },
+          {
+            "id": "ntlm-deprecation",
+            "heading": "Auditing Legacy NTLM Usage",
+            "bodyMarkdown": "Enable Windows Event ID `8001/8004` NTLM operational audits to systematically migrate apps onto Kerberos before throwing NTLM kill switches.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:IAM:AUTH-PROXY-BFF",
+      "slug": "bff-session-proxies-and-zero-token-browsers",
+      "name": "Backend-for-Frontend (BFF) Pattern for SPAs",
+      "parentSlug": "oauth-2-1-and-oidc-enterprise-hardening",
+      "shortDescription": "Keeping OAuth refresh and access tokens completely out of browser JavaScript (`localStorage`) using same-origin encrypted HttpOnly proxy sessions.",
+      "secondaryDomainSlugs": ["web-and-api-security", "application-security-engineering"],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 30,
+      "aliases": [{ "alias": "BFF Pattern", "aliasType": "common_term" }],
+      "revision": {
+        "title": "Backend-for-Frontend (BFF) Pattern for SPAs",
+        "summary": "Confidential BFF gateways terminate OAuth2 code exchanges server-side cleanly, shielding refresh tokens completely from browser XSS storage leakage.",
+        "bodyMarkdown": "Under IETF *OAuth 2.0 for Browser-Based Applications* BCP, storing powerful multi-day refresh tokens inside browser JavaScript exposes full cross-session exfiltration to any single XSS payload or malicious browser extension. With **BFF**, browsers keep only short-lived `HttpOnly; Secure; SameSite=Lax` cookies validated against confidential server-side tokens.",
+        "learningObjectives": [
+          "Compare public-client SPA localStorage tokens against Confidential Client Backend-for-Frontend architecture.",
+          "Preserve strict CSRF guarantees cleanly across BFF state-changing API proxies."
+        ],
+        "sections": [
+          {
+            "id": "confidential-client",
+            "heading": "Regaining Confidential Client Status",
+            "bodyMarkdown": "Moving token exchange into an API edge proxy lets the OAuth server authenticate the client using private keys/mTLS + PKCE cleanly.",
+            "order": 0
+          },
+          {
+            "id": "csrf-bff",
+            "heading": "BFF Cookie Protection Pairs",
+            "bodyMarkdown": "Pair `__Host-` `SameSite=Lax` cookies with `Sec-Fetch-Site` or anti-CSRF custom headers cleanly on mutations.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:IAM:TOKEN-REVOCATION",
+      "slug": "token-revocation-introspection-and-refresh-rotation",
+      "name": "Token Revocation, Introspection (RFC 7662), and Refresh Rotation",
+      "parentSlug": "oauth-2-1-and-oidc-enterprise-hardening",
+      "shortDescription": "Single-use rotating Refresh Tokens with replay family revocation, OAuth token revocation endpoints (`RFC 7009`), and short-TTL JWT tradeoffs.",
+      "secondaryDomainSlugs": ["web-and-api-security"],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 30,
+      "aliases": [{ "alias": "Refresh Token Rotation", "aliasType": "common_term" }],
+      "revision": {
+        "title": "Token Revocation, Introspection (RFC 7662), and Refresh Rotation",
+        "summary": "Rotating Refresh Tokens invalidate previous tokens upon every refresh; reusing a stolen previous refresh token signals breach cleanly and revokes the entire token family.",
+        "bodyMarkdown": "Detecting refresh token theft reliably relies on **automatic reuse detection**: each `refresh_token` redeems once for a fresh child pair cleanly, and any replay attempt on an already-consumed ancestor immediately kills ALL active sessions in that family tree cleanly, forcing fresh user login.",
+        "learningObjectives": [
+          "Implement family-based Refresh Token Rotation with automatic replay breach detection cleanly.",
+          "Combine short 5–15 minute stateless access tokens cleanly with revocable opaque or server-checked sessions."
+        ],
+        "sections": [
+          {
+            "id": "jwt-revocation",
+            "heading": "Why Stateless JWTs Need Short TTLs",
+            "bodyMarkdown": "Because signed stateless JWTs cannot vanish instantly upon logout/ban unless checked against denylists/CAE, cap `exp` cleanly to 5–15 minutes.",
+            "order": 0
+          },
+          {
+            "id": "rfc-7009",
+            "heading": "Sign-Out Revocation (`RFC 7009`)",
+            "bodyMarkdown": "Explicitly call server revocation endpoints on user sign-out rather than merely deleting local client storage entries cleanly.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:IAM:DEVICE-POSTURE",
+      "slug": "device-attestation-mdm-compliance-and-edr-signals",
+      "name": "Device Posture Attestation and MDM Zero-Trust Signals",
+      "parentSlug": "conditional-access-caep-and-continuous-evaluation",
+      "shortDescription": "Validating hardware-backed device identity certificates, OS patch status, full-disk encryption, and EDR health prior to issuing sensitive corporate tokens.",
+      "secondaryDomainSlugs": ["cloud-and-container-security", "operating-systems-internals"],
+      "difficulty": "beginner",
+      "estimatedMinutes": 30,
+      "aliases": [{ "alias": "Device Trust", "aliasType": "common_term" }],
+      "revision": {
+        "title": "Device Posture Attestation and MDM Zero-Trust Signals",
+        "summary": "Strong passwords and MFA still fail if compromised unmanaged endpoints sign in cleanly—Conditional Access requires attested device certificates.",
+        "bodyMarkdown": "Allowing personal unmanaged laptops to download corporate source code and SaaS exports bypasses endpoint DLP and malware visibility completely. Hardware-bound MDM client certificates (`SCEP`/`ACME` TPM-backed) paired with live CrowdStrike/Defender posture tags block non-compliant hosts dynamically from privileged apps.",
+        "learningObjectives": [
+          "Contrast unverified HTTP `User-Agent` checks (trivially spoofed!) against cryptographic TPM/MDM device certificates.",
+          "Configure Conditional Access quarantine workflows cleanly when EDR reports active malware alerts."
+        ],
+        "sections": [
+          {
+            "id": "no-ua-trust",
+            "heading": "Never Trust Client Headers for OS/Device Checks",
+            "bodyMarkdown": "Attackers modify `User-Agent` strings in curl trivially; always authenticate device identity via mTLS/TPM-signed hardware credentials.",
+            "order": 0
+          },
+          {
+            "id": "byod-isolation",
+            "heading": "Tiered BYOD vs Managed Access",
+            "bodyMarkdown": "Permit personal/BYOD browsers strictly to webmail without file-download rights (`app-enforced restrictions`), reserving SSH/prod consoles exclusively for managed PAWs.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:IAM:ACCOUNT-RECOVERY",
+      "slug": "secure-account-recovery-and-mfa-reset-flows",
+      "name": "Secure Account Recovery, Password Reset, and MFA Reset Governance",
+      "parentSlug": "modern-password-policy-breached-lists-and-lockouts",
+      "shortDescription": "Eliminating weak knowledge-based security questions, binding reset tokens with single-use CSPRNG hashes + session invalidation, and verifying helpdesk resets.",
+      "secondaryDomainSlugs": ["web-and-api-security", "defensive-security-and-blue-teaming"],
+      "difficulty": "beginner",
+      "estimatedMinutes": 30,
+      "aliases": [{ "alias": "Helpdesk MFA Reset Risk", "aliasType": "common_term" }],
+      "revision": {
+        "title": "Secure Account Recovery, Password Reset, and MFA Reset Governance",
+        "summary": "Helpdesk social engineering and broken password-reset pipelines represent the #1 bypass against FIDO2 hardware security.",
+        "bodyMarkdown": "Social engineering calls convincing Tier-1 IT helpdesks to enroll a secondary MFA phone number compromised entire major enterprises (MGM, Twilio/Okta support incidents). Harden recovery cleanly: ditch guessable security questions, hash reset tokens (`SHA-256`) server-side cleanly with short TTLs (`<= 15m`), never trust `Host` headers cleanly in reset URLs, invalidate active sessions upon reset, and require dual-manager/video biometric identity verification on corporate MFA resets.",
+        "learningObjectives": [
+          "Harden self-service password reset flows against Host-header poisoning, token reuse, and account enumeration.",
+          "Establish dual-party verification guardrails protecting corporate IT helpdesk MFA reset workflows."
+        ],
+        "sections": [
+          {
+            "id": "host-header-reset",
+            "heading": "Hardcoding Canonical Reset Origin URLs",
+            "bodyMarkdown": "Derive emailed reset links exclusively from server-configured canonical origins (`SITE_URL`), never inbound HTTP `Host`/`X-Forwarded-Host` headers!",
+            "order": 0
+          },
+          {
+            "id": "helpdesk-vishing",
+            "heading": "Neutralizing Helpdesk Vishing Social Engineering",
+            "bodyMarkdown": "Mandate out-of-band corporate manager verification or live photo/Government ID checks before clearing hardware FIDO2 factors.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:IAM:LDAP-HARDENING",
+      "slug": "ldap-directory-hardening-and-injection-prevention",
+      "name": "LDAP Directory Security, LDAPS/StartTLS, and Filter Escaping",
+      "parentSlug": "active-directory-kerberos-and-ntlm-internals",
+      "shortDescription": "Enforcing TLS over LDAP (`636` / StartTLS), eliminating anonymous directory binds, disabling empty passwords, and escaping RFC 4515 filter chars (`* ( ) \\ NUL`).",
+      "secondaryDomainSlugs": ["web-and-api-security", "networking-and-network-security"],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 30,
+      "aliases": [{ "alias": "LDAPS Hardening", "aliasType": "common_term" }],
+      "revision": {
+        "title": "LDAP Directory Security, LDAPS/StartTLS, and Filter Escaping",
+        "summary": "Unencrypted LDAP leaks domain credentials and architecture graphs while unescaped search filters permit authentication bypasses (`user=*`).",
+        "bodyMarkdown": "Disable plaintext port 389 anonymous binds and simple binds cleanly unless upgraded via LDAPS/StartTLS with certificate hostname verification. Furthermore, web apps integrating directory search must escape DN (`RFC 4514`) and search filter (`RFC 4515`) metacharacters—especially `*`, `(`, `)`, `\\`, and null bytes—and reject empty passwords safely (which several LDAP servers accept as unauthenticated anonymous bind!).",
+        "learningObjectives": [
+          "Neutralize LDAP filter injection and empty-password anonymous bind bypasses cleanly.",
+          "Configure LDAP Signing + TLS Channel Binding across directory controllers."
+        ],
+        "sections": [
+          {
+            "id": "empty-pass-trap",
+            "heading": "Why Empty Passwords Trigger Anonymous Bind Pass!",
+            "bodyMarkdown": "In RFC 4513 simple bind, supplying a valid DN with an empty `''` password succeeds as an anonymous bind cleanly in many directory libraries unless app middleware rejects blank passwords first!",
+            "order": 0
+          },
+          {
+            "id": "rfc-4515-escape",
+            "heading": "Hex-Escaping LDAP Metacharacters",
+            "bodyMarkdown": "Encode `\\`, `*`, `(`, `)`, and `\\0` cleanly as `\\5c`, `\\2a`, `\\28`, `\\29`, `\\00` in every search filter.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:IAM:BREAK-GLASS-ACCOUNTS",
+      "slug": "emergency-break-glass-and-identity-resilience",
+      "name": "Break-Glass Accounts and Identity Plane Disaster Recovery",
+      "parentSlug": "privileged-access-management-pam-and-jit",
+      "shortDescription": "Designing offline hardware-MFA cloud-native emergency admin accounts resistant to IdP outages, Conditional Access misconfigurations, and takeover.",
+      "secondaryDomainSlugs": ["cloud-and-container-security", "governance-risk-and-compliance"],
+      "difficulty": "beginner",
+      "estimatedMinutes": 25,
+      "aliases": [{ "alias": "Emergency Access Accounts", "aliasType": "common_term" }],
+      "revision": {
+        "title": "Break-Glass Accounts and Identity Plane Disaster Recovery",
+        "summary": "Cloud tenants risk catastrophic lockouts during IdP federation outages or bad Conditional Access rollouts without two tested cloud-native FIDO2 break-glass accounts.",
+        "bodyMarkdown": "If a faulty Conditional Access rule locks out all Entra/Okta admins OR your corporate SAML IdP goes offline, recovery demands two cloud-only accounts **excluded cleanly from federated IdP routing and risky IP policies**, secured by physical FIDO2 keys + split high-entropy passwords inside dual-custody vaults, and monitored by instant PagerDuty sign-in triggers.",
+        "learningObjectives": [
+          "Exclude emergency break-glass accounts safely from CA lockouts while securing them cleanly via FIDO2 physical keys.",
+          "Test break-glass credentials non-destructively every quarter cleanly alongside immediate security alert verification."
+        ],
+        "sections": [
+          {
+            "id": "no-phone-mfa",
+            "heading": "Independent of Corporate Phone/SSO Infrastructure",
+            "bodyMarkdown": "Break-glass MFA tokens must never rely on employee mobile phones, corporate email recovery, or federated on-prem AD servers.",
+            "order": 0
+          },
+          {
+            "id": "zero-alert-latency",
+            "heading": "Page-1 Instant Sign-In Monitoring",
+            "bodyMarkdown": "Any login attempt—even failed—targeting emergency break-glass UPNs must fire immediate critical SOC incident alerts cleanly.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:IAM:SSH-CA-PAM",
+      "slug": "short-lived-ssh-certificates-and-bastion-recording",
+      "name": "Identity-Aware SSH Certificates and Session Recording",
+      "parentSlug": "privileged-access-management-pam-and-jit",
+      "shortDescription": "Replacing static `~/.ssh/authorized_keys` cleanly with OIDC-minted short-lived OpenSSH certificates (`principals`, `expires`) and audited session proxies.",
+      "secondaryDomainSlugs": ["operating-systems-internals", "cloud-and-container-security"],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 35,
+      "aliases": [{ "alias": "SSH Certificate Authority", "aliasType": "common_term" }],
+      "revision": {
+        "title": "Identity-Aware SSH Certificates and Session Recording",
+        "summary": "Short-lived OpenSSH Certificates signed by an OIDC-authenticated CA give instant access revocation and cryptographic attribution across dynamic fleet servers.",
+        "bodyMarkdown": "Distributing static SSH public keys (`authorized_keys`) across fleet hosts leaves stale access long after team transfers cleanly unless rotated everywhere! Instead, developers authenticate daily via corporate SSO + FIDO2 cleanly to receive an 8-hour signed OpenSSH certificate embedding `principals` + key extensions, routed through Identity-Aware proxies (Teleport / Cloudflare Access / Bastion).",
+        "learningObjectives": [
+          "Eliminate static `authorized_keys` drift cleanly using an internal OpenSSH Certificate Authority (`TrustedUserCAKeys`).",
+          "Enforce short certificate TTLs (`4–8 hours`) alongside tamper-resistant session audit transcripts."
+        ],
+        "sections": [
+          {
+            "id": "host-tofu",
+            "heading": "Solving SSH Host Key TOFU Warnings",
+            "bodyMarkdown": "Signing server host keys cleanly via `HostCertificate` lets laptops trust `@cert-authority *.internal` automatically without dangerous 'yes' prompt fatigue.",
+            "order": 0
+          },
+          {
+            "id": "rbac-principals",
+            "heading": "Least-Privilege Principal Mapping",
+            "bodyMarkdown": "Bind developer OIDC groups directly to minimal allowed Unix principals cleanly (`dev-readonly`) while requiring PAM approval for `prod-admin`.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:IAM:SSO-CONF-HYGIENE",
+      "slug": "identity-threat-detection-and-response-itdr",
+      "name": "Identity Threat Detection and Response (ITDR)",
+      "parentSlug": "conditional-access-caep-and-continuous-evaluation",
+      "shortDescription": "Continuous monitoring across Entra/Okta/AD cleanly for rogue MFA factor enrollments, password-spray bursts, impossible travel, and OAuth consent grants.",
+      "secondaryDomainSlugs": ["defensive-security-and-blue-teaming"],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 35,
+      "aliases": [{ "alias": "ITDR", "aliasType": "acronym" }],
+      "revision": {
+        "title": "Identity Threat Detection and Response (ITDR)",
+        "summary": "Because attackers increasingly \"log in rather than break in\", ITDR bridges SIEM, IAM audit logs, and AD/IdP posture hunting cleanly.",
+        "bodyMarkdown": "Focus ITDR alerts cleanly onto high-signal identity pivot behaviors: **new MFA method enrollment immediately after risky login**, anomalous residential-proxy ASNs (`AiTM` signatures), high-privilege admin role additions (`Global Admin` / `Enterprise Admin`), rogue ADFS/SAML signing cert additions (`Golden SAML`), and unexpected OAuth `offline_access` app authorizations.",
+        "learningObjectives": [
+          "Prioritize high-precision IdP/AD detection rules over noisy low-signal impossible-travel alerts.",
+          "Execute automated SOAR response playbooks cleanly (`revokeRefreshTokens`, force session kill, isolate host)."
+        ],
+        "sections": [
+          {
+            "id": "golden-saml",
+            "heading": "Detecting SAML/IdP Signing Key Extraction",
+            "bodyMarkdown": "Monitor ADFS `ADFS DKM` container reads and Okta/Entra trust-domain additions (`New-MsolDomainFederationSettings`) continuously cleanly.",
+            "order": 0
+          },
+          {
+            "id": "mfa-persistence",
+            "heading": "New MFA Enrollment Triggers",
+            "bodyMarkdown": "Alert SOC + notify employee via separate secondary channel whenever any new authenticator device/method registers onto privileged accounts cleanly.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:IAM:WORKFORCE-HYGIENE",
+      "slug": "password-managers-and-credential-vault-security",
+      "name": "Enterprise Password Managers and Zero-Knowledge Vault Architecture",
+      "parentSlug": "modern-password-policy-breached-lists-and-lockouts",
+      "shortDescription": "Zero-knowledge client-side KDF encryption (Argon2id/PBKDF2), origin-locked browser autofill defending phishing domains, and shared team vault RBAC.",
+      "secondaryDomainSlugs": ["cryptography-and-post-quantum-cryptography"],
+      "difficulty": "beginner",
+      "estimatedMinutes": 25,
+      "aliases": [{ "alias": "Password Vaults", "aliasType": "common_term" }],
+      "revision": {
+        "title": "Enterprise Password Managers and Zero-Knowledge Vault Architecture",
+        "summary": "Password managers eliminate cross-site credential reuse cleanly and defeat exact-typo lookalike phishing domains via strict browser URL matching.",
+        "bodyMarkdown": "Humans instinctively reuse variations across sites unless equipped with zero-knowledge vault autofill. Crucially, modern extensions refuse auto-filling saved `company.com` passwords cleanly inside fake `c0mpany-login.com` lookalike pages—providing structural phishing warning alongside unique 20+ character passwords per origin.",
+        "learningObjectives": [
+          "Explain why password manager URL-matching prevents blind copy-paste onto homoglyph phishing domains.",
+          "Verify client-side encryption master-key separation and emergency organization vault recovery."
+        ],
+        "sections": [
+          {
+            "id": "autofill-defense",
+            "heading": "Autofill Domain Verification Over Manual Copy",
+            "bodyMarkdown": "Encourage strict domain-bound autofill (never automatic cross-origin iframe fill cleanly!) so users catch typo-squatted links passively.",
+            "order": 0
+          },
+          {
+            "id": "no-shared-root",
+            "heading": "Auditability of Shared Break-Glass Logins",
+            "bodyMarkdown": "Use unique SSO where supported cleanly; reserve shared vault folders exclusively for rare single-root registrar/vendor portals with hardware MFA + access logs.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:IAM:SAML-XSW-DEEP",
+      "slug": "xml-canonicalization-c14n-and-signature-verification",
+      "name": "XML Canonicalization (C14N) and Multi-Signature Confusion",
+      "parentSlug": "saml-2-0-sso-assertions-and-signature-wrapping",
+      "shortDescription": "Deep mechanics of XMLDSig `Reference URI` matching, Exclusive C14N whitespace/comment normalization, and defeating multi-assertion SAML parser traps.",
+      "secondaryDomainSlugs": [
+        "application-security-engineering",
+        "cryptography-and-post-quantum-cryptography"
+      ],
+      "difficulty": "advanced",
+      "estimatedMinutes": 35,
+      "aliases": [{ "alias": "XMLDSig C14N", "aliasType": "common_term" }],
+      "revision": {
+        "title": "XML Canonicalization (C14N) and Multi-Signature Confusion",
+        "summary": "Signature Wrapping exploits differences between what an XMLDSig library hashes (`Reference URI='#id'`) vs which DOM element the identity framework reads cleanly.",
+        "bodyMarkdown": "When XMLDSig hashes `<Assertion ID=\"_123\">`, Exclusive XML Canonicalization (`Exc-C14N`) normalizes namespace attributes cleanly before digest calculation—while careless SP parsers ignore comments inside text nodes (`bob@corp.com<!---->`) or allow multiple `<Assertion>` siblings! Pin strictly ONE `<Response><Assertion>` schema cleanly, verify exact `ID` signature ownership, and disable DTDs (`XXE`).",
+        "learningObjectives": [
+          "Audit SAML libraries (`xml-crypto`, `onelogin`, `pysaml2`) cleanly against historical XSW/comment-truncation CVEs.",
+          "Enforce strict XML schema validation (`SAML XSD`) + single signed assertion invariants cleanly before claim lookup."
+        ],
+        "sections": [
+          {
+            "id": "comment-split",
+            "heading": "Text Node Fragmentation Around XML Comments",
+            "bodyMarkdown": "Reassembling all child text siblings (`Element.textContent` cleanly rather than taking `.firstChild.nodeValue`) blocks comment-splitting UPN bypasses.",
+            "order": 0
+          },
+          {
+            "id": "signed-response-assertion",
+            "heading": "Sign Both Outer Response and Inner Assertion",
+            "bodyMarkdown": "Configure enterprise IdPs cleanly to sign both `<samlp:Response>` AND `<saml:Assertion>` while rejecting unsigned assertions completely.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:IAM:OIDC-CLAIMS-LINKING",
+      "slug": "oidc-account-linking-and-email-spoofing-risks",
+      "name": "OIDC Account Linking and Unverified-Email Takeover Risks",
+      "parentSlug": "oauth-2-1-and-oidc-enterprise-hardening",
+      "shortDescription": "Why apps MUST link identities via immutable `(iss, sub)` tuples—never raw mutable `email` claims unless `email_verified === true` cleanly under strict policy.",
+      "secondaryDomainSlugs": ["web-and-api-security", "application-security-engineering"],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 30,
+      "aliases": [{ "alias": "nOAuth Account Takeover", "aliasType": "common_term" }],
+      "revision": {
+        "title": "OIDC Account Linking and Unverified-Email Takeover Risks",
+        "summary": "Auto-merging OAuth logins solely by `email` without checking immutable `(iss, sub)` or `email_verified` causes catastrophic Pre-Account Takeover (`nOAuth`).",
+        "bodyMarkdown": "If a victim signs up with `victim@corp.com` via Google/Password, and an external identity provider lets an attacker register `email: victim@corp.com` unverified (nOAuth vulnerability class), auto-merging SaaS users by raw `email` hands full victim session control to attackers! Link accounts exclusively via immutable **`(issuer, subject)`** or verified-domain organization SSO!",
+        "learningObjectives": [
+          "Explain the `nOAuth` / Pre-Hijack vulnerability cleanly affecting multi-provider email merging.",
+          "Bind external OIDC accounts cleanly via immutable `(iss, sub)` keys and require explicit password/MFA verification before linking new methods."
+        ],
+        "sections": [
+          {
+            "id": "iss-sub-key",
+            "heading": "Immutable `(iss, sub)` Primary Foreign Keys",
+            "bodyMarkdown": "OIDC Core strictly forbids reassigning `sub` within an `iss`; treat `(iss, sub)` cleanly as the unique external identity key.",
+            "order": 0
+          },
+          {
+            "id": "verified-email-check",
+            "heading": "Do Not Trust Third-Party Unverified Email Claims",
+            "bodyMarkdown": "Even `email_verified: true` in custom tenant IdPs can be edited by malicious tenant admins unless verified by trusted public domain ownership (`Google`/`Verified Domains`).",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:IAM:RBAC-MULTI-TENANT",
+      "slug": "delegated-tenant-rbac-and-scoping-boundaries",
+      "name": "Delegated Multi-Tenant RBAC and Cross-Org Isolation",
+      "parentSlug": "rbac-abac-and-rebac-authorization-models",
+      "shortDescription": "Scoping tenant administrators strictly inside their assigned `org_id` cleanly so org-admin privilege escalation never crosses into peer tenants or platform root.",
+      "secondaryDomainSlugs": ["application-security-engineering", "web-and-api-security"],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 30,
+      "aliases": [{ "alias": "Tenant RBAC", "aliasType": "common_term" }],
+      "revision": {
+        "title": "Delegated Multi-Tenant RBAC and Cross-Org Isolation",
+        "summary": "Tenant Admins hold broad power inside *their* workspace yet must remain non-privileged (`learner`/tenant-scoped) relative to platform infrastructure and peer organizations.",
+        "bodyMarkdown": "A classic B2B SaaS bug occurs when global admin endpoints test `user.role === 'admin'` globally without checking `user.org_id === targetResource.org_id`! Enforce strict distinction cleanly between Platform Operators (`global_admin`), Org Admins (`org_admin` scoped strictly by `org_id`), and Standard Members across JWT/session claims AND database RLS.",
+        "learningObjectives": [
+          "Separate platform-wide superuser roles cleanly from scoped B2B customer `org_admin` claims.",
+          "Write negative authorization tests verifying `org_admin` of Tenant A fails 403/RLS on Tenant B records cleanly."
+        ],
+        "sections": [
+          {
+            "id": "claim-scoping",
+            "heading": "Composite Role + Scope Authorizations",
+            "bodyMarkdown": "Never model roles purely as flat strings without binding explicit scope tuples (`{ orgId, role }`).",
+            "order": 0
+          },
+          {
+            "id": "impersonation-audit",
+            "heading": "Audited Support Impersonation Sessions",
+            "bodyMarkdown": "SaaS support access into customer orgs requires customer opt-in consent tokens + immutable reason tickets + dual audit logs.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:IAM:PKINIT-WHFB",
+      "slug": "windows-hello-for-business-and-kerberos-pkinit",
+      "name": "Windows Hello for Business, Hybrid Cloud Trust, & PKINIT",
+      "parentSlug": "fido2-webauthn-and-phishing-resistant-mfa",
+      "shortDescription": "Replacing cached domain passwords cleanly on Windows workstations with TPM-backed asymmetric keys (`Cloud Kerberos Trust`) cleanly authenticating into both Entra ID and on-prem AD shares.",
+      "secondaryDomainSlugs": ["operating-systems-internals"],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 35,
+      "aliases": [{ "alias": "WHfB Cloud Kerberos Trust", "aliasType": "common_term" }],
+      "revision": {
+        "title": "Windows Hello for Business, Hybrid Cloud Trust, & PKINIT",
+        "summary": "Cloud Kerberos Trust lets employees sign in passwordlessly using local TPM biometric/PIN keys while issuing clean on-prem Active Directory Kerberos TGTs effortlessly!",
+        "bodyMarkdown": "Eliminating typed passwords at Windows login kills workstation phishing and shoulder surfing! Deploying **Windows Hello for Business (`WHfB`) with Cloud Kerberos Trust** removes heavy on-prem PKI certificate scaling hurdles cleanly—letting Entra ID issue partial TGTs exchanged directly cleanly for full AD service access without storing reusable plaintext passwords.",
+        "learningObjectives": [
+          "Compare WHfB Certificate Trust vs Cloud Kerberos Trust architectures cleanly across hybrid AD environments.",
+          "Explain why passwordless WHfB requires strong initial remote onboarding MFA + WebAuthn TAP policies cleanly."
+        ],
+        "sections": [
+          {
+            "id": "tap-onboarding",
+            "heading": "Temporary Access Pass (TAP) Bootstrapping",
+            "bodyMarkdown": "Issue time-boxed single-use TAP tokens post-identity-verification cleanly so new hires enroll hardware WHfB/FIDO2 keys securely cleanly without setting initial legacy passwords.",
+            "order": 0
+          },
+          {
+            "id": "prt-security",
+            "heading": "Primary Refresh Token (`PRT`) TPM Protection",
+            "bodyMarkdown": "The session's long-lived PRT key stays sealed cleanly inside TPM silicon—requiring physical device possession plus user biometric/PIN unlock.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:IAM:SHADOW-IT-SSO",
+      "slug": "enterprise-sso-tax-elimination-and-app-discovery",
+      "name": "Enterprise SSO Integration, OIDC/SAML IdP Discovery, & Shadow Apps",
+      "parentSlug": "authentication-vs-authorization-and-identity-lifecycle",
+      "shortDescription": "Centralizing SaaS logins behind SAML/OIDC IdP Enforcement, curbing orphaned personal logins (`@gmail` vs `@company`), and eliminating SSO paywall risk cleanly.",
+      "secondaryDomainSlugs": ["governance-risk-and-compliance", "cloud-and-container-security"],
+      "difficulty": "beginner",
+      "estimatedMinutes": 25,
+      "aliases": [{ "alias": "Enterprise SSO", "aliasType": "common_term" }],
+      "revision": {
+        "title": "Enterprise SSO Integration, OIDC/SAML IdP Discovery, & Shadow Apps",
+        "summary": "Forcing local SaaS password backdoors closed (`Disable Local Password Login`) once SSO activates guarantees departed staff lose access instantaneously upon IdP disablement.",
+        "bodyMarkdown": "Enabling SAML SSO only for new sign-ins while leaving local email/password logins active leaves orphaned passwords lingering indefinitely! Once SSO rolls out cleanly per SaaS app, enforce **Mandatory IdP Redirect**, prohibit password logins except designated break-glass accounts cleanly, and verify corporate domain claiming prevents shadow accounts.",
+        "learningObjectives": [
+          "Configure Domain Verification (`DNS TXT`) cleanly to stop unauthorized self-service corporate email signups outside IdP SSO.",
+          "Enforce IdP-required login disabling parallel local username/password fallback doors cleanly."
+        ],
+        "sections": [
+          {
+            "id": "domain-claim",
+            "heading": "Preventing Unmanaged Shadow Accounts",
+            "bodyMarkdown": "Verify organization domains cleanly inside Atlassian, Figma, Slack, GitHub Enterprise, and AI SaaS tools so employees route strictly through IdP SSO.",
+            "order": 0
+          },
+          {
+            "id": "sso-tax",
+            "heading": "Compensating Controls When Vendors Paywall SSO",
+            "bodyMarkdown": "Document TPRM risks when tools restrict SAML/SCIM behind Enterprise tiers—requiring mandatory FIDO2/TOTP + strict offboarding revocation checklists cleanly.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:IAM:KRBTGT-ROTATION-AD",
+      "slug": "active-directory-krbtgt-and-tier-0-isolation",
+      "name": "Active Directory Tier-0 Isolation, Protected Users, & `krbtgt` Hygiene",
+      "parentSlug": "active-directory-kerberos-and-ntlm-internals",
+      "shortDescription": "Securing Domain Controllers (`Tier 0`), Authentication Policy Silos, periodic `krbtgt` rotation preventing evergreen Golden Tickets, and eliminating legacy trusts cleanly.",
+      "secondaryDomainSlugs": ["defensive-security-and-blue-teaming"],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 35,
+      "aliases": [{ "alias": "Tier-0 Protection", "aliasType": "common_term" }],
+      "revision": {
+        "title": "Active Directory Tier-0 Isolation, Protected Users, & `krbtgt` Hygiene",
+        "summary": "Tier-0 boundaries guarantee Domain Admin identities NEVER authenticate onto lower-tier workstations/web servers cleanly—preserving domain forest integrity against lateral dumpers.",
+        "bodyMarkdown": "If a single Domain Admin logs into an HR workstation or builds/monitors servers with shared admin groups (`RDP`), malware on that server dumps LSASS tokens directly cleanly to compromise the entire Active Directory forest! Lock privileged roles cleanly inside **Authentication Policy Silos**, enable **Protected Users**, and rotate `krbtgt` proactively every 180 days (twice cleanly post-compromise).",
+        "learningObjectives": [
+          "Enforce `Deny logon locally` / `Deny RDP` Group Policies stopping Tier-0 Domain Admins from touching Tier-1/Tier-2 hosts.",
+          "Configure AD Authentication Policy Silos restricting Kerberos TGT lifetimes and allowed source hosts cleanly."
+        ],
+        "sections": [
+          {
+            "id": "trust-risk",
+            "heading": "Cross-Forest & SID History Abuse Guards",
+            "bodyMarkdown": "Enforce **SID Filtering (`Quarantine`)** and Selective Authentication cleanly across external AD forest trusts preventing cross-forest SID-History escalation cleanly!",
+            "order": 0
+          },
+          {
+            "id": "krbtgt-health",
+            "heading": "Proactive `krbtgt` Scheduled Rotation",
+            "bodyMarkdown": "Rotate `krbtgt` periodically twice per lifecycle (spaced 10+ days proactively during peace!) so stale undiscovered keys expire safely cleanly.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:IAM:DEVICE-OAUTH-FLOW",
+      "slug": "oauth-device-code-phishing-and-conditional-blocks",
+      "name": "OAuth 2.0 Device Authorization Grant (`RFC 8628`) & Phishing Risks",
+      "parentSlug": "oauth-2-1-and-oidc-enterprise-hardening",
+      "shortDescription": "Defending RFC 8628 Smart-TV/CLI Device Code flows against remote social-engineering phishing codes (`GraphRunner`/Storm-2372) cleanly via Conditional Access restrictions.",
+      "secondaryDomainSlugs": [
+        "offensive-security-and-red-teaming",
+        "defensive-security-and-blue-teaming"
+      ],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 30,
+      "aliases": [{ "alias": "Device Code Phishing", "aliasType": "common_term" }],
+      "revision": {
+        "title": "OAuth 2.0 Device Authorization Grant (`RFC 8628`) & Phishing Risks",
+        "summary": "Device Code flows lack browser origin/AitM verification cleanly because users type attacker-generated short codes directly into real `microsoft.com/devicelogin` URLs!",
+        "bodyMarkdown": "Note carefully: even FIDO2 hardware keys DO NOT stop **Device Code Phishing**! Why? Because the victim signs into the genuine legitimate IdP domain (`login.microsoftonline.com`) cleanly using their real YubiKey—yet enters a device `user_code` initiated by the remote attacker CLI! Block `Authentication Flows -> Device Code Flow` cleanly via Conditional Access globally except tiny strictly managed kiosk/PAW groups.",
+        "learningObjectives": [
+          "Explain why Device Code flows bypass origin-bound WebAuthn FIDO2 phishing resistance cleanly.",
+          "Block Device Authorization Grants universally across workforce Conditional Access policies cleanly."
+        ],
+        "sections": [
+          {
+            "id": "cross-device-phish",
+            "heading": "Decoupled Browser Session Hazard",
+            "bodyMarkdown": "Because initiation happens on the attacker's host while user login runs natively cleanly on the victim's real browser, TLS origin validation passes 100% cleanly!",
+            "order": 0
+          },
+          {
+            "id": "policy-mitigation",
+            "heading": "Blocking Untrusted Device Code Logins",
+            "bodyMarkdown": "Deny Device Code cleanly in Entra/Okta policies except strict managed internal Linux/kiosk lab exceptions cleanly.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:IAM:TOKEN-STEPUP-CAEP",
+      "slug": "step-up-authentication-acr-values-and-session-elevation",
+      "name": "Step-Up Authentication (`ACR`/`AMR`) & Sensitive Action Re-Auth",
+      "parentSlug": "conditional-access-caep-and-continuous-evaluation",
+      "shortDescription": "Prompting fresh phishing-resistant MFA verification cleanly before sensitive mutations (adding payout methods, changing MFA/API keys, billing admin edits) using `acr_values`.",
+      "secondaryDomainSlugs": ["web-and-api-security"],
+      "difficulty": "beginner",
+      "estimatedMinutes": 25,
+      "aliases": [{ "alias": "Step-Up Auth", "aliasType": "common_term" }],
+      "revision": {
+        "title": "Step-Up Authentication (`ACR`/`AMR`) & Sensitive Action Re-Auth",
+        "summary": "Requiring a fresh recent `max_age <= 300s` MFA challenge (`Authentication Context Reference` / `acr`) cleanly protects sensitive actions even when session cookies leak temporarily.",
+        "bodyMarkdown": "Never allow a 7-day persistent \"Remember this device\" cookie silently to delete an entire cloud org, export all SSH keys, or register a backup MFA device! Enforce OIDC **`acr_values`** + server verification of recent `auth_time` (`< 5 min`) & strong `amr` (`[\"hwk\", \"pin\"]`) before allowing irreversible high-privilege mutations cleanly.",
+        "learningObjectives": [
+          "Verify `auth_time`, `acr`, and `amr` authentication claims server-side cleanly before high-risk operations.",
+          "Configure step-up challenges natively cleanly inside OAuth2/OIDC applications without double login confusion."
+        ],
+        "sections": [
+          {
+            "id": "max-age-check",
+            "heading": "Checking Fresh `auth_time` Timestamps",
+            "bodyMarkdown": "Validating `now - auth_time <= 300` server-side guarantees attackers replaying stale tokens cannot silently enroll rogue 2FA factors!",
+            "order": 0
+          },
+          {
+            "id": "rfc-9470",
+            "heading": "OAuth 2.0 Step-Up Authentication Challenge (`RFC 9470`)",
+            "bodyMarkdown": "Resource APIs return `401 WWW-Authenticate: Bearer error=\"insufficient_user_authentication\", acr_values=...` cleanly signaling clients cleanly to trigger targeted fresh MFA!",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:IAM:FINE-GRAINED-OAUTH-SCOPES",
+      "slug": "oauth-least-privilege-scopes-and-audience-isolation",
+      "name": "OAuth Scopes, Resource Indicators (`RFC 8707`), & Token Isolation",
+      "parentSlug": "oauth-2-1-and-oidc-enterprise-hardening",
+      "shortDescription": "Designing narrow OAuth scopes cleanly, preventing Cross-API Token Confusion via strict `aud` Resource Indicators (`RFC 8707`), and avoiding bloated PII claims in access tokens cleanly.",
+      "secondaryDomainSlugs": ["web-and-api-security", "governance-risk-and-compliance"],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 30,
+      "aliases": [{ "alias": "Resource Indicators (RFC 8707)", "aliasType": "common_term" }],
+      "revision": {
+        "title": "OAuth Scopes, Resource Indicators (`RFC 8707`), & Token Isolation",
+        "summary": "Never verify ONLY signature + `exp` on an incoming JWT! Resource servers MUST verify strict `aud` (Audience) matching cleanly so an attacker cannot replay Token-for-Service-A onto Service-B!",
+        "bodyMarkdown": "Multi-microservice ecosystems frequently validate tokens against a shared IdP JWKS cleanly without validating **`aud`**—enabling Confused Deputy attacks where a rogue low-risk photo app takes the user's token and calls your private billing microservice directly! Enforce **`RFC 8707` Resource Indicators** issuing narrow-audience tokens validated strictly cleanly on every downstream API.",
+        "learningObjectives": [
+          "Verify `iss`, `aud`, `exp`, `nbf`, and minimum required `scope` consistently in every API middleware.",
+          "Explain Confused-Deputy token forwarding attacks cleanly prevented by RFC 8707 narrow `aud` tokens + Token Exchange (`RFC 8693`)."
+        ],
+        "sections": [
+          {
+            "id": "aud-mandatory",
+            "heading": "Mandatory Strict `aud` Verification",
+            "bodyMarkdown": "An access token lacking explicit audience restriction targeting *your exact API* could grant compromised partner SaaS integrations unintended horizontal leverage cleanly!",
+            "order": 0
+          },
+          {
+            "id": "no-excess-pii",
+            "heading": "Keep Signed JWT Claims Minimal",
+            "bodyMarkdown": "Plain Base64-encoded JWT claims stay human-readable anywhere in logs and proxies—keep sensitive attributes out of JWTs cleanly!",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:IAM:WORKLOAD-ATTESTATION",
+      "slug": "machine-to-machine-mtls-and-workload-identity",
+      "name": "Zero-Secret Machine Identity: mTLS, SPIFFE, & OIDC Workload Auth",
+      "parentSlug": "authentication-vs-authorization-and-identity-lifecycle",
+      "shortDescription": "Replacing shared static API secret tokens cleanly between services with short-lived cryptographic X.509 mTLS certificates (`SPIFFE`) and signed CI/compute OIDC tokens.",
+      "secondaryDomainSlugs": ["cloud-and-container-security", "application-security-engineering"],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 35,
+      "aliases": [{ "alias": "Machine Identity", "aliasType": "common_term" }],
+      "revision": {
+        "title": "Zero-Secret Machine Identity: mTLS, SPIFFE, & OIDC Workload Auth",
+        "summary": "Secretless machine authentication binds workloads to platform-verified identities (AWS IAM Roles, K8s SPIFFE SVIDs, GitHub OIDC) instead of static password blobs sitting in `.env` files.",
+        "bodyMarkdown": "Traditional microservices stored static `CLIENT_SECRET` strings inside `.env` or secret vaults—creating high blast-radius leak risks and painful manual key rotation! Platform-attested **Workload Identities** allow workloads cleanly to prove who they are cryptographically via short-lived ephemeral private keys rotated every hour automatically cleanly.",
+        "learningObjectives": [
+          "Migrate inter-service API keys and CI cloud access keys cleanly to workload OIDC & mTLS identities.",
+          "Combine caller workload identity cleanly with downstream end-user delegated claims via RFC 8693 OAuth Token Exchange."
+        ],
+        "sections": [
+          {
+            "id": "on-behalf-of",
+            "heading": "Delegating User Context (`On-Behalf-Of`)",
+            "bodyMarkdown": "Don't throw away end-user RBAC rights cleanly inside downstream microservices by calling databases via one unconstrained service super-account!",
+            "order": 0
+          },
+          {
+            "id": "auto-rotation",
+            "heading": "Sub-Hour Automatic SVID Rotation",
+            "bodyMarkdown": "SPIRE rotates mTLS leaf certs effortlessly in background memory cleanly without ever touching disk or restarting pods cleanly.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:IAM:SHADOW-ADMIN-AUDITS",
+      "slug": "detecting-shadow-administrators-and-nested-groups",
+      "name": "Shadow Admins, Nested Group Explosion, and Circular Privileges",
+      "parentSlug": "periodic-entitlement-certification-and-sod",
+      "shortDescription": "Uncovering indirect administrators holding unmonitored control over privileged assets via nested group transitive memberships, mailbox delegation, or service-account ownership cleanly.",
+      "secondaryDomainSlugs": ["defensive-security-and-blue-teaming"],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 30,
+      "aliases": [{ "alias": "Shadow Administrators", "aliasType": "common_term" }],
+      "revision": {
+        "title": "Shadow Admins, Nested Group Explosion, and Circular Privileges",
+        "summary": "Listing direct `Domain Admins` or `Global Admins` misses dozens of `Shadow Admins` who hold `ResetPassword` over service accounts or edit scripts run automatically by admins!",
+        "bodyMarkdown": "Every enterprise directory harbors **Shadow Admins**: users outside official admin rosters who control an AD Group Policy applied cleanly to Domain Controllers, own an Azure Automation Runbook running as Global Admin, or sit 4 hops deep inside a legacy nested Helpdesk group! Periodic graph queries (`BloodHound` / Entra/AWS IAM graph audits) uncover indirect paths cleanly before attackers exploit them.",
+        "learningObjectives": [
+          "Trace transitive nested group privileges cleanly across AD, Okta, AWS IAM, and GitHub Teams.",
+          "Eliminate indirect takeover privileges cleanly (GPO links, helpdesk resetting privileged passwords, service account ACL owners)."
+        ],
+        "sections": [
+          {
+            "id": "helpdesk-reset-gap",
+            "heading": "Helpdesk Resetting Tier-0/VIP Accounts",
+            "bodyMarkdown": "Verify helpdesk groups can NEVER issue password resets cleanly onto service accounts, VIPs, or Tier-0 administrators!",
+            "order": 0
+          },
+          {
+            "id": "flat-groups",
+            "heading": "Keep Security Role Groups Shallow",
+            "bodyMarkdown": "Avoid multi-layer nested security group chains cleanly where nobody remembers why Team X inherits production database access cleanly!",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    }
+  ]
+}

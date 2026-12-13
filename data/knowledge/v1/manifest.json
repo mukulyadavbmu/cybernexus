@@ -1,0 +1,230 @@
+{
+  "datasetVersion": "1.0.0",
+  "schemaVersion": 1,
+  "milestone": "M12.3",
+  "domains": [
+    {
+      "slug": "computer-science-fundamentals",
+      "code": "CSF",
+      "displayOrder": 1,
+      "wave": "m12.1"
+    },
+    {
+      "slug": "computer-architecture",
+      "code": "ARCH",
+      "displayOrder": 2,
+      "wave": "m12.3"
+    },
+    {
+      "slug": "operating-systems-internals",
+      "code": "OS",
+      "displayOrder": 3,
+      "wave": "m12.2"
+    },
+    {
+      "slug": "networking-and-network-security",
+      "code": "NET",
+      "displayOrder": 4,
+      "wave": "m12.1"
+    },
+    {
+      "slug": "web-and-api-security",
+      "code": "WEB",
+      "displayOrder": 5,
+      "wave": "m12.1"
+    },
+    {
+      "slug": "application-security-engineering",
+      "code": "APP",
+      "displayOrder": 6,
+      "wave": "m12.2"
+    },
+    {
+      "slug": "cloud-and-container-security",
+      "code": "CLD",
+      "displayOrder": 7,
+      "wave": "m12.2"
+    },
+    {
+      "slug": "identity-and-access-security",
+      "code": "IAM",
+      "displayOrder": 8,
+      "wave": "m12.2"
+    },
+    {
+      "slug": "offensive-security-and-red-teaming",
+      "code": "OFF",
+      "displayOrder": 9,
+      "wave": "m12.2"
+    },
+    {
+      "slug": "defensive-security-and-blue-teaming",
+      "code": "DEF",
+      "displayOrder": 10,
+      "wave": "m12.2"
+    },
+    {
+      "slug": "malware-analysis-and-reverse-engineering",
+      "code": "MAL",
+      "displayOrder": 11,
+      "wave": "m12.2"
+    },
+    {
+      "slug": "exploit-development",
+      "code": "EXP",
+      "displayOrder": 12,
+      "wave": "m12.3"
+    },
+    {
+      "slug": "vulnerability-research",
+      "code": "VUL",
+      "displayOrder": 13,
+      "wave": "m12.2"
+    },
+    {
+      "slug": "iot-and-embedded-systems-security",
+      "code": "IOT",
+      "displayOrder": 14,
+      "wave": "m12.3"
+    },
+    {
+      "slug": "hardware-and-silicon-security",
+      "code": "HW",
+      "displayOrder": 15,
+      "wave": "m12.3"
+    },
+    {
+      "slug": "wireless-and-rf-security",
+      "code": "RF",
+      "displayOrder": 16,
+      "wave": "m12.3"
+    },
+    {
+      "slug": "mobile-security",
+      "code": "MOB",
+      "displayOrder": 17,
+      "wave": "m12.3"
+    },
+    {
+      "slug": "automotive-security",
+      "code": "AUTO",
+      "displayOrder": 18,
+      "wave": "m12.3"
+    },
+    {
+      "slug": "industrial-and-ot-security",
+      "code": "OT",
+      "displayOrder": 19,
+      "wave": "m12.3"
+    },
+    {
+      "slug": "cryptography-and-post-quantum-cryptography",
+      "code": "CRYPTO",
+      "displayOrder": 20,
+      "wave": "m12.2"
+    },
+    {
+      "slug": "digital-forensics-and-incident-response",
+      "code": "DFIR",
+      "displayOrder": 21,
+      "wave": "m12.2"
+    },
+    {
+      "slug": "threat-intelligence-and-osint",
+      "code": "TI",
+      "displayOrder": 22,
+      "wave": "m12.2"
+    },
+    {
+      "slug": "ai-and-machine-learning-security",
+      "code": "AIML",
+      "displayOrder": 23,
+      "wave": "m12.3"
+    },
+    {
+      "slug": "blockchain-and-web3-security",
+      "code": "WEB3",
+      "displayOrder": 24,
+      "wave": "m12.3"
+    },
+    {
+      "slug": "governance-risk-and-compliance",
+      "code": "GRC",
+      "displayOrder": 25,
+      "wave": "m12.2"
+    },
+    {
+      "slug": "electronics-and-electrical-engineering",
+      "code": "ELEC",
+      "displayOrder": 26,
+      "wave": "m12.3"
+    },
+    {
+      "slug": "programming-and-software-engineering",
+      "code": "SWE",
+      "displayOrder": 27,
+      "wave": "m12.2"
+    },
+    {
+      "slug": "mathematics-for-cybersecurity",
+      "code": "MATH",
+      "displayOrder": 28,
+      "wave": "m12.3"
+    },
+    {
+      "slug": "quantum-computing-and-quantum-security",
+      "code": "QSEC",
+      "displayOrder": 29,
+      "wave": "m12.3"
+    },
+    {
+      "slug": "emerging-technology-and-specialised-security",
+      "code": "EMERG",
+      "displayOrder": 30,
+      "wave": "m12.3"
+    }
+  ],
+  "conceptFiles": [
+    "concepts/01-computer-science-fundamentals.json",
+    "concepts/02-computer-architecture.json",
+    "concepts/03-operating-systems-internals.json",
+    "concepts/04-networking-and-network-security.json",
+    "concepts/05-web-and-api-security.json",
+    "concepts/06-application-security-engineering.json",
+    "concepts/07-cloud-and-container-security.json",
+    "concepts/08-identity-and-access-security.json",
+    "concepts/09-offensive-security-and-red-teaming.json",
+    "concepts/10-defensive-security-and-blue-teaming.json",
+    "concepts/11-malware-analysis-and-reverse-engineering.json",
+    "concepts/12-exploit-development.json",
+    "concepts/13-vulnerability-research.json",
+    "concepts/14-iot-and-embedded-systems-security.json",
+    "concepts/15-hardware-and-silicon-security.json",
+    "concepts/16-wireless-and-rf-security.json",
+    "concepts/17-mobile-security.json",
+    "concepts/18-automotive-security.json",
+    "concepts/19-industrial-and-ot-security.json",
+    "concepts/20-cryptography-and-post-quantum-cryptography.json",
+    "concepts/21-digital-forensics-and-incident-response.json",
+    "concepts/22-threat-intelligence-and-osint.json",
+    "concepts/23-ai-and-machine-learning-security.json",
+    "concepts/24-blockchain-and-web3-security.json",
+    "concepts/25-governance-risk-and-compliance.json",
+    "concepts/26-electronics-and-electrical-engineering.json",
+    "concepts/27-programming-and-software-engineering.json",
+    "concepts/28-mathematics-for-cybersecurity.json",
+    "concepts/29-quantum-computing-and-quantum-security.json",
+    "concepts/30-emerging-technology-and-specialised-security.json"
+  ],
+  "relationshipFiles": [
+    "relationships/pilot-relationships.json",
+    "relationships/m12-2-relationships.json",
+    "relationships/m12-3-relationships.json"
+  ],
+  "resourceFiles": [
+    "resources/pilot-resources.json",
+    "resources/m12-2-resources.json",
+    "resources/m12-3-resources.json"
+  ],
+  "verificationLedgerPath": "verifications/verified-ledger.json"
+}

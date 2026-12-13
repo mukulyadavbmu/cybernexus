@@ -1,0 +1,2400 @@
+{
+  "domainSlug": "hardware-and-silicon-security",
+  "wave": "m12.3",
+  "concepts": [
+    {
+      "canonicalId": "CNX:HW:SILICON-ROT-IMMUTABLE",
+      "slug": "silicon-root-of-trust-and-hsm-design-principles",
+      "name": "Silicon Roots of Trust, OpenTitan, and Dedicated Security Enclaves",
+      "parentSlug": null,
+      "shortDescription": "Designing physically isolated, formally inspected hardware Roots of Trust (`OpenTitan`, `Caliptra`, HSMs) protecting identity and attestation keys.",
+      "secondaryDomainSlugs": [
+        "computer-architecture",
+        "cryptography-and-post-quantum-cryptography"
+      ],
+      "difficulty": "beginner",
+      "estimatedMinutes": 35,
+      "aliases": [
+        {
+          "alias": "Silicon Root of Trust",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "Silicon Roots of Trust, OpenTitan, and Dedicated Security Enclaves",
+        "summary": "Silicon Roots of Trust combine immutable ROM, dedicated crypto cores, glitch shields, and OTP fuses to anchor platform trust.",
+        "bodyMarkdown": "A silicon Root of Trust (`RoT`) anchors identity, firmware verification, and cryptographic sealing inside physically hardened circuitry independent of host software (`OpenTitan`, `Microsoft Pluton`, `Google Titan`, `Caliptra`). Transparent open-silicon designs publish RTL specifications publicly so security researchers can verify countermeasure soundness directly.",
+        "learningObjectives": [
+          "Describe core hardware Root of Trust primitives: Mask ROM, OTP keys, KMAC/HMAC, CSPRNG, and alert handlers.",
+          "Contrast open verifiable silicon designs (`OpenTitan`) against proprietary closed security co-processors."
+        ],
+        "sections": [
+          {
+            "id": "sec-alert",
+            "heading": "Hardware Alert Escalation",
+            "bodyMarkdown": "Independent alert escalators wipe secret SRAM and halt chips deterministically upon detecting laser faults or parity errors.",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Silicon Roots of Trust combine immutable ROM, dedicated crypto cores, glitch shields, and OTP fuses to anchor platform trust.\n\n**Key engineering focus areas for Silicon Roots of Trust, OpenTitan, and Dedicated Security Enclaves:**\n- Describe core hardware Root of Trust primitives: Mask ROM, OTP keys, KMAC/HMAC, CSPRNG, and alert handlers.\n- Contrast open verifiable silicon designs (`OpenTitan`) against proprietary closed security co-processors.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:HW:POWER-SIDE-CHANNEL-DPA",
+      "slug": "power-analysis-side-channels-spa-dpa-and-cpa",
+      "name": "Power Side-Channel Attacks (`SPA`, `DPA`, `CPA`) on Cryptographic Hardware",
+      "parentSlug": null,
+      "shortDescription": "Measuring nanosecond supply-rail current drops (`VDD`/`GND` shunts) to statistically correlate secret AES S-box outputs and RSA exponents.",
+      "secondaryDomainSlugs": [
+        "cryptography-and-post-quantum-cryptography",
+        "electronics-and-electrical-engineering"
+      ],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 40,
+      "aliases": [
+        {
+          "alias": "DPA / CPA Power Analysis",
+          "aliasType": "acronym"
+        }
+      ],
+      "revision": {
+        "title": "Power Side-Channel Attacks (`SPA`, `DPA`, `CPA`) on Cryptographic Hardware",
+        "summary": "Simple and Correlation Power Analysis measure Hamming-weight switching current across CMOS gates to recover secret AES and ECC keys non-invasively.",
+        "bodyMarkdown": "CMOS transistors consume current predominantly during `0 <-> 1` switching transitions, making total chip current proportional to the Hamming Weight (`HW`) or Hamming Distance (`HD`) of active registers. `SPA` identifies RSA square-and-multiply branches visually on one oscilloscope trace, whereas `DPA` and Pearson `Correlation Power Analysis (CPA)` align hundreds of traces to extract full AES-128 subkeys trivially.",
+        "learningObjectives": [
+          "Explain CMOS dynamic switching power correlation (`HW`/`HD`) inside hardware AES engines.",
+          "Distinguish visual single-trace `SPA` key recovery against statistical multi-trace `CPA` Pearson correlation."
+        ],
+        "sections": [
+          {
+            "id": "sec-shunt",
+            "heading": "Capture Rig Essentials",
+            "bodyMarkdown": "Clean CPA requires deterministic hardware trigger synchronization, decoupling-capacitor tuning, and sub-sample trace alignment.",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Simple and Correlation Power Analysis measure Hamming-weight switching current across CMOS gates to recover secret AES and ECC keys non-invasively.\n\n**Key engineering focus areas for Power Side-Channel Attacks (`SPA`, `DPA`, `CPA`) on Cryptographic Hardware:**\n- Explain CMOS dynamic switching power correlation (`HW`/`HD`) inside hardware AES engines.\n- Distinguish visual single-trace `SPA` key recovery against statistical multi-trace `CPA` Pearson correlation.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:HW:EM-SIDE-CHANNEL-TEMPEST",
+      "slug": "electromagnetic-side-channels-ema-cema-and-tempest-emanations",
+      "name": "Near-Field Electromagnetic Side Channels (`EMA`/`CEMA`) & TEMPEST",
+      "parentSlug": "power-analysis-side-channels-spa-dpa-and-cpa",
+      "shortDescription": "Localized micro-coil EM probing over specific crypto IP die blocks without modifying PCB power rails, plus far-field TEMPEST display leaks.",
+      "secondaryDomainSlugs": [
+        "wireless-and-rf-security",
+        "electronics-and-electrical-engineering"
+      ],
+      "difficulty": "advanced",
+      "estimatedMinutes": 35,
+      "aliases": [
+        {
+          "alias": "EM Side-Channel (CEMA)",
+          "aliasType": "acronym"
+        }
+      ],
+      "revision": {
+        "title": "Near-Field Electromagnetic Side Channels (`EMA`/`CEMA`) & TEMPEST",
+        "summary": "H-field micro-probes localize switching noise strictly over specific on-die cryptographic ALU zones without needing shunt resistors on PCB traces.",
+        "bodyMarkdown": "When board layouts integrate dense internal decoupling planes that blur global VDD power measurements, millimeter H-field near-field coils placed across thinned IC packages (`EMA`/`CEMA`) isolate localized current loops inside specific AES S-box or ECC modular multipliers cleanly without soldering—while far-field RF `TEMPEST` shielding stops cable/display harmonic leakage at range.",
+        "learningObjectives": [
+          "Compare global PCB power-shunt probing with spatial X/Y chip-surface EM micro-probing.",
+          "Explain physical TEMPEST EM shielding and differential signaling attenuation techniques."
+        ],
+        "sections": [
+          {
+            "id": "sec-cema",
+            "heading": "Spatial Key Localization",
+            "bodyMarkdown": "Automated XYZ motorized stages scan decapped/thinned packages to pinpoint highest-SNR leakage hotspots cleanly.",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "H-field micro-probes localize switching noise strictly over specific on-die cryptographic ALU zones without needing shunt resistors on PCB traces.\n\n**Key engineering focus areas for Near-Field Electromagnetic Side Channels (`EMA`/`CEMA`) & TEMPEST:**\n- Compare global PCB power-shunt probing with spatial X/Y chip-surface EM micro-probing.\n- Explain physical TEMPEST EM shielding and differential signaling attenuation techniques.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:HW:MASKING-SHUFFLING-DEF",
+      "slug": "power-side-channel-countermeasures-boolean-masking-and-hiding",
+      "name": "Side-Channel Defenses: First/Higher-Order Boolean Masking, Hiding, & WDDL",
+      "parentSlug": "power-analysis-side-channels-spa-dpa-and-cpa",
+      "shortDescription": "Splitting intermediate secret shares with fresh randomness (`Threshold Implementations`) alongside dual-rail balanced logic (`WDDL`) and cycle shuffling.",
+      "secondaryDomainSlugs": ["cryptography-and-post-quantum-cryptography"],
+      "difficulty": "advanced",
+      "estimatedMinutes": 35,
+      "aliases": [
+        {
+          "alias": "Boolean Masking Defenses",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "Side-Channel Defenses: First/Higher-Order Boolean Masking, Hiding, & WDDL",
+        "summary": "Threshold Boolean masking decorrelates hardware power from secret values mathematically while dual-rail precharge logic balances 0-to-1 transitions.",
+        "bodyMarkdown": "Defending hardware crypto requires two pillars tested via Welch's `TVLA` (`Test Vector Leakage Assessment`): **Hiding** flattens SNR via random operation shuffling, dummy cycles, or dual-rail precharge logic (`WDDL`) equalizing transitions; **Masking** splits every secret variable `s` into `d+1` randomized shares (`s = m0 ^ m1`), evaluated cleanly via Domain-Oriented Masking / Threshold Implementations without accidental gate glitches recombining shares.",
+        "learningObjectives": [
+          "Design non-trivial Welch `TVLA` fixed-vs-random t-test evaluation pipelines (`|t| < 4.5` pass criterion).",
+          "Identify why CMOS combinatorial gate delays (`glitches`) leak naive masked circuits unless registered (`DOM`/`TI`)."
+        ],
+        "sections": [
+          {
+            "id": "sec-tvla",
+            "heading": "Welch's t-Test Auditing",
+            "bodyMarkdown": "Capturing 100k–1M fixed vs random traces statistically catches subtle 2nd-order gate recombination glitches immediately.",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Threshold Boolean masking decorrelates hardware power from secret values mathematically while dual-rail precharge logic balances 0-to-1 transitions.\n\n**Key engineering focus areas for Side-Channel Defenses: First/Higher-Order Boolean Masking, Hiding, & WDDL:**\n- Design non-trivial Welch `TVLA` fixed-vs-random t-test evaluation pipelines (`|t| < 4.5` pass criterion).\n- Identify why CMOS combinatorial gate delays (`glitches`) leak naive masked circuits unless registered (`DOM`/`TI`).",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:HW:FAULT-INJECTION-PHYS",
+      "slug": "hardware-fault-injection-voltage-clock-emfi-and-laser",
+      "name": "Fault Injection Attacks (Voltage Crowbar, Clock Glitch, `EMFI`, & Laser `LFI`)",
+      "parentSlug": null,
+      "shortDescription": "Violating setup/hold timing or inducing transistor photocurrents to skip instructions, corrupt signature checks, and trigger DFA key recovery.",
+      "secondaryDomainSlugs": [
+        "electronics-and-electrical-engineering",
+        "iot-and-embedded-systems-security"
+      ],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 40,
+      "aliases": [
+        {
+          "alias": "Hardware Fault Injection",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "Fault Injection Attacks (Voltage Crowbar, Clock Glitch, `EMFI`, & Laser `LFI`)",
+        "summary": "Brief power crowbars, fast clock glitches, EM pulses (`EMFI`), and pulsed lasers induce bit flips or instruction skips bypassing bootloader locks in silicon.",
+        "bodyMarkdown": "Whenever CPU flip-flops violate setup/hold timing via MOSFET VDD crowbars (`ChipWhisperer`), asymmetric shortened clock cycles, focused coil EM pulses (`ChipSHOUTER EMFI`), or near-infrared laser shots (`LFI`), logic latches corrupted values cleanly—skipping critical `if (!verified)` branch instructions, flipping Flash Readout Protect gates, or leaking AES keys in two shots via `Differential Fault Analysis (DFA)`.",
+        "learningObjectives": [
+          "Compare precision, invasiveness, and PCB prep requirements across VDD crowbar, clock glitch, EMFI, and infrared Laser FI.",
+          "Configure dual-check branch hardening, random jitter, and hardware fault-sensor interlocks cleanly."
+        ],
+        "sections": [
+          {
+            "id": "sec-setup",
+            "heading": "Setup/Hold Violation Physics",
+            "bodyMarkdown": "Critical longest combinational ALU paths fail to latch ahead of shorter paths, corrupting instruction fetches and register writes asymmetrically.",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Brief power crowbars, fast clock glitches, EM pulses (`EMFI`), and pulsed lasers induce bit flips or instruction skips bypassing bootloader locks in silicon.\n\n**Key engineering focus areas for Fault Injection Attacks (Voltage Crowbar, Clock Glitch, `EMFI`, & Laser `LFI`):**\n- Compare precision, invasiveness, and PCB prep requirements across VDD crowbar, clock glitch, EMFI, and infrared Laser FI.\n- Configure dual-check branch hardening, random jitter, and hardware fault-sensor interlocks cleanly.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:HW:DFA-CRYPTO-GLITCH",
+      "slug": "differential-fault-analysis-dfa-and-bellcore-rsa-crt-attacks",
+      "name": "Differential Fault Analysis (`DFA`) & Bellcore RSA-CRT Key Recovery",
+      "parentSlug": "hardware-fault-injection-voltage-clock-emfi-and-laser",
+      "shortDescription": "Injecting a single faulty computation in final AES rounds or RSA-CRT exponentiation to factor RSA moduli algebraically in milliseconds.",
+      "secondaryDomainSlugs": [
+        "cryptography-and-post-quantum-cryptography",
+        "mathematics-for-cybersecurity"
+      ],
+      "difficulty": "advanced",
+      "estimatedMinutes": 35,
+      "aliases": [
+        {
+          "alias": "Bellcore RSA-CRT DFA",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "Differential Fault Analysis (`DFA`) & Bellcore RSA-CRT Key Recovery",
+        "summary": "A single corrupted modular operation in RSA-CRT leaks prime factor `p = gcd(S_faulty^e - m, N)` effortlessly unless implementations verify signatures before output.",
+        "bodyMarkdown": "When fast hardware RSA signs using the Chinese Remainder Theorem (`mod p` and `mod q`), inducing one faulty glitch strictly during `mod p` yields signature `S_faulty` valid mod `q` yet wrong mod `p`—allowing immediate factorization via `gcd(S_faulty^e - m, N) = p`! Always verify CRT results cleanly (`Verify-after-Sign`), randomize timing, and inject fault-redundant final AES checks.",
+        "learningObjectives": [
+          "Compute prime factor `p` directly from one faulty RSA-CRT signature via Euclidean GCD.",
+          "Explain why verify-after-sign and redundant-round AES recomputation defeat DFA cheaply."
+        ],
+        "sections": [
+          {
+            "id": "sec-verify",
+            "heading": "Mandatory Verify-After-Sign",
+            "bodyMarkdown": "Checking `S^e == padded_m mod N` directly in hardware before returning any RSA signature nullifies Bellcore DFA faults instantly.",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "A single corrupted modular operation in RSA-CRT leaks prime factor `p = gcd(S_faulty^e - m, N)` effortlessly unless implementations verify signatures before output.\n\n**Key engineering focus areas for Differential Fault Analysis (`DFA`) & Bellcore RSA-CRT Key Recovery:**\n- Compute prime factor `p` directly from one faulty RSA-CRT signature via Euclidean GCD.\n- Explain why verify-after-sign and redundant-round AES recomputation defeat DFA cheaply.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:HW:DIE-DECAP-FIB-MICRO",
+      "slug": "chip-decapsulation-microprobing-and-fib-circuit-edits",
+      "name": "Invasive IC Analysis: Acid Decapsulation, `SEM` Imaging, Microprobing, & `FIB`",
+      "parentSlug": null,
+      "shortDescription": "Fuming nitric/sulfuric decapping, optical/scanning-electron imaging of Mask ROM bits, picoprobe needle landings, and Focused Ion Beam rewires.",
+      "secondaryDomainSlugs": ["electronics-and-electrical-engineering"],
+      "difficulty": "advanced",
+      "estimatedMinutes": 35,
+      "aliases": [
+        {
+          "alias": "FIB & IC Decapping",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "Invasive IC Analysis: Acid Decapsulation, `SEM` Imaging, Microprobing, & `FIB`",
+        "summary": "Invasive silicon labs strip epoxy packaging, image top metal layers with electron microscopes, and use gallium/plasma FIB beams to defeat fuses physically.",
+        "bodyMarkdown": "Highest-tier adversaries attack silicon directly inside labs: heated fuming nitric/sulfuric acid or laser ablation strips mold compound without damaging bond wires; Delayering + `SEM` imaging optically extracts implanted Mask ROM patterns; and Dual-Beam `Focused Ion Beam (FIB)` rigs mill tiny holes past shielding layers to cut tamper lines cleanly or drop tungsten probe pads onto bus wires.",
+        "learningObjectives": [
+          "Contrast passive optical Mask ROM inspection against active nanometer FIB circuit modification.",
+          "Describe active top-metal cryptographic shield meshes and backside-thinning photonics sensors."
+        ],
+        "sections": [
+          {
+            "id": "sec-backside",
+            "heading": "Backside Attack Awareness",
+            "bodyMarkdown": "Because bulk silicon transmits 1064nm infrared light cleanly, secure silicon must also monitor backside photon emission (`PEM`) and laser interference.",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Invasive silicon labs strip epoxy packaging, image top metal layers with electron microscopes, and use gallium/plasma FIB beams to defeat fuses physically.\n\n**Key engineering focus areas for Invasive IC Analysis: Acid Decapsulation, `SEM` Imaging, Microprobing, & `FIB`:**\n- Contrast passive optical Mask ROM inspection against active nanometer FIB circuit modification.\n- Describe active top-metal cryptographic shield meshes and backside-thinning photonics sensors.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:HW:HARDWARE-TROJAN-SUPPLY",
+      "slug": "silicon-supply-chain-security-and-hardware-trojans",
+      "name": "ASIC Supply-Chain Security & Hardware Trojans (Trigger/Payload Models)",
+      "parentSlug": null,
+      "shortDescription": "Rare-event RTL triggers, analog dopant-level kill switches (`A2`), split manufacturing, logic locking, and side-channel golden-chip fingerprinting.",
+      "secondaryDomainSlugs": ["governance-risk-and-compliance"],
+      "difficulty": "advanced",
+      "estimatedMinutes": 35,
+      "aliases": [
+        {
+          "alias": "Hardware Trojans",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "ASIC Supply-Chain Security & Hardware Trojans (Trigger/Payload Models)",
+        "summary": "Subversive foundry modifications insert dormant rare-trigger backdoors or dopant-level voltage traps nearly invisible to post-fab functional scan tests.",
+        "bodyMarkdown": "Modern fabless semiconductor flows span dozens of third-party RTL IPs, synthesis tools, and offshore foundries. Malicious insertions range from rare-sequence sequential RTL triggers leaking crypto keys onto GPIOs to dopant-only foundry edits (`A2`) inverting capacitor threshold margins without changing standard logic cell geometries—defended by RTL formal equivalence verification, optical die verification, and power/delay fingerprinting.",
+        "learningObjectives": [
+          "Categorize Hardware Trojans by activation trigger (time, rare opcode, capacitor charge, always-on) and payload.",
+          "Evaluate RTL formal verification (`JasperGold`/SymbiYosys) plus post-silicon optical/side-channel golden correlation."
+        ],
+        "sections": [
+          {
+            "id": "sec-dopant",
+            "heading": "Beyond Mask Geometry",
+            "bodyMarkdown": "Dopant-polarity changes alter zero metal-layer shapes cleanly, forcing backside SEM/voltage-contrast inspection on ultra-high-assurance chips.",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Subversive foundry modifications insert dormant rare-trigger backdoors or dopant-level voltage traps nearly invisible to post-fab functional scan tests.\n\n**Key engineering focus areas for ASIC Supply-Chain Security & Hardware Trojans (Trigger/Payload Models):**\n- Categorize Hardware Trojans by activation trigger (time, rare opcode, capacitor charge, always-on) and payload.\n- Evaluate RTL formal verification (`JasperGold`/SymbiYosys) plus post-silicon optical/side-channel golden correlation.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:HW:PUF-PHYSICAL-UNCLONABLE",
+      "slug": "physically-unclonable-functions-pufs-and-fuzzy-extractors",
+      "name": "Physically Unclonable Functions (`PUF`), Helper Data, & Key Zeroization",
+      "parentSlug": "silicon-root-of-trust-and-hsm-design-principles",
+      "shortDescription": "Deriving device-unique cryptographic keys dynamically from silicon manufacturing randomness (`SRAM PUF`, `Arbiter PUF`) using BCH error correction.",
+      "secondaryDomainSlugs": ["cryptography-and-post-quantum-cryptography"],
+      "difficulty": "advanced",
+      "estimatedMinutes": 30,
+      "aliases": [
+        {
+          "alias": "SRAM PUF",
+          "aliasType": "acronym"
+        }
+      ],
+      "revision": {
+        "title": "Physically Unclonable Functions (`PUF`), Helper Data, & Key Zeroization",
+        "summary": "PUFs harvest microscopic transistor process variation so unpowered silicon holds zero readable static NVM keys until dynamically reconstructed on demand.",
+        "bodyMarkdown": "Static EEPROM/eFuse keys survive unpowered physical microscopy cleanly unless active meshes delete them. An `SRAM PUF` exploits natural silicon threshold mismatches making uninitialized CMOS SRAM cells skew deterministically toward `0` or `1` per cell on power-up! Pair public error-correcting `Fuzzy Extractor` Helper Data (`BCH`/`LDPC`) carefully—avoiding Helper Data manipulation attacks leaking bias bits—to derive reliable cryptographic seeds only in active memory.",
+        "learningObjectives": [
+          "Explain how SRAM threshold mismatches + ECC Helper Data yield repeatable device-unique entropy across temperature swings.",
+          "Audit Fuzzy Extractor helper-data integrity (`MAC`/hash protection) to thwart bit-bias manipulation attacks."
+        ],
+        "sections": [
+          {
+            "id": "sec-bias",
+            "heading": "Preventing Helper Tampering",
+            "bodyMarkdown": "Always authenticate or verify integrity over PUF helper data cleanly before trusting derived cryptographic roots.",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "PUFs harvest microscopic transistor process variation so unpowered silicon holds zero readable static NVM keys until dynamically reconstructed on demand.\n\n**Key engineering focus areas for Physically Unclonable Functions (`PUF`), Helper Data, & Key Zeroization:**\n- Explain how SRAM threshold mismatches + ECC Helper Data yield repeatable device-unique entropy across temperature swings.\n- Audit Fuzzy Extractor helper-data integrity (`MAC`/hash protection) to thwart bit-bias manipulation attacks.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:HW:FPGA-BITSTREAM-SEC",
+      "slug": "fpga-bitstream-security-encryption-and-anti-cloning",
+      "name": "FPGA Bitstream Confidentiality, Partial Reconfiguration, & Starvation Defenses",
+      "parentSlug": null,
+      "shortDescription": "Securing SRAM vs flash FPGAs against external flash readback, AES-GCM bitstream decryption DPA (`Starbleed`), and thermal fault attacks.",
+      "secondaryDomainSlugs": ["electronics-and-electrical-engineering"],
+      "difficulty": "advanced",
+      "estimatedMinutes": 30,
+      "aliases": [
+        {
+          "alias": "FPGA Bitstream Security",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "FPGA Bitstream Confidentiality, Partial Reconfiguration, & Starvation Defenses",
+        "summary": "Protecting proprietary FPGA RTL bitstreams requires authenticated AES-GCM configuration engines immune to WBSTAR register decryption oracles.",
+        "bodyMarkdown": "SRAM FPGAs reload intellectual property from external SPI flash at every power cycle. Merely encrypting bitstreams (`CBC` without MAC) succumbed historically to `Starbleed`, where altering CBC blocks flipped `WBSTAR` warm-boot registers to leak decrypted plaintexts onto JTAG/SelectMAP readable pins! Modern FPGAs bind AES-GCM authentication tags, PUF key wrapping, and lock register readback strictly prior to decryption.",
+        "learningObjectives": [
+          "Analyze the `Starbleed` unauthenticated-AES-CBC bitstream decryption oracle across legacy 7-Series FPGAs.",
+          "Evaluate shared multi-tenant cloud FPGA electrical thermal/crosstalk covert channels (`long-wire Ring Oscillators`)."
+        ],
+        "sections": [
+          {
+            "id": "sec-cloud-fpga",
+            "heading": "Cloud FPGA Electrical Crosstalk",
+            "bodyMarkdown": "Power-wasting ring oscillators synthesized inside shared datacenter FPGAs cause brownout glitches or voltage-drop leaks inside adjacent tenant shells.",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Protecting proprietary FPGA RTL bitstreams requires authenticated AES-GCM configuration engines immune to WBSTAR register decryption oracles.\n\n**Key engineering focus areas for FPGA Bitstream Confidentiality, Partial Reconfiguration, & Starvation Defenses:**\n- Analyze the `Starbleed` unauthenticated-AES-CBC bitstream decryption oracle across legacy 7-Series FPGAs.\n- Evaluate shared multi-tenant cloud FPGA electrical thermal/crosstalk covert channels (`long-wire Ring Oscillators`).",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:HW:SMARTCARD-HSM-FIPS",
+      "slug": "smartcards-java-card-iso-7816-and-fips-140-3-levels",
+      "name": "Hardware Security Modules (`HSM`), Smartcards (`ISO 7816`), & `FIPS 140-3`",
+      "parentSlug": null,
+      "shortDescription": "Comparing Level 1–4 `FIPS 140-3` physical tamper/side-channel boundaries, PKCS#11 API vulnerabilities, and Java Card/GlobalPlatform applets.",
+      "secondaryDomainSlugs": [
+        "cryptography-and-post-quantum-cryptography",
+        "governance-risk-and-compliance"
+      ],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 30,
+      "aliases": [
+        {
+          "alias": "FIPS 140-3 & HSMs",
+          "aliasType": "acronym"
+        }
+      ],
+      "revision": {
+        "title": "Hardware Security Modules (`HSM`), Smartcards (`ISO 7816`), & `FIPS 140-3`",
+        "summary": "HSMs and smartcards protect root PKI keys inside FIPS 140-3 physical boundaries—yet poorly validated PKCS#11 wrapping attributes still leak unwrapped secrets.",
+        "bodyMarkdown": "`FIPS 140-3` Levels 1 to 4 classify cryptographic boundaries from pure software checks up to full active-envelope zeroization (`Level 3`/`Level 4`) with Common Criteria (`EAL4+/5+`) smartcard side-channel evaluations. Yet physical tamper shields never fix logical API design flaws: permissive `PKCS#11` key attributes (`CKA_WRAP`/`CKA_DECRYPT` on identical AES keys) allow unprivileged operators to unwrap `NON_EXTRACTABLE` private keys straight out as plaintext!",
+        "learningObjectives": [
+          "Contrast FIPS 140-3 Level 2 (tamper-evident seals) vs Level 3 (identity auth + active zeroization) vs Level 4 (environmental EFP/EFT).",
+          "Eliminate classic PKCS#11 key-separation `wrap-and-decrypt` padding/attribute oracles safely."
+        ],
+        "sections": [
+          {
+            "id": "sec-pkcs11",
+            "heading": "Cryptographic API Hygiene",
+            "bodyMarkdown": "Strict key-usage binding (`CKA_WRAP` vs `CKA_DECRYPT` separation + `CKA_EXTRACTABLE=FALSE`) prevents logical HSM key extraction.",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "HSMs and smartcards protect root PKI keys inside FIPS 140-3 physical boundaries—yet poorly validated PKCS#11 wrapping attributes still leak unwrapped secrets.\n\n**Key engineering focus areas for Hardware Security Modules (`HSM`), Smartcards (`ISO 7816`), & `FIPS 140-3`:**\n- Contrast FIPS 140-3 Level 2 (tamper-evident seals) vs Level 3 (identity auth + active zeroization) vs Level 4 (environmental EFP/EFT).\n- Eliminate classic PKCS#11 key-separation `wrap-and-decrypt` padding/attribute oracles safely.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:HW:COUNTERFEIT-CHIPS-IC",
+      "slug": "counterfeit-ic-detection-remarking-and-hardware-pcb-implants",
+      "name": "Counterfeit Silicon Verification, Remarked Dies, & Stealth PCB Implants",
+      "parentSlug": "silicon-supply-chain-security-and-hardware-trojans",
+      "shortDescription": "Optical sanding/remarking clues, X-ray bond-wire tomography, passives concealment (`0402` hardware implants), and BOM traceability checks.",
+      "secondaryDomainSlugs": ["electronics-and-electrical-engineering"],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 30,
+      "aliases": [
+        {
+          "alias": "Counterfeit IC & PCB Implants",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "Counterfeit Silicon Verification, Remarked Dies, & Stealth PCB Implants",
+        "summary": "X-ray inspection, acetone remarking swabs, RF backscatter baseline checks, and strict golden-BOM hashing detect recycled ICs and stealth micro-implants.",
+        "bodyMarkdown": "Supply-chain failures introduce both unreliable recycled remarkings (acetone reveals sanded top coatings; internal `X-ray` exposes dead/mismatched leadframes or die footprints) and rare active PCB implants (`0402`/BGA microcontrollers tapping SPI/UART/NIC traces). High-assurance procurement combines authorized distributor provenance (`AS6171`), real-time X-ray comparison, JTAG boundary signatures, and baseline impedance/thermal inspection.",
+        "learningObjectives": [
+          "Distinguish physical remarking symptoms (acetone residue, mismatched lot codes, bent leads) cleanly under microscopy.",
+          "Inspect motherboard X-ray imagery against known Gerber/CAD layouts cleanly to catch unpopulated trace taps."
+        ],
+        "sections": [
+          {
+            "id": "sec-xray",
+            "heading": "Nondestructive 2D/3D X-Ray",
+            "bodyMarkdown": "Comparing suspicious PCBs and ICs non-destructively against certified reference X-ray templates reveals extra BGA pads, dies, or hidden antennas instantly.",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "X-ray inspection, acetone remarking swabs, RF backscatter baseline checks, and strict golden-BOM hashing detect recycled ICs and stealth micro-implants.\n\n**Key engineering focus areas for Counterfeit Silicon Verification, Remarked Dies, & Stealth PCB Implants:**\n- Distinguish physical remarking symptoms (acetone residue, mismatched lot codes, bent leads) cleanly under microscopy.\n- Inspect motherboard X-ray imagery against known Gerber/CAD layouts cleanly to catch unpopulated trace taps.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:HW:PCIe-INTERPOSERS-HARDWARE",
+      "slug": "hardware-pcie-fpga-dma-implants-pcileech-and-tpm-sniffers",
+      "name": "Hardware PCIe/M.2 DMA Implants (`PCILeech`) & Discrete Bus Interposers",
+      "parentSlug": null,
+      "shortDescription": "Crafting FPGA-based PCIe TLP responders over M.2/ExpressCard/Thunderbolt and detecting spoofed config descriptors via OS IOMMU/SR-IOV audits.",
+      "secondaryDomainSlugs": ["computer-architecture", "offensive-security-and-red-teaming"],
+      "difficulty": "advanced",
+      "estimatedMinutes": 30,
+      "aliases": [
+        {
+          "alias": "PCILeech FPGA DMA",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "Hardware PCIe/M.2 DMA Implants (`PCILeech`) & Discrete Bus Interposers",
+        "summary": "FPGA PCIe implants emulate legitimate Wi-Fi/NVMe Config Spaces cleanly to harvest memory over DMA unless Kernel DMA Protection and strict IOMMU block unauthorized bus masters.",
+        "bodyMarkdown": "Replacing an internal M.2 Wi-Fi module with a miniature FPGA board programmed with identical `Vendor:Device` PCIe IDs (`PCILeech`) lets operators inject raw Memory Read/Write TLPs straight onto host physical RAM whenever OS drivers leave IOMMU translation off! Defending endpoints demands BIOS `VT-d`/`AMD-Vi` mandatory pre-boot DMA protection plus `Kernel DMA Protection` isolating M.2/Thunderbolt devices cleanly per domain.",
+        "learningObjectives": [
+          "Describe why copying legitimate `VID/DID` config headers fools naive OS device allowlists unless hardware IOMMU isolates memory.",
+          "Verify active `DMAR`/`VT-d` IOMMU page enforcement natively across Windows (`msinfo32`) and Linux (`/sys/kernel/iommu_groups`)."
+        ],
+        "sections": [
+          {
+            "id": "sec-iommugrp",
+            "heading": "Enforcing Zero Unprotected Slots",
+            "bodyMarkdown": "Never allow external or hot-swappable M.2/PCIe slots to boot without strict hardware IOMMU group isolation.",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "FPGA PCIe implants emulate legitimate Wi-Fi/NVMe Config Spaces cleanly to harvest memory over DMA unless Kernel DMA Protection and strict IOMMU block unauthorized bus masters.\n\n**Key engineering focus areas for Hardware PCIe/M.2 DMA Implants (`PCILeech`) & Discrete Bus Interposers:**\n- Describe why copying legitimate `VID/DID` config headers fools naive OS device allowlists unless hardware IOMMU isolates memory.\n- Verify active `DMAR`/`VT-d` IOMMU page enforcement natively across Windows (`msinfo32`) and Linux (`/sys/kernel/iommu_groups`).",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:HW:SUB-HW-GLITCH-MOSFET",
+      "slug": "mosfet-crowbar-glitching-and-decoupling-capacitor-removal",
+      "name": "Voltage Crowbar Physics, Decap Removal, and Timing Jitter Control",
+      "parentSlug": "hardware-fault-injection-voltage-clock-emfi-and-laser",
+      "shortDescription": "Selecting fast N-MOSFET shunt crowbars, locating internal LDO core pins (`VCORE`), removing bypass capacitors carefully, and FPGA nanosecond triggers.",
+      "secondaryDomainSlugs": ["electronics-and-electrical-engineering"],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 30,
+      "aliases": [
+        {
+          "alias": "VCC Crowbar Glitching",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "Voltage Crowbar Physics, Decap Removal, and Timing Jitter Control",
+        "summary": "Shunting `VCORE` briefly toward ground past removed bypass capacitors pulls microcontroller rails down inside nanosecond instruction windows cleanly.",
+        "bodyMarkdown": "PCB bypass capacitors (`100nF`/`1uF`) exist expressly to smooth sudden supply current spikes—which absorbs naïve slow glitch pulses! Hardware researchers lift/remove core decoupling caps on `VCORE` pins (bypassing internal LDOs directly onto `1.2V–1.8V` core rails cleanly), wire low-`Rds(on)` fast N-MOSFETs via coaxial probes, and sweep `delay/width` grids using FPGA triggers synced to UART/GPIO crypto starts.",
+        "learningObjectives": [
+          "Identify `VCORE` internal core regulator pins vs `VDDIO` pins safely from target schematics and pinouts.",
+          "Sweep 2D (`offset` x `width`) glitch parameter matrices systematically while logging reset vs normal vs fault outcomes."
+        ],
+        "sections": [
+          {
+            "id": "sec-resetv",
+            "heading": "Trigger Jitter Sources",
+            "bodyMarkdown": "Software delays or noisy crystal clocks spread timing windows; FPGA edge triggers locked cleanly to external serial/SPI traffic sharpen reliability dramatically.",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Shunting `VCORE` briefly toward ground past removed bypass capacitors pulls microcontroller rails down inside nanosecond instruction windows cleanly.\n\n**Key engineering focus areas for Voltage Crowbar Physics, Decap Removal, and Timing Jitter Control:**\n- Identify `VCORE` internal core regulator pins vs `VDDIO` pins safely from target schematics and pinouts.\n- Sweep 2D (`offset` x `width`) glitch parameter matrices systematically while logging reset vs normal vs fault outcomes.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:HW:SUB-HW-EMFI-COIL",
+      "slug": "electromagnetic-fault-injection-emfi-eddy-currents-and-coil-geometry",
+      "name": "Electromagnetic Fault Injection (`EMFI`) Coil Physics & Package Integrity",
+      "parentSlug": "hardware-fault-injection-voltage-clock-emfi-and-laser",
+      "shortDescription": "Inducing localized eddy currents inside IC power distribution networks (`PDN`) via 200V–500V flyback pulses without touching PCB solder traces.",
+      "secondaryDomainSlugs": ["electronics-and-electrical-engineering"],
+      "difficulty": "advanced",
+      "estimatedMinutes": 30,
+      "aliases": [
+        {
+          "alias": "EMFI Fault Injection",
+          "aliasType": "acronym"
+        }
+      ],
+      "revision": {
+        "title": "Electromagnetic Fault Injection (`EMFI`) Coil Physics & Package Integrity",
+        "summary": "Non-contact high-voltage EM coils inject localized voltage/ground bounce directly across sealed IC power grids without removing PCB decoupling capacitors.",
+        "bodyMarkdown": "Unlike crowbar glitches forced to unsolder external decoupling caps, `EMFI` injects intense multi-hundred-volt nanosecond pulses (`ChipSHOUTER`) into tiny ferrite-core ferrite tips hovering `1mm` over intact IC mold packages—coupling sharp `dI/dt` eddy currents straight into on-die silicon Power Distribution Networks (`PDN`) and triggering bit-flips selectively beneath specific tip XY coordinates.",
+        "learningObjectives": [
+          "Explain why fast `dI/dt` EM magnetic edges bias bit-flips across specific die PDN regions without PCB soldering.",
+          "Calibrate tip diameter, polarity, and XY step grids responsibly without permanently frying target silicon."
+        ],
+        "sections": [
+          {
+            "id": "sec-latchup",
+            "heading": "Latch-Up Safeguards",
+            "bodyMarkdown": "Overdriving high-voltage pulses across modern CMOS wells triggers parasitic thyristor latch-up—requiring current-limited lab supplies cleanly.",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Non-contact high-voltage EM coils inject localized voltage/ground bounce directly across sealed IC power grids without removing PCB decoupling capacitors.\n\n**Key engineering focus areas for Electromagnetic Fault Injection (`EMFI`) Coil Physics & Package Integrity:**\n- Explain why fast `dI/dt` EM magnetic edges bias bit-flips across specific die PDN regions without PCB soldering.\n- Calibrate tip diameter, polarity, and XY step grids responsibly without permanently frying target silicon.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:HW:SUB-HW-LASER-LFI",
+      "slug": "optical-laser-fault-injection-lfi-and-backside-thinning",
+      "name": "Optical/Near-Infrared Laser Fault Injection (`LFI`) & Backside Optics",
+      "parentSlug": "hardware-fault-injection-voltage-clock-emfi-and-laser",
+      "shortDescription": "Using 1064nm pulsed infrared lasers through thinned silicon substrates to inject single-bit SRAM/flip-flop upsets at micron precision.",
+      "secondaryDomainSlugs": ["electronics-and-electrical-engineering"],
+      "difficulty": "research",
+      "estimatedMinutes": 35,
+      "aliases": [
+        {
+          "alias": "Laser Fault Injection",
+          "aliasType": "acronym"
+        }
+      ],
+      "revision": {
+        "title": "Optical/Near-Infrared Laser Fault Injection (`LFI`) & Backside Optics",
+        "summary": "1064nm infrared beams pass straight through silicon substrates to generate electron-hole transient photocurrents on individual target transistors.",
+        "bodyMarkdown": "Top-side laser pulses scatter harmlessly off dense copper metal stacks (`M1–M12`), prompting labs to grind plastic off IC bottoms (`backside thinning`) to expose bare silicon crystal (`transparent at 1064nm` NIR)! Focusing picosecond/nanosecond 1064nm beams via microscope objectives triggers exact single-bit SRAM flips cleanly—combated by backside metallization coatings, dummy dual-rail cells, and light-sensing photodiodes.",
+        "learningObjectives": [
+          "Explain why `1064nm` infrared photons penetrate bulk silicon wafers while generating transient electron-hole pairs at active junctions.",
+          "Evaluate backside optical tamper detection (`photodiodes`, silicon-substrate sensors) in hardened payment/defense ASICs."
+        ],
+        "sections": [
+          {
+            "id": "sec-bcoat",
+            "heading": "Flip-Chip Realities",
+            "bodyMarkdown": "Flip-chip BGA packaging exposes silicon backsides directly underneath heatspreaders cleanly without acid decapping.",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "1064nm infrared beams pass straight through silicon substrates to generate electron-hole transient photocurrents on individual target transistors.\n\n**Key engineering focus areas for Optical/Near-Infrared Laser Fault Injection (`LFI`) & Backside Optics:**\n- Explain why `1064nm` infrared photons penetrate bulk silicon wafers while generating transient electron-hole pairs at active junctions.\n- Evaluate backside optical tamper detection (`photodiodes`, silicon-substrate sensors) in hardened payment/defense ASICs.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:HW:SUB-HW-CPA-ALIGN",
+      "slug": "trace-alignment-noise-filtering-and-higher-order-cpa",
+      "name": "Trace Resynchronization (`SAD`/`DTW`), Filtering, & Higher-Order `CPA`",
+      "parentSlug": "power-analysis-side-channels-spa-dpa-and-cpa",
+      "shortDescription": "Defeating clock jitter and dummy cycles via Sum-of-Absolute-Differences (`SAD`), bandpass filtering, and bivariate 2nd-order share combining.",
+      "secondaryDomainSlugs": ["mathematics-for-cybersecurity"],
+      "difficulty": "advanced",
+      "estimatedMinutes": 30,
+      "aliases": [
+        {
+          "alias": "Higher-Order CPA",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "Trace Resynchronization (`SAD`/`DTW`), Filtering, & Higher-Order `CPA`",
+        "summary": "Elastic waveform alignment and centralized-product 2nd-order preprocessing systematically break jitter-based hiding and unprotected first-order masking.",
+        "bodyMarkdown": "Naive random clock jitter or dummy NOP insertions defeat unaligned `CPA` averages immediately until analysts resample traces cleanly via Sliding Window Sum-of-Absolute-Differences (`SAD`) or Fast Fourier magnitude peaks (`Frequency-Domain CPA`). Against 1st-order masked schemes sharing keys across two cycles `(t1, t2)`, bivariate centered-product combining `(P(t1) - mu1) * (P(t2) - mu2)` recovers secret correlations cleanly!",
+        "learningObjectives": [
+          "Apply Sliding `SAD` pattern alignment cleanly to cancel random software clock-jitter hiding.",
+          "Explain why 1st-order masked implementations require exponential noise or 2nd/3rd-order share expansions against multivariate CPA."
+        ],
+        "sections": [
+          {
+            "id": "sec-noise",
+            "heading": "Noise Scaling Limits",
+            "bodyMarkdown": "Masking increases attack trace counts exponentially only when physical electronic noise (`sigma`) remains genuinely high across independent shares.",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Elastic waveform alignment and centralized-product 2nd-order preprocessing systematically break jitter-based hiding and unprotected first-order masking.\n\n**Key engineering focus areas for Trace Resynchronization (`SAD`/`DTW`), Filtering, & Higher-Order `CPA`:**\n- Apply Sliding `SAD` pattern alignment cleanly to cancel random software clock-jitter hiding.\n- Explain why 1st-order masked implementations require exponential noise or 2nd/3rd-order share expansions against multivariate CPA.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:HW:SUB-HW-TEMPLATE-ATT",
+      "slug": "side-channel-template-attacks-and-ml-profiling-sca",
+      "name": "Gaussian Template Attacks & Deep-Learning Side-Channel Profiling",
+      "parentSlug": "power-analysis-side-channels-spa-dpa-and-cpa",
+      "shortDescription": "Profiling identical reference hardware devices to build multivariate Gaussian or CNN trace classifiers recovering target keys in 1–5 traces.",
+      "secondaryDomainSlugs": ["ai-and-machine-learning-security", "mathematics-for-cybersecurity"],
+      "difficulty": "research",
+      "estimatedMinutes": 35,
+      "aliases": [
+        {
+          "alias": "Template Side-Channel Attacks",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "Gaussian Template Attacks & Deep-Learning Side-Channel Profiling",
+        "summary": "Profiling identical attacker-owned silicon builds Gaussian/CNN models strong enough to extract victim ephemeral PQC/ECC nonces in single traces.",
+        "bodyMarkdown": "Non-profiled `CPA` needs thousands of encryptions under one fixed key—useless against ephemeral ECDHE or ML-KEM decapsulation! In a `Template Attack` (`Chari et al.`) or Deep-Learning `SCA`, evaluators gather millions of traces from an identical test chip under known random keys to model multivariate Gaussian covariance or CNNs (`ASCAD`), then crack single unseen victim asymmetric handshakes in 1–5 traces.",
+        "learningObjectives": [
+          "Distinguish non-profiled `CPA` (many traces, same key) from profiled `Template`/`DL-SCA` (1 target trace using pre-trained dev device).",
+          "Identify why constant-time + blinding + hardware masking are essential even on single-use ephemeral PQC/ECC keys."
+        ],
+        "sections": [
+          {
+            "id": "sec-sasca",
+            "heading": "Soft-Analytical Side Channels (SASCA)",
+            "bodyMarkdown": "Factor-graph belief propagation combines single-trace leakage templates cleanly across PQC NTT and ECC ladder operations.",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Profiling identical attacker-owned silicon builds Gaussian/CNN models strong enough to extract victim ephemeral PQC/ECC nonces in single traces.\n\n**Key engineering focus areas for Gaussian Template Attacks & Deep-Learning Side-Channel Profiling:**\n- Distinguish non-profiled `CPA` (many traces, same key) from profiled `Template`/`DL-SCA` (1 target trace using pre-trained dev device).\n- Identify why constant-time + blinding + hardware masking are essential even on single-use ephemeral PQC/ECC keys.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:HW:SUB-HW-FIB-SHIELD",
+      "slug": "active-silicon-tamper-meshes-and-light-sensors-defenses",
+      "name": "Active Top-Metal Tamper Meshes, Clock Monitors, & Light Sensors",
+      "parentSlug": "chip-decapsulation-microprobing-and-fib-circuit-edits",
+      "shortDescription": "Routing live encrypted pseudo-random signals atop top metal layers plus capacitance/glitch sensors to defeat FIB milling and probing.",
+      "secondaryDomainSlugs": ["electronics-and-electrical-engineering"],
+      "difficulty": "advanced",
+      "estimatedMinutes": 25,
+      "aliases": [
+        {
+          "alias": "Active Silicon Mesh",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "Active Top-Metal Tamper Meshes, Clock Monitors, & Light Sensors",
+        "summary": "Serpentine top-metal cryptographic signal meshes detect microscopic FIB milling or capacitive needle placement and purge on-chip secrets instantly.",
+        "bodyMarkdown": "High-security chips coat internal crypto bus lines underneath tightly spaced serpentine `Mtop` aluminum/copper meshes driven continuously with LFSR PRNG signals and analog capacitance balances—detecting severed traces, short circuits, and even picoprobe parasitic capacitance drops during attempted FIB bypassing before destroying BBRAM secrets permanently.",
+        "learningObjectives": [
+          "Describe active vs passive silicon shields against FIB milling cleanly.",
+          "Explain parasitic capacitance sensitivity enabling detection even when probes touch exposed lines cleanly without cutting."
+        ],
+        "sections": [
+          {
+            "id": "sec-bbram",
+            "heading": "Volatile Secret Zeroization",
+            "bodyMarkdown": "Storing decryption KEKs strictly in zeroizable battery-backed SRAM rather than physical fuses guarantees instant tamper erasure.",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Serpentine top-metal cryptographic signal meshes detect microscopic FIB milling or capacitive needle placement and purge on-chip secrets instantly.\n\n**Key engineering focus areas for Active Top-Metal Tamper Meshes, Clock Monitors, & Light Sensors:**\n- Describe active vs passive silicon shields against FIB milling cleanly.\n- Explain parasitic capacitance sensitivity enabling detection even when probes touch exposed lines cleanly without cutting.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:HW:SUB-HW-OPTICAL-ROM",
+      "slug": "mask-rom-bit-extraction-staining-and-image-recognition",
+      "name": "Mask ROM Physical Bit Extraction via Acid Staining & Machine Vision",
+      "parentSlug": "chip-decapsulation-microprobing-and-fib-circuit-edits",
+      "shortDescription": "Etching die oxide cleanly (`Dash etch` / HF) to highlight active/implant ROM bit arrays under optical/SEM lenses for automated binary OCR.",
+      "secondaryDomainSlugs": ["iot-and-embedded-systems-security"],
+      "difficulty": "advanced",
+      "estimatedMinutes": 25,
+      "aliases": [
+        {
+          "alias": "Mask ROM Optical Extraction",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "Mask ROM Physical Bit Extraction via Acid Staining & Machine Vision",
+        "summary": "Even encrypted or JTAG-locked MCUs expose factory Boot ROM code cleanly when chemical staining reveals doped transistor bit patterns visually.",
+        "bodyMarkdown": "Mask Boot ROMs hard-encode boot code permanently during wafer photolithography (`contact-via` or `dopant-implant` ROM). By stripping top passivation and metallization selectively with hydrofluoric/HF and staining silicon doping differentials (`Dash etch`), labs tile high-magnification optical/SEM grids cleanly (`Rompar`) to extract proprietary Boot ROM images searching for unpatchable USB/DFU memory corruption flaws.",
+        "learningObjectives": [
+          "Distinguish easily visible contact-via ROMs from implant-only ROMs needing chemical doping staining.",
+          "Explain why open Boot ROM security cannot rely solely on obscurity (`Kerckhoffs's principle` in silicon)."
+        ],
+        "sections": [
+          {
+            "id": "sec-rompar",
+            "heading": "Scrambling & Bit Interleaving",
+            "bodyMarkdown": "Address/data permutation scrambles casual bit grids visually yet remains solvable cleanly once logic decoders get traced.",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Even encrypted or JTAG-locked MCUs expose factory Boot ROM code cleanly when chemical staining reveals doped transistor bit patterns visually.\n\n**Key engineering focus areas for Mask ROM Physical Bit Extraction via Acid Staining & Machine Vision:**\n- Distinguish easily visible contact-via ROMs from implant-only ROMs needing chemical doping staining.\n- Explain why open Boot ROM security cannot rely solely on obscurity (`Kerckhoffs's principle` in silicon).",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:HW:SUB-HW-YUBIKEY-EAL",
+      "slug": "fido-hardware-tokens-secure-boot-and-firmware-attestation",
+      "name": "Security Keys (`FIDO2` Tokens), Hardware Key Attestation, & Non-Updatable Design",
+      "parentSlug": "smartcards-java-card-iso-7816-and-fips-140-3-levels",
+      "shortDescription": "Dedicated smartcard USB/NFC tokens (`CTAP2`, `PIV`), fixed read-only certified firmware trade-offs, and vendor attestation cert chains.",
+      "secondaryDomainSlugs": ["identity-and-access-security"],
+      "difficulty": "beginner",
+      "estimatedMinutes": 25,
+      "aliases": [
+        {
+          "alias": "Hardware Security Keys",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "Security Keys (`FIDO2` Tokens), Hardware Key Attestation, & Non-Updatable Design",
+        "summary": "Hardware FIDO2 authenticators store origin-bound private keys inside EAL6+ secure elements protected against physical extraction and side-channel replay.",
+        "bodyMarkdown": "Dedicated USB/NFC FIDO2 keys combine hardened smartcard ICs (`Infineon SLE`/`NXP`), physical tactile presence capacitance switches, and vendor AAGUID attestation batches so relying-party organizations confirm cryptographic keys truly reside inside certified non-exportable hardware rather than extractable software keyfiles—trading non-upgradable read-only ROM safety against rare firmware patchability.",
+        "learningObjectives": [
+          "Explain why tactile user-presence touch gates defend against silent local malware USB signing hijacks.",
+          "Verify enterprise FIDO2 AAGUID attestation chains cleanly via MDS metadata registries."
+        ],
+        "sections": [
+          {
+            "id": "sec-ealside",
+            "heading": "Side-Channel Resistance in Tokens",
+            "bodyMarkdown": "Evaluated EAL5+/6+ secure-element tokens guard heavily against EM/CPA ECDSA nonce extraction even under prolonged physical custody.",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Hardware FIDO2 authenticators store origin-bound private keys inside EAL6+ secure elements protected against physical extraction and side-channel replay.\n\n**Key engineering focus areas for Security Keys (`FIDO2` Tokens), Hardware Key Attestation, & Non-Updatable Design:**\n- Explain why tactile user-presence touch gates defend against silent local malware USB signing hijacks.\n- Verify enterprise FIDO2 AAGUID attestation chains cleanly via MDS metadata registries.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:HW:SUB-HW-CLOUD-HSM-SPLIT",
+      "slug": "hsm-key-ceremonies-m-of-n-quorum-and-tamper-audits",
+      "name": "HSM Root Key Ceremonies, `M-of-N` Quorum Split Custody, & Physical Audit",
+      "parentSlug": "smartcards-java-card-iso-7816-and-fips-140-3-levels",
+      "shortDescription": "Operational air-gapped CA/KMS key generation ceremonies splitting master custodian smartcards across `M-of-N` Shamir/PED tokens cleanly.",
+      "secondaryDomainSlugs": [
+        "cryptography-and-post-quantum-cryptography",
+        "governance-risk-and-compliance"
+      ],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 25,
+      "aliases": [
+        {
+          "alias": "HSM Key Ceremony",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "HSM Root Key Ceremonies, `M-of-N` Quorum Split Custody, & Physical Audit",
+        "summary": "Enterprise PKI Root CAs rely on witnessed `M-of-N` quorum smartcards inside air-gapped HSM enclosures so zero single insider ever controls root keys.",
+        "bodyMarkdown": "Technical HSM protection fails operationally if one administrator holds single-factor control over Root CA cloning! High-assurance key ceremonies (`WebTrust`, `PCI PIN`) execute inside Faraday/air-gapped rooms using `M-of-N` quorum PED smartcards (`Shamir Secret Sharing` directly inside HSM firmware), strict dual-control video scripts, and tamper-evident luggage bags guarding dormant offline roots.",
+        "learningObjectives": [
+          "Design an auditable `3-of-5` HSM quorum split protecting root PKI backups from single-insider collusion or single-point loss.",
+          "Document clean separation of roles between HSM Security Officers (`SO`) and cryptographic partition Users."
+        ],
+        "sections": [
+          {
+            "id": "sec-ceremony",
+            "heading": "Air-Gapped Root Life",
+            "bodyMarkdown": "Offline Root CA HSMs remain powered off inside physical vaults except for scheduled annual intermediate CRL/issuance ceremonies.",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Enterprise PKI Root CAs rely on witnessed `M-of-N` quorum smartcards inside air-gapped HSM enclosures so zero single insider ever controls root keys.\n\n**Key engineering focus areas for HSM Root Key Ceremonies, `M-of-N` Quorum Split Custody, & Physical Audit:**\n- Design an auditable `3-of-5` HSM quorum split protecting root PKI backups from single-insider collusion or single-point loss.\n- Document clean separation of roles between HSM Security Officers (`SO`) and cryptographic partition Users.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:HW:SUB-HW-PCI-DMA-TPM-SNIFF",
+      "slug": "discrete-tpm-bus-interposition-spi-lpc-sniffing-and-ftpm",
+      "name": "Discrete TPM `SPI`/`LPC` Bus Sniffing vs CPU-Integrated `fTPM`/`Pluton`",
+      "parentSlug": "hardware-pcie-fpga-dma-implants-pcileech-and-tpm-sniffers",
+      "shortDescription": "Reading unencrypted BitLocker/LUKS volume keys straight off soldered discrete TPM PCB pins (`SPI`/`LPC`) and defending with pre-boot PINs + HMAC bus encryption.",
+      "secondaryDomainSlugs": [
+        "operating-systems-internals",
+        "digital-forensics-and-incident-response"
+      ],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 25,
+      "aliases": [
+        {
+          "alias": "Discrete TPM Sniffing",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "Discrete TPM `SPI`/`LPC` Bus Sniffing vs CPU-Integrated `fTPM`/`Pluton`",
+        "summary": "Default TPM-only full-disk encryption transmits volume decryption keys in plaintext over exposed PCB SPI traces unless bound by TPM session HMAC or pre-boot PINs.",
+        "bodyMarkdown": "Without a pre-boot PIN or TCG session encryption, laptops powered into unattended boots unseal `BitLocker`/`LUKS` keys directly over exposed motherboard `LPC`/`SPI` copper traces connecting host southbridge to discrete TPM 2.0 chips—trivially captured in under 5 minutes using test clips (`tpm-sniff`)! Enabling pre-boot PIN (`Protector: TPM+PIN`), Linux `systemd-cryptenroll` salted session encryption, or integrated CPU security dies (`fTPM`/`Pluton`) eliminates external trace leaks.",
+        "learningObjectives": [
+          "Verify why external motherboard traces undermine `TPM-only` disk protection cleanly against physical thieves.",
+          "Configure TPM2 Parameter Encryption / Salted Sessions (`ESYS`) and pre-boot BitLocker+PIN policies."
+        ],
+        "sections": [
+          {
+            "id": "sec-tpm2hmac",
+            "heading": "Salted TPM Bus Protection",
+            "bodyMarkdown": "TPM 2.0 EK-salted HMAC command parameter encryption wraps unsealed secrets in session keys never crossing PCB pins raw.",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Default TPM-only full-disk encryption transmits volume decryption keys in plaintext over exposed PCB SPI traces unless bound by TPM session HMAC or pre-boot PINs.\n\n**Key engineering focus areas for Discrete TPM `SPI`/`LPC` Bus Sniffing vs CPU-Integrated `fTPM`/`Pluton`:**\n- Verify why external motherboard traces undermine `TPM-only` disk protection cleanly against physical thieves.\n- Configure TPM2 Parameter Encryption / Salted Sessions (`ESYS`) and pre-boot BitLocker+PIN policies.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:HW:SUB-HW-JTAG-CHAIN-HACK",
+      "slug": "jtag-ieee-1149-1-boundary-scan-tap-enumeration-and-bsdl",
+      "name": "JTAG (`IEEE 1149.1`) TAP State Machines, Boundary Scan, & Pin Finding (`JTAGulator`)",
+      "parentSlug": "silicon-root-of-trust-and-hsm-design-principles",
+      "shortDescription": "Probing unidentified `TCK/TMS/TDI/TDO/TRST` pads, decoding `IDCODE`/`IR` chain lengths, using BSDL files, and disabling production boundary scans safely.",
+      "secondaryDomainSlugs": [
+        "iot-and-embedded-systems-security",
+        "electronics-and-electrical-engineering"
+      ],
+      "difficulty": "beginner",
+      "estimatedMinutes": 30,
+      "aliases": [
+        {
+          "alias": "JTAG Boundary Scan",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "JTAG (`IEEE 1149.1`) TAP State Machines, Boundary Scan, & Pin Finding (`JTAGulator`)",
+        "summary": "Standardized JTAG boundary scans drive PCB I/O pins directly via `TCK/TMS/TDI/TDO` daisy chains unless disabled securely alongside core debug ports.",
+        "bodyMarkdown": "Engineers test solder joints cleanly via `IEEE 1149.1` JTAG `SAMPLE`/`EXTEST` boundary scans over a 4-to-5 pin Test Access Port (`TAP`). Attackers use automated pin finders (`JTAGulator`, `Glasgow`) to sweep unknown PCB headers for `BYPASS`/`IDCODE` patterns, then abuse un-locked boundary scan (`EXTEST`) to bit-bang external SPI/Flash lines directly past locked CPUs unless boundary-scan capabilities lock permanently in Prod fuses.",
+        "learningObjectives": [
+          "Identify `TCK, TMS, TDI, TDO` cleanly by observing 32-bit `IDCODE` shifts during `Test-Logic-Reset` -> `Shift-DR` sweeps.",
+          "Explain how leaving `EXTEST` boundary-scan live bypasses CPU debug locks to read external PCB buses."
+        ],
+        "sections": [
+          {
+            "id": "sec-bsdl",
+            "heading": "Reading BSDL Specs",
+            "bodyMarkdown": "Public vendor BSDL files reveal instruction opcodes (`IDCODE`, `BYPASS`, `EXTEST`) and pin mappings critical for hardware test engineering.",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Standardized JTAG boundary scans drive PCB I/O pins directly via `TCK/TMS/TDI/TDO` daisy chains unless disabled securely alongside core debug ports.\n\n**Key engineering focus areas for JTAG (`IEEE 1149.1`) TAP State Machines, Boundary Scan, & Pin Finding (`JTAGulator`):**\n- Identify `TCK, TMS, TDI, TDO` cleanly by observing 32-bit `IDCODE` shifts during `Test-Logic-Reset` -> `Shift-DR` sweeps.\n- Explain how leaving `EXTEST` boundary-scan live bypasses CPU debug locks to read external PCB buses.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:HW:SUB-HW-TRNG-PHYS-ATTACK",
+      "slug": "physical-rng-injection-frequency-locking-and-entropy-degradation",
+      "name": "Physical Attacks on Hardware TRNGs (EM Injection & Frequency Locking)",
+      "parentSlug": "physically-unclonable-functions-pufs-and-fuzzy-extractors",
+      "shortDescription": "Synchronizing free-running ring-oscillator TRNGs cleanly onto injected RF tones (`injection locking`) or slowing thermal entropy via cooling.",
+      "secondaryDomainSlugs": [
+        "cryptography-and-post-quantum-cryptography",
+        "wireless-and-rf-security"
+      ],
+      "difficulty": "research",
+      "estimatedMinutes": 30,
+      "aliases": [
+        {
+          "alias": "TRNG Injection Locking",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "Physical Attacks on Hardware TRNGs (EM Injection & Frequency Locking)",
+        "summary": "Coupling external EM/supply ripples onto ring-oscillator TRNGs can phase-lock noisy bits deterministically unless continuous NIST 90B self-tests trigger alarms.",
+        "bodyMarkdown": "On-die True Random Number Generators harvesting jitter from free-running CMOS ring oscillators can lock phase subtly (`injection locking`) when adversaries inject strong harmonic RF/VCC sine waves onto power pins! Robust silicon designs implement multi-phase differential oscillators, NIST SP 800-90B Repetition-Count/Adaptive-Proportion online health checks, and automatic DRBG reseed locks rejecting frozen outputs.",
+        "learningObjectives": [
+          "Explain harmonic injection-locking risks against ring-oscillator TRNG entropy pools.",
+          "Verify mandatory NIST SP 800-90B continuous Repetition-Count and Adaptive-Proportion alarm triggers inside TRNG RTL."
+        ],
+        "sections": [
+          {
+            "id": "sec-90bhw",
+            "heading": "Online Health Gates",
+            "bodyMarkdown": "Hardware TRNGs never emit unconditioned entropy bits directly toward ECDSA nonce generators without active health pass-gates and SHA/HMAC DRBG conditioning.",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Coupling external EM/supply ripples onto ring-oscillator TRNGs can phase-lock noisy bits deterministically unless continuous NIST 90B self-tests trigger alarms.\n\n**Key engineering focus areas for Physical Attacks on Hardware TRNGs (EM Injection & Frequency Locking):**\n- Explain harmonic injection-locking risks against ring-oscillator TRNG entropy pools.\n- Verify mandatory NIST SP 800-90B continuous Repetition-Count and Adaptive-Proportion alarm triggers inside TRNG RTL.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:HW:SUB-HW-OPENTITAN-CALIPTRA",
+      "slug": "open-source-silicon-architecture-opentitan-and-caliptra-rot",
+      "name": "Open-Source Hardware Roots (`OpenTitan Earlgrey` & `Caliptra DICE RoT`)",
+      "parentSlug": "silicon-root-of-trust-and-hsm-design-principles",
+      "shortDescription": "OpenTitan discrete/integrated RTL architecture (`Ibex` core, `OTBN` PQC/ECC bignum engine, hardened `AES`/`KMAC`) and hyperscale `Caliptra` IP.",
+      "secondaryDomainSlugs": ["computer-architecture"],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 30,
+      "aliases": [
+        {
+          "alias": "OpenTitan & Caliptra",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "Open-Source Hardware Roots (`OpenTitan Earlgrey` & `Caliptra DICE RoT`)",
+        "summary": "OpenTitan and Caliptra deliver inspectable SystemVerilog Root-of-Trust IP incorporating fault hardening, OTBN bignum shielding, and DICE attestation.",
+        "bodyMarkdown": "`OpenTitan` pioneers open auditable SystemVerilog hardware: a dual-core-lockstep RISC-V `Ibex` controller, dedicated side-channel-shielded `OTBN` (OpenTitan Big Number Accelerator) scrubbing stack registers, masked AES/KMAC cores, clock/glitch detectors (`edn`/`entropy_src`), and lifecycle state fuses; while OCP `Caliptra` standardizes integrated DICE+SPDM silicon Root-of-Trust cores cleanly across hyperscale CPUs and GPUs.",
+        "learningObjectives": [
+          "Trace key OpenTitan Earlgrey security blocks (`Ibex` lockstep, `OTBN`, masked `AES`/`HMAC`, `lc_ctrl` lifecycle fuses).",
+          "Explain how OCP `Caliptra` unifies multi-vendor datacenter chiplet attestation via standard RTL."
+        ],
+        "sections": [
+          {
+            "id": "sec-otbn",
+            "heading": "Side-Channel Shielded OTBN",
+            "bodyMarkdown": "Dedicated random-blinding and zeroization units inside OTBN protect RSA/ECC/PQC private operations right inside RTL hardware.",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "OpenTitan and Caliptra deliver inspectable SystemVerilog Root-of-Trust IP incorporating fault hardening, OTBN bignum shielding, and DICE attestation.\n\n**Key engineering focus areas for Open-Source Hardware Roots (`OpenTitan Earlgrey` & `Caliptra DICE RoT`):**\n- Trace key OpenTitan Earlgrey security blocks (`Ibex` lockstep, `OTBN`, masked `AES`/`HMAC`, `lc_ctrl` lifecycle fuses).\n- Explain how OCP `Caliptra` unifies multi-vendor datacenter chiplet attestation via standard RTL.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:HW:SUB-HW-LOGIC-LOCK-SPLIT",
+      "slug": "logic-locking-camouflaging-and-split-manufacturing-defenses",
+      "name": "IC Logic Locking (`SFLL`), Gate Camouflaging, & Split Manufacturing",
+      "parentSlug": "silicon-supply-chain-security-and-hardware-trojans",
+      "shortDescription": "Obfuscating fabless GDSII netlists via post-fab OTP key activation gates and hiding FEOL/BEOL routing cleanly from untrusted foundries.",
+      "secondaryDomainSlugs": ["cryptography-and-post-quantum-cryptography"],
+      "difficulty": "research",
+      "estimatedMinutes": 30,
+      "aliases": [
+        {
+          "alias": "IC Logic Locking",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "IC Logic Locking (`SFLL`), Gate Camouflaging, & Split Manufacturing",
+        "summary": "Logic locking keeps manufactured chips non-functional until locked OTP activation keys load cleanly at trusted post-foundry test houses.",
+        "bodyMarkdown": "To guard aerospace/defense ASIC IP against foundry overproduction or reverse-engineering (`SAT-solver` attacks), designers embed Stripped-Functionality Logic Locking (`SFLL`) key-gates that corrupt design behavior until keyed safely post-fab—alongside `Gate Camouflaging` (dummy contacts neutralizing optical SEM gate extraction) and `Split Manufacturing` (fabricating lower transistors offshore, upper interconnect metals locally).",
+        "learningObjectives": [
+          "Describe Boolean satisfiability (`SAT`) oracle attacks stripping legacy XOR logic-locking keys trivially.",
+          "Contrast SAT-resilient `SFLL` strip-and-restore logic locking against layout camouflaging."
+        ],
+        "sections": [
+          {
+            "id": "sec-sat",
+            "heading": "Oracle Threat Model",
+            "bodyMarkdown": "Modern anti-IP countermeasures explicitly verify mathematical resistance against working unlocked retail samples queried as functional black boxes.",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Logic locking keeps manufactured chips non-functional until locked OTP activation keys load cleanly at trusted post-foundry test houses.\n\n**Key engineering focus areas for IC Logic Locking (`SFLL`), Gate Camouflaging, & Split Manufacturing:**\n- Describe Boolean satisfiability (`SAT`) oracle attacks stripping legacy XOR logic-locking keys trivially.\n- Contrast SAT-resilient `SFLL` strip-and-restore logic locking against layout camouflaging.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:HW:SUB-HW-ECDSA-LATTICE-SCA",
+      "slug": "single-trace-ecc-ecdsa-nonce-leakage-and-pqc-hardware-sca",
+      "name": "Single-Trace ECC (`Montgomery Ladder`) Leaks & PQC Hardware Side Channels",
+      "parentSlug": "power-side-channel-countermeasures-boolean-masking-and-hiding",
+      "shortDescription": "Why 1-bit ECDSA nonce leaks allow Lattice (`HNP`) full key recovery alongside single-trace template attacks on Kyber/ML-KEM NTT transforms.",
+      "secondaryDomainSlugs": [
+        "cryptography-and-post-quantum-cryptography",
+        "mathematics-for-cybersecurity"
+      ],
+      "difficulty": "research",
+      "estimatedMinutes": 35,
+      "aliases": [
+        {
+          "alias": "ECDSA Nonce & PQC SCA",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "Single-Trace ECC (`Montgomery Ladder`) Leaks & PQC Hardware Side Channels",
+        "summary": "Leaking just 2–3 MSB bits of nonces across signatures suffices to recover full ECDSA keys via Lattice HNP, making hardware blinding essential across ECC and PQC.",
+        "bodyMarkdown": "Unlike RSA needing hundreds of traces, lattice Hidden Number Problem (`HNP`) solvers shatter ECDSA private keys cleanly if hardware power traces reveal merely the top few bits or LSB parity of per-signature nonces `k` across dozens of signatures (`Minerva`/`LadderLeak`)! Similarly, `ML-KEM` polynomial `NTT` arithmetic leaks secret shares cleanly unless hardware applies point-randomization, scalar splitting, and masked decoders.",
+        "learningObjectives": [
+          "Explain why constant-time branch-free code still suffers `CPA`/`Template` Hamming-weight leakage on ephemeral ECDSA nonces.",
+          "Design ECC projective-coordinate randomization (`Z -> lambda Z`) and scalar blinding (`k -> k + r*n`) cleanly in silicon."
+        ],
+        "sections": [
+          {
+            "id": "sec-proj",
+            "heading": "Randomized Coordinates",
+            "bodyMarkdown": "Multiplying ECC projective `(X:Y:Z)` coordinates cleanly by fresh random scalars per operation decorrelates Hamming weight smoothly.",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Leaking just 2–3 MSB bits of nonces across signatures suffices to recover full ECDSA keys via Lattice HNP, making hardware blinding essential across ECC and PQC.\n\n**Key engineering focus areas for Single-Trace ECC (`Montgomery Ladder`) Leaks & PQC Hardware Side Channels:**\n- Explain why constant-time branch-free code still suffers `CPA`/`Template` Hamming-weight leakage on ephemeral ECDSA nonces.\n- Design ECC projective-coordinate randomization (`Z -> lambda Z`) and scalar blinding (`k -> k + r*n`) cleanly in silicon.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:HW:SUB-HW-CLOUD-RO-POWER",
+      "slug": "remote-fpga-and-datacenter-power-covert-channels",
+      "name": "Remote FPGA/SoC Voltage-Drop Sensors (`TDC` / Ring Oscillators)",
+      "parentSlug": "fpga-bitstream-security-encryption-and-anti-cloning",
+      "shortDescription": "Measuring internal shared silicon voltage sag remotely using synthesized Time-to-Digital Delay Lines (`TDC`) without an oscilloscope.",
+      "secondaryDomainSlugs": ["cloud-and-container-security", "computer-architecture"],
+      "difficulty": "research",
+      "estimatedMinutes": 30,
+      "aliases": [
+        {
+          "alias": "On-Die TDC Voltage Sensors",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "Remote FPGA/SoC Voltage-Drop Sensors (`TDC` / Ring Oscillators)",
+        "summary": "Cloud FPGA tenants can synthesize carry-chain delay sensors measuring shared PDN voltage drops caused by neighbor AES/RSA computations remotely.",
+        "bodyMarkdown": "Even inside remote cloud environments lacking physical access, adversaries running on multi-tenant FPGAs (`FPGAHammer`) or SoCs exposing microvolt telemetry (`RAPL`) measure shared chip voltage droop directly using fine-grained LUT carry-chain `Time-to-Digital Converters (TDC)`—performing CPA key recovery remotely unless cloud bitstreams run strict DRC lint checks banning unclocked combinatorial oscillation loops.",
+        "learningObjectives": [
+          "Explain how LUT carry-chain delay-line propagation lengths vary cleanly with nanosecond VDD sag.",
+          "Describe AWS F1 / cloud FPGA bitstream DRC checks blocking asynchronous combinatorial delay loops."
+        ],
+        "sections": [
+          {
+            "id": "sec-rapl",
+            "heading": "Telemetry Downsampling",
+            "bodyMarkdown": "Limiting unprivileged Linux `Intel RAPL` energy MSR access (`CAP_SYS_RAWIO`) closed local software power side channels (`PLATYPUS`).",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Cloud FPGA tenants can synthesize carry-chain delay sensors measuring shared PDN voltage drops caused by neighbor AES/RSA computations remotely.\n\n**Key engineering focus areas for Remote FPGA/SoC Voltage-Drop Sensors (`TDC` / Ring Oscillators):**\n- Explain how LUT carry-chain delay-line propagation lengths vary cleanly with nanosecond VDD sag.\n- Describe AWS F1 / cloud FPGA bitstream DRC checks blocking asynchronous combinatorial delay loops.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:HW:SUB-HW-BOOTROM-FAULT-CHECK",
+      "slug": "fault-resistant-rtl-coding-dual-rail-and-fsm-hamming-checks",
+      "name": "Glitch-Resistant Embedded C & Hardware FSM Patterns (`FI-Hardened Code`)",
+      "parentSlug": "differential-fault-analysis-dfa-and-bellcore-rsa-crt-attacks",
+      "shortDescription": "Replacing fragile single `if (auth == 1)` branches cleanly with high-Hamming-distance constants (`0xA55A5AA5`), volatile double-checks, and random delays.",
+      "secondaryDomainSlugs": [
+        "programming-and-software-engineering",
+        "iot-and-embedded-systems-security"
+      ],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 25,
+      "aliases": [
+        {
+          "alias": "Fault-Hardened Firmware",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "Glitch-Resistant Embedded C & Hardware FSM Patterns (`FI-Hardened Code`)",
+        "summary": "Fault-hardened firmware replaces zero/one booleans with high-Hamming constants, step-counter flow checks, and redundant inverted verify macros.",
+        "bodyMarkdown": "Bootloaders representing `SUCCESS = 0` allow any transient fault clearing register bits (`zero-on-glitch`) to pass signature checks trivially! Secure Boot firmware defines mutually high-Hamming constants (`HARDENED_TRUE = 0x739A5C12` vs `FALSE = 0x8C65A3ED`), decrements verified loop counters continuously, checks results twice inverted, injects LFSR random jitter, and preserves `-O` optimizers via `volatile` barriers (`SEC_BARRIER`).",
+        "learningObjectives": [
+          "Design high-Hamming-distance security state constants resilient against single-bit or bus-zeroing faults.",
+          "Prevent optimizing compilers (`GCC`/`Clang -O2`) from stripping out redundant volatile double-check assertions cleanly."
+        ],
+        "sections": [
+          {
+            "id": "sec-compstrip",
+            "heading": "Compiler Redundancy Removal",
+            "bodyMarkdown": "Always verify emitted assembly (`objdump`) of hardened bootloader routines to prove `-O2` did not delete redundant security guards.",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Fault-hardened firmware replaces zero/one booleans with high-Hamming constants, step-counter flow checks, and redundant inverted verify macros.\n\n**Key engineering focus areas for Glitch-Resistant Embedded C & Hardware FSM Patterns (`FI-Hardened Code`):**\n- Design high-Hamming-distance security state constants resilient against single-bit or bus-zeroing faults.\n- Prevent optimizing compilers (`GCC`/`Clang -O2`) from stripping out redundant volatile double-check assertions cleanly.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:HW:SUB-HW-RF-BACKSCATTER",
+      "slug": "rf-impedance-fingerprinting-and-zero-modification-pcb-auditing",
+      "name": "RF Impedance/Backscatter Baseline Checks & Time-Domain Reflectometry (`TDR`)",
+      "parentSlug": "counterfeit-ic-detection-remarking-and-hardware-pcb-implants",
+      "shortDescription": "Using Vector Network Analyzers (`TDR`) and unintended RF EM baseline sweeps cleanly to flag extra hidden PCB capacitors/implants non-destructively.",
+      "secondaryDomainSlugs": ["electronics-and-electrical-engineering"],
+      "difficulty": "advanced",
+      "estimatedMinutes": 25,
+      "aliases": [
+        {
+          "alias": "TDR Hardware Integrity",
+          "aliasType": "acronym"
+        }
+      ],
+      "revision": {
+        "title": "RF Impedance/Backscatter Baseline Checks & Time-Domain Reflectometry (`TDR`)",
+        "summary": "Unauthorized PCB micro-taps alter trace characteristic impedance and RF backscatter spectra measurably under non-destructive TDR and EMI chamber scans.",
+        "bodyMarkdown": "Even microscopic stealth hardware implants tapping high-speed PCIe, SPI, or Ethernet PCB traces shift local trace capacitance (`Delta C`) and emit distinct digital clock sidebands! Baseline integrity verification compares production unit `Time-Domain Reflectometry (TDR)` impedance echoes and multi-angle EM spectral fingerprints (`near-field scans` / `RF backscatter`) cleanly against golden factory references.",
+        "learningObjectives": [
+          "Interpret trace impedance step anomalies on Time-Domain Reflectometry (`TDR`) sweeps cleanly.",
+          "Identify unpopulated solder pads vs unauthorized component rework across high-assurance server motherboards."
+        ],
+        "sections": [
+          {
+            "id": "sec-baseline",
+            "heading": "Golden Hardware Reference",
+            "bodyMarkdown": "Shipping sealed hardware accompanied by cryptographic boot quotes PLUS board mechanical/TDR manifests closes evil-maid interdiction vectors.",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Unauthorized PCB micro-taps alter trace characteristic impedance and RF backscatter spectra measurably under non-destructive TDR and EMI chamber scans.\n\n**Key engineering focus areas for RF Impedance/Backscatter Baseline Checks & Time-Domain Reflectometry (`TDR`):**\n- Interpret trace impedance step anomalies on Time-Domain Reflectometry (`TDR`) sweeps cleanly.\n- Identify unpopulated solder pads vs unauthorized component rework across high-assurance server motherboards.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:HW:SUB-HW-ZEROIZE-BATTERY",
+      "slug": "hw-zeroization-rails-nvram-destruction-and-fips-erasure",
+      "name": "Rapid Key Zeroization Circuits (`BBRAM`), Overwrite Latency, & Power-Off Traps",
+      "parentSlug": "silicon-root-of-trust-and-hsm-design-principles",
+      "shortDescription": "Why EEPROM/flash erase cycles (milliseconds) lose to instantaneous volatile SRAM crowbar zeroization (nanoseconds) during physical tamper events.",
+      "secondaryDomainSlugs": ["electronics-and-electrical-engineering"],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 25,
+      "aliases": [
+        {
+          "alias": "Hardware Key Zeroization",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "Rapid Key Zeroization Circuits (`BBRAM`), Overwrite Latency, & Power-Off Traps",
+        "summary": "True tamper resistance stores KEKs exclusively in volatile CMOS BBRAM capable of instantaneous hardware power-rail shorting rather than slow EEPROM sectors.",
+        "bodyMarkdown": "Deleting a root key inside external SPI EEPROM or NAND takes `5–100ms`—plenty of time for physical tamper attackers cutting power rails cleanly to preserve key bits! Truly tamper-responsive ASICs keep root keys solely in tiny volatile battery-backed CMOS cells (`BBRAM`) wired straight to dedicated discharge FETs shorting key-array VDD to GND within microseconds upon enclosure triggers.",
+        "learningObjectives": [
+          "Compare flash/EEPROM erasure latency vs instantaneous CMOS BBRAM discharge zeroization.",
+          "Avoid data-retention 'burn-in' imprint effects in long-held SRAM cells by periodically inverting or rotating working BBRAM seeds."
+        ],
+        "sections": [
+          {
+            "id": "sec-imprint",
+            "heading": "Silicon Burn-In Aging",
+            "bodyMarkdown": "Fixed bits held continuously in CMOS SRAM at high temperature bias transistors slightly (`BTI aging`)—mitigated via periodic bit inversion toggles.",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "True tamper resistance stores KEKs exclusively in volatile CMOS BBRAM capable of instantaneous hardware power-rail shorting rather than slow EEPROM sectors.\n\n**Key engineering focus areas for Rapid Key Zeroization Circuits (`BBRAM`), Overwrite Latency, & Power-Off Traps:**\n- Compare flash/EEPROM erasure latency vs instantaneous CMOS BBRAM discharge zeroization.\n- Avoid data-retention 'burn-in' imprint effects in long-held SRAM cells by periodically inverting or rotating working BBRAM seeds.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:HW:SUB-HW-THUNDER-LEECH",
+      "slug": "pcie-acs-ats-quirks-and-peer-to-peer-dma-bypasses",
+      "name": "PCIe `ACS` Topology Gaps, `ATS` Translation Spoofing, & `Thunderclap` Flaws",
+      "parentSlug": "hardware-pcie-fpga-dma-implants-pcileech-and-tpm-sniffers",
+      "shortDescription": "How PCIe switches lacking Access Control Services (`ACS`) let peer devices bypass host IOMMU groups (`IOMMU grouping`) and hijack Address Translation Cache (`ATS`).",
+      "secondaryDomainSlugs": ["computer-architecture", "cloud-and-container-security"],
+      "difficulty": "research",
+      "estimatedMinutes": 30,
+      "aliases": [
+        {
+          "alias": "PCIe ACS / ATS Bypasses",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "PCIe `ACS` Topology Gaps, `ATS` Translation Spoofing, & `Thunderclap` Flaws",
+        "summary": "Without PCIe switch ACS upstream forcing and strict ATS limits, sibling devices route DMA peer-to-peer below IOMMU visibility or spoof translated TLPs.",
+        "bodyMarkdown": "When a PCIe switch lacks `Access Control Services (ACS)`, downstream endpoints (`Port A` -> `Port B`) exchange peer-to-peer DMA straight across switch fabric without ever touching the CPU's IOMMU! Worse, `Thunderclap` showed rogue peripherals enabling PCIe `Address Translation Services (ATS)` pre-translated flags (`AT=10`) to instruct root complexes to bypass IOMMU table lookups unless kernels forbid untrusted ATS flags natively.",
+        "learningObjectives": [
+          "Verify motherboard IOMMU group isolation (`ACS` enabled on PCIe root ports/switches) before assigning devices via `VFIO`.",
+          "Explain why `AT=10` (already-translated TLP bit) MUST remain blocked on untrusted hot-pluggable PCIe/USB4 devices."
+        ],
+        "sections": [
+          {
+            "id": "sec-at",
+            "heading": "Closing Untrusted ATS",
+            "bodyMarkdown": "Linux disables PCIe ATS strictly on external/untrusted devices and exposes `pci_ats_disabled()` boundaries cleanly across IOMMU drivers.",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Without PCIe switch ACS upstream forcing and strict ATS limits, sibling devices route DMA peer-to-peer below IOMMU visibility or spoof translated TLPs.\n\n**Key engineering focus areas for PCIe `ACS` Topology Gaps, `ATS` Translation Spoofing, & `Thunderclap` Flaws:**\n- Verify motherboard IOMMU group isolation (`ACS` enabled on PCIe root ports/switches) before assigning devices via `VFIO`.\n- Explain why `AT=10` (already-translated TLP bit) MUST remain blocked on untrusted hot-pluggable PCIe/USB4 devices.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:HW:HARDWARE-FUZZ-RTL",
+      "slug": "rtl-security-verification-formal-sva-and-silicon-fuzzing",
+      "name": "Pre-Silicon Security Verification (`SVA` Assertions, `TheHuzz` RTL Fuzzing, `IFC`)",
+      "parentSlug": null,
+      "shortDescription": "Testing Verilog/SystemVerilog SoCs *before tape-out* via formal `SVA` property proofs, Information Flow Tracking (`IFT`/`Tortuga`), and RTL fuzzing.",
+      "secondaryDomainSlugs": ["vulnerability-research", "computer-architecture"],
+      "difficulty": "advanced",
+      "estimatedMinutes": 35,
+      "aliases": [
+        {
+          "alias": "Pre-Silicon Verification",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "Pre-Silicon Security Verification (`SVA` Assertions, `TheHuzz` RTL Fuzzing, `IFC`)",
+        "summary": "Pre-silicon SystemVerilog Assertions, Hardware Information Flow Tracking (`IFT`), and RTL coverage fuzzers catch privilege/bus bugs before costly tape-out.",
+        "bodyMarkdown": "Unlike OS patches deployed overnight, hardware silicon errata require multi-million-dollar mask respins or expensive microcode hacks. Modern ASIC teams layer pre-silicon security sign-off alongside functional DV: Formal `SVA` properties prove lock-bit immutability across reset states; `Hardware Information Flow Tracking (GLIFT/PathFinder)` guarantees secret registers never leak into Non-Secure scan chains or speculative buffers; and RTL fuzzers (`DifuzzRTL`/`TheHuzz`) fuzz control registers in simulation.",
+        "learningObjectives": [
+          "Write simple formal `SystemVerilog Assertions (SVA)` proving OTP key-locks stay stuck until cold reset.",
+          "Explain how `Hardware IFT` tracks tainted secret bits down to synthesized netlist gates automatically."
+        ],
+        "sections": [
+          {
+            "id": "sec-tapeout",
+            "heading": "Security Sign-Off Criteria",
+            "bodyMarkdown": "Hardware CWE checklists (`MITRE Hardware CWEs`) guide formal, fuzzing, and RTL linting gates cleanly prior to GDSII tape-out.",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Pre-silicon SystemVerilog Assertions, Hardware Information Flow Tracking (`IFT`), and RTL coverage fuzzers catch privilege/bus bugs before costly tape-out.\n\n**Key engineering focus areas for Pre-Silicon Security Verification (`SVA` Assertions, `TheHuzz` RTL Fuzzing, `IFC`):**\n- Write simple formal `SystemVerilog Assertions (SVA)` proving OTP key-locks stay stuck until cold reset.\n- Explain how `Hardware IFT` tracks tainted secret bits down to synthesized netlist gates automatically.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:HW:SUB-HW-CWE-RTL-PATTERNS",
+      "slug": "common-hardware-cwes-debug-backdoors-lock-bits-and-bus-checks",
+      "name": "Common Hardware Security Weaknesses (Lock-Bit Bypass, Reset Gaps, Undocumented CSRs)",
+      "parentSlug": "rtl-security-verification-formal-sva-and-silicon-fuzzing",
+      "shortDescription": "Auditing RTL lock-bit bypasses across S3 sleep transitions, un-zeroed debug FIFOs, and partial MMIO address-alias CSR decoders.",
+      "secondaryDomainSlugs": ["vulnerability-research"],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 25,
+      "aliases": [
+        {
+          "alias": "Hardware CWE Patterns",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "Common Hardware Security Weaknesses (Lock-Bit Bypass, Reset Gaps, Undocumented CSRs)",
+        "summary": "Recurring RTL weaknesses include partial lock bits failing on warm sleep/wake (`S3`), un-zeroed debug FIFOs, and unprivileged CSR/MMIO aliasing.",
+        "bodyMarkdown": "Hardware vulnerability taxonomies (`CWE-1194`, `1234`, `1262`, `1272`) pinpoint recurring RTL bugs: registers locked on cold boot clearing stealthily after S3 suspend/resume (`Boot-Script S3 vulnerability`); non-secure masters exploiting partially decoded bus address aliases to alter locked security CSRs; and crypto states surviving un-cleared across sleep transitions.",
+        "learningObjectives": [
+          "Audit SystemVerilog register generators for address aliasing (`wraparound` / ignored MSB address bits) and lock-reset persistence (`S3` resume).",
+          "Check MITRE Hardware CWE categories systematically across third-party SoC IP integrations."
+        ],
+        "sections": [
+          {
+            "id": "sec-s3",
+            "heading": "Power-State Lock Loss",
+            "bodyMarkdown": "Retaining BIOS lock-bit invariants safely across ACPI S3/S0ix sleep wakes eliminates whole classes of evil-OS reflash attacks.",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Recurring RTL weaknesses include partial lock bits failing on warm sleep/wake (`S3`), un-zeroed debug FIFOs, and unprivileged CSR/MMIO aliasing.\n\n**Key engineering focus areas for Common Hardware Security Weaknesses (Lock-Bit Bypass, Reset Gaps, Undocumented CSRs):**\n- Audit SystemVerilog register generators for address aliasing (`wraparound` / ignored MSB address bits) and lock-reset persistence (`S3` resume).\n- Check MITRE Hardware CWE categories systematically across third-party SoC IP integrations.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:HW:SUB-HW-POWER-SC-TVLA-EXEC",
+      "slug": "chipwhisperer-hardware-setup-and-side-channel-lab-workflows",
+      "name": "Practical Side-Channel & Fault Lab Architecture (`ChipWhisperer` Workflows)",
+      "parentSlug": "power-analysis-side-channels-spa-dpa-and-cpa",
+      "shortDescription": "Synchronous ADC clock capture, `SimpleSerial` protocol triggering, shunt probe placement, and analyzing live traces reproducibly.",
+      "secondaryDomainSlugs": [
+        "electronics-and-electrical-engineering",
+        "iot-and-embedded-systems-security"
+      ],
+      "difficulty": "beginner",
+      "estimatedMinutes": 30,
+      "aliases": [
+        {
+          "alias": "ChipWhisperer Workflows",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "Practical Side-Channel & Fault Lab Architecture (`ChipWhisperer` Workflows)",
+        "summary": "Synchronizing target MCU clocks natively to ADC capture hardware (`ChipWhisperer`) turns flaky multi-megahertz power captures into crisp reproducible 50-trace key recoveries.",
+        "bodyMarkdown": "Asynchronous USB oscilloscopes struggle with subtle clock drift between target chips and ADC samplers. Purpose-built open hardware (`ChipWhisperer Nano`/`Husky`/`CW305 FPGA`) derives the target MCU's clock synchronously alongside the capture ADC, provides isolated shunt amplifiers directly behind crypto trigger pins (`GPIO4`), and scripts reproducible Jupyter `CPA` + `Glitch` sweeps over clean `SimpleSerial` firmware harnesses.",
+        "learningObjectives": [
+          "Contrast synchronous clock-locked ADC sampling against noisy asynchronous oscilloscope triggers.",
+          "Execute safe local TinyAES / STM32 benchmark captures to validate hardware masking effectiveness locally."
+        ],
+        "sections": [
+          {
+            "id": "sec-targetboards",
+            "heading": "Validating Countermeasures",
+            "bodyMarkdown": "Teams run automated ChipWhisperer Husky CI/bench runs against cryptographic firmware releases to prevent accidental optimizer leakage regressions.",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Synchronizing target MCU clocks natively to ADC capture hardware (`ChipWhisperer`) turns flaky multi-megahertz power captures into crisp reproducible 50-trace key recoveries.\n\n**Key engineering focus areas for Practical Side-Channel & Fault Lab Architecture (`ChipWhisperer` Workflows):**\n- Contrast synchronous clock-locked ADC sampling against noisy asynchronous oscilloscope triggers.\n- Execute safe local TinyAES / STM32 benchmark captures to validate hardware masking effectiveness locally.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:HW:STORAGE-SED-CRYPTO",
+      "slug": "hardware-self-encrypting-drives-sed-opal-and-wear-gaps",
+      "name": "Self-Encrypting Drives (`TCG Opal SED`) Design Pitfalls vs OS FDE (`LUKS`/`BitLocker`)",
+      "parentSlug": null,
+      "shortDescription": "How flawed proprietary SSD Opal firmware (`eDrive` bypasses, ECB metadata, empty master passwords) motivated verified software OS `dm-crypt` FDE.",
+      "secondaryDomainSlugs": [
+        "digital-forensics-and-incident-response",
+        "cryptography-and-post-quantum-cryptography"
+      ],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 25,
+      "aliases": [
+        {
+          "alias": "TCG Opal SED Security",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "Self-Encrypting Drives (`TCG Opal SED`) Design Pitfalls vs OS FDE (`LUKS`/`BitLocker`)",
+        "summary": "Closed-source SSD controllers frequently bungled TCG Opal validation—favoring open auditable OS full-disk encryption (`LUKS2`/`BitLocker`) wrapped around hardware accelerators.",
+        "bodyMarkdown": "Hardware Self-Encrypting Drives (`TCG Opal 2.0`) promised transparent zero-overhead disk encryption inside SSD controllers—until independent firmware audits discovered devastating flaws: empty master passwords bypassing validation, hard-coded DEKs left unlinked to user PINs, and static wear-leveling metadata leaks! Today, security baselines default to open OS `AES-XTS-256` (`LUKS2`/`FileVault`/`BitLocker`) backed cleanly by CPU AES-NI + TPM.",
+        "learningObjectives": [
+          "Explain why open software OS disk encryption (`dm-crypt`) offers stronger auditability than opaque vendor SSD Opal firmware.",
+          "Describe SSD TRIM/wear-leveling leakage caveats when layering encryption over raw NAND drives cleanly."
+        ],
+        "sections": [
+          {
+            "id": "sec-trim",
+            "heading": "TRIM Privacy Trade-Off",
+            "bodyMarkdown": "Enabling `discard`/`TRIM` atop encrypted SSDs leaks free-block topology curves unless confidentiality policy explicitly permits it.",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Closed-source SSD controllers frequently bungled TCG Opal validation—favoring open auditable OS full-disk encryption (`LUKS2`/`BitLocker`) wrapped around hardware accelerators.\n\n**Key engineering focus areas for Self-Encrypting Drives (`TCG Opal SED`) Design Pitfalls vs OS FDE (`LUKS`/`BitLocker`):**\n- Explain why open software OS disk encryption (`dm-crypt`) offers stronger auditability than opaque vendor SSD Opal firmware.\n- Describe SSD TRIM/wear-leveling leakage caveats when layering encryption over raw NAND drives cleanly.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:HW:OPTICAL-PQC-SIDE-SCA",
+      "slug": "post-quantum-hardware-accelerator-security-and-poly-masking",
+      "name": "Post-Quantum Hardware Accelerators (`ML-KEM`/`ML-DSA`) & Arithmetic Masking",
+      "parentSlug": "silicon-root-of-trust-and-hsm-design-principles",
+      "shortDescription": "Accelerating Number Theoretic Transforms (`NTT`) and Keccak-1600 inside Root-of-Trust cores while defending against A2B/B2A masking leaks.",
+      "secondaryDomainSlugs": ["cryptography-and-post-quantum-cryptography"],
+      "difficulty": "research",
+      "estimatedMinutes": 35,
+      "aliases": [
+        {
+          "alias": "PQC Hardware Acceleration",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "Post-Quantum Hardware Accelerators (`ML-KEM`/`ML-DSA`) & Arithmetic Masking",
+        "summary": "Hardware PQC engines convert arithmetic and Boolean polynomial shares safely (`A2B`/`B2A`) so Keccak-SHAKE hashing and NTT transforms resist physical power probing.",
+        "bodyMarkdown": "Because stateful hash-based (`LMS`/`XMSS`) and lattice (`ML-KEM`/`ML-DSA`) PQC primitives strain legacy constrained smartcards cleanly—and `ML-KEM` decapsulation re-encrypts shared keys deterministically inside hardware—unmasked Keccak and NTT butterflies leak secrets reliably within traces! Modern RoT silicon embeds dedicated masked `NTT` + masked `Keccak` hardware units plus hardened Arithmetic-to-Boolean (`A2B`) conversion gadgets.",
+        "learningObjectives": [
+          "Explain why `ML-KEM` Fujisaki-Okamoto implicit rejection re-encryption becomes a prime hardware power target.",
+          "Understand Arithmetic (`mod q`) vs Boolean (`XOR`) masking domain conversions (`A2B`/`B2A`) cleanly in PQC silicon."
+        ],
+        "sections": [
+          {
+            "id": "sec-lms",
+            "heading": "Early Boot Hash Signatures",
+            "bodyMarkdown": "Ultra-simple stateless/stateful hash-based `LMS`/`XMSS` verification fits cleanly inside tiny immutable Boot ROMs ahead of full PQC lattices.",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Hardware PQC engines convert arithmetic and Boolean polynomial shares safely (`A2B`/`B2A`) so Keccak-SHAKE hashing and NTT transforms resist physical power probing.\n\n**Key engineering focus areas for Post-Quantum Hardware Accelerators (`ML-KEM`/`ML-DSA`) & Arithmetic Masking:**\n- Explain why `ML-KEM` Fujisaki-Okamoto implicit rejection re-encryption becomes a prime hardware power target.\n- Understand Arithmetic (`mod q`) vs Boolean (`XOR`) masking domain conversions (`A2B`/`B2A`) cleanly in PQC silicon.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:HW:SUB-HW-DMA-SMMU-CONF",
+      "slug": "silicon-side-channel-thermal-cross-talk-and-covert-channels",
+      "name": "Physical Thermal & Clock-Jitter Covert Channels Across Shared Hardware",
+      "parentSlug": "power-analysis-side-channels-spa-dpa-and-cpa",
+      "shortDescription": "Low-bandwidth physical thermal/acoustic covert channels crossing air gaps via dynamic CPU fans, coil whine, or multi-tenant socket thermal throttling.",
+      "secondaryDomainSlugs": ["computer-architecture", "offensive-security-and-red-teaming"],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 25,
+      "aliases": [
+        {
+          "alias": "Physical Air-Gap Covert Channels",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "Physical Thermal & Clock-Jitter Covert Channels Across Shared Hardware",
+        "summary": "Controlled workloads modulate chip heat, power-supply coil whine, or RF RAM clock harmonics into covert air-gap transmissions over meters.",
+        "bodyMarkdown": "Air-gapped facilities strip Wi-Fi, Ethernet, and USB drivers—yet implanted malware still modulates bitstreams across physical hardware channels: pulsing CPU compute duty cycles shifts socket temperature sensors (`BitWhisper`), modulates motherboard VRM inductor coil whine at ultrasonic frequencies (`Fansmitter`), or drives DRAM memory accesses to radiate carrier tones receivable on nearby SDR receivers (`AirHopper`/`GSMem`).",
+        "learningObjectives": [
+          "Classify acoustic, thermal, optical (`HDD LED`), and RF unintended-radiator air-gap covert channels.",
+          "Enforce Faraday/TEMPEST zoning, out-of-band power filtering, and strict SCIF distance rules for top-secret air-gaps."
+        ],
+        "sections": [
+          {
+            "id": "sec-scif",
+            "heading": "Practical Air-Gap Risk",
+            "bodyMarkdown": "Physical emission channels remain slow low-bandwidth exfiltration threats requiring initial local implant compromise first.",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Controlled workloads modulate chip heat, power-supply coil whine, or RF RAM clock harmonics into covert air-gap transmissions over meters.\n\n**Key engineering focus areas for Physical Thermal & Clock-Jitter Covert Channels Across Shared Hardware:**\n- Classify acoustic, thermal, optical (`HDD LED`), and RF unintended-radiator air-gap covert channels.\n- Enforce Faraday/TEMPEST zoning, out-of-band power filtering, and strict SCIF distance rules for top-secret air-gaps.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:HW:SUB-HW-UART-SPI-INTERPOSE",
+      "slug": "logic-board-interposition-and-bga-socketed-reverse-engineering",
+      "name": "BGA Interposers, Socketed Bus Tapping, & Live SPI Bus Modification",
+      "parentSlug": "chip-decapsulation-microprobing-and-fib-circuit-edits",
+      "shortDescription": "Inserting flex-PCB interposers underneath soldered BGA NAND/eMMC chips (`SD/SPI MITM`) cleanly to rewrite verified boot payloads dynamically past checks.",
+      "secondaryDomainSlugs": ["iot-and-embedded-systems-security"],
+      "difficulty": "advanced",
+      "estimatedMinutes": 30,
+      "aliases": [
+        {
+          "alias": "Hardware BGA Interposer",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "BGA Interposers, Socketed Bus Tapping, & Live SPI Bus Modification",
+        "summary": "Active FPGA flex interposers beneath eMMC/SPI flash intercept read cycles dynamically—delivering valid bytes during checksum verification and malicious payloads on second reads.",
+        "bodyMarkdown": "When bootloaders hash external flash twice (once during verification, then loading again directly into RAM or executing XiP), an `FPGA` SPI/eMMC bus interposer tucked neatly on a flex PCB beneath the BGA chip tracks requested sector addresses cleanly—serving benign signed sectors on `Read #1` and swapping Trojan sectors seamlessly on `Read #2` (`TOCTOU` hardware MitM) unless read-once into verified SRAM!",
+        "learningObjectives": [
+          "Detect hardware SPI/eMMC bus TOCTOU vulnerability points dynamically via address access logs.",
+          "Enforce atomic single-pass internal SRAM loading + verification prior to bootloader decompression/jump."
+        ],
+        "sections": [
+          {
+            "id": "sec-xip-pitfall",
+            "heading": "Why External XiP Must Be Authenticated",
+            "bodyMarkdown": "Without cryptographic MAC/XTS/integrity-trees per cache line (`SEV`/`Secure XiP`), unverified external XiP remains vulnerable to real-time bus swaps.",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Active FPGA flex interposers beneath eMMC/SPI flash intercept read cycles dynamically—delivering valid bytes during checksum verification and malicious payloads on second reads.\n\n**Key engineering focus areas for BGA Interposers, Socketed Bus Tapping, & Live SPI Bus Modification:**\n- Detect hardware SPI/eMMC bus TOCTOU vulnerability points dynamically via address access logs.\n- Enforce atomic single-pass internal SRAM loading + verification prior to bootloader decompression/jump.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:HW:SUB-HW-RF-SC-SHIELD",
+      "slug": "silicon-faraday-shields-decoupling-and-pcb-sca-hygiene",
+      "name": "PCB-Level Side-Channel Hygiene (Decaps, Ground Planes, & Random Routing)",
+      "parentSlug": "power-side-channel-countermeasures-boolean-masking-and-hiding",
+      "shortDescription": "Hardening board layouts natively using embedded LDOs, multi-layer power shielding, local ceramic decap arrays, and differential routing.",
+      "secondaryDomainSlugs": ["electronics-and-electrical-engineering"],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 25,
+      "aliases": [
+        {
+          "alias": "PCB Side-Channel Hardening",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "PCB-Level Side-Channel Hygiene (Decaps, Ground Planes, & Random Routing)",
+        "summary": "Internal chip switching regulators (`IVR`), dense high-frequency ceramic caps, and shielded ground planes cut external CPA signal-to-noise ratio noticeably.",
+        "bodyMarkdown": "While PCB layout fixes alone never substitute for mathematical on-chip masking, thoughtful hardware design degrades passive power/EM collection sharply: placing low-ESR ceramic decoupling caps tightly along BGA vias, powering crypto cores from integrated internal silicon `LDO`s (`no accessible VCORE pin`), enclosing dies under contiguous top ground planes, and avoiding unshielded long clock/crypto IO loops.",
+        "learningObjectives": [
+          "Explain why hiding external `VCORE` regulator loops inside silicon prevents simple PCB shunt probing.",
+          "Design tightly coupled high/low-frequency capacitor networks suppressing fast switching spikes cleanly."
+        ],
+        "sections": [
+          {
+            "id": "sec-board",
+            "heading": "Defense-in-Depth Stacking",
+            "bodyMarkdown": "PCB decoupling attenuates high-frequency spikes while algorithmic silicon masking breaks statistical key extraction even past decapped packages.",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Internal chip switching regulators (`IVR`), dense high-frequency ceramic caps, and shielded ground planes cut external CPA signal-to-noise ratio noticeably.\n\n**Key engineering focus areas for PCB-Level Side-Channel Hygiene (Decaps, Ground Planes, & Random Routing):**\n- Explain why hiding external `VCORE` regulator loops inside silicon prevents simple PCB shunt probing.\n- Design tightly coupled high/low-frequency capacitor networks suppressing fast switching spikes cleanly.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:HW:SUB-HW-CHIP-LIFECYCLE",
+      "slug": "hardware-supply-chain-wafer-testing-and-provisioning-ceremonies",
+      "name": "Secure Silicon Provisioning: Untrusted Fab vs Trusted Provisioning House",
+      "parentSlug": "silicon-supply-chain-security-and-hardware-trojans",
+      "shortDescription": "Splitting unprovisioned silicon manufacturing from encrypted post-fab identity injection (`ATE` / HSM provisioning fixtures) in audited facilities.",
+      "secondaryDomainSlugs": ["governance-risk-and-compliance"],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 25,
+      "aliases": [
+        {
+          "alias": "Secure IC Provisioning",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "Secure Silicon Provisioning: Untrusted Fab vs Trusted Provisioning House",
+        "summary": "Injecting unique device certificates strictly at audited ATE provisioning stations over HSM links ensures offshore wafer fabs never see root keys.",
+        "bodyMarkdown": "To protect semiconductor ecosystems when wafer fabrication executes globally, security architectures separate bare wafer manufacture (`zero secrets`) from trusted `Automated Test Equipment (ATE)` provisioning centers holding on-site HSMs: silicon generates fresh internal PUF/TRNG keys internally (`no outside plaintext export`), exports only signed CSRs upward to an OEM PKI HSM, and burns final production lock fuses cleanly on exit.",
+        "learningObjectives": [
+          "Trace zero-touch on-die CSR generation keeping private hardware identity keys permanently inside silicon.",
+          "Isolate wafer yield test scans (`SCAN_MODE` disable fuses) permanently before shipping customer silicon."
+        ],
+        "sections": [
+          {
+            "id": "sec-dft",
+            "heading": "Securing Design-for-Test (DFT)",
+            "bodyMarkdown": "Un-fused chip scan chains (`ATPG`/`DFT`) dump internal AES registers instantly—requiring hard production fuses plus authenticated test locks.",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Injecting unique device certificates strictly at audited ATE provisioning stations over HSM links ensures offshore wafer fabs never see root keys.\n\n**Key engineering focus areas for Secure Silicon Provisioning: Untrusted Fab vs Trusted Provisioning House:**\n- Trace zero-touch on-die CSR generation keeping private hardware identity keys permanently inside silicon.\n- Isolate wafer yield test scans (`SCAN_MODE` disable fuses) permanently before shipping customer silicon.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:HW:SUB-HW-IFT-GATE-LVL",
+      "slug": "hardware-information-flow-tracking-glift-and-taint-verification",
+      "name": "Gate-Level Information Flow Tracking (`GLIFT`) & Secret Taint Modeling",
+      "parentSlug": "rtl-security-verification-formal-sva-and-silicon-fuzzing",
+      "shortDescription": "Instrumenting synthesized Verilog netlists with shadow-taint tracking logic to detect sub-cycle implicit or timing leaks statically before fab.",
+      "secondaryDomainSlugs": ["computer-architecture"],
+      "difficulty": "research",
+      "estimatedMinutes": 30,
+      "aliases": [
+        {
+          "alias": "GLIFT Hardware Taint",
+          "aliasType": "acronym"
+        }
+      ],
+      "revision": {
+        "title": "Gate-Level Information Flow Tracking (`GLIFT`) & Secret Taint Modeling",
+        "summary": "Gate-Level Information Flow Tracking translates Boolean gates into shadow taint-propagation logic verifying strict non-interference across clock cycles.",
+        "bodyMarkdown": "Even if RTL simulations look secure logically, Boolean synthesis optimizations and shared bus arbitration frequently merge secret key registers into public timing channels (`control-flow taint` or microarchitectural latency)! `GLIFT` wraps every primitive logic gate (`AND`/`OR`/`MUX`/`DFF`) with explicit taint shadow wires so formal model checkers verify mathematically whether secret inputs can influence untrusted outputs or timer latencies across cycles.",
+        "learningObjectives": [
+          "Contrast functional RTL verification vs non-interference security taint proofs (`Tortuga`/`SecVerilog`).",
+          "Detect implicit secret-dependent timing modulation across shared hardware arbiters before tape-out."
+        ],
+        "sections": [
+          {
+            "id": "sec-ift-ci",
+            "heading": "Continuous RTL Taint CI",
+            "bodyMarkdown": "Running targeted taint properties across PR merges catches accidental key-register exposure inside debug UARTs immediately.",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Gate-Level Information Flow Tracking translates Boolean gates into shadow taint-propagation logic verifying strict non-interference across clock cycles.\n\n**Key engineering focus areas for Gate-Level Information Flow Tracking (`GLIFT`) & Secret Taint Modeling:**\n- Contrast functional RTL verification vs non-interference security taint proofs (`Tortuga`/`SecVerilog`).\n- Detect implicit secret-dependent timing modulation across shared hardware arbiters before tape-out.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:HW:SUB-HW-REPRO-DIE-AGING",
+      "slug": "detecting-recycled-chips-via-ring-oscillator-wear-and-xray",
+      "name": "Recycled Silicon Forensics via Aging Sensors (`NBTI`) & Acoustic Scanning",
+      "parentSlug": "counterfeit-ic-detection-remarking-and-hardware-pcb-implants",
+      "shortDescription": "Measuring Bias Temperature Instability (`NBTI`/`HCI`) frequency slowdown, bond-wire fatigue, and CSAM package delamination cleanly.",
+      "secondaryDomainSlugs": ["electronics-and-electrical-engineering"],
+      "difficulty": "advanced",
+      "estimatedMinutes": 25,
+      "aliases": [
+        {
+          "alias": "Recycled IC Forensics",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "Recycled Silicon Forensics via Aging Sensors (`NBTI`) & Acoustic Scanning",
+        "summary": "Scanning Acoustic Microscopy (CSAM) and transistor NBTI wear drift expose pulled e-waste chips remarked cleanly and sold back as new inventory.",
+        "bodyMarkdown": "Salvaged server/industrial ICs stripped cleanly from discarded boards over molten solder baths fail prematurely inside critical hardware. Counterfeit screening pairs `C-Mode Scanning Acoustic Microscopy (CSAM)` spotting internal mold delamination cracks with on-die aging-degradation ring-oscillator comparisons (`NBTI`/`HCI` threshold drift) to catch recycled components quantitatively.",
+        "learningObjectives": [
+          "Explain how thermal desoldering causes internal moisture delamination captured cleanly under acoustic CSAM sweeps.",
+          "Describe on-die aging sensor designs calibrated against baseline factory oscillator curves."
+        ],
+        "sections": [
+          {
+            "id": "sec-ashrae",
+            "heading": "Standards Alignment",
+            "bodyMarkdown": "Aerospace and critical infrastructure buyers enforce AS5553/AS6171 multi-tier counterfeit screening protocols strictly across brokers.",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Scanning Acoustic Microscopy (CSAM) and transistor NBTI wear drift expose pulled e-waste chips remarked cleanly and sold back as new inventory.\n\n**Key engineering focus areas for Recycled Silicon Forensics via Aging Sensors (`NBTI`) & Acoustic Scanning:**\n- Explain how thermal desoldering causes internal moisture delamination captured cleanly under acoustic CSAM sweeps.\n- Describe on-die aging sensor designs calibrated against baseline factory oscillator curves.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:HW:SUB-HW-CRYPTO-KEY-WRAP",
+      "slug": "pkcs11-hsm-key-wrapping-key-separation-and-api-hardening",
+      "name": "HSM `PKCS#11` API Hardening, Key Wrapping Separation, & Attribute Locks",
+      "parentSlug": "smartcards-java-card-iso-7816-and-fips-140-3-levels",
+      "shortDescription": "Eliminating logical HSM key extraction (`wrap+decrypt`, padding oracle, sticky `CKA_EXTRACTABLE`) through modern `KMIP` / strict attribute matrices.",
+      "secondaryDomainSlugs": [
+        "cryptography-and-post-quantum-cryptography",
+        "application-security-engineering"
+      ],
+      "difficulty": "advanced",
+      "estimatedMinutes": 30,
+      "aliases": [
+        {
+          "alias": "PKCS#11 API Security",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "HSM `PKCS#11` API Hardening, Key Wrapping Separation, & Attribute Locks",
+        "summary": "Enforcing sticky key-usage boundaries (`no CKA_WRAP + CKA_DECRYPT` overlap) inside HSM firmware prevents software attackers from unwrapping protected keys cleanly.",
+        "bodyMarkdown": "Historically, flexible `PKCS#11` key templates permitted creating one AES key with `CKA_WRAP=TRUE` AND `CKA_DECRYPT=TRUE` simultaneously—allowing any app using that handle to wrap non-exportable TLS keys via `C_WrapKey` and immediately decrypt them raw via `C_Decrypt`! Hardened HSM policies enforce sticky mutually exclusive key types (`AES-KWP` AES-KeyWrap-with-Padding), non-modifiable `CKA_SENSITIVE`, and role isolation.",
+        "learningObjectives": [
+          "Trace the classic `wrap + decrypt` conflicting-attribute HSM key-extraction exploit step by step.",
+          "Configure sticky mutually-exclusive PKCS#11 policy templates (`wrap-only` vs `decrypt-only`) plus `AES-KWP` (`RFC 5649`) strictly."
+        ],
+        "sections": [
+          {
+            "id": "sec-wrap-oracle",
+            "heading": "Padding Oracles in HSMs",
+            "bodyMarkdown": "Always migrate legacy `CKM_RSA_PKCS` v1.5 wrap/unwrap routines to authenticated `AES-KWP` (`RFC 5649`) or RSA-OAEP cleanly.",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Enforcing sticky key-usage boundaries (`no CKA_WRAP + CKA_DECRYPT` overlap) inside HSM firmware prevents software attackers from unwrapping protected keys cleanly.\n\n**Key engineering focus areas for HSM `PKCS#11` API Hardening, Key Wrapping Separation, & Attribute Locks:**\n- Trace the classic `wrap + decrypt` conflicting-attribute HSM key-extraction exploit step by step.\n- Configure sticky mutually-exclusive PKCS#11 policy templates (`wrap-only` vs `decrypt-only`) plus `AES-KWP` (`RFC 5649`) strictly.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:HW:SUB-HW-GLITCH-CRYPTO-CRT",
+      "slug": "aes-dfa-fault-models-and-redundancy-check-patterns",
+      "name": "AES Round-8/9 `DFA` Key Equations & Hardware Redundancy Parity Patterns",
+      "parentSlug": "differential-fault-analysis-dfa-and-bellcore-rsa-crt-attacks",
+      "shortDescription": "Why flipping a single state byte right before the AES Round 9 MixColumns diffuses cleanly to 4 predictable Round-10 ciphertext bytes (`Tunstall`/Giraud DFA).",
+      "secondaryDomainSlugs": [
+        "cryptography-and-post-quantum-cryptography",
+        "mathematics-for-cybersecurity"
+      ],
+      "difficulty": "research",
+      "estimatedMinutes": 30,
+      "aliases": [
+        {
+          "alias": "AES Differential Fault Analysis",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "AES Round-8/9 `DFA` Key Equations & Hardware Redundancy Parity Patterns",
+        "summary": "A single corrupted byte in AES Round 8/9 reduces brute-force search from `2^128` down to a single last-round key equation solvable in under a second.",
+        "bodyMarkdown": "Because AES Round 9 runs `SubBytes -> ShiftRows -> MixColumns` followed by Round 10 without `MixColumns`, flipping one byte cleanly right *before* Round 9 spreads via MixColumns cleanly to 4 known ciphertext column bytes—yielding linear/differential equations resolving 32 key bits immediately per fault (full AES-128 key recovered from just 2 faults!). Dual-compute recomputation, randomized dummy rounds, and spatial parity error detection trap single faults cleanly.",
+        "learningObjectives": [
+          "Trace how 1 corrupted state byte prior to Round 9 propagates across 4 output bytes cleanly (`ShiftRows + MixColumns`).",
+          "Evaluate spatial parity vs redundant double-execution fault detection overhead in AES silicon cores."
+        ],
+        "sections": [
+          {
+            "id": "sec-inf-protect",
+            "heading": "Infection Countermeasures",
+            "bodyMarkdown": "Fault-infective hardware counters randomize remaining cipher rounds invisibly upon error detection so attackers never even obtain informative faulty pairs.",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "A single corrupted byte in AES Round 8/9 reduces brute-force search from `2^128` down to a single last-round key equation solvable in under a second.\n\n**Key engineering focus areas for AES Round-8/9 `DFA` Key Equations & Hardware Redundancy Parity Patterns:**\n- Trace how 1 corrupted state byte prior to Round 9 propagates across 4 output bytes cleanly (`ShiftRows + MixColumns`).\n- Evaluate spatial parity vs redundant double-execution fault detection overhead in AES silicon cores.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:HW:SUB-HW-EM-SPATIAL-HUNT",
+      "slug": "spatial-em-chip-mapping-and-localized-fault-targeting",
+      "name": "XYZ Spatial EM Mapping & Die Floorplan Localization Without Schematics",
+      "parentSlug": "electromagnetic-side-channels-ema-cema-and-tempest-emanations",
+      "shortDescription": "Using automated XYZ motorized stages over decapped dies to locate active AES/TRNG/SRAM islands thermally and electromagnetically cleanly.",
+      "secondaryDomainSlugs": ["electronics-and-electrical-engineering"],
+      "difficulty": "advanced",
+      "estimatedMinutes": 25,
+      "aliases": [
+        {
+          "alias": "XYZ Die EM Localization",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "XYZ Spatial EM Mapping & Die Floorplan Localization Without Schematics",
+        "summary": "Automated XYZ H-field scans reconstruct functional SoC die floorplans non-invasively, exposing crypto cores directly for precision CEMA/EMFI/LFI targeting.",
+        "bodyMarkdown": "Closed commercial microcontrollers conceal exact gate placement inside blank plastic packages. Attackers remove molding compound (or scan thin packages cleanly), step tiny `50um–500um` H-field probes across automated `XY` stages while toggling target crypto routines, plot spectral leakage heatmaps cleanly (`AES clock harmonics`, `ECC loops`), and localize exact millimeter coordinates for precision EMFI/LFI follow-up.",
+        "learningObjectives": [
+          "Design automated XY EM sweep workflows correlating spectral power lines against functional crypto triggers.",
+          "Explain why scrambling and floorplan dispersion across routing regions complicate spatial isolation cleanly."
+        ],
+        "sections": [
+          {
+            "id": "sec-disp",
+            "heading": "Layout Dispersion",
+            "bodyMarkdown": "Interleaving non-critical random dummy routing across power layers flattens naive optical/EM floorplan maps significantly.",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Automated XYZ H-field scans reconstruct functional SoC die floorplans non-invasively, exposing crypto cores directly for precision CEMA/EMFI/LFI targeting.\n\n**Key engineering focus areas for XYZ Spatial EM Mapping & Die Floorplan Localization Without Schematics:**\n- Design automated XY EM sweep workflows correlating spectral power lines against functional crypto triggers.\n- Explain why scrambling and floorplan dispersion across routing regions complicate spatial isolation cleanly.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:HW:SUB-HW-DFT-JTAG-SCAN",
+      "slug": "chip-dft-scan-chain-dumping-and-authenticated-unlocks",
+      "name": "Design-for-Test (`DFT`/`ATPG`) Scan-Chain Side Channels & Lock Protocols",
+      "parentSlug": "silicon-root-of-trust-and-hsm-design-principles",
+      "shortDescription": "Why production SoCs MUST fuse or HMAC-gate manufacturing ATPG scan chains that otherwise serialize every internal flip-flop bit externally via JTAG.",
+      "secondaryDomainSlugs": ["iot-and-embedded-systems-security"],
+      "difficulty": "advanced",
+      "estimatedMinutes": 25,
+      "aliases": [
+        {
+          "alias": "DFT Scan-Chain Security",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "Design-for-Test (`DFT`/`ATPG`) Scan-Chain Side Channels & Lock Protocols",
+        "summary": "Leaving wafer ATPG/DFT test scan chains un-locked allows attackers to clock out AES round-key flip-flops straight off JTAG TDO pins.",
+        "bodyMarkdown": "Semiconductor manufacturing tests millions of internal transistors via `Scan Chains (ATPG/DFT)` linking flip-flops into serial shift registers accessible via JTAG! If test enable signals remain usable post-packaging—or reset triggers allow running 1 AES clock followed by scanning internal state—attackers dump full keys effortlessly! Proper ASICs burn permanent `SCAN_DISABLE` OTP fuses post-yield or zeroize ALL secret registers deterministically upon test entry.",
+        "learningObjectives": [
+          "Describe classic scan-based differential key dumping over unlocked `ATPG` test chains.",
+          "Verify mandatory synchronous register-zeroization hardware interlocks gating every DFT/RMA test transition."
+        ],
+        "sections": [
+          {
+            "id": "sec-scanrst",
+            "heading": "Atomic Zero-on-Test",
+            "bodyMarkdown": "Hardware state-machine controllers must force a hard cryptographic key scrub before scan clocks ever toggle cleanly.",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Leaving wafer ATPG/DFT test scan chains un-locked allows attackers to clock out AES round-key flip-flops straight off JTAG TDO pins.\n\n**Key engineering focus areas for Design-for-Test (`DFT`/`ATPG`) Scan-Chain Side Channels & Lock Protocols:**\n- Describe classic scan-based differential key dumping over unlocked `ATPG` test chains.\n- Verify mandatory synchronous register-zeroization hardware interlocks gating every DFT/RMA test transition.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:HW:SUB-HW-PUF-ECC-FUZZY",
+      "slug": "puf-modeling-attacks-ml-and-strong-vs-weak-puf-roles",
+      "name": "Weak vs Strong `PUF` Security Models & ML Challenge-Response Modeling Attacks",
+      "parentSlug": "physically-unclonable-functions-pufs-and-fuzzy-extractors",
+      "shortDescription": "Why Weak SRAM PUFs (`1 key per chip`) thrive locally via ECC fuzzy extractors while unhashed Strong Arbiter PUFs fail trivially against logistic regression/ML.",
+      "secondaryDomainSlugs": ["ai-and-machine-learning-security", "mathematics-for-cybersecurity"],
+      "difficulty": "research",
+      "estimatedMinutes": 25,
+      "aliases": [
+        {
+          "alias": "Strong vs Weak PUF",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "Weak vs Strong `PUF` Security Models & ML Challenge-Response Modeling Attacks",
+        "summary": "Unprotected Strong Arbiter PUFs fall completely to Machine Learning models trained over challenge-response pairs, whereas Weak PUFs simply derive internal master keys.",
+        "bodyMarkdown": "Early `Strong PUF` proposals pitched challenge-response authentication (`CRPs`) directly without standard AES/HMAC cryptography—until linear/SVM/neural models predicted any unseen delay-Arbiter bit at >99% accuracy from just a few thousand captured `CRP` pairs! Modern silicon abandons raw unhashed CRPs in favor of **Weak PUFs** (`SRAM`/butterfly PUF) strictly deriving a private AES/ECDSA seed hidden forever inside cryptography.",
+        "learningObjectives": [
+          "Prove why linear additive delay sums inside basic Arbiter PUFs simplify to linear separable hyperplanes for logistic regression.",
+          "Restrict PUF deployment purely toward internal seed derivation feeding audited NIST cryptography (`AES`/`ECDSA`/`HKDF`)."
+        ],
+        "sections": [
+          {
+            "id": "sec-weakpuf",
+            "heading": "Use Weak PUFs Only for Keys",
+            "bodyMarkdown": "Wrapping internal PUF seeds strictly behind authenticated `HMAC`/`ECDSA` stops machine-learning modeling dead permanently.",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Unprotected Strong Arbiter PUFs fall completely to Machine Learning models trained over challenge-response pairs, whereas Weak PUFs simply derive internal master keys.\n\n**Key engineering focus areas for Weak vs Strong `PUF` Security Models & ML Challenge-Response Modeling Attacks:**\n- Prove why linear additive delay sums inside basic Arbiter PUFs simplify to linear separable hyperplanes for logistic regression.\n- Restrict PUF deployment purely toward internal seed derivation feeding audited NIST cryptography (`AES`/`ECDSA`/`HKDF`).",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:HW:SUB-HW-PCI-SNIFF-COLD",
+      "slug": "hardware-smbus-i2c-bmc-and-platform-bus-interception",
+      "name": "Server Motherboard `BMC`, `SMBus`/`I2C`, & `MCTP` Interception Risks",
+      "parentSlug": "hardware-pcie-fpga-dma-implants-pcileech-and-tpm-sniffers",
+      "shortDescription": "Board Management Controller (`BMC`/`IPMI`) out-of-band PCIe/SPI sharing hazards, `SPDM`/`MCTP` firmware authentication, and fan/PSU `SMBus` spoofing.",
+      "secondaryDomainSlugs": ["iot-and-embedded-systems-security", "cloud-and-container-security"],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 25,
+      "aliases": [
+        {
+          "alias": "Server BMC & MCTP Security",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "Server Motherboard `BMC`, `SMBus`/`I2C`, & `MCTP` Interception Risks",
+        "summary": "Server BMCs sit directly on motherboard SPI flash, PCIe `MCTP`, and I2C thermal rails—requiring independent Root-of-Trust (`OpenBMC`, `PFR`) verification.",
+        "bodyMarkdown": "Every enterprise datacenter node runs an embedded Linux Baseboard Management Controller (`BMC`) wired right over shared BIOS SPI flash multiplexers, `IPMI`/Redfish management NICs, `SMBus` voltage telemetry, and `PCIe VDM/MCTP` links! A compromised BMC flashes tampered host UEFI firmware seamlessly unless guarded by hardware `Platform Firmware Resilience (PFR)` CPLD/FPGAs gating SPI write-enables strictly via cryptographic measurements.",
+        "learningObjectives": [
+          "Isolate out-of-band BMC Redfish management VLANs cleanly off tenant/workload networks.",
+          "Explain how hardware `PFR` silicon intercepts SPI bus flashes to guarantee verified BMC AND host BIOS recovery."
+        ],
+        "sections": [
+          {
+            "id": "sec-pfr",
+            "heading": "Hardware PFR Monitoring",
+            "bodyMarkdown": "Dual-verify CPLD hardware monitors validate SPI flash writes synchronously before releasing host/BMC reset lines.",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Server BMCs sit directly on motherboard SPI flash, PCIe `MCTP`, and I2C thermal rails—requiring independent Root-of-Trust (`OpenBMC`, `PFR`) verification.\n\n**Key engineering focus areas for Server Motherboard `BMC`, `SMBus`/`I2C`, & `MCTP` Interception Risks:**\n- Isolate out-of-band BMC Redfish management VLANs cleanly off tenant/workload networks.\n- Explain how hardware `PFR` silicon intercepts SPI bus flashes to guarantee verified BMC AND host BIOS recovery.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:HW:SUB-HW-SIM-VERIFY-FORMAL",
+      "slug": "silicon-verification-open-tools-verilator-symbiyosys-and-cwe",
+      "name": "Auditing Open RTL Security cleanly with `Verilator` & `SymbiYosys`",
+      "parentSlug": "rtl-security-verification-formal-sva-and-silicon-fuzzing",
+      "shortDescription": "Using open-source SystemVerilog compilation (`Verilator`), bounded model checking (`SymbiYosys`), and `Cocotb` Python testbenches for security proofs.",
+      "secondaryDomainSlugs": ["programming-and-software-engineering"],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 25,
+      "aliases": [
+        {
+          "alias": "SymbiYosys Formal RTL",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "Auditing Open RTL Security cleanly with `Verilator` & `SymbiYosys`",
+        "summary": "Open RTL stacks let security engineers simulate Verilog cycles fast in `Verilator`, test privilege assertions in `Cocotb`, and prove invariants via `SymbiYosys`.",
+        "bodyMarkdown": "Inspecting open RISC-V cores and OpenTitan crypto IPs no longer requires multi-million-dollar proprietary EDA licenses solely: `Verilator` converts SystemVerilog cleanly into high-speed C++ models fuzzable under `AFL++`/`libFuzzer`; `Cocotb` drives realistic Python bus transactions cleanly across cycles; and `SymbiYosys` (`Yosys` + `Z3`/`Boolector`) runs formal bounded induction proving OTP locks or AXI firewall assertions mathematically.",
+        "learningObjectives": [
+          "Run `Verilator` C++ simulation fuzz harnesses targeting AXI peripheral CSR decoders cleanly.",
+          "Author minimal bounded-model `assert`/`assume` security properties in `SymbiYosys` verifying lock-register immutability."
+        ],
+        "sections": [
+          {
+            "id": "sec-openeda",
+            "heading": "Democratizing Silicon Audits",
+            "bodyMarkdown": "Open EDA simulation + fuzzing lets traditional binary security teams inspect SoC peripherals identically to C kernels.",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Open RTL stacks let security engineers simulate Verilog cycles fast in `Verilator`, test privilege assertions in `Cocotb`, and prove invariants via `SymbiYosys`.\n\n**Key engineering focus areas for Auditing Open RTL Security cleanly with `Verilator` & `SymbiYosys`:**\n- Run `Verilator` C++ simulation fuzz harnesses targeting AXI peripheral CSR decoders cleanly.\n- Author minimal bounded-model `assert`/`assume` security properties in `SymbiYosys` verifying lock-register immutability.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:HW:SUB-HW-OPTIC-EM-BLIND",
+      "slug": "hardware-constant-time-blinding-and-dual-rail-wddl-logic",
+      "name": "Dual-Rail Precharge Logic (`WDDL`) & Random Delay/Shuffling Hardware Gates",
+      "parentSlug": "power-side-channel-countermeasures-boolean-masking-and-hiding",
+      "shortDescription": "Balancing switching Hamming weights (`1 + 0` = `0 + 1`) across complementary gate wires (`WDDL`/`SABL`) inside custom secure cell libraries.",
+      "secondaryDomainSlugs": ["electronics-and-electrical-engineering"],
+      "difficulty": "research",
+      "estimatedMinutes": 25,
+      "aliases": [
+        {
+          "alias": "WDDL Dual-Rail Logic",
+          "aliasType": "acronym"
+        }
+      ],
+      "revision": {
+        "title": "Dual-Rail Precharge Logic (`WDDL`) & Random Delay/Shuffling Hardware Gates",
+        "summary": "WDDL enforces one precharge-to-zero and one dual differential transition per bit per clock—requiring matched physical metal routing to prevent wire-skew leaks.",
+        "bodyMarkdown": "To eliminate CMOS data-dependent power transitions, `Wave Dynamic Differential Logic (WDDL)` represents every single bit on two wires `(q, q_bar)` that reset cleanly (`0, 0`) on precharge clocks and evaluate one wire cleanly high (`1,0` or `0,1`) every cycle—so Hamming count never fluctuates with secrets! Note physical wire-length skew (`early evaluation` asymmetries) still leaks under CPA unless custom Place-and-Route (`Differential Routing`) balances traces.",
+        "learningObjectives": [
+          "Explain why naive imbalanced wire capacitance skews differential WDDL rails back toward leaky side-channel differences.",
+          "Combine physical hiding (`WDDL`/shuffling) seamlessly with mathematical masking for ultra-low SNR."
+        ],
+        "sections": [
+          {
+            "id": "sec-pnd",
+            "heading": "Place-and-Route Matching",
+            "bodyMarkdown": "Matched-length routing constraints (`fat-wire`/mirrored differential pairs) ensure symmetric capacitive charge profiles inside secure ASIC macros.",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "WDDL enforces one precharge-to-zero and one dual differential transition per bit per clock—requiring matched physical metal routing to prevent wire-skew leaks.\n\n**Key engineering focus areas for Dual-Rail Precharge Logic (`WDDL`) & Random Delay/Shuffling Hardware Gates:**\n- Explain why naive imbalanced wire capacitance skews differential WDDL rails back toward leaky side-channel differences.\n- Combine physical hiding (`WDDL`/shuffling) seamlessly with mathematical masking for ultra-low SNR.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:HW:SUB-HW-DMA-SMMU-ARM64",
+      "slug": "hardware-iommu-acpi-dmar-table-validation-and-firmware-bugs",
+      "name": "ACPI `DMAR`/`IVRS` Table Integrity & Pre-Boot DMA Exclusion Ranges (`RMRR`)",
+      "parentSlug": "hardware-pcie-fpga-dma-implants-pcileech-and-tpm-sniffers",
+      "shortDescription": "Exploiting trusting OS kernels via permissive firmware `RMRR`/`IVMD` IOMMU bypass declarations vs Hardware-Enforced IOMMU validation.",
+      "secondaryDomainSlugs": ["computer-architecture", "operating-systems-internals"],
+      "difficulty": "advanced",
+      "estimatedMinutes": 25,
+      "aliases": [
+        {
+          "alias": "IOMMU DMAR / RMRR Audits",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "ACPI `DMAR`/`IVRS` Table Integrity & Pre-Boot DMA Exclusion Ranges (`RMRR`)",
+        "summary": "Misconfigured BIOS/UEFI `RMRR`/`IVMD` exclusion tables carve silent open physical memory bypass holes through active host OS IOMMUs.",
+        "bodyMarkdown": "When OS kernels initialize `Intel VT-d` or `AMD-Vi`, they parse firmware-supplied `ACPI DMAR` / `IVRS` tables specifying Reserved Memory Region Reporting (`RMRR`) ranges—originally meant for legacy USB/GPU BIOS regions exempted cleanly from IOMMU isolation! Overly broad vendor `RMRR` entries or tampered ACPI tables expose silent un-protected physical DMA windows, motivating Kernel `strict` IOMMU warnings and Thunderbolt/USB4 `RMRR` rejections.",
+        "learningObjectives": [
+          "Inspect live `/sys/kernel/iommu_groups` and `dmesg` `DMAR` reserved exclusions cleanly across Linux endpoints.",
+          "Audit server UEFI `RMRR` declarations to reject overly permissive reserved physical pass-through windows."
+        ],
+        "sections": [
+          {
+            "id": "sec-iommustrict",
+            "heading": "Enforcing Strict Unmap",
+            "bodyMarkdown": "Passing `iommu.strict=1` disables deferred lazy IOTLB batching so freed DMA buffers lose physical device visibility instantaneously.",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Misconfigured BIOS/UEFI `RMRR`/`IVMD` exclusion tables carve silent open physical memory bypass holes through active host OS IOMMUs.\n\n**Key engineering focus areas for ACPI `DMAR`/`IVRS` Table Integrity & Pre-Boot DMA Exclusion Ranges (`RMRR`):**\n- Inspect live `/sys/kernel/iommu_groups` and `dmesg` `DMAR` reserved exclusions cleanly across Linux endpoints.\n- Audit server UEFI `RMRR` declarations to reject overly permissive reserved physical pass-through windows.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:HW:SUB-HW-CRYPTO-SRAM-PUF",
+      "slug": "tamper-evident-physical-seals-holograms-and-evill-maid-checks",
+      "name": "Tamper-Evident Holographic Seals, `Anti-Evil-Maid` Attestation, & Logistics Hygiene",
+      "parentSlug": "counterfeit-ic-detection-remarking-and-hardware-pcb-implants",
+      "shortDescription": "Evaluating realistic tamper-evident nail-polish/micro-glitter/seal bypass risks vs photographic speckle verification and cryptographic TPM attestation.",
+      "secondaryDomainSlugs": [
+        "defensive-security-and-blue-teaming",
+        "governance-risk-and-compliance"
+      ],
+      "difficulty": "beginner",
+      "estimatedMinutes": 20,
+      "aliases": [
+        {
+          "alias": "Evil-Maid Logistics Defense",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "Tamper-Evident Holographic Seals, `Anti-Evil-Maid` Attestation, & Logistics Hygiene",
+        "summary": "Glue-residue stickers fail against skilled interdiction unless paired with randomized physical nail-polish glitter photography and cryptographic TPM/Chassis intrusion logs.",
+        "bodyMarkdown": "Standard commercial warranty void stickers peel cleanly under gentle heat and solvents in seconds. Practical physical logistics combine randomized opaque epoxy glitter-coat photography across case screws, chassis intrusion switches wired directly into tamper-logged `TPM` NV indexes/BMCs, and cryptographic pre-boot Anti-Evil-Maid secrets unsealed cleanly onto trusted displays only when PCR states verify cleanly.",
+        "learningObjectives": [
+          "Compare weak peelable paper/hologram warranty labels against multi-angle micro-glitter epoxy verification.",
+          "Combine physical chassis intrusion sensors cleanly alongside OS TPM measured-boot attestation logs."
+        ],
+        "sections": [
+          {
+            "id": "sec-aem",
+            "heading": "Holistic Interdiction Defense",
+            "bodyMarkdown": "Cryptographic TPM remote attestation proves firmware/OS integrity while tamper-logged chassis sensors catch physical PCB probing cleanly.",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Glue-residue stickers fail against skilled interdiction unless paired with randomized physical nail-polish glitter photography and cryptographic TPM/Chassis intrusion logs.\n\n**Key engineering focus areas for Tamper-Evident Holographic Seals, `Anti-Evil-Maid` Attestation, & Logistics Hygiene:**\n- Compare weak peelable paper/hologram warranty labels against multi-angle micro-glitter epoxy verification.\n- Combine physical chassis intrusion sensors cleanly alongside OS TPM measured-boot attestation logs.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:HW:SUB-HW-CLK-GLITCH-DET",
+      "slug": "silicon-clock-glitching-setup-hold-physics-and-pll-isolation",
+      "name": "Clock Glitching Setup-Hold Violations & On-Chip `PLL` Filtering",
+      "parentSlug": "hardware-fault-injection-voltage-clock-emfi-and-laser",
+      "shortDescription": "Injecting double-edge external clock pulses cleanly into non-PLL microcontrollers vs bypassing external clock inputs cleanly via on-die RC/PLL locks.",
+      "secondaryDomainSlugs": [
+        "electronics-and-electrical-engineering",
+        "iot-and-embedded-systems-security"
+      ],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 25,
+      "aliases": [
+        {
+          "alias": "Clock Glitch Injection",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "Clock Glitching Setup-Hold Violations & On-Chip `PLL` Filtering",
+        "summary": "Shrinking a single clock cycle violates longest-path combinational timing while internal PLLs/RC oscillators and phase detectors reject external clock spikes.",
+        "bodyMarkdown": "When processors clock directly from external quartz pins without PLL phase filtering, injecting one extra tiny high pulse via an XOR/FPGA mixer shrinks one cycle below critical Flash-fetch propagation latency—causing unlatched corrupt opcodes (`NOP`/`skip`) straight down the pipeline! Secure silicon runs security domains off hardened internal free-running RC/PLL clocks equipped with frequency-window comparators triggering zeroization immediately on pulse spikes.",
+        "learningObjectives": [
+          "Draw combinational longest-path setup violations vs fast shortest-path latching during clock glitches.",
+          "Explain how on-die PLL low-pass filtering + dedicated frequency/duty-cycle detectors defeat simple external clock glitches."
+        ],
+        "sections": [
+          {
+            "id": "sec-intosc",
+            "heading": "Decoupled Internal Clocks",
+            "bodyMarkdown": "Running security CPUs from internal spread-spectrum oscillators isolates core pipeline timing cleanly from external pin tampering.",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Shrinking a single clock cycle violates longest-path combinational timing while internal PLLs/RC oscillators and phase detectors reject external clock spikes.\n\n**Key engineering focus areas for Clock Glitching Setup-Hold Violations & On-Chip `PLL` Filtering:**\n- Draw combinational longest-path setup violations vs fast shortest-path latching during clock glitches.\n- Explain how on-die PLL low-pass filtering + dedicated frequency/duty-cycle detectors defeat simple external clock glitches.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:HW:SUB-HW-SMARDCARD-T1",
+      "slug": "iso-7816-smartcard-apdu-protocols-and-emv-card-architecture",
+      "name": "Smartcard `ISO 7816`/`14443` APDU Framing & EMV Payment Architecture",
+      "parentSlug": "smartcards-java-card-iso-7816-and-fips-140-3-levels",
+      "shortDescription": "Command/Response `APDU` byte framing (`CLA INS P1 P2 Lc Data Le`), `T=0`/`T=1` half-duplex transport, `EMV` DDA/CDA signing, and relay bounds.",
+      "secondaryDomainSlugs": ["wireless-and-rf-security", "networking-and-network-security"],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 25,
+      "aliases": [
+        {
+          "alias": "ISO 7816 APDU & EMV",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "Smartcard `ISO 7816`/`14443` APDU Framing & EMV Payment Architecture",
+        "summary": "Contact and NFC smartcards exchange structured `APDU` command-response packets enforcing PIN counters and dynamic EMV challenge signatures inside isolated chips.",
+        "bodyMarkdown": "Bank cards, PIV badges, ePassports (`ICAO 9303 BAC/PACE`), and SIMs exchange Application Protocol Data Units (`APDU`s ending with `SW1 SW2` e.g. `0x9000`) over contact `ISO 7816` (`T=0`/`T=1`) or contactless `ISO 14443` NFC (`T=CL`). Modern payment (`CDA`) binds unpredictable terminal nonces into dynamic RSA/ECC cryptograms, while short-timeout distance-bounding defeats contactless NFC relay attacks.",
+        "learningObjectives": [
+          "Parse standard `APDU` commands (`SELECT AID`, `VERIFY PIN`, `GET CHALLENGE`) and status words (`90 00`, `63 Cx`).",
+          "Contrast cloneable static-data magnetic stripes / SDA against dynamic cryptographic CDA EMV cards."
+        ],
+        "sections": [
+          {
+            "id": "sec-pace",
+            "heading": "ePassport PACE Defense",
+            "bodyMarkdown": "ICAO ePassports leverage MRZ-seeded `PACE` ECDH Diffie-Hellman key exchange blocking passive RF skimming and weak static-BAC brute-forcing.",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Contact and NFC smartcards exchange structured `APDU` command-response packets enforcing PIN counters and dynamic EMV challenge signatures inside isolated chips.\n\n**Key engineering focus areas for Smartcard `ISO 7816`/`14443` APDU Framing & EMV Payment Architecture:**\n- Parse standard `APDU` commands (`SELECT AID`, `VERIFY PIN`, `GET CHALLENGE`) and status words (`90 00`, `63 Cx`).\n- Contrast cloneable static-data magnetic stripes / SDA against dynamic cryptographic CDA EMV cards.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:HW:SUB-HW-BUS-ENCRYPT-XTS",
+      "slug": "dram-bus-confidentiality-integrity-trees-and-merkle-counters",
+      "name": "External Memory Integrity Trees (`Bonsai Merkle Trees`) Against Bus Replay",
+      "parentSlug": "hardware-self-encrypting-drives-sed-opal-and-wear-gaps",
+      "shortDescription": "Hardware Bonsai Merkle Trees protecting external DRAM cache lines against physical bus-interposer ciphertext replay attacks.",
+      "secondaryDomainSlugs": [
+        "computer-architecture",
+        "cryptography-and-post-quantum-cryptography"
+      ],
+      "difficulty": "research",
+      "estimatedMinutes": 30,
+      "aliases": [
+        {
+          "alias": "Bonsai Merkle Trees",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "External Memory Integrity Trees (`Bonsai Merkle Trees`) Against Bus Replay",
+        "summary": "Hardware Memory Integrity engines combine AES-CTR encryption with on-die counter caches and Merkle trees to defeat physical DRAM replay attacks cleanly.",
+        "bodyMarkdown": "Simple AES-XTS DRAM encryption (`Intel TME`, `AMD SME`) hides raw RAM bytes against cold-boot theft yet permits an active physical bus interposer to record and replay valid older encrypted cache lines! True tamper-proof enclaves (`Intel SGX`, `TDX Integrity`) build hierarchical `Bonsai Merkle Trees (BMT)` verifying per-64B line version counters anchored strictly inside protected on-die CPU SRAM.",
+        "learningObjectives": [
+          "Explain why pure AES-XTS without counter Merkle trees cannot prevent active DRAM ciphertext replay.",
+          "Describe how `Bonsai Merkle Trees` shrink tree depth by storing version counters compressed inside intermediate nodes."
+        ],
+        "sections": [
+          {
+            "id": "sec-bmt",
+            "heading": "Area vs Replay Security",
+            "bodyMarkdown": "Maintaining large DRAM Merkle-tree RAM overhead explains why some cloud Confidential VMs rely primarily on RMP ownership checks over full physical bus replay.",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Hardware Memory Integrity engines combine AES-CTR encryption with on-die counter caches and Merkle trees to defeat physical DRAM replay attacks cleanly.\n\n**Key engineering focus areas for External Memory Integrity Trees (`Bonsai Merkle Trees`) Against Bus Replay:**\n- Explain why pure AES-XTS without counter Merkle trees cannot prevent active DRAM ciphertext replay.\n- Describe how `Bonsai Merkle Trees` shrink tree depth by storing version counters compressed inside intermediate nodes.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    }
+  ]
+}

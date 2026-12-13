@@ -1,0 +1,2596 @@
+{
+  "resources": [
+    {
+      "slug": "linux-man7-user-namespaces",
+      "wave": "m12.2",
+      "title": "Linux user_namespaces(7) Manual Page",
+      "url": "https://man7.org/linux/man-pages/man7/user_namespaces.7.html",
+      "resourceTypeKey": "official_documentation",
+      "description": "Official Linux kernel programmer documentation detailing rootless container UID/GID mapping, namespace-scoped capabilities, and user namespace isolation rules.",
+      "publisher": "Linux man-pages project",
+      "author": "Michael Kerrisk et al.",
+      "difficulty": "intermediate",
+      "accessType": "free",
+      "language": "en",
+      "estimatedMinutes": 45,
+      "typeMetadata": { "platform": "Linux", "section": "7" },
+      "conceptLinks": [
+        {
+          "conceptSlug": "user-namespaces-and-uid-mapping",
+          "associationType": "primary_reference",
+          "relevanceDescription": "Canonical manual page for `/proc/pid/uid_map` and namespace capability boundaries.",
+          "displayOrder": 0
+        },
+        {
+          "conceptSlug": "linux-namespaces-and-cgroups",
+          "associationType": "supplemental",
+          "relevanceDescription": "Covers how unprivileged user namespaces underpin rootless container architectures.",
+          "displayOrder": 1
+        }
+      ]
+    },
+    {
+      "slug": "linux-man2-seccomp",
+      "wave": "m12.2",
+      "title": "Linux seccomp(2) Manual Page",
+      "url": "https://man7.org/linux/man-pages/man2/seccomp.2.html",
+      "resourceTypeKey": "official_documentation",
+      "description": "Kernel system-call specification documenting strict and cBPF filter modes, architecture verification, `PR_SET_NO_NEW_PRIVS`, and TOCTOU cautions.",
+      "publisher": "Linux man-pages project",
+      "author": "Michael Kerrisk et al.",
+      "difficulty": "advanced",
+      "accessType": "free",
+      "language": "en",
+      "estimatedMinutes": 45,
+      "typeMetadata": { "platform": "Linux", "section": "2" },
+      "conceptLinks": [
+        {
+          "conceptSlug": "seccomp-bpf-system-call-filtering",
+          "associationType": "specification",
+          "relevanceDescription": "Canonical specification of `seccomp` BPF operands, return actions, and ABI checks.",
+          "displayOrder": 0
+        },
+        {
+          "conceptSlug": "seccomp-user-notify-and-bpf-filters",
+          "associationType": "primary_reference",
+          "relevanceDescription": "Details strict return actions (`SCMP_ACT_ERRNO`, `SECCOMP_RET_USER_NOTIF`).",
+          "displayOrder": 1
+        }
+      ]
+    },
+    {
+      "slug": "linux-man7-cgroups",
+      "wave": "m12.2",
+      "title": "Linux cgroups(7) Manual Page",
+      "url": "https://man7.org/linux/man-pages/man7/cgroups.7.html",
+      "resourceTypeKey": "official_documentation",
+      "description": "Linux manual specifying v1 vs unified v2 control group hierarchies, CPU/memory/PID quota controllers, and cgroup delegation rules.",
+      "publisher": "Linux man-pages project",
+      "author": "Michael Kerrisk et al.",
+      "difficulty": "intermediate",
+      "accessType": "free",
+      "language": "en",
+      "estimatedMinutes": 40,
+      "typeMetadata": { "platform": "Linux", "section": "7" },
+      "conceptLinks": [
+        {
+          "conceptSlug": "cgroups-v2-resource-limits-and-oom",
+          "associationType": "specification",
+          "relevanceDescription": "Authoritative reference for unified cgroups v2 quotas and memory accounting.",
+          "displayOrder": 0
+        },
+        {
+          "conceptSlug": "linux-namespaces-and-cgroups",
+          "associationType": "primary_reference",
+          "relevanceDescription": "Complements namespace visibility isolation with strict resource exhaustion caps.",
+          "displayOrder": 1
+        }
+      ]
+    },
+    {
+      "slug": "linux-man7-landlock",
+      "wave": "m12.2",
+      "title": "Linux landlock(7) Manual Page",
+      "url": "https://man7.org/linux/man-pages/man7/landlock.7.html",
+      "resourceTypeKey": "official_documentation",
+      "description": "Kernel programmer specification for unprivileged stackable Landlock LSM filesystem and TCP network self-sandboxing rulesets.",
+      "publisher": "Linux man-pages project",
+      "author": "Mickael Salaun et al.",
+      "difficulty": "advanced",
+      "accessType": "free",
+      "language": "en",
+      "estimatedMinutes": 35,
+      "typeMetadata": { "platform": "Linux", "section": "7" },
+      "conceptLinks": [
+        {
+          "conceptSlug": "landlock-unprivileged-sandboxing",
+          "associationType": "specification",
+          "relevanceDescription": "Primary kernel reference detailing ABI versions and immutable stackable self-sandboxing.",
+          "displayOrder": 0
+        }
+      ]
+    },
+    {
+      "slug": "ebpf-io-official-guide",
+      "wave": "m12.2",
+      "title": "eBPF.io: What is eBPF? Architecture & Verifier Guide",
+      "url": "https://ebpf.io/what-is-ebpf/",
+      "resourceTypeKey": "official_documentation",
+      "description": "Official eBPF Foundation architecture guide explaining kernel verifier safety checks, hook attachment points, eBPF maps, and security/observability applications.",
+      "publisher": "eBPF Foundation (Linux Foundation)",
+      "author": null,
+      "difficulty": "intermediate",
+      "accessType": "free",
+      "language": "en",
+      "estimatedMinutes": 40,
+      "typeMetadata": { "topic": "Kernel Telemetry & Security" },
+      "conceptLinks": [
+        {
+          "conceptSlug": "os-security-auditing-auditd-ebpf-etw",
+          "associationType": "primary_reference",
+          "relevanceDescription": "Introduces verified zero-copy in-kernel event tracing.",
+          "displayOrder": 0
+        },
+        {
+          "conceptSlug": "ebpf-security-and-lsm-hooks",
+          "associationType": "primary_reference",
+          "relevanceDescription": "Explains verifier invariants and BPF LSM runtime security enforcement.",
+          "displayOrder": 1
+        }
+      ]
+    },
+    {
+      "slug": "microsoft-sysinternals-sysmon",
+      "wave": "m12.2",
+      "title": "Microsoft Sysinternals System Monitor (Sysmon) Documentation",
+      "url": "https://learn.microsoft.com/en-us/sysinternals/downloads/sysmon",
+      "resourceTypeKey": "tool_reference",
+      "description": "Official Microsoft documentation specifying Sysmon Event IDs 1–29, schema configuration filters, process hashing, LSASS access monitoring, and DNS logs.",
+      "publisher": "Microsoft Learn / Sysinternals",
+      "author": "Mark Russinovich, Thomas Garnier",
+      "difficulty": "beginner",
+      "accessType": "free",
+      "language": "en",
+      "estimatedMinutes": 45,
+      "typeMetadata": {
+        "official_website": "https://learn.microsoft.com/en-us/sysinternals/downloads/sysmon",
+        "documentation_url": "https://learn.microsoft.com/en-us/sysinternals/downloads/sysmon",
+        "supported_platforms": ["Windows", "Linux (SysmonForLinux)"]
+      },
+      "conceptLinks": [
+        {
+          "conceptSlug": "windows-sysmon-telemetry-and-event-ids",
+          "associationType": "primary_reference",
+          "relevanceDescription": "Canonical reference for every Sysmon Windows and Linux Event ID schema.",
+          "displayOrder": 0
+        },
+        {
+          "conceptSlug": "os-security-auditing-auditd-ebpf-etw",
+          "associationType": "supplemental",
+          "relevanceDescription": "Demonstrates high-value OS telemetry for SOC threat hunting and DFIR.",
+          "displayOrder": 1
+        }
+      ]
+    },
+    {
+      "slug": "owasp-threat-modeling-cheat-sheet",
+      "wave": "m12.2",
+      "title": "OWASP Threat Modeling Cheat Sheet",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/Threat_Modeling_Cheat_Sheet.html",
+      "resourceTypeKey": "official_documentation",
+      "description": "Practical developer blueprint for scoping systems, diagramming trust boundaries, running STRIDE reviews, and mapping mitigations into engineering sprints.",
+      "publisher": "OWASP Foundation",
+      "author": null,
+      "difficulty": "beginner",
+      "accessType": "free",
+      "language": "en",
+      "estimatedMinutes": 40,
+      "typeMetadata": { "category": "Cheat Sheet" },
+      "conceptLinks": [
+        {
+          "conceptSlug": "application-threat-modeling-and-stride",
+          "associationType": "primary_reference",
+          "relevanceDescription": "Actionable engineering workflow for practical STRIDE threat modeling.",
+          "displayOrder": 0
+        },
+        {
+          "conceptSlug": "data-flow-diagrams-and-trust-assumptions",
+          "associationType": "primary_reference",
+          "relevanceDescription": "Provides DFD modeling rules and trust boundary checklists.",
+          "displayOrder": 1
+        }
+      ]
+    },
+    {
+      "slug": "owasp-samm-project",
+      "wave": "m12.2",
+      "title": "OWASP Software Assurance Maturity Model (SAMM)",
+      "url": "https://owasp.org/www-project-samm/",
+      "resourceTypeKey": "standard_specification",
+      "description": "Measurable open SDLC governance model organizing security engineering maturity across Governance, Design, Implementation, Verification, and Operations.",
+      "publisher": "OWASP Foundation",
+      "author": null,
+      "difficulty": "beginner",
+      "accessType": "free",
+      "language": "en",
+      "estimatedMinutes": 60,
+      "typeMetadata": {
+        "issuing_organization": "OWASP",
+        "standard_identifier": "OWASP SAMM",
+        "version": "2.0"
+      },
+      "conceptLinks": [
+        {
+          "conceptSlug": "secure-sdlc-and-verification-standards",
+          "associationType": "specification",
+          "relevanceDescription": "Defines benchmarked maturity activities across entire engineering organizations.",
+          "displayOrder": 0
+        }
+      ]
+    },
+    {
+      "slug": "nist-sp-800-218-ssdf",
+      "wave": "m12.2",
+      "title": "NIST SP 800-218: Secure Software Development Framework (SSDF v1.1)",
+      "url": "https://csrc.nist.gov/pubs/sp/800/218/final",
+      "resourceTypeKey": "standard_specification",
+      "description": "Authoritative NIST outcome-based framework specifying organizational preparation, source/release protection, secure coding verification, and vulnerability response.",
+      "publisher": "NIST Computer Security Resource Center",
+      "author": "Murugiah Souppaya, Karen Scarfone, Donna Dodson",
+      "difficulty": "beginner",
+      "accessType": "free",
+      "language": "en",
+      "estimatedMinutes": 75,
+      "publicationDate": "2022-02-01",
+      "typeMetadata": {
+        "issuing_organization": "NIST",
+        "standard_identifier": "SP 800-218",
+        "version": "1.1"
+      },
+      "conceptLinks": [
+        {
+          "conceptSlug": "nist-ssdf-sp-800-218-practices",
+          "associationType": "specification",
+          "relevanceDescription": "Normative federal baseline for SSDF PO, PS, PW, and RV practices.",
+          "displayOrder": 0
+        },
+        {
+          "conceptSlug": "secure-sdlc-and-verification-standards",
+          "associationType": "specification",
+          "relevanceDescription": "Aligns AppSec verification pipelines with regulated software supply chain expectations.",
+          "displayOrder": 1
+        }
+      ]
+    },
+    {
+      "slug": "semgrep-official-docs",
+      "wave": "m12.2",
+      "title": "Semgrep Official SAST & Custom Rules Documentation",
+      "url": "https://semgrep.dev/docs/",
+      "resourceTypeKey": "tool_reference",
+      "description": "Official documentation for writing AST-based Semgrep pattern checks, taint-mode rules, and low-noise CI pull-request security guardrails.",
+      "publisher": "Semgrep Inc.",
+      "author": null,
+      "difficulty": "beginner",
+      "accessType": "freemium",
+      "language": "en",
+      "estimatedMinutes": 60,
+      "typeMetadata": {
+        "official_website": "https://semgrep.dev/",
+        "documentation_url": "https://semgrep.dev/docs/",
+        "supported_platforms": ["Linux", "macOS", "Docker CI"]
+      },
+      "conceptLinks": [
+        {
+          "conceptSlug": "semantic-code-analysis-codeql-and-semgrep",
+          "associationType": "primary_reference",
+          "relevanceDescription": "Covers writing high-signal AST/taint SAST checks blocking insecure sinks cleanly.",
+          "displayOrder": 0
+        },
+        {
+          "conceptSlug": "static-dynamic-and-interactive-security-testing",
+          "associationType": "supplemental",
+          "relevanceDescription": "Illustrates fast PR-integrated developer security feedback.",
+          "displayOrder": 1
+        }
+      ]
+    },
+    {
+      "slug": "github-codeql-official-docs",
+      "wave": "m12.2",
+      "title": "GitHub CodeQL Semantic Analysis Documentation",
+      "url": "https://codeql.github.com/docs/",
+      "resourceTypeKey": "tool_reference",
+      "description": "Official manual for querying extracted relational code databases with custom CodeQL predicates for inter-procedural taint tracking and variant analysis.",
+      "publisher": "GitHub",
+      "author": null,
+      "difficulty": "intermediate",
+      "accessType": "free",
+      "language": "en",
+      "estimatedMinutes": 90,
+      "typeMetadata": {
+        "official_website": "https://codeql.github.com/",
+        "documentation_url": "https://codeql.github.com/docs/",
+        "supported_platforms": ["Linux", "macOS", "Windows"]
+      },
+      "conceptLinks": [
+        {
+          "conceptSlug": "writing-custom-codeql-taint-queries-and-sarif",
+          "associationType": "primary_reference",
+          "relevanceDescription": "Primary manual for writing inter-procedural Source/Sink/Barrier taint queries.",
+          "displayOrder": 0
+        },
+        {
+          "conceptSlug": "semantic-code-analysis-codeql-and-semgrep",
+          "associationType": "primary_reference",
+          "relevanceDescription": "Demonstrates scaling variant discovery over relational code ASTs.",
+          "displayOrder": 1
+        }
+      ]
+    },
+    {
+      "slug": "slsa-v1-0-specification",
+      "wave": "m12.2",
+      "title": "SLSA (Supply-chain Levels for Software Artifacts) v1.0 Specification",
+      "url": "https://slsa.dev/spec/v1.0/",
+      "resourceTypeKey": "standard_specification",
+      "description": "OpenSSF/Linux Foundation specification defining Build Levels 1–3 provenance requirements, isolated hosted builders, and artifact tampering threats.",
+      "publisher": "OpenSSF / Linux Foundation",
+      "author": null,
+      "difficulty": "intermediate",
+      "accessType": "free",
+      "language": "en",
+      "estimatedMinutes": 60,
+      "typeMetadata": {
+        "issuing_organization": "OpenSSF",
+        "standard_identifier": "SLSA",
+        "version": "1.0"
+      },
+      "conceptLinks": [
+        {
+          "conceptSlug": "slsa-provenance-and-sigstore-signing",
+          "associationType": "specification",
+          "relevanceDescription": "Canonical build integrity and verifiable provenance attestation specification.",
+          "displayOrder": 0
+        },
+        {
+          "conceptSlug": "software-supply-chain-and-sca-security",
+          "associationType": "primary_reference",
+          "relevanceDescription": "Mitigates CI tampering and source-to-artifact supply chain compromises.",
+          "displayOrder": 1
+        }
+      ]
+    },
+    {
+      "slug": "sigstore-official-platform",
+      "wave": "m12.2",
+      "title": "Sigstore: Keyless Software Signing & Rekor Transparency Logs",
+      "url": "https://www.sigstore.dev/",
+      "resourceTypeKey": "tool_reference",
+      "description": "Open-source supply-chain signing standard uniting Cosign, Fulcio ephemeral OIDC certificates, and immutable Rekor append-only transparency ledgers.",
+      "publisher": "OpenSSF / Sigstore",
+      "author": null,
+      "difficulty": "intermediate",
+      "accessType": "free",
+      "language": "en",
+      "estimatedMinutes": 45,
+      "typeMetadata": {
+        "official_website": "https://www.sigstore.dev/",
+        "supported_platforms": ["Linux", "macOS", "Windows", "OCI"]
+      },
+      "conceptLinks": [
+        {
+          "conceptSlug": "slsa-provenance-and-sigstore-signing",
+          "associationType": "primary_reference",
+          "relevanceDescription": "Implements OIDC-bound Cosign artifact signing verified against Rekor logs.",
+          "displayOrder": 0
+        },
+        {
+          "conceptSlug": "oci-image-scanning-sbom-and-signing",
+          "associationType": "primary_reference",
+          "relevanceDescription": "Powers keyless OCI digest signing verified at Kubernetes admission.",
+          "displayOrder": 1
+        }
+      ]
+    },
+    {
+      "slug": "cyclonedx-sbom-standard",
+      "wave": "m12.2",
+      "title": "OWASP CycloneDX Standard (SBOM, CBOM, & VEX)",
+      "url": "https://cyclonedx.org/",
+      "resourceTypeKey": "standard_specification",
+      "description": "ECMA-424 full-stack Bill of Materials specification supporting software dependencies (SBOM), cryptographic assets (CBOM), SaaS dependencies, and VEX triage.",
+      "publisher": "OWASP Foundation / Ecma International",
+      "author": null,
+      "difficulty": "beginner",
+      "accessType": "free",
+      "language": "en",
+      "estimatedMinutes": 45,
+      "typeMetadata": {
+        "issuing_organization": "OWASP / Ecma",
+        "standard_identifier": "ECMA-424 CycloneDX"
+      },
+      "conceptLinks": [
+        {
+          "conceptSlug": "sbom-formats-cyclonedx-spdx-and-vex",
+          "associationType": "specification",
+          "relevanceDescription": "Canonical security-oriented SBOM and VEX machine-readable specification.",
+          "displayOrder": 0
+        },
+        {
+          "conceptSlug": "cryptographic-agility-and-pqc-migration-inventory",
+          "associationType": "supplemental",
+          "relevanceDescription": "Defines CBOM schemas used to inventory cryptographic primitives ahead of PQC migrations.",
+          "displayOrder": 1
+        }
+      ]
+    },
+    {
+      "slug": "spdx-linux-foundation-standard",
+      "wave": "m12.2",
+      "title": "SPDX (Software Package Data Exchange — ISO/IEC 5962)",
+      "url": "https://spdx.dev/",
+      "resourceTypeKey": "standard_specification",
+      "description": "ISO-standardized format developed by the Linux Foundation for communicating software bill-of-materials provenance, licenses, and security metadata.",
+      "publisher": "Linux Foundation",
+      "author": null,
+      "difficulty": "beginner",
+      "accessType": "free",
+      "language": "en",
+      "estimatedMinutes": 40,
+      "typeMetadata": {
+        "issuing_organization": "Linux Foundation / ISO",
+        "standard_identifier": "ISO/IEC 5962"
+      },
+      "conceptLinks": [
+        {
+          "conceptSlug": "sbom-formats-cyclonedx-spdx-and-vex",
+          "associationType": "specification",
+          "relevanceDescription": "International ISO standard for SBOM package licensing and artifact graphs.",
+          "displayOrder": 0
+        }
+      ]
+    },
+    {
+      "slug": "owasp-secrets-management-cs",
+      "wave": "m12.2",
+      "title": "OWASP Secrets Management Cheat Sheet",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html",
+      "resourceTypeKey": "official_documentation",
+      "description": "Comprehensive engineering blueprint covering dynamic credential rotation, KMS envelope vaults, CI/CD OIDC secrets, and container secret mounting safety.",
+      "publisher": "OWASP Foundation",
+      "author": null,
+      "difficulty": "intermediate",
+      "accessType": "free",
+      "language": "en",
+      "estimatedMinutes": 45,
+      "typeMetadata": { "category": "Cheat Sheet" },
+      "conceptLinks": [
+        {
+          "conceptSlug": "application-secrets-management-and-rotation",
+          "associationType": "primary_reference",
+          "relevanceDescription": "Actionable blueprint for secret lifecycle hygiene and vault rotation.",
+          "displayOrder": 0
+        },
+        {
+          "conceptSlug": "zero-downtime-key-and-secret-rotation-patterns",
+          "associationType": "primary_reference",
+          "relevanceDescription": "Explains multi-key verification rings preventing session breakage on rotation.",
+          "displayOrder": 1
+        }
+      ]
+    },
+    {
+      "slug": "owasp-logging-cheat-sheet",
+      "wave": "m12.2",
+      "title": "OWASP Logging Cheat Sheet",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html",
+      "resourceTypeKey": "official_documentation",
+      "description": "Engineering guide defining what security events to log, sanitizing log lines against CRLF log injection, and excluding sensitive credentials cleanly.",
+      "publisher": "OWASP Foundation",
+      "author": null,
+      "difficulty": "beginner",
+      "accessType": "free",
+      "language": "en",
+      "estimatedMinutes": 35,
+      "typeMetadata": { "category": "Cheat Sheet" },
+      "conceptLinks": [
+        {
+          "conceptSlug": "security-logging-and-log-injection-defense",
+          "associationType": "primary_reference",
+          "relevanceDescription": "Primary reference for log sanitization, field allowlists, and security event coverage.",
+          "displayOrder": 0
+        },
+        {
+          "conceptSlug": "observability-correlation-ids-and-redaction-hygiene",
+          "associationType": "supplemental",
+          "relevanceDescription": "Covers stripping credentials/JWTs before serialization to log collectors.",
+          "displayOrder": 1
+        }
+      ]
+    },
+    {
+      "slug": "owasp-prototype-pollution-cs",
+      "wave": "m12.2",
+      "title": "OWASP Prototype Pollution Prevention Cheat Sheet",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/Prototype_Pollution_Prevention_Cheat_Sheet.html",
+      "resourceTypeKey": "official_documentation",
+      "description": "Defensive checklist preventing JavaScript `__proto__`, `constructor`, and `prototype` poisoning via strict schemas, `Map`, null-prototype objects, and safe clones.",
+      "publisher": "OWASP Foundation",
+      "author": null,
+      "difficulty": "intermediate",
+      "accessType": "free",
+      "language": "en",
+      "estimatedMinutes": 30,
+      "typeMetadata": { "category": "Cheat Sheet" },
+      "conceptLinks": [
+        {
+          "conceptSlug": "prototype-pollution-eval-and-dynamic-runtime-hazards",
+          "associationType": "primary_reference",
+          "relevanceDescription": "Authoritative defensive patterns neutralizing JS deep-merge and property pollution.",
+          "displayOrder": 0
+        }
+      ]
+    },
+    {
+      "slug": "mitre-cwe-1321-prototype-pollution",
+      "wave": "m12.2",
+      "title": "MITRE CWE-1321: Modification of Object Prototype Attributes",
+      "url": "https://cwe.mitre.org/data/definitions/1321.html",
+      "resourceTypeKey": "standard_specification",
+      "description": "Common Weakness Enumeration definition cataloging Prototype Pollution causes, inheritance gadgets, and remediations cleanly.",
+      "publisher": "MITRE Corporation",
+      "author": null,
+      "difficulty": "intermediate",
+      "accessType": "free",
+      "language": "en",
+      "estimatedMinutes": 20,
+      "typeMetadata": { "issuing_organization": "MITRE", "standard_identifier": "CWE-1321" },
+      "conceptLinks": [
+        {
+          "conceptSlug": "prototype-pollution-eval-and-dynamic-runtime-hazards",
+          "associationType": "specification",
+          "relevanceDescription": "Canonical CWE definition for Prototype Pollution vulnerabilities.",
+          "displayOrder": 0
+        }
+      ]
+    },
+    {
+      "slug": "mitre-cwe-117-log-injection",
+      "wave": "m12.2",
+      "title": "MITRE CWE-117: Improper Output Neutralization for Logs",
+      "url": "https://cwe.mitre.org/data/definitions/117.html",
+      "resourceTypeKey": "standard_specification",
+      "description": "CWE taxonomy entry analyzing newline/ANSI log forging exploits and structured logging/control-character sanitization defenses.",
+      "publisher": "MITRE Corporation",
+      "author": null,
+      "difficulty": "beginner",
+      "accessType": "free",
+      "language": "en",
+      "estimatedMinutes": 20,
+      "typeMetadata": { "issuing_organization": "MITRE", "standard_identifier": "CWE-117" },
+      "conceptLinks": [
+        {
+          "conceptSlug": "security-logging-and-log-injection-defense",
+          "associationType": "specification",
+          "relevanceDescription": "Canonical CWE classification for CRLF log-forging flaws.",
+          "displayOrder": 0
+        }
+      ]
+    },
+    {
+      "slug": "mitre-cwe-502-deserialization",
+      "wave": "m12.2",
+      "title": "MITRE CWE-502: Deserialization of Untrusted Data",
+      "url": "https://cwe.mitre.org/data/definitions/502.html",
+      "resourceTypeKey": "standard_specification",
+      "description": "MITRE CWE standard cataloging unsafe binary/YAML/pickle object-graph reconstruction and data-only format remediation.",
+      "publisher": "MITRE Corporation",
+      "author": null,
+      "difficulty": "intermediate",
+      "accessType": "free",
+      "language": "en",
+      "estimatedMinutes": 25,
+      "typeMetadata": { "issuing_organization": "MITRE", "standard_identifier": "CWE-502" },
+      "conceptLinks": [
+        {
+          "conceptSlug": "safe-serialization-json-schema-and-python-yaml-hygiene",
+          "associationType": "specification",
+          "relevanceDescription": "Canonical taxonomy explaining pickle/YAML/Java deserialization RCE.",
+          "displayOrder": 0
+        }
+      ]
+    },
+    {
+      "slug": "kubernetes-pod-security-standards",
+      "wave": "m12.2",
+      "title": "Kubernetes Official Pod Security Standards",
+      "url": "https://kubernetes.io/docs/concepts/security/pod-security-standards/",
+      "resourceTypeKey": "official_documentation",
+      "description": "Official Kubernetes documentation specifying Privileged, Baseline, and Restricted pod security profiles eliminating root UIDs and dangerous capabilities.",
+      "publisher": "Kubernetes / CNCF",
+      "author": null,
+      "difficulty": "intermediate",
+      "accessType": "free",
+      "language": "en",
+      "estimatedMinutes": 35,
+      "typeMetadata": { "profile": "Restricted / Baseline" },
+      "conceptLinks": [
+        {
+          "conceptSlug": "kubernetes-pod-security-and-network-policies",
+          "associationType": "specification",
+          "relevanceDescription": "Normative spec for `PodSecurity` admission labels and seccomp constraints.",
+          "displayOrder": 0
+        },
+        {
+          "conceptSlug": "kubernetes-cluster-and-control-plane-security",
+          "associationType": "primary_reference",
+          "relevanceDescription": "Core workload defense baseline across Kubernetes clusters.",
+          "displayOrder": 1
+        }
+      ]
+    },
+    {
+      "slug": "kubernetes-security-overview",
+      "wave": "m12.2",
+      "title": "Kubernetes Cluster Security Overview & Control Plane Defense",
+      "url": "https://kubernetes.io/docs/concepts/security/",
+      "resourceTypeKey": "official_documentation",
+      "description": "Official CNCF guide covering the 4Cs of Cloud Native Security: Code, Container, Cluster (`etcd`, RBAC, API TLS), and Cloud.",
+      "publisher": "Kubernetes / CNCF",
+      "author": null,
+      "difficulty": "intermediate",
+      "accessType": "free",
+      "language": "en",
+      "estimatedMinutes": 45,
+      "typeMetadata": { "section": "Cluster Security" },
+      "conceptLinks": [
+        {
+          "conceptSlug": "kubernetes-cluster-and-control-plane-security",
+          "associationType": "primary_reference",
+          "relevanceDescription": "Canonical overview of Kubernetes control-plane hardening.",
+          "displayOrder": 0
+        },
+        {
+          "conceptSlug": "kubernetes-secrets-etcd-encryption-and-external-kms",
+          "associationType": "supplemental",
+          "relevanceDescription": "Links control-plane Secret encryption in etcd cleanly to RBAC boundaries.",
+          "displayOrder": 1
+        }
+      ]
+    },
+    {
+      "slug": "owasp-docker-security-cs",
+      "wave": "m12.2",
+      "title": "OWASP Docker Security Cheat Sheet",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/Docker_Security_Cheat_Sheet.html",
+      "resourceTypeKey": "official_documentation",
+      "description": "Hardening rules for container runtimes: non-root users, dropping capabilities, read-only rootfs, no docker.sock mounts, and cgroup limits.",
+      "publisher": "OWASP Foundation",
+      "author": null,
+      "difficulty": "beginner",
+      "accessType": "free",
+      "language": "en",
+      "estimatedMinutes": 35,
+      "typeMetadata": { "category": "Cheat Sheet" },
+      "conceptLinks": [
+        {
+          "conceptSlug": "container-runtime-security-and-isolation",
+          "associationType": "primary_reference",
+          "relevanceDescription": "Practical OCI/Docker container isolation checklist.",
+          "displayOrder": 0
+        },
+        {
+          "conceptSlug": "container-escape-vectors-sockets-and-privileged",
+          "associationType": "primary_reference",
+          "relevanceDescription": "Explains why docker.sock and --privileged invalidate host boundaries.",
+          "displayOrder": 1
+        }
+      ]
+    },
+    {
+      "slug": "owasp-kubernetes-security-cs",
+      "wave": "m12.2",
+      "title": "OWASP Kubernetes Security Cheat Sheet",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/Kubernetes_Security_Cheat_Sheet.html",
+      "resourceTypeKey": "official_documentation",
+      "description": "Hands-on Kubernetes hardening checklist covering API RBAC scoping, etcd KMS encryption, NetworkPolicies, kubelet lockdown, and audit logging.",
+      "publisher": "OWASP Foundation",
+      "author": null,
+      "difficulty": "intermediate",
+      "accessType": "free",
+      "language": "en",
+      "estimatedMinutes": 45,
+      "typeMetadata": { "category": "Cheat Sheet" },
+      "conceptLinks": [
+        {
+          "conceptSlug": "kubernetes-cluster-and-control-plane-security",
+          "associationType": "primary_reference",
+          "relevanceDescription": "Step-by-step cluster hardening items across API, etcd, and nodes.",
+          "displayOrder": 0
+        },
+        {
+          "conceptSlug": "kubernetes-rbac-escalation-vectors-and-auditing",
+          "associationType": "primary_reference",
+          "relevanceDescription": "Highlights dangerous Kubernetes RBAC role permissions cleanly.",
+          "displayOrder": 1
+        }
+      ]
+    },
+    {
+      "slug": "trivy-official-scanner",
+      "wave": "m12.2",
+      "title": "Trivy Open-Source Vulnerability, IaC, & SBOM Scanner",
+      "url": "https://trivy.dev/",
+      "resourceTypeKey": "tool_reference",
+      "description": "Official project site for Aqua Trivy scanning OCI container images, Git dependencies, secrets, Kubernetes manifests, and Terraform IaC templates.",
+      "publisher": "Aqua Security",
+      "author": null,
+      "difficulty": "beginner",
+      "accessType": "free",
+      "language": "en",
+      "estimatedMinutes": 30,
+      "typeMetadata": {
+        "official_website": "https://trivy.dev/",
+        "supported_platforms": ["Linux", "macOS", "Windows", "Docker"]
+      },
+      "conceptLinks": [
+        {
+          "conceptSlug": "oci-image-scanning-sbom-and-signing",
+          "associationType": "primary_reference",
+          "relevanceDescription": "Widely adopted open scanner for OCI layers and CVE/SBOM gates in CI.",
+          "displayOrder": 0
+        },
+        {
+          "conceptSlug": "iac-policy-as-code-and-state-locking",
+          "associationType": "supplemental",
+          "relevanceDescription": "Scans Terraform and Kubernetes configurations prior to deploy cleanly.",
+          "displayOrder": 1
+        }
+      ]
+    },
+    {
+      "slug": "checkov-iac-static-analyzer",
+      "wave": "m12.2",
+      "title": "Checkov Policy-as-Code Infrastructure-as-Code Scanner",
+      "url": "https://www.checkov.io/",
+      "resourceTypeKey": "tool_reference",
+      "description": "Official documentation for scanning Terraform, Bicep, CloudFormation, Kubernetes YAML, and Dockerfiles against cloud posture policies.",
+      "publisher": "Checkov / Bridgecrew",
+      "author": null,
+      "difficulty": "beginner",
+      "accessType": "free",
+      "language": "en",
+      "estimatedMinutes": 35,
+      "typeMetadata": {
+        "official_website": "https://www.checkov.io/",
+        "supported_platforms": ["Linux", "macOS", "Windows"]
+      },
+      "conceptLinks": [
+        {
+          "conceptSlug": "infrastructure-as-code-iac-security",
+          "associationType": "primary_reference",
+          "relevanceDescription": "Enforces security compliance checks directly across Terraform and IaC codebases.",
+          "displayOrder": 0
+        },
+        {
+          "conceptSlug": "iac-policy-as-code-and-state-locking",
+          "associationType": "primary_reference",
+          "relevanceDescription": "Supports resolved Terraform plan JSON (`tfplan`) scanning cleanly.",
+          "displayOrder": 1
+        }
+      ]
+    },
+    {
+      "slug": "kyverno-policy-engine-docs",
+      "wave": "m12.2",
+      "title": "Kyverno Kubernetes Policy Management Documentation",
+      "url": "https://kyverno.io/docs/",
+      "resourceTypeKey": "tool_reference",
+      "description": "CNCF incubating policy engine validating, mutating, and verifying Cosign OCI container signatures natively using Kubernetes YAML.",
+      "publisher": "CNCF / Kyverno",
+      "author": null,
+      "difficulty": "intermediate",
+      "accessType": "free",
+      "language": "en",
+      "estimatedMinutes": 45,
+      "typeMetadata": {
+        "official_website": "https://kyverno.io/",
+        "documentation_url": "https://kyverno.io/docs/",
+        "supported_platforms": ["Kubernetes"]
+      },
+      "conceptLinks": [
+        {
+          "conceptSlug": "kubernetes-admission-controllers-and-policy-as-code",
+          "associationType": "primary_reference",
+          "relevanceDescription": "Native Kubernetes YAML admission policy framework.",
+          "displayOrder": 0
+        },
+        {
+          "conceptSlug": "kubernetes-admission-signature-and-provenance-verification",
+          "associationType": "primary_reference",
+          "relevanceDescription": "Implements `verifyImages` blocking unsigned container workloads cleanly.",
+          "displayOrder": 1
+        }
+      ]
+    },
+    {
+      "slug": "opa-rego-official-docs",
+      "wave": "m12.2",
+      "title": "Open Policy Agent (OPA) & Rego Documentation",
+      "url": "https://www.openpolicyagent.org/docs/latest/",
+      "resourceTypeKey": "tool_reference",
+      "description": "Official CNCF Graduated OPA guide covering declarative Rego policies for microservice ABAC, Envoy authz, Terraform plans, and Kubernetes Gatekeeper.",
+      "publisher": "CNCF / Open Policy Agent",
+      "author": null,
+      "difficulty": "intermediate",
+      "accessType": "free",
+      "language": "en",
+      "estimatedMinutes": 60,
+      "typeMetadata": {
+        "official_website": "https://www.openpolicyagent.org/",
+        "documentation_url": "https://www.openpolicyagent.org/docs/latest/",
+        "supported_platforms": ["Linux", "macOS", "Kubernetes"]
+      },
+      "conceptLinks": [
+        {
+          "conceptSlug": "policy-engines-opa-rego-and-aws-cedar",
+          "associationType": "primary_reference",
+          "relevanceDescription": "Canonical manual for tested decoupled ABAC Policy-as-Code with Rego.",
+          "displayOrder": 0
+        },
+        {
+          "conceptSlug": "kubernetes-admission-controllers-and-policy-as-code",
+          "associationType": "supplemental",
+          "relevanceDescription": "Backs OPA Gatekeeper admission constraint enforcement.",
+          "displayOrder": 1
+        }
+      ]
+    },
+    {
+      "slug": "cilium-ebpf-cni-docs",
+      "wave": "m12.2",
+      "title": "Cilium eBPF Networking, Observability (Hubble), & Security Docs",
+      "url": "https://docs.cilium.io/en/stable/",
+      "resourceTypeKey": "tool_reference",
+      "description": "Official CNCF Graduated Cilium documentation covering identity-aware L3/L4/L7 eBPF NetworkPolicies, WireGuard transparent pod encryption, and Tetragon.",
+      "publisher": "CNCF / Cilium",
+      "author": null,
+      "difficulty": "advanced",
+      "accessType": "free",
+      "language": "en",
+      "estimatedMinutes": 60,
+      "typeMetadata": {
+        "official_website": "https://cilium.io/",
+        "documentation_url": "https://docs.cilium.io/en/stable/",
+        "supported_platforms": ["Linux", "Kubernetes"]
+      },
+      "conceptLinks": [
+        {
+          "conceptSlug": "service-mesh-mtls-and-ebpf-cni-enforcement",
+          "associationType": "primary_reference",
+          "relevanceDescription": "Provides eBPF CNI L7 identity enforcement and DNS egress filtering.",
+          "displayOrder": 0
+        }
+      ]
+    },
+    {
+      "slug": "falco-runtime-security-docs",
+      "wave": "m12.2",
+      "title": "Falco Cloud-Native Runtime Security Documentation",
+      "url": "https://falco.org/docs/",
+      "resourceTypeKey": "tool_reference",
+      "description": "Official CNCF Falco manual explaining kernel eBPF syscall rule construction detecting container escapes, unexpected shell spawns, and credential theft cleanly.",
+      "publisher": "CNCF / Falco",
+      "author": null,
+      "difficulty": "intermediate",
+      "accessType": "free",
+      "language": "en",
+      "estimatedMinutes": 45,
+      "typeMetadata": {
+        "official_website": "https://falco.org/",
+        "documentation_url": "https://falco.org/docs/",
+        "supported_platforms": ["Linux", "Kubernetes"]
+      },
+      "conceptLinks": [
+        {
+          "conceptSlug": "kubernetes-runtime-threat-detection-falco-and-tetragon",
+          "associationType": "primary_reference",
+          "relevanceDescription": "Canonical reference for Kubernetes syscall runtime detection rules.",
+          "displayOrder": 0
+        }
+      ]
+    },
+    {
+      "slug": "owasp-iac-security-cheat-sheet",
+      "wave": "m12.2",
+      "title": "OWASP Infrastructure as Code Security Cheat Sheet",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/Infrastructure_as_Code_Security_Cheat_Sheet.html",
+      "resourceTypeKey": "official_documentation",
+      "description": "Concrete IaC security checklist protecting state files, least-privilege execution roles, module pinning, and automated compliance gates.",
+      "publisher": "OWASP Foundation",
+      "author": null,
+      "difficulty": "beginner",
+      "accessType": "free",
+      "language": "en",
+      "estimatedMinutes": 30,
+      "typeMetadata": { "category": "Cheat Sheet" },
+      "conceptLinks": [
+        {
+          "conceptSlug": "infrastructure-as-code-iac-security",
+          "associationType": "primary_reference",
+          "relevanceDescription": "Summarizes Terraform/IaC secrets hygiene and drift management.",
+          "displayOrder": 0
+        }
+      ]
+    },
+    {
+      "slug": "w3c-webauthn-level-2-spec",
+      "wave": "m12.2",
+      "title": "W3C Web Authentication (WebAuthn) Level 2 Specification",
+      "url": "https://www.w3.org/TR/webauthn-2/",
+      "resourceTypeKey": "standard_specification",
+      "description": "Normative W3C & FIDO2 standard specifying public-key credential attestation, origin/RP-ID cryptographic binding, User Verification, and passkey security properties.",
+      "publisher": "W3C / FIDO Alliance",
+      "author": null,
+      "difficulty": "advanced",
+      "accessType": "free",
+      "language": "en",
+      "estimatedMinutes": 90,
+      "publicationDate": "2021-04-08",
+      "typeMetadata": { "issuing_organization": "W3C", "standard_identifier": "WebAuthn Level 2" },
+      "conceptLinks": [
+        {
+          "conceptSlug": "fido2-webauthn-and-phishing-resistant-mfa",
+          "associationType": "specification",
+          "relevanceDescription": "Authoritative spec defining RP-ID origin protection defeating AitM phishing proxies.",
+          "displayOrder": 0
+        },
+        {
+          "conceptSlug": "synced-passkeys-vs-device-bound-hardware-keys",
+          "associationType": "specification",
+          "relevanceDescription": "Defines AAGUID attestation checks and discoverable passkey flags.",
+          "displayOrder": 1
+        }
+      ]
+    },
+    {
+      "slug": "nist-sp-800-63-4-digital-identity",
+      "wave": "m12.2",
+      "title": "NIST SP 800-63-4: Digital Identity Guidelines",
+      "url": "https://csrc.nist.gov/pubs/sp/800/63/4/final",
+      "resourceTypeKey": "standard_specification",
+      "description": "Definitive federal identity guidelines spanning Identity Assurance (IAL), Authentication Assurance (AAL1–AAL3 phishing resistance, modern password hygiene), and Federation (FAL).",
+      "publisher": "NIST Computer Security Resource Center",
+      "author": "David Temoshok et al.",
+      "difficulty": "intermediate",
+      "accessType": "free",
+      "language": "en",
+      "estimatedMinutes": 120,
+      "typeMetadata": {
+        "issuing_organization": "NIST",
+        "standard_identifier": "SP 800-63-4",
+        "version": "Rev. 4"
+      },
+      "conceptLinks": [
+        {
+          "conceptSlug": "modern-password-policy-breached-lists-and-lockouts",
+          "associationType": "specification",
+          "relevanceDescription": "Normative baseline eliminating pointless periodic expiry and advocating breached-password screening.",
+          "displayOrder": 0
+        },
+        {
+          "conceptSlug": "fido2-webauthn-and-phishing-resistant-mfa",
+          "associationType": "specification",
+          "relevanceDescription": "Defines AAL2/AAL3 phishing-resistant cryptographic authentication benchmarks.",
+          "displayOrder": 1
+        }
+      ]
+    },
+    {
+      "slug": "ietf-rfc7643-scim-schema",
+      "wave": "m12.2",
+      "title": "RFC 7643: System for Cross-domain Identity Management (SCIM): Core Schema",
+      "url": "https://www.rfc-editor.org/info/rfc7643",
+      "resourceTypeKey": "rfc_document",
+      "description": "IETF specification defining standard User, Group, and enterprise extension schemas powering automated SaaS provisioning and offboarding.",
+      "publisher": "IETF",
+      "author": "Phil Hunt et al.",
+      "difficulty": "intermediate",
+      "accessType": "free",
+      "language": "en",
+      "estimatedMinutes": 50,
+      "publicationDate": "2015-09-01",
+      "typeMetadata": { "issuing_organization": "IETF", "standard_identifier": "RFC 7643" },
+      "conceptLinks": [
+        {
+          "conceptSlug": "scim-2-0-directory-provisioning-and-sync",
+          "associationType": "specification",
+          "relevanceDescription": "Normative JSON schema for automated SCIM 2.0 user/group synchronization.",
+          "displayOrder": 0
+        }
+      ]
+    },
+    {
+      "slug": "ietf-rfc9449-oauth-dpop",
+      "wave": "m12.2",
+      "title": "RFC 9449: OAuth 2.0 Demonstrating Proof-of-Possession (DPoP)",
+      "url": "https://www.rfc-editor.org/info/rfc9449",
+      "resourceTypeKey": "rfc_document",
+      "description": "IETF specification binding OAuth access and refresh tokens cryptographically to client-held asymmetric keypairs to stop stolen bearer replay.",
+      "publisher": "IETF",
+      "author": "Daniel Fett, Brian Campbell, John Bradley, Torsten Lodderstedt, Michael Jones, David Waite",
+      "difficulty": "advanced",
+      "accessType": "free",
+      "language": "en",
+      "estimatedMinutes": 60,
+      "publicationDate": "2023-09-01",
+      "typeMetadata": { "issuing_organization": "IETF", "standard_identifier": "RFC 9449" },
+      "conceptLinks": [
+        {
+          "conceptSlug": "oauth-2-1-and-oidc-enterprise-hardening",
+          "associationType": "specification",
+          "relevanceDescription": "Canonical specification of sender-constrained browser/mobile OAuth DPoP proof tokens.",
+          "displayOrder": 0
+        }
+      ]
+    },
+    {
+      "slug": "owasp-saml-security-cs",
+      "wave": "m12.2",
+      "title": "OWASP SAML Security Cheat Sheet",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/SAML_Security_Cheat_Sheet.html",
+      "resourceTypeKey": "official_documentation",
+      "description": "Defensive checklist protecting SAML 2.0 Service Providers against XML Signature Wrapping (XSW), XXE, Replay attacks, and Open Redirects.",
+      "publisher": "OWASP Foundation",
+      "author": null,
+      "difficulty": "advanced",
+      "accessType": "free",
+      "language": "en",
+      "estimatedMinutes": 35,
+      "typeMetadata": { "category": "Cheat Sheet" },
+      "conceptLinks": [
+        {
+          "conceptSlug": "saml-2-0-sso-assertions-and-signature-wrapping",
+          "associationType": "primary_reference",
+          "relevanceDescription": "Actionable SAML verification protections countering XSW bypasses cleanly.",
+          "displayOrder": 0
+        },
+        {
+          "conceptSlug": "saml-assertion-verification-and-clock-skew",
+          "associationType": "primary_reference",
+          "relevanceDescription": "Covers strict AudienceRestriction, RelayState checks, and assertion replay prevention.",
+          "displayOrder": 1
+        }
+      ]
+    },
+    {
+      "slug": "microsoft-best-practices-securing-ad",
+      "wave": "m12.2",
+      "title": "Microsoft Learn: Best Practices for Securing Active Directory",
+      "url": "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/security-best-practices/best-practices-for-securing-active-directory",
+      "resourceTypeKey": "official_documentation",
+      "description": "Official Microsoft enterprise AD security guidance covering Tiered Administration, Domain Controller hardening, Protected Users, and reducing attack surfaces.",
+      "publisher": "Microsoft Learn",
+      "author": null,
+      "difficulty": "intermediate",
+      "accessType": "free",
+      "language": "en",
+      "estimatedMinutes": 90,
+      "typeMetadata": { "platform": "Active Directory Domain Services" },
+      "conceptLinks": [
+        {
+          "conceptSlug": "active-directory-kerberos-and-ntlm-internals",
+          "associationType": "primary_reference",
+          "relevanceDescription": "Official baseline for protecting Kerberos, krbtgt, and privileged domain identities.",
+          "displayOrder": 0
+        },
+        {
+          "conceptSlug": "active-directory-krbtgt-and-tier-0-isolation",
+          "associationType": "primary_reference",
+          "relevanceDescription": "Defines Tier-0 isolation and clean administrative workstation policies cleanly.",
+          "displayOrder": 1
+        }
+      ]
+    },
+    {
+      "slug": "mitre-attack-official-knowledgebase",
+      "wave": "m12.2",
+      "title": "MITRE ATT&CK Adversary Tactics and Techniques Matrix",
+      "url": "https://attack.mitre.org/",
+      "resourceTypeKey": "standard_specification",
+      "description": "Globally curated framework cataloging observed Enterprise, Cloud, Containers, Mobile, and ICS adversary behaviors, groups, software, and mitigations.",
+      "publisher": "MITRE Corporation",
+      "author": null,
+      "difficulty": "beginner",
+      "accessType": "free",
+      "language": "en",
+      "estimatedMinutes": 90,
+      "typeMetadata": { "issuing_organization": "MITRE", "standard_identifier": "MITRE ATT&CK" },
+      "conceptLinks": [
+        {
+          "conceptSlug": "adversary-emulation-and-mitre-attack-mapping",
+          "associationType": "primary_reference",
+          "relevanceDescription": "Standardized TTP taxonomy powering Purple Team emulation exercises.",
+          "displayOrder": 0
+        },
+        {
+          "conceptSlug": "operationalizing-mitre-attack-navigator-heatmaps",
+          "associationType": "primary_reference",
+          "relevanceDescription": "Authoritative source behind Navigator detection-gap coverage mapping.",
+          "displayOrder": 1
+        }
+      ]
+    },
+    {
+      "slug": "mitre-d3fend-knowledge-graph",
+      "wave": "m12.2",
+      "title": "MITRE D3FEND Countermeasure Knowledge Graph",
+      "url": "https://d3fend.mitre.org/",
+      "resourceTypeKey": "standard_specification",
+      "description": "MITRE defensive cybersecurity ontology linking technical hardening, detection, isolation, deception, and eviction countermeasures cleanly to ATT&CK techniques.",
+      "publisher": "MITRE Corporation",
+      "author": null,
+      "difficulty": "beginner",
+      "accessType": "free",
+      "language": "en",
+      "estimatedMinutes": 60,
+      "typeMetadata": { "issuing_organization": "MITRE", "standard_identifier": "MITRE D3FEND" },
+      "conceptLinks": [
+        {
+          "conceptSlug": "mitre-d3fend-defensive-countermeasures-matrix",
+          "associationType": "specification",
+          "relevanceDescription": "Official ontology mapping defensive technologies cleanly onto artifact threats.",
+          "displayOrder": 0
+        }
+      ]
+    },
+    {
+      "slug": "nist-sp-800-207-zero-trust",
+      "wave": "m12.2",
+      "title": "NIST SP 800-207: Zero Trust Architecture",
+      "url": "https://csrc.nist.gov/pubs/sp/800/207/final",
+      "resourceTypeKey": "standard_specification",
+      "description": "Authoritative NIST architecture defining Zero Trust tenets, logical Policy Engine / Administrator / Enforcement components, and enterprise migration patterns.",
+      "publisher": "NIST Computer Security Resource Center",
+      "author": "Scott Rose, Oliver Borchert, Stu Mitchell, Sean Connelly",
+      "difficulty": "intermediate",
+      "accessType": "free",
+      "language": "en",
+      "estimatedMinutes": 90,
+      "publicationDate": "2020-08-01",
+      "typeMetadata": { "issuing_organization": "NIST", "standard_identifier": "SP 800-207" },
+      "conceptLinks": [
+        {
+          "conceptSlug": "zero-trust-architecture-nist-800-207",
+          "associationType": "specification",
+          "relevanceDescription": "Normative ZTA standard removing implicit LAN IP trust.",
+          "displayOrder": 0
+        },
+        {
+          "conceptSlug": "east-west-microsegmentation-and-ztna-proxies",
+          "associationType": "specification",
+          "relevanceDescription": "Details Policy Enforcement Points across east-west microsegments and ZTNA.",
+          "displayOrder": 1
+        }
+      ]
+    },
+    {
+      "slug": "sigmahq-detection-standard",
+      "wave": "m12.2",
+      "title": "SigmaHQ Generic SIEM Signature Specification & Rules",
+      "url": "https://sigmahq.io/",
+      "resourceTypeKey": "official_documentation",
+      "description": "Open ecosystem standard and rule community for vendor-neutral YAML detection analytics compiling into Splunk, Sentinel, Elastic, and Chronicle queries.",
+      "publisher": "SigmaHQ Community",
+      "author": "Florian Roth, Thomas Patzke et al.",
+      "difficulty": "beginner",
+      "accessType": "free",
+      "language": "en",
+      "estimatedMinutes": 45,
+      "typeMetadata": { "topic": "Detection Engineering" },
+      "conceptLinks": [
+        {
+          "conceptSlug": "sigma-generic-detection-signatures",
+          "associationType": "primary_reference",
+          "relevanceDescription": "Official home of Sigma rule schema, pySigma backends, and verified community rules.",
+          "displayOrder": 0
+        },
+        {
+          "conceptSlug": "security-operations-center-and-detection-engineering",
+          "associationType": "supplemental",
+          "relevanceDescription": "Powers Detection-as-Code pipelines cleanly across SOC tools.",
+          "displayOrder": 1
+        }
+      ]
+    },
+    {
+      "slug": "zeek-official-docs",
+      "wave": "m12.2",
+      "title": "Zeek Network Security Monitor Documentation",
+      "url": "https://docs.zeek.org/",
+      "resourceTypeKey": "tool_reference",
+      "description": "Official manual covering Zeek L4-L7 structured transaction logs (`conn.log`, `dns.log`, `ssl.log`, `files.log`), Zeek scripting, and Community ID correlation.",
+      "publisher": "The Zeek Project",
+      "author": null,
+      "difficulty": "intermediate",
+      "accessType": "free",
+      "language": "en",
+      "estimatedMinutes": 60,
+      "typeMetadata": {
+        "official_website": "https://zeek.org/",
+        "documentation_url": "https://docs.zeek.org/",
+        "supported_platforms": ["Linux", "FreeBSD"]
+      },
+      "conceptLinks": [
+        {
+          "conceptSlug": "network-security-monitoring-nsm-zeek-and-suricata",
+          "associationType": "primary_reference",
+          "relevanceDescription": "Canonical manual for Zeek structured NSM logs and flow pivoting.",
+          "displayOrder": 0
+        },
+        {
+          "conceptSlug": "network-packet-and-flow-incident-reconstruction",
+          "associationType": "supplemental",
+          "relevanceDescription": "Enables forensic network timeline reconstruction across long-retention logs.",
+          "displayOrder": 1
+        }
+      ]
+    },
+    {
+      "slug": "suricata-ids-official-docs",
+      "wave": "m12.2",
+      "title": "Suricata Network IDS/IPS & EVE JSON Documentation",
+      "url": "https://docs.suricata.io/",
+      "resourceTypeKey": "tool_reference",
+      "description": "Official OISF manual specifying Suricata rule keywords, sticky protocol buffers, fast_pattern prefilters, and EVE JSON telemetry pipelines.",
+      "publisher": "Open Information Security Foundation (OISF)",
+      "author": null,
+      "difficulty": "intermediate",
+      "accessType": "free",
+      "language": "en",
+      "estimatedMinutes": 60,
+      "typeMetadata": {
+        "official_website": "https://suricata.io/",
+        "documentation_url": "https://docs.suricata.io/",
+        "supported_platforms": ["Linux", "FreeBSD", "Windows"]
+      },
+      "conceptLinks": [
+        {
+          "conceptSlug": "suricata-ids-rules-and-protocol-detection-tuning",
+          "associationType": "primary_reference",
+          "relevanceDescription": "Official reference for authoring sticky-buffer Suricata rules.",
+          "displayOrder": 0
+        },
+        {
+          "conceptSlug": "network-security-monitoring-nsm-zeek-and-suricata",
+          "associationType": "primary_reference",
+          "relevanceDescription": "Documents EVE JSON alert/protocol integration alongside NSM sensors.",
+          "displayOrder": 1
+        }
+      ]
+    },
+    {
+      "slug": "ocsf-security-schema",
+      "wave": "m12.2",
+      "title": "Open Cybersecurity Schema Framework (OCSF) Schema",
+      "url": "https://schema.ocsf.io/",
+      "resourceTypeKey": "standard_specification",
+      "description": "Open standard event taxonomy normalizing process, authentication, network, DNS, and cloud telemetry across multi-vendor SIEM and security data lakes.",
+      "publisher": "OCSF Project",
+      "author": null,
+      "difficulty": "beginner",
+      "accessType": "free",
+      "language": "en",
+      "estimatedMinutes": 45,
+      "typeMetadata": {
+        "issuing_organization": "OCSF Community",
+        "standard_identifier": "OCSF Schema"
+      },
+      "conceptLinks": [
+        {
+          "conceptSlug": "log-pipelines-filtering-and-schema-normalization-ocsf",
+          "associationType": "specification",
+          "relevanceDescription": "Canonical schema browser for OCSF normalized security event categories.",
+          "displayOrder": 0
+        },
+        {
+          "conceptSlug": "siem-log-architecture-and-telemetry-engineering",
+          "associationType": "supplemental",
+          "relevanceDescription": "Supports vendor-agnostic cross-SIEM detection schemas.",
+          "displayOrder": 1
+        }
+      ]
+    },
+    {
+      "slug": "osquery-official-docs",
+      "wave": "m12.2",
+      "title": "osquery: SQL-Powered Endpoint Visibility Framework",
+      "url": "https://osquery.io/",
+      "resourceTypeKey": "tool_reference",
+      "description": "Linux Foundation project exposing macOS, Linux, and Windows OS process, socket, package, extension, and persistence tables to SQL inspection.",
+      "publisher": "Linux Foundation / osquery",
+      "author": null,
+      "difficulty": "beginner",
+      "accessType": "free",
+      "language": "en",
+      "estimatedMinutes": 35,
+      "typeMetadata": {
+        "official_website": "https://osquery.io/",
+        "supported_platforms": ["Linux", "macOS", "Windows"]
+      },
+      "conceptLinks": [
+        {
+          "conceptSlug": "fleet-visibility-osquery-and-velociraptor-hunting",
+          "associationType": "primary_reference",
+          "relevanceDescription": "Covers OS endpoint table schemas cleanly without intrusive kernel drivers.",
+          "displayOrder": 0
+        }
+      ]
+    },
+    {
+      "slug": "first-epss-scoring",
+      "wave": "m12.2",
+      "title": "FIRST Exploit Prediction Scoring System (EPSS)",
+      "url": "https://www.first.org/epss/",
+      "resourceTypeKey": "standard_specification",
+      "description": "FIRST data-driven probabilistic scoring model estimating the 30-day probability of CVE exploitation in the wild.",
+      "publisher": "FIRST.org",
+      "author": "Jay Jacobs et al.",
+      "difficulty": "beginner",
+      "accessType": "free",
+      "language": "en",
+      "estimatedMinutes": 30,
+      "typeMetadata": { "issuing_organization": "FIRST", "standard_identifier": "EPSS" },
+      "conceptLinks": [
+        {
+          "conceptSlug": "risk-based-vulnerability-management-cvss-epss-kev",
+          "associationType": "primary_reference",
+          "relevanceDescription": "Explains EPSS modeling vs static CVSS severity cleanly.",
+          "displayOrder": 0
+        },
+        {
+          "conceptSlug": "vulnerability-intelligence-darkweb-poc-and-epss",
+          "associationType": "supplemental",
+          "relevanceDescription": "Supports data-driven vulnerability exploitation likelihood tracking.",
+          "displayOrder": 1
+        }
+      ]
+    },
+    {
+      "slug": "cisa-kev-catalog",
+      "wave": "m12.2",
+      "title": "CISA Known Exploited Vulnerabilities (KEV) Catalog",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+      "resourceTypeKey": "official_documentation",
+      "description": "Authoritative CISA registry cataloging CVEs confirmed under active exploitation in the wild with actionable federal & industry remediation due dates.",
+      "publisher": "Cybersecurity and Infrastructure Security Agency (CISA)",
+      "author": null,
+      "difficulty": "beginner",
+      "accessType": "free",
+      "language": "en",
+      "estimatedMinutes": 25,
+      "typeMetadata": { "catalog": "CISA KEV" },
+      "conceptLinks": [
+        {
+          "conceptSlug": "risk-based-vulnerability-management-cvss-epss-kev",
+          "associationType": "primary_reference",
+          "relevanceDescription": "Primary industry source prioritizing actively weaponized edge & OS CVEs.",
+          "displayOrder": 0
+        },
+        {
+          "conceptSlug": "patch-orchestration-ssvc-and-edge-prioritization",
+          "associationType": "supplemental",
+          "relevanceDescription": "Triggers immediate out-of-band emergency edge patch loops.",
+          "displayOrder": 1
+        }
+      ]
+    },
+    {
+      "slug": "first-cvss-v4-specification",
+      "wave": "m12.2",
+      "title": "FIRST CVSS v4.0 Specification Document",
+      "url": "https://www.first.org/cvss/v4.0/",
+      "resourceTypeKey": "standard_specification",
+      "description": "Official Common Vulnerability Scoring System v4.0 standard defining Base, Threat, Environmental, and Supplemental severity metrics and Attack Requirements.",
+      "publisher": "FIRST.org",
+      "author": null,
+      "difficulty": "beginner",
+      "accessType": "free",
+      "language": "en",
+      "estimatedMinutes": 45,
+      "publicationDate": "2023-11-01",
+      "typeMetadata": {
+        "issuing_organization": "FIRST",
+        "standard_identifier": "CVSS",
+        "version": "4.0"
+      },
+      "conceptLinks": [
+        {
+          "conceptSlug": "cve-assignment-cwe-classification-and-cvss-v4",
+          "associationType": "specification",
+          "relevanceDescription": "Canonical specification of CVSS v4.0 vector strings and Threat adjustment.",
+          "displayOrder": 0
+        },
+        {
+          "conceptSlug": "vulnerability-reporting-cvss-and-remediation-writing",
+          "associationType": "supplemental",
+          "relevanceDescription": "Guides realistic risk scoring inside penetration test deliverables cleanly.",
+          "displayOrder": 1
+        }
+      ]
+    },
+    {
+      "slug": "ietf-rfc7208-spf",
+      "wave": "m12.2",
+      "title": "RFC 7208: Sender Policy Framework (SPF) Version 1",
+      "url": "https://www.rfc-editor.org/info/rfc7208",
+      "resourceTypeKey": "rfc_document",
+      "description": "IETF standard specifying SPF DNS TXT record evaluation, authorized sender IP mechanisms, `-all` fail rules, and the strict 10-DNS-lookup processing cap.",
+      "publisher": "IETF",
+      "author": "Scott Kitterman",
+      "difficulty": "beginner",
+      "accessType": "free",
+      "language": "en",
+      "estimatedMinutes": 45,
+      "publicationDate": "2014-04-01",
+      "typeMetadata": { "issuing_organization": "IETF", "standard_identifier": "RFC 7208" },
+      "conceptLinks": [
+        {
+          "conceptSlug": "email-authentication-spf-dkim-and-dmarc",
+          "associationType": "specification",
+          "relevanceDescription": "Normative RFC establishing SPF syntax and the 10-lookup PermError ceiling.",
+          "displayOrder": 0
+        }
+      ]
+    },
+    {
+      "slug": "ietf-rfc7489-dmarc",
+      "wave": "m12.2",
+      "title": "RFC 7489: Domain-based Message Authentication, Reporting, and Conformance (DMARC)",
+      "url": "https://www.rfc-editor.org/info/rfc7489",
+      "resourceTypeKey": "rfc_document",
+      "description": "IETF informational specification uniting SPF and DKIM domain alignment with `p=none/quarantine/reject` disposition policies and RUA telemetry reports.",
+      "publisher": "IETF",
+      "author": "Murray S. Kucherawy, Elizabeth Zwicky",
+      "difficulty": "beginner",
+      "accessType": "free",
+      "language": "en",
+      "estimatedMinutes": 45,
+      "publicationDate": "2015-03-01",
+      "typeMetadata": { "issuing_organization": "IETF", "standard_identifier": "RFC 7489" },
+      "conceptLinks": [
+        {
+          "conceptSlug": "email-authentication-spf-dkim-and-dmarc",
+          "associationType": "specification",
+          "relevanceDescription": "Defines SPF/DKIM From-header identifier alignment and `p=reject` protections.",
+          "displayOrder": 0
+        }
+      ]
+    },
+    {
+      "slug": "nsa-ghidra-sre",
+      "wave": "m12.2",
+      "title": "Ghidra Software Reverse Engineering Framework",
+      "url": "https://ghidra-sre.org/",
+      "resourceTypeKey": "tool_reference",
+      "description": "Official home and documentation portal for NSA's open-source Ghidra multi-architecture disassembler, P-Code decompiler, and binary scripting platform.",
+      "publisher": "National Security Agency (NSA)",
+      "author": null,
+      "difficulty": "intermediate",
+      "accessType": "free",
+      "language": "en",
+      "estimatedMinutes": 60,
+      "typeMetadata": {
+        "official_website": "https://ghidra-sre.org/",
+        "supported_platforms": ["Windows", "Linux", "macOS"]
+      },
+      "conceptLinks": [
+        {
+          "conceptSlug": "disassembly-and-decompilation-ghidra-x86-x64",
+          "associationType": "primary_reference",
+          "relevanceDescription": "Primary reference for P-Code lifting, struct typing, and x86/ARM decompilation.",
+          "displayOrder": 0
+        },
+        {
+          "conceptSlug": "sinking-dangerous-calls-in-stripped-binaries",
+          "associationType": "supplemental",
+          "relevanceDescription": "Enables backward sink slicing over stripped proprietary binaries.",
+          "displayOrder": 1
+        }
+      ]
+    },
+    {
+      "slug": "yara-official-docs",
+      "wave": "m12.2",
+      "title": "YARA Pattern Matching Engine Documentation",
+      "url": "https://yara.readthedocs.io/",
+      "resourceTypeKey": "tool_reference",
+      "description": "Official manual specifying YARA rule syntax, hexadecimal wildcards, PE/ELF/DotNet/Math entropy modules, and performance tuning cleanly.",
+      "publisher": "YARA / VirusTotal",
+      "author": "Victor M. Alvarez",
+      "difficulty": "beginner",
+      "accessType": "free",
+      "language": "en",
+      "estimatedMinutes": 45,
+      "typeMetadata": {
+        "official_website": "https://virustotal.github.io/yara/",
+        "documentation_url": "https://yara.readthedocs.io/",
+        "supported_platforms": ["Linux", "Windows", "macOS"]
+      },
+      "conceptLinks": [
+        {
+          "conceptSlug": "yara-pattern-matching-and-hunting-rules",
+          "associationType": "primary_reference",
+          "relevanceDescription": "Canonical syntax & PE/ELF module reference for YARA malware signatures.",
+          "displayOrder": 0
+        },
+        {
+          "conceptSlug": "translating-malware-re-to-yara-sigma-and-edr-rules",
+          "associationType": "supplemental",
+          "relevanceDescription": "Bridges static disassembly findings directly into durable YARA rules.",
+          "displayOrder": 1
+        }
+      ]
+    },
+    {
+      "slug": "volatility-foundation-framework",
+      "wave": "m12.2",
+      "title": "Volatility 3 Memory Forensics Foundation",
+      "url": "https://volatilityfoundation.org/",
+      "resourceTypeKey": "tool_reference",
+      "description": "Official portal for the open-source Volatility 3 framework providing RAM carving (`pslist`, `psscan`, `malfind`, `ldrmodules`, `netscan`) across Windows/Linux/macOS.",
+      "publisher": "The Volatility Foundation",
+      "author": null,
+      "difficulty": "intermediate",
+      "accessType": "free",
+      "language": "en",
+      "estimatedMinutes": 60,
+      "typeMetadata": {
+        "official_website": "https://volatilityfoundation.org/",
+        "supported_platforms": ["Linux", "Windows", "macOS"]
+      },
+      "conceptLinks": [
+        {
+          "conceptSlug": "memory-forensics-with-volatility-3",
+          "associationType": "primary_reference",
+          "relevanceDescription": "Industry-standard open toolkit for live physical RAM forensic triage.",
+          "displayOrder": 0
+        },
+        {
+          "conceptSlug": "advanced-ram-analysis-handles-registry-and-netscan",
+          "associationType": "primary_reference",
+          "relevanceDescription": "Provides plugins exposing DKOM hidden processes and unlinked injected DLLs.",
+          "displayOrder": 1
+        }
+      ]
+    },
+    {
+      "slug": "aflplusplus-official",
+      "wave": "m12.2",
+      "title": "AFL++ Coverage-Guided Fuzzer Project",
+      "url": "https://aflplus.plus/",
+      "resourceTypeKey": "tool_reference",
+      "description": "Official AFL++ documentation detailing LLVM persistent harnesses, CmpLog (`Redqueen`), LAF-Intel, QEMU/Frida binary-only modes, and `afl-tmin`.",
+      "publisher": "AFL++ Project",
+      "author": "Marc Heuse et al.",
+      "difficulty": "intermediate",
+      "accessType": "free",
+      "language": "en",
+      "estimatedMinutes": 60,
+      "typeMetadata": {
+        "official_website": "https://aflplus.plus/",
+        "supported_platforms": ["Linux", "macOS", "BSD"]
+      },
+      "conceptLinks": [
+        {
+          "conceptSlug": "coverage-guided-greybox-fuzzing-aflpp-libfuzzer",
+          "associationType": "primary_reference",
+          "relevanceDescription": "Canonical manual for edge-coverage greybox fuzzing & CmpLog bypasses.",
+          "displayOrder": 0
+        },
+        {
+          "conceptSlug": "crash-deduplication-minimizing-and-exploitability-triage",
+          "associationType": "supplemental",
+          "relevanceDescription": "Documents `afl-tmin` and crash corpus minimization pipelines.",
+          "displayOrder": 1
+        }
+      ]
+    },
+    {
+      "slug": "llvm-libfuzzer-docs",
+      "wave": "m12.2",
+      "title": "LLVM libFuzzer In-Process Coverage Fuzzing Manual",
+      "url": "https://llvm.org/docs/LibFuzzer.html",
+      "resourceTypeKey": "official_documentation",
+      "description": "Official LLVM compiler manual explaining `LLVMFuzzerTestOneInput` harnesses, structured mutators, custom dictionaries, and ASan/UBSan SanitizerCoverage linking.",
+      "publisher": "LLVM Project",
+      "author": null,
+      "difficulty": "intermediate",
+      "accessType": "free",
+      "language": "en",
+      "estimatedMinutes": 45,
+      "typeMetadata": { "toolchain": "Clang / LLVM" },
+      "conceptLinks": [
+        {
+          "conceptSlug": "coverage-guided-greybox-fuzzing-aflpp-libfuzzer",
+          "associationType": "primary_reference",
+          "relevanceDescription": "Standard specification for fast persistent in-memory C/C++ fuzz harnesses.",
+          "displayOrder": 0
+        },
+        {
+          "conceptSlug": "continuous-coverage-guided-fuzzing-oss-fuzz",
+          "associationType": "primary_reference",
+          "relevanceDescription": "Underlies OSS-Fuzz automated continuous repository fuzz testing.",
+          "displayOrder": 1
+        }
+      ]
+    },
+    {
+      "slug": "google-oss-fuzz-docs",
+      "wave": "m12.2",
+      "title": "Google OSS-Fuzz Continuous Open-Source Fuzzing Docs",
+      "url": "https://google.github.io/oss-fuzz/",
+      "resourceTypeKey": "official_documentation",
+      "description": "Guide to integrating critical open-source projects into continuous multi-core fuzzing (libFuzzer, AFL++, Centipede) with ClusterFuzz bug auto-filing and 90-day disclosure.",
+      "publisher": "Google",
+      "author": null,
+      "difficulty": "intermediate",
+      "accessType": "free",
+      "language": "en",
+      "estimatedMinutes": 45,
+      "typeMetadata": { "topic": "Continuous Fuzzing" },
+      "conceptLinks": [
+        {
+          "conceptSlug": "continuous-coverage-guided-fuzzing-oss-fuzz",
+          "associationType": "primary_reference",
+          "relevanceDescription": "Real-world architecture scaling sanitizer fuzzing across open-source parsers.",
+          "displayOrder": 0
+        },
+        {
+          "conceptSlug": "building-high-coverage-fuzz-corpora-and-dictionaries",
+          "associationType": "supplemental",
+          "relevanceDescription": "Covers seed dictionaries, ClusterFuzz crash minimization, and fix verification.",
+          "displayOrder": 1
+        }
+      ]
+    },
+    {
+      "slug": "google-syzkaller-kernel-fuzzer",
+      "wave": "m12.2",
+      "title": "Syzkaller Kernel Syscall Fuzzer Repository",
+      "url": "https://github.com/google/syzkaller",
+      "resourceTypeKey": "repository",
+      "description": "Unsupervised coverage-guided kernel fuzzer repository (`syzlang`, KCOV, KASAN, KCSAN, QEMU/KVM snapshots) targeting Linux, FreeBSD, Windows, and Android kernels.",
+      "publisher": "Google",
+      "author": "Dmitry Vyukov et al.",
+      "difficulty": "advanced",
+      "accessType": "free",
+      "language": "en",
+      "estimatedMinutes": 120,
+      "license": "Apache-2.0",
+      "typeMetadata": {
+        "host": "github.com",
+        "owner": "google",
+        "repository_name": "syzkaller",
+        "primary_language": "Go",
+        "default_branch": "master"
+      },
+      "conceptLinks": [
+        {
+          "conceptSlug": "network-protocol-and-ipc-fuzzing-syzkaller",
+          "associationType": "primary_reference",
+          "relevanceDescription": "Primary reference for resource-typed stateful kernel syscall fuzzing.",
+          "displayOrder": 0
+        },
+        {
+          "conceptSlug": "linux-kernel-syzkaller-debugging-and-kasan-triage",
+          "associationType": "primary_reference",
+          "relevanceDescription": "Produces reproducible `.syz` and C kernel UAF/race crash cases.",
+          "displayOrder": 1
+        }
+      ]
+    },
+    {
+      "slug": "ietf-rfc9116-security-txt",
+      "wave": "m12.2",
+      "title": "RFC 9116: A File Format to Aid in Security Vulnerability Disclosure (security.txt)",
+      "url": "https://www.rfc-editor.org/info/rfc9116",
+      "resourceTypeKey": "rfc_document",
+      "description": "IETF standard defining `/.well-known/security.txt` machine-readable fields (`Contact`, `Encryption`, `Expires`, `Policy`) empowering Coordinated Disclosure.",
+      "publisher": "IETF",
+      "author": "Edwin Foudil, Yakov Shafranovich",
+      "difficulty": "beginner",
+      "accessType": "free",
+      "language": "en",
+      "estimatedMinutes": 20,
+      "publicationDate": "2022-04-01",
+      "typeMetadata": { "issuing_organization": "IETF", "standard_identifier": "RFC 9116" },
+      "conceptLinks": [
+        {
+          "conceptSlug": "bug-bounty-programs-triage-and-coordinated-slas",
+          "associationType": "specification",
+          "relevanceDescription": "Canonical RFC standardizing researcher discovery contact metadata.",
+          "displayOrder": 0
+        },
+        {
+          "conceptSlug": "vulnerability-research-lifecycle-and-disclosure",
+          "associationType": "supplemental",
+          "relevanceDescription": "Establishes safe PGP contact conventions for Coordinated Disclosure.",
+          "displayOrder": 1
+        }
+      ]
+    },
+    {
+      "slug": "mitre-cwe-787-oob-write",
+      "wave": "m12.2",
+      "title": "MITRE CWE-787: Out-of-bounds Write",
+      "url": "https://cwe.mitre.org/data/definitions/787.html",
+      "resourceTypeKey": "standard_specification",
+      "description": "Top-ranked CWE entry documenting spatial heap/stack buffer out-of-bounds writes, integer allocation wrap causes, and bounds-safe remediations cleanly.",
+      "publisher": "MITRE Corporation",
+      "author": null,
+      "difficulty": "intermediate",
+      "accessType": "free",
+      "language": "en",
+      "estimatedMinutes": 25,
+      "typeMetadata": { "issuing_organization": "MITRE", "standard_identifier": "CWE-787" },
+      "conceptLinks": [
+        {
+          "conceptSlug": "spatial-and-temporal-memory-safety",
+          "associationType": "specification",
+          "relevanceDescription": "Defines spatial memory-write corruption hazards across C/C++.",
+          "displayOrder": 0
+        },
+        {
+          "conceptSlug": "binary-bug-classes-integers-uaf-and-type-confusion",
+          "associationType": "primary_reference",
+          "relevanceDescription": "Canonical taxonomy entry for spatial out-of-bounds memory defects.",
+          "displayOrder": 1
+        }
+      ]
+    },
+    {
+      "slug": "mitre-cwe-416-use-after-free",
+      "wave": "m12.2",
+      "title": "MITRE CWE-416: Use After Free",
+      "url": "https://cwe.mitre.org/data/definitions/416.html",
+      "resourceTypeKey": "standard_specification",
+      "description": "CWE specification cataloging temporal dangling pointer dereferences post-deallocation, heap spray re-use risks, and ownership/RAII mitigations.",
+      "publisher": "MITRE Corporation",
+      "author": null,
+      "difficulty": "intermediate",
+      "accessType": "free",
+      "language": "en",
+      "estimatedMinutes": 25,
+      "typeMetadata": { "issuing_organization": "MITRE", "standard_identifier": "CWE-416" },
+      "conceptLinks": [
+        {
+          "conceptSlug": "binary-bug-classes-integers-uaf-and-type-confusion",
+          "associationType": "specification",
+          "relevanceDescription": "Canonical taxonomy reference for temporal Use-After-Free flaws.",
+          "displayOrder": 0
+        },
+        {
+          "conceptSlug": "spatial-and-temporal-memory-safety",
+          "associationType": "specification",
+          "relevanceDescription": "Illustrates temporal memory lifetime failures eliminated by Rust ownership/GC.",
+          "displayOrder": 1
+        }
+      ]
+    },
+    {
+      "slug": "nist-fips-203-ml-kem",
+      "wave": "m12.2",
+      "title": "NIST FIPS 203: Module-Lattice-Based Key-Encapsulation Mechanism Standard (ML-KEM)",
+      "url": "https://csrc.nist.gov/pubs/fips/203/final",
+      "resourceTypeKey": "standard_specification",
+      "description": "Final Federal Post-Quantum Cryptography standard specifying ML-KEM-512/768/1024 lattice key encapsulation against quantum computers cleanly.",
+      "publisher": "NIST Computer Security Resource Center",
+      "author": "NIST PQC Standardization Team",
+      "difficulty": "advanced",
+      "accessType": "free",
+      "language": "en",
+      "estimatedMinutes": 90,
+      "publicationDate": "2024-08-13",
+      "typeMetadata": { "issuing_organization": "NIST", "standard_identifier": "FIPS 203" },
+      "conceptLinks": [
+        {
+          "conceptSlug": "post-quantum-cryptography-ml-kem-and-ml-dsa",
+          "associationType": "specification",
+          "relevanceDescription": "Primary standardized post-quantum KEM defeating Harvest-Now-Decrypt-Later.",
+          "displayOrder": 0
+        },
+        {
+          "conceptSlug": "lattice-cryptography-lwe-mlwe-and-ml-kem",
+          "associationType": "specification",
+          "relevanceDescription": "Normative ML-KEM mathematical algorithm, FO transform, and parameter specifications.",
+          "displayOrder": 1
+        }
+      ]
+    },
+    {
+      "slug": "nist-fips-204-ml-dsa",
+      "wave": "m12.2",
+      "title": "NIST FIPS 204: Module-Lattice-Based Digital Signature Standard (ML-DSA)",
+      "url": "https://csrc.nist.gov/pubs/fips/204/final",
+      "resourceTypeKey": "standard_specification",
+      "description": "Final Federal PQC signature specification standardizing ML-DSA-44/65/87 (Dilithium) with Fiat-Shamir with Aborts and hedged signing modes cleanly.",
+      "publisher": "NIST Computer Security Resource Center",
+      "author": "NIST PQC Standardization Team",
+      "difficulty": "advanced",
+      "accessType": "free",
+      "language": "en",
+      "estimatedMinutes": 90,
+      "publicationDate": "2024-08-13",
+      "typeMetadata": { "issuing_organization": "NIST", "standard_identifier": "FIPS 204" },
+      "conceptLinks": [
+        {
+          "conceptSlug": "ml-dsa-fiat-shamir-with-aborts-and-dilithium",
+          "associationType": "specification",
+          "relevanceDescription": "Normative FIPS 204 digital signature parameters and hedged/deterministic signing.",
+          "displayOrder": 0
+        },
+        {
+          "conceptSlug": "post-quantum-cryptography-ml-kem-and-ml-dsa",
+          "associationType": "specification",
+          "relevanceDescription": "Establishes quantum-resistant primary public authentication signatures.",
+          "displayOrder": 1
+        }
+      ]
+    },
+    {
+      "slug": "nist-fips-205-slh-dsa",
+      "wave": "m12.2",
+      "title": "NIST FIPS 205: Stateless Hash-Based Digital Signature Standard (SLH-DSA)",
+      "url": "https://csrc.nist.gov/pubs/fips/205/final",
+      "resourceTypeKey": "standard_specification",
+      "description": "Final conservative post-quantum signature standard (SPHINCS+) relying strictly on hash collision/preimage security without needing stateful leaf tracking.",
+      "publisher": "NIST Computer Security Resource Center",
+      "author": "NIST PQC Standardization Team",
+      "difficulty": "advanced",
+      "accessType": "free",
+      "language": "en",
+      "estimatedMinutes": 75,
+      "publicationDate": "2024-08-13",
+      "typeMetadata": { "issuing_organization": "NIST", "standard_identifier": "FIPS 205" },
+      "conceptLinks": [
+        {
+          "conceptSlug": "stateful-and-stateless-hash-signatures-lms-xmss-slh-dsa",
+          "associationType": "specification",
+          "relevanceDescription": "Normative specification for stateless hash-based signatures avoiding snapshot hazards.",
+          "displayOrder": 0
+        },
+        {
+          "conceptSlug": "post-quantum-cryptography-ml-kem-and-ml-dsa",
+          "associationType": "specification",
+          "relevanceDescription": "Provides conservative hash-based diversity complementing lattice ML-DSA.",
+          "displayOrder": 1
+        }
+      ]
+    },
+    {
+      "slug": "ietf-rfc9180-hpke",
+      "wave": "m12.2",
+      "title": "RFC 9180: Hybrid Public Key Encryption (HPKE)",
+      "url": "https://www.rfc-editor.org/info/rfc9180",
+      "resourceTypeKey": "rfc_document",
+      "description": "IRTF/IETF specification standardizing KEM + KDF + AEAD public-key encryption across Base, PSK, and Auth modes underpinning TLS ECH and OHTTP.",
+      "publisher": "IETF / IRTF",
+      "author": "Richard Barnes, Karthikeyan Bhargavan, Benjamin Lipp, Christopher Wood",
+      "difficulty": "intermediate",
+      "accessType": "free",
+      "language": "en",
+      "estimatedMinutes": 60,
+      "publicationDate": "2022-02-01",
+      "typeMetadata": { "issuing_organization": "IETF", "standard_identifier": "RFC 9180" },
+      "conceptLinks": [
+        {
+          "conceptSlug": "hpke-rfc-9180-and-modern-hybrid-encryption",
+          "associationType": "specification",
+          "relevanceDescription": "Canonical RFC for modern single-shot hybrid encryption replacing custom ECIES.",
+          "displayOrder": 0
+        }
+      ]
+    },
+    {
+      "slug": "ietf-rfc9106-argon2",
+      "wave": "m12.2",
+      "title": "RFC 9106: Argon2 Memory-Hard Function for Password Hashing",
+      "url": "https://www.rfc-editor.org/info/rfc9106",
+      "resourceTypeKey": "rfc_document",
+      "description": "IRTF specification recommending `Argon2id` hybrid data-dependent/independent memory hardness resisting both GPU/ASIC parallelism and side-channels cleanly.",
+      "publisher": "IETF / IRTF",
+      "author": "Alex Biryukov, Daniel Dinu, Dmitry Khovratovich, Simon Josefsson",
+      "difficulty": "intermediate",
+      "accessType": "free",
+      "language": "en",
+      "estimatedMinutes": 45,
+      "publicationDate": "2021-09-01",
+      "typeMetadata": { "issuing_organization": "IETF", "standard_identifier": "RFC 9106" },
+      "conceptLinks": [
+        {
+          "conceptSlug": "password-hashing-argon2id-scrypt-bcrypt-pbkdf2",
+          "associationType": "specification",
+          "relevanceDescription": "Normative RFC establishing Argon2id memory-hard default recommendations.",
+          "displayOrder": 0
+        },
+        {
+          "conceptSlug": "cryptographic-hashes-hmac-hkdf-and-password-kdfs",
+          "associationType": "specification",
+          "relevanceDescription": "Contrasts slow memory-hard KDF construction cleanly against fast digests.",
+          "displayOrder": 1
+        }
+      ]
+    },
+    {
+      "slug": "ietf-rfc8452-aes-gcm-siv",
+      "wave": "m12.2",
+      "title": "RFC 8452: AES-GCM-SIV: Nonce Misuse-Resistant Authenticated Encryption",
+      "url": "https://www.rfc-editor.org/info/rfc8452",
+      "resourceTypeKey": "rfc_document",
+      "description": "IRTF standard specifying deterministic SIV nonce-misuse-resistant authenticated encryption degrading gracefully if 96-bit nonces accidentally repeat cleanly.",
+      "publisher": "IETF / IRTF",
+      "author": "Shay Gueron, Adam Langley, Yehuda Lindell",
+      "difficulty": "advanced",
+      "accessType": "free",
+      "language": "en",
+      "estimatedMinutes": 45,
+      "publicationDate": "2019-04-01",
+      "typeMetadata": { "issuing_organization": "IETF", "standard_identifier": "RFC 8452" },
+      "conceptLinks": [
+        {
+          "conceptSlug": "aes-gcm-siv-xchacha20-and-nonce-hygiene",
+          "associationType": "specification",
+          "relevanceDescription": "Defines AES-GCM-SIV resisting catastrophic authentication-key loss on nonce repeats.",
+          "displayOrder": 0
+        }
+      ]
+    },
+    {
+      "slug": "ietf-rfc8555-acme",
+      "wave": "m12.2",
+      "title": "RFC 8555: Automatic Certificate Management Environment (ACME)",
+      "url": "https://www.rfc-editor.org/info/rfc8555",
+      "resourceTypeKey": "rfc_document",
+      "description": "IETF protocol enabling automated HTTPS domain ownership challenges (`HTTP-01`, `DNS-01`, `TLS-ALPN-01`) and zero-touch X.509 issuance/renewal.",
+      "publisher": "IETF",
+      "author": "Richard Barnes, Jacob Hoffman-Andrews, Daniel McCarney, James Kasten",
+      "difficulty": "intermediate",
+      "accessType": "free",
+      "language": "en",
+      "estimatedMinutes": 60,
+      "publicationDate": "2019-03-01",
+      "typeMetadata": { "issuing_organization": "IETF", "standard_identifier": "RFC 8555" },
+      "conceptLinks": [
+        {
+          "conceptSlug": "acme-protocol-short-lived-certs-and-dns-validation",
+          "associationType": "specification",
+          "relevanceDescription": "Normative protocol powering modern short-lived certificate automation.",
+          "displayOrder": 0
+        },
+        {
+          "conceptSlug": "pki-x509-certificates-ct-logs-and-revocation",
+          "associationType": "supplemental",
+          "relevanceDescription": "Enables sustainable short cert lifetimes reducing reliance on broken OCSP checks.",
+          "displayOrder": 1
+        }
+      ]
+    },
+    {
+      "slug": "signal-protocol-specifications",
+      "wave": "m12.2",
+      "title": "Signal Protocol Technical Documentation (X3DH, PQXDH, & Double Ratchet)",
+      "url": "https://signal.org/docs/",
+      "resourceTypeKey": "official_documentation",
+      "description": "Official Signal cryptographic specifications defining X3DH, Post-Quantum Extended Diffie-Hellman (PQXDH w/ ML-KEM), Double Ratchet, and Sesame.",
+      "publisher": "Signal Messenger",
+      "author": "Moxie Marlinspike, Trevor Perrin, Ehren Kret",
+      "difficulty": "advanced",
+      "accessType": "free",
+      "language": "en",
+      "estimatedMinutes": 90,
+      "typeMetadata": { "protocol": "Signal Protocol / PQXDH" },
+      "conceptLinks": [
+        {
+          "conceptSlug": "end-to-end-encryption-x3dh-and-double-ratchet",
+          "associationType": "specification",
+          "relevanceDescription": "Authoritative E2EE specifications for Forward Secrecy and Post-Compromise Healing.",
+          "displayOrder": 0
+        }
+      ]
+    },
+    {
+      "slug": "owasp-cryptographic-storage-cs",
+      "wave": "m12.2",
+      "title": "OWASP Cryptographic Storage Cheat Sheet",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/Cryptographic_Storage_Cheat_Sheet.html",
+      "resourceTypeKey": "official_documentation",
+      "description": "Practical guidance covering modern AEAD ciphers (`AES-GCM`, `ChaCha20-Poly1305`), CSPRNGs, envelope KMS key management, and avoiding custom/ECB crypto.",
+      "publisher": "OWASP Foundation",
+      "author": null,
+      "difficulty": "beginner",
+      "accessType": "free",
+      "language": "en",
+      "estimatedMinutes": 35,
+      "typeMetadata": { "category": "Cheat Sheet" },
+      "conceptLinks": [
+        {
+          "conceptSlug": "symmetric-ciphers-modes-and-aead-primitives",
+          "associationType": "primary_reference",
+          "relevanceDescription": "Concrete encryption implementation guardrails for engineering teams.",
+          "displayOrder": 0
+        },
+        {
+          "conceptSlug": "csprng-entropy-sources-and-bias-free-generation",
+          "associationType": "primary_reference",
+          "relevanceDescription": "Mandates OS CSPRNG APIs across web and backend runtimes.",
+          "displayOrder": 1
+        }
+      ]
+    },
+    {
+      "slug": "owasp-password-storage-cs",
+      "wave": "m12.2",
+      "title": "OWASP Password Storage Cheat Sheet",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html",
+      "resourceTypeKey": "official_documentation",
+      "description": "Current OWASP recommendations ranking Argon2id (`19 MiB+`), scrypt, bcrypt work factors (`cost >= 10` with 72-byte limit note), and peppering cleanly.",
+      "publisher": "OWASP Foundation",
+      "author": null,
+      "difficulty": "beginner",
+      "accessType": "free",
+      "language": "en",
+      "estimatedMinutes": 30,
+      "typeMetadata": { "category": "Cheat Sheet" },
+      "conceptLinks": [
+        {
+          "conceptSlug": "password-hashing-argon2id-scrypt-bcrypt-pbkdf2",
+          "associationType": "primary_reference",
+          "relevanceDescription": "Primary developer cheat sheet defining current Argon2id parameter baselines.",
+          "displayOrder": 0
+        }
+      ]
+    },
+    {
+      "slug": "ietf-rfc3227-evidence-collection",
+      "wave": "m12.2",
+      "title": "RFC 3227: Guidelines for Evidence Collection and Archiving",
+      "url": "https://www.rfc-editor.org/info/rfc3227",
+      "resourceTypeKey": "rfc_document",
+      "description": "Foundational IETF incident-response guide establishing Order of Volatility, minimizing host system disturbance, hash verification, and Chain of Custody.",
+      "publisher": "IETF",
+      "author": "Dominique Brezinski, Tom Killalea",
+      "difficulty": "beginner",
+      "accessType": "free",
+      "language": "en",
+      "estimatedMinutes": 45,
+      "publicationDate": "2002-02-01",
+      "typeMetadata": {
+        "issuing_organization": "IETF",
+        "standard_identifier": "RFC 3227",
+        "version": "BCP 55"
+      },
+      "conceptLinks": [
+        {
+          "conceptSlug": "digital-evidence-collection-chain-of-custody-and-volatility",
+          "associationType": "specification",
+          "relevanceDescription": "Canonical BCP specifying Order of Volatility and forensic capture discipline.",
+          "displayOrder": 0
+        }
+      ]
+    },
+    {
+      "slug": "nist-sp-800-61r3-incident-response",
+      "wave": "m12.2",
+      "title": "NIST SP 800-61 Rev. 3: Incident Response Recommendations (CSF 2.0 Profile)",
+      "url": "https://csrc.nist.gov/pubs/sp/800/61/r3/final",
+      "resourceTypeKey": "standard_specification",
+      "description": "Updated NIST Incident Response publication aligning enterprise incident lifecycle operations, risk prioritization, containment, and recovery cleanly with CSF 2.0.",
+      "publisher": "NIST Computer Security Resource Center",
+      "author": "Tim Nelson et al.",
+      "difficulty": "beginner",
+      "accessType": "free",
+      "language": "en",
+      "estimatedMinutes": 90,
+      "typeMetadata": {
+        "issuing_organization": "NIST",
+        "standard_identifier": "SP 800-61",
+        "version": "Rev. 3"
+      },
+      "conceptLinks": [
+        {
+          "conceptSlug": "incident-response-lifecycle-nist-sp-800-61r3",
+          "associationType": "specification",
+          "relevanceDescription": "Normative NIST CSF 2.0 Incident Response standard.",
+          "displayOrder": 0
+        }
+      ]
+    },
+    {
+      "slug": "amnesty-mvt-mobile-forensics",
+      "wave": "m12.2",
+      "title": "Mobile Verification Toolkit (MVT) Documentation",
+      "url": "https://docs.mvt.re/",
+      "resourceTypeKey": "tool_reference",
+      "description": "Amnesty Tech forensic toolkit guide for examining iOS encrypted backups, `sysdiagnose`, and Android `adb bugreport` cleanly for commercial spyware IOCs.",
+      "publisher": "Amnesty International Security Lab",
+      "author": "Claudio Guarnieri et al.",
+      "difficulty": "intermediate",
+      "accessType": "free",
+      "language": "en",
+      "estimatedMinutes": 45,
+      "typeMetadata": {
+        "official_website": "https://mvt.re/",
+        "documentation_url": "https://docs.mvt.re/",
+        "supported_platforms": ["macOS", "Linux"]
+      },
+      "conceptLinks": [
+        {
+          "conceptSlug": "mobile-device-compromise-triage-mvt-and-sysdiagnose",
+          "associationType": "primary_reference",
+          "relevanceDescription": "Standard forensic guide for non-invasive iOS/Android compromise artifact extraction.",
+          "displayOrder": 0
+        }
+      ]
+    },
+    {
+      "slug": "oasis-stix-2-1-intro",
+      "wave": "m12.2",
+      "title": "OASIS STIX 2.1 Threat Intelligence Specification & Guide",
+      "url": "https://oasis-open.github.io/cti-documentation/stix/intro",
+      "resourceTypeKey": "standard_specification",
+      "description": "Official OASIS Open specification guide covering STIX Domain Objects (SDO), Observables (SCO), Relationship Objects (SRO), and TAXII sharing.",
+      "publisher": "OASIS Open CTI TC",
+      "author": null,
+      "difficulty": "beginner",
+      "accessType": "free",
+      "language": "en",
+      "estimatedMinutes": 45,
+      "typeMetadata": {
+        "issuing_organization": "OASIS Open",
+        "standard_identifier": "STIX",
+        "version": "2.1"
+      },
+      "conceptLinks": [
+        {
+          "conceptSlug": "stix-2-1-taxii-tlp-and-misp-intelligence-sharing",
+          "associationType": "specification",
+          "relevanceDescription": "Authoritative JSON graph specification for threat intelligence sharing.",
+          "displayOrder": 0
+        }
+      ]
+    },
+    {
+      "slug": "misp-threat-sharing-platform",
+      "wave": "m12.2",
+      "title": "MISP Open Source Threat Intelligence & Sharing Platform",
+      "url": "https://www.misp-project.org/",
+      "resourceTypeKey": "tool_reference",
+      "description": "Official home of MISP detailing automated IOC correlation, decay models, ATT&CK Galaxies, `warninglists`, and distributed CERT/ISAC intelligence feeds.",
+      "publisher": "MISP Project / CIRCL",
+      "author": "Alexandre Dulaunoy, Andras Iklody et al.",
+      "difficulty": "beginner",
+      "accessType": "free",
+      "language": "en",
+      "estimatedMinutes": 45,
+      "typeMetadata": {
+        "official_website": "https://www.misp-project.org/",
+        "supported_platforms": ["Linux", "Docker"]
+      },
+      "conceptLinks": [
+        {
+          "conceptSlug": "misp-taxonomies-galaxies-and-threat-sharing-trust",
+          "associationType": "primary_reference",
+          "relevanceDescription": "Documents MISP correlation, warninglists, and TTL indicator decay.",
+          "displayOrder": 0
+        },
+        {
+          "conceptSlug": "stix-2-1-taxii-tlp-and-misp-intelligence-sharing",
+          "associationType": "supplemental",
+          "relevanceDescription": "Widely deployed open TIP integrating STIX/TAXII and TLP controls.",
+          "displayOrder": 1
+        }
+      ]
+    },
+    {
+      "slug": "nist-privacy-framework-official",
+      "wave": "m12.2",
+      "title": "NIST Privacy Framework: A Tool for Improving Privacy Through Risk Management",
+      "url": "https://www.nist.gov/privacy-framework",
+      "resourceTypeKey": "standard_specification",
+      "description": "Official NIST Privacy Engineering framework defining Identify-P, Govern-P, Control-P, Communicate-P, and Protect-P privacy risk management capabilities.",
+      "publisher": "National Institute of Standards and Technology (NIST)",
+      "author": null,
+      "difficulty": "beginner",
+      "accessType": "free",
+      "language": "en",
+      "estimatedMinutes": 60,
+      "typeMetadata": {
+        "issuing_organization": "NIST",
+        "standard_identifier": "NIST Privacy Framework",
+        "version": "1.0"
+      },
+      "conceptLinks": [
+        {
+          "conceptSlug": "privacy-engineering",
+          "associationType": "specification",
+          "relevanceDescription": "Canonical organizational & technical framework anchoring Privacy Engineering.",
+          "displayOrder": 0
+        },
+        {
+          "conceptSlug": "data-minimization-pseudonymization-and-retention-ttl",
+          "associationType": "specification",
+          "relevanceDescription": "Establishes Data Processing Management and disassociated processing profiles.",
+          "displayOrder": 1
+        }
+      ]
+    },
+    {
+      "slug": "linddun-privacy-threat-modeling",
+      "wave": "m12.2",
+      "title": "LINDDUN Privacy Threat Modeling Methodology",
+      "url": "https://linddun.org/",
+      "resourceTypeKey": "standard_specification",
+      "description": "Formal privacy threat-modeling methodology (KU Leuven Distrinet) systematically evaluating software data flows for Linkability, Identifiability, and Unawareness.",
+      "publisher": "KU Leuven DistriNet / LINDDUN",
+      "author": "Kim Wuyts, Laurens Sion, Wouter Joosen",
+      "difficulty": "intermediate",
+      "accessType": "free",
+      "language": "en",
+      "estimatedMinutes": 60,
+      "typeMetadata": {
+        "issuing_organization": "KU Leuven DistriNet",
+        "standard_identifier": "LINDDUN"
+      },
+      "conceptLinks": [
+        {
+          "conceptSlug": "privacy-threat-modeling-with-linddun",
+          "associationType": "primary_reference",
+          "relevanceDescription": "Official knowledge base and privacy threat trees for LINDDUN.",
+          "displayOrder": 0
+        },
+        {
+          "conceptSlug": "privacy-engineering",
+          "associationType": "primary_reference",
+          "relevanceDescription": "Provides systematic engineering methodology operationalizing Privacy by Design.",
+          "displayOrder": 1
+        }
+      ]
+    },
+    {
+      "slug": "gdpr-official-text-portal",
+      "wave": "m12.2",
+      "title": "GDPR General Data Protection Regulation (Articles & Recitals Reference)",
+      "url": "https://gdpr-info.eu/",
+      "resourceTypeKey": "standard_specification",
+      "description": "Searchable complete reference to EU General Data Protection Regulation Articles 1–99 including Article 25 Data Protection by Design, Article 32 Security, and 72h Breach Rules.",
+      "publisher": "Intersoft Consulting (GDPR Reference)",
+      "author": null,
+      "difficulty": "beginner",
+      "accessType": "free",
+      "language": "en",
+      "estimatedMinutes": 60,
+      "typeMetadata": {
+        "issuing_organization": "European Union",
+        "standard_identifier": "Regulation (EU) 2016/679"
+      },
+      "conceptLinks": [
+        {
+          "conceptSlug": "global-privacy-and-cyber-regulations-gdpr-nis2-dora-hipaa",
+          "associationType": "specification",
+          "relevanceDescription": "Complete indexed reference for GDPR Data Protection by Design (`Art 25`), DPIAs (`Art 35`), and DSAR erasure (`Art 17`).",
+          "displayOrder": 0
+        },
+        {
+          "conceptSlug": "privacy-engineering",
+          "associationType": "supplemental",
+          "relevanceDescription": "Connects statutory Privacy by Design obligations directly to engineering practice.",
+          "displayOrder": 1
+        }
+      ]
+    },
+    {
+      "slug": "nist-sp-800-53r5-controls",
+      "wave": "m12.2",
+      "title": "NIST SP 800-53 Rev. 5: Security and Privacy Controls",
+      "url": "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final",
+      "resourceTypeKey": "standard_specification",
+      "description": "Comprehensive federal catalog integrating security and privacy control families (`AC`, `AU`, `CM`, `IA`, `PT`, `SC`, `SI`, `SR`) across systems cleanly.",
+      "publisher": "NIST Computer Security Resource Center",
+      "author": "Joint Task Force",
+      "difficulty": "intermediate",
+      "accessType": "free",
+      "language": "en",
+      "estimatedMinutes": 120,
+      "typeMetadata": {
+        "issuing_organization": "NIST",
+        "standard_identifier": "SP 800-53",
+        "version": "Rev. 5"
+      },
+      "conceptLinks": [
+        {
+          "conceptSlug": "nist-sp-800-53-control-families-and-inheritance",
+          "associationType": "specification",
+          "relevanceDescription": "Normative catalog of all 20 NIST control families including Privacy (`PT`).",
+          "displayOrder": 0
+        }
+      ]
+    },
+    {
+      "slug": "nist-sp-800-37r2-rmf",
+      "wave": "m12.2",
+      "title": "NIST SP 800-37 Rev. 2: Risk Management Framework (RMF)",
+      "url": "https://csrc.nist.gov/pubs/sp/800/37/r2/final",
+      "resourceTypeKey": "standard_specification",
+      "description": "System lifecycle Risk Management Framework aligning Prepare, Categorize, Select, Implement, Assess, Authorize, and Monitor across enterprise risk.",
+      "publisher": "NIST Computer Security Resource Center",
+      "author": "Joint Task Force",
+      "difficulty": "beginner",
+      "accessType": "free",
+      "language": "en",
+      "estimatedMinutes": 75,
+      "publicationDate": "2018-12-01",
+      "typeMetadata": {
+        "issuing_organization": "NIST",
+        "standard_identifier": "SP 800-37",
+        "version": "Rev. 2"
+      },
+      "conceptLinks": [
+        {
+          "conceptSlug": "cybersecurity-risk-management-fair-and-nist-rmf",
+          "associationType": "specification",
+          "relevanceDescription": "Canonical enterprise risk management lifecycle standard.",
+          "displayOrder": 0
+        }
+      ]
+    },
+    {
+      "slug": "nist-sp-800-88-sanitization",
+      "wave": "m12.2",
+      "title": "NIST SP 800-88 Rev. 1: Guidelines for Media Sanitization",
+      "url": "https://csrc.nist.gov/pubs/sp/800/88/r1/final",
+      "resourceTypeKey": "standard_specification",
+      "description": "Definitive technical standard defining Clear, Purge (ATA/NVMe Cryptographic Erase), and Destroy rules across SSD/flash, magnetic, and cloud storage.",
+      "publisher": "NIST Computer Security Resource Center",
+      "author": "Richard Kissel, Andrew Regenscheid, Matthew Scholl, Kevin Stine",
+      "difficulty": "beginner",
+      "accessType": "free",
+      "language": "en",
+      "estimatedMinutes": 45,
+      "publicationDate": "2014-12-17",
+      "typeMetadata": {
+        "issuing_organization": "NIST",
+        "standard_identifier": "SP 800-88",
+        "version": "Rev. 1"
+      },
+      "conceptLinks": [
+        {
+          "conceptSlug": "secure-media-sanitization-nist-sp-800-88",
+          "associationType": "specification",
+          "relevanceDescription": "Official technical guidance for NVMe purge and cryptographic erasure cleanly.",
+          "displayOrder": 0
+        }
+      ]
+    },
+    {
+      "slug": "nist-ai-rmf-official",
+      "wave": "m12.2",
+      "title": "NIST Artificial Intelligence Risk Management Framework (AI RMF 1.0)",
+      "url": "https://www.nist.gov/itl/ai-risk-management-framework",
+      "resourceTypeKey": "standard_specification",
+      "description": "Authoritative NIST framework organizing trustworthy AI governance across Govern, Map, Measure, and Manage functions cleanly.",
+      "publisher": "NIST Information Technology Laboratory",
+      "author": null,
+      "difficulty": "beginner",
+      "accessType": "free",
+      "language": "en",
+      "estimatedMinutes": 60,
+      "publicationDate": "2023-01-26",
+      "typeMetadata": {
+        "issuing_organization": "NIST",
+        "standard_identifier": "AI 100-1",
+        "version": "1.0"
+      },
+      "conceptLinks": [
+        {
+          "conceptSlug": "ai-governance-nist-ai-rmf-and-eu-ai-act",
+          "associationType": "specification",
+          "relevanceDescription": "Canonical AI risk management baseline covering safety, privacy, and robustness.",
+          "displayOrder": 0
+        }
+      ]
+    },
+    {
+      "slug": "rust-nomicon-unsafe-guide",
+      "wave": "m12.2",
+      "title": "The Rustonomicon: The Dark Arts of Unsafe Rust",
+      "url": "https://doc.rust-lang.org/nomicon/",
+      "resourceTypeKey": "official_documentation",
+      "description": "Official Rust project reference detailing aliasing invariants, FFI boundary rules, uninitialized memory (`MaybeUninit`), Drop Check, and `unsafe` soundness proofs.",
+      "publisher": "The Rust Project",
+      "author": "The Rust Team",
+      "difficulty": "advanced",
+      "accessType": "free",
+      "language": "en",
+      "estimatedMinutes": 180,
+      "typeMetadata": { "language_ecosystem": "Rust" },
+      "conceptLinks": [
+        {
+          "conceptSlug": "rust-ownership-borrow-checker-and-systems-safety",
+          "associationType": "deep_dive",
+          "relevanceDescription": "Clarifies exact Rust ownership guarantees cleanly vs unsafe soundness constraints.",
+          "displayOrder": 0
+        },
+        {
+          "conceptSlug": "researching-ffi-and-unsafe-rust-swift-cgo-bugs",
+          "associationType": "primary_reference",
+          "relevanceDescription": "Essential manual for verifying unsafe Rust FFI slices and UB boundaries cleanly.",
+          "displayOrder": 1
+        }
+      ]
+    },
+    {
+      "slug": "google-style-guides-safe-coding",
+      "wave": "m12.2",
+      "title": "Google Engineering Style & Safety Guides (C++, Go, TypeScript, Python)",
+      "url": "https://google.github.io/styleguide/",
+      "resourceTypeKey": "official_documentation",
+      "description": "Official engineering standards defining safe C++/Go/TypeScript/Python design practices, strict type hygiene, and maintainable modular API design.",
+      "publisher": "Google Open Source",
+      "author": null,
+      "difficulty": "beginner",
+      "accessType": "free",
+      "language": "en",
+      "estimatedMinutes": 60,
+      "typeMetadata": { "topic": "Software Engineering Standards" },
+      "conceptLinks": [
+        {
+          "conceptSlug": "modular-boundaries-dependency-hygiene-and-code-review",
+          "associationType": "supplemental",
+          "relevanceDescription": "Provides concrete engineering readability & modular review criteria cleanly.",
+          "displayOrder": 0
+        },
+        {
+          "conceptSlug": "domain-driven-type-modeling-zod-and-typescript-strict",
+          "associationType": "supplemental",
+          "relevanceDescription": "Guides disciplined strict TypeScript design forbidding lax `any` escapes cleanly.",
+          "displayOrder": 1
+        }
+      ]
+    },
+    {
+      "slug": "owasp-error-handling-cs",
+      "wave": "m12.2",
+      "title": "OWASP Error Handling Cheat Sheet",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/Error_Handling_Cheat_Sheet.html",
+      "resourceTypeKey": "official_documentation",
+      "description": "Best practices keeping stack traces, SQL schemas, and secret config values strictly out of public HTTP error responses while logging traceable correlation IDs cleanly.",
+      "publisher": "OWASP Foundation",
+      "author": null,
+      "difficulty": "beginner",
+      "accessType": "free",
+      "language": "en",
+      "estimatedMinutes": 25,
+      "typeMetadata": { "category": "Cheat Sheet" },
+      "conceptLinks": [
+        {
+          "conceptSlug": "defensive-error-handling-exceptions-and-resilience",
+          "associationType": "primary_reference",
+          "relevanceDescription": "Primary developer cheat sheet for fail-safe exception & stack-trace hygiene.",
+          "displayOrder": 0
+        }
+      ]
+    },
+    {
+      "slug": "owasp-input-validation-cs",
+      "wave": "m12.2",
+      "title": "OWASP Input Validation Cheat Sheet",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/Input_Validation_Cheat_Sheet.html",
+      "resourceTypeKey": "official_documentation",
+      "description": "Core developer guide explaining syntactical vs semantic input validation, allowlist schemas, canonicalization-first checks, and file-upload safety cleanly.",
+      "publisher": "OWASP Foundation",
+      "author": null,
+      "difficulty": "beginner",
+      "accessType": "free",
+      "language": "en",
+      "estimatedMinutes": 35,
+      "typeMetadata": { "category": "Cheat Sheet" },
+      "conceptLinks": [
+        {
+          "conceptSlug": "schema-driven-input-validation-and-allowlisting",
+          "associationType": "primary_reference",
+          "relevanceDescription": "Canonical reference explaining boundary allowlist validation and type enforcement.",
+          "displayOrder": 0
+        }
+      ]
+    },
+    {
+      "slug": "owasp-mfa-cheat-sheet",
+      "wave": "m12.2",
+      "title": "OWASP Multifactor Authentication Cheat Sheet",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/Multifactor_Authentication_Cheat_Sheet.html",
+      "resourceTypeKey": "official_documentation",
+      "description": "Developer checklist addressing MFA enrollment security, recovery flows, WebAuthn FIDO2 assurance, and blocking brute-force OTP spraying.",
+      "publisher": "OWASP Foundation",
+      "author": null,
+      "difficulty": "beginner",
+      "accessType": "free",
+      "language": "en",
+      "estimatedMinutes": 30,
+      "typeMetadata": { "category": "Cheat Sheet" },
+      "conceptLinks": [
+        {
+          "conceptSlug": "fido2-webauthn-and-phishing-resistant-mfa",
+          "associationType": "supplemental",
+          "relevanceDescription": "Covers secure backup codes, MFA recovery safeguards, and factor strength cleanly.",
+          "displayOrder": 0
+        },
+        {
+          "conceptSlug": "secure-account-recovery-and-mfa-reset-flows",
+          "associationType": "primary_reference",
+          "relevanceDescription": "Warns against weak recovery endpoints silently bypassing strong MFA.",
+          "displayOrder": 1
+        }
+      ]
+    },
+    {
+      "slug": "owasp-secure-product-design-cs",
+      "wave": "m12.2",
+      "title": "OWASP Secure Product Design Cheat Sheet",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/Secure_Product_Design_Cheat_Sheet.html",
+      "resourceTypeKey": "official_documentation",
+      "description": "Practical guidance applying Saltzer & Schroeder security design principles cleanly (`least privilege`, `complete mediation`, `fail-safe defaults`, `defense in depth`).",
+      "publisher": "OWASP Foundation",
+      "author": null,
+      "difficulty": "beginner",
+      "accessType": "free",
+      "language": "en",
+      "estimatedMinutes": 30,
+      "typeMetadata": { "category": "Cheat Sheet" },
+      "conceptLinks": [
+        {
+          "conceptSlug": "secure-software-design-principles-saltzer-schroeder",
+          "associationType": "primary_reference",
+          "relevanceDescription": "Maps classic foundational design principles straight onto modern SaaS/API architecture.",
+          "displayOrder": 0
+        },
+        {
+          "conceptSlug": "secure-by-design-paved-roads-and-type-safety",
+          "associationType": "supplemental",
+          "relevanceDescription": "Emphasizes secure-by-default ergonomic abstractions cleanly.",
+          "displayOrder": 1
+        }
+      ]
+    },
+    {
+      "slug": "owasp-mass-assignment-cs",
+      "wave": "m12.2",
+      "title": "OWASP Mass Assignment Cheat Sheet",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/Mass_Assignment_Cheat_Sheet.html",
+      "resourceTypeKey": "official_documentation",
+      "description": "Explicitly decoupling external DTO API input schemas cleanly from database models (`ORM strict pick allowlists`) to defeat object-property injection.",
+      "publisher": "OWASP Foundation",
+      "author": null,
+      "difficulty": "beginner",
+      "accessType": "free",
+      "language": "en",
+      "estimatedMinutes": 25,
+      "typeMetadata": { "category": "Cheat Sheet" },
+      "conceptLinks": [
+        {
+          "conceptSlug": "mass-assignment-and-over-posting",
+          "associationType": "primary_reference",
+          "relevanceDescription": "Authoritative defensive checklist preventing ORM over-posting.",
+          "displayOrder": 0
+        },
+        {
+          "conceptSlug": "schema-driven-input-validation-and-allowlisting",
+          "associationType": "supplemental",
+          "relevanceDescription": "Illustrates explicit DTO boundary parsing over raw ORM binding.",
+          "displayOrder": 1
+        }
+      ]
+    }
+  ]
+}

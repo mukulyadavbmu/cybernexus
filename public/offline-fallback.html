@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0f172a" />
+    <title>Offline — CyberNexus</title>
+    <style>
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: grid;
+        place-items: center;
+        background: #090d16;
+        color: #e2e8f0;
+        font-family:
+          system-ui,
+          -apple-system,
+          Segoe UI,
+          Roboto,
+          sans-serif;
+        padding: 1.5rem;
+      }
+      main {
+        max-width: 32rem;
+        border: 1px solid #1e293b;
+        background: #0f172a;
+        border-radius: 0.75rem;
+        padding: 1.75rem;
+      }
+      h1 {
+        margin-top: 0;
+        font-size: 1.35rem;
+        color: #f8fafc;
+      }
+      p {
+        font-size: 0.92rem;
+        line-height: 1.55;
+        color: #94a3b8;
+      }
+      .actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.75rem;
+        margin-top: 1.25rem;
+      }
+      a {
+        display: inline-block;
+        padding: 0.55rem 0.95rem;
+        border-radius: 0.45rem;
+        font-size: 0.85rem;
+        font-weight: 600;
+        text-decoration: none;
+        border: 1px solid #334155;
+        color: #f8fafc;
+      }
+      a.primary {
+        background: #0284c7;
+        border-color: #0284c7;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>You are currently offline</h1>
+      <p>
+        CyberNexus could not reach the network for this resource. If you have already opened the app
+        shell or saved concepts for offline reading, open your Offline Library or return to the main
+        shell.
+      </p>
+      <p>
+        Authentication, live search, external resource links, and administrative workflows require
+        an active internet connection.
+      </p>
+      <div class="actions">
+        <a href="/offline" class="primary">Open Offline Library</a>
+        <a href="/">Return Home</a>
+      </div>
+    </main>
+  </body>
+</html>

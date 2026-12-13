@@ -1,0 +1,1419 @@
+{
+  "domainSlug": "cloud-and-container-security",
+  "wave": "m12.2",
+  "concepts": [
+    {
+      "canonicalId": "CNX:CLD:SHARED-RESP",
+      "slug": "cloud-shared-responsibility-and-control-plane",
+      "name": "Cloud Shared Responsibility and Control Plane Boundaries",
+      "parentSlug": null,
+      "shortDescription": "Partitioning security ownership across IaaS, PaaS, and SaaS tiers while defending the cloud IAM/API control plane as the new perimeter.",
+      "secondaryDomainSlugs": ["governance-risk-and-compliance", "identity-and-access-security"],
+      "difficulty": "beginner",
+      "estimatedMinutes": 40,
+      "aliases": [{ "alias": "Shared Responsibility Model", "aliasType": "common_term" }],
+      "revision": {
+        "title": "Cloud Shared Responsibility and Control Plane Boundaries",
+        "summary": "Cloud providers secure hardware, hypervisors, and facility operations (security OF the cloud), while customers govern IAM, data, network configs, and workloads (security IN the cloud).",
+        "bodyMarkdown": "Unlike legacy perimeter data centers, every cloud resource (`S3`, `IAM`, `EC2`, `Cloud SQL`) is provisioned via HTTPS REST control-plane APIs authenticated by IAM tokens.\n\nCompromising a single over-privileged IAM role or leaked terraform state compromises workloads cleanly without ever scanning an IP port—making control-plane governance paramount across IaaS, PaaS, and SaaS.",
+        "learningObjectives": [
+          "Map provider vs customer obligations across IaaS, managed Kubernetes, Serverless, and SaaS.",
+          "Secure the cloud management control plane independently from workload VPC data planes."
+        ],
+        "sections": [
+          {
+            "id": "iaas-paas-saas",
+            "heading": "Responsibility Shift Across Tiers",
+            "bodyMarkdown": "In IaaS (VMs), customers patch guest OS kernels and firewall rules; in managed PaaS (RDS, Cloud Run), providers patch host kernels while customers own IAM grants, DB TLS, and app code.",
+            "order": 0
+          },
+          {
+            "id": "control-plane-attacks",
+            "heading": "Defending the Cloud API Perimeter",
+            "bodyMarkdown": "Guard organization roots, enforce MFA + SCP/Org Policies, monitor CloudTrail/Audit Logs, and deny public S3/blob ACLs account-wide.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:CLD:CLOUD-IAM",
+      "slug": "cloud-iam-policies-roles-and-imds",
+      "name": "Cloud IAM Policies, AssumeRole, and Workload Identity",
+      "parentSlug": "cloud-shared-responsibility-and-control-plane",
+      "shortDescription": "Evaluation of explicit Allow/Deny/SCP/Permission Boundaries, short-lived STS role assumption, and eliminating static access keys via workload federation.",
+      "secondaryDomainSlugs": ["identity-and-access-security"],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 45,
+      "aliases": [{ "alias": "Cloud IAM", "aliasType": "common_term" }],
+      "revision": {
+        "title": "Cloud IAM Policies, AssumeRole, and Workload Identity",
+        "summary": "Cloud IAM evaluates explicit Denies first across Organization SCPs, resource policies, session policies, and identity policies—making minimal `PassRole`/wildcard scoping essential.",
+        "bodyMarkdown": "In AWS, Azure RBAC, and GCP IAM, **one explicit `Deny` overrides every `Allow`**. Attackers escalate privileges inside compromised accounts using permissions like `iam:PassRole` paired with compute launch (`ec2:RunInstances`), `iam:CreatePolicyVersion`, or `sts:AssumeRole` chains.\n\nEnforce AWS IMDSv2 (`HttpTokens=required`), Service Control Policies preventing cloud-trail disabling, and workload OIDC federation cleanly.",
+        "learningObjectives": [
+          "Trace AWS/GCP IAM evaluation precedence cleanly across explicit Deny, SCP, Boundary, and Identity policies.",
+          "Detect privilege escalation combinations such as unconstrained `iam:PassRole` + compute execution."
+        ],
+        "sections": [
+          {
+            "id": "evaluation-order",
+            "heading": "IAM Evaluation Precedence",
+            "bodyMarkdown": "An action succeeds only if authorized across Org SCP AND Permission Boundary (when attached) AND Identity/Resource policy with zero matching explicit Denies.",
+            "order": 0
+          },
+          {
+            "id": "imdsv2",
+            "heading": "Enforcing IMDSv2 Session Binding",
+            "bodyMarkdown": "IMDSv2 requires an initial `PUT` token request with custom headers (`X-aws-ec2-metadata-token-ttl-seconds`) blocked cleanly by SSRF HTTP GET bugs and reverse proxy `X-Forwarded-For` drops.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:CLD:ORG-GUARDRAILS",
+      "slug": "multi-account-landing-zones-and-scps",
+      "name": "Multi-Account Landing Zones and Organization Guardrails",
+      "parentSlug": "cloud-shared-responsibility-and-control-plane",
+      "shortDescription": "Isolating prod, staging, sandbox, and centralized security/log-archive accounts behind immutable Organization SCPs/Org Policies.",
+      "secondaryDomainSlugs": [
+        "governance-risk-and-compliance",
+        "defensive-security-and-blue-teaming"
+      ],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 35,
+      "aliases": [{ "alias": "Cloud Landing Zone", "aliasType": "common_term" }],
+      "revision": {
+        "title": "Multi-Account Landing Zones and Organization Guardrails",
+        "summary": "Multi-account segregation caps blast radius cleanly while centralized Audit/Log Archive accounts protect forensic CloudTrail records from compromised workload admins.",
+        "bodyMarkdown": "Running development, production, and security tooling inside a single shared cloud account allows a dev container breach to enumerate or disrupt production databases. Organization hierarchies isolate blast radiuses per account and enforce preventative guardrails (`Deny public buckets`, `Deny leaving Organization`, `Deny disabling CloudTrail`, `Restrict approved regions`).",
+        "learningObjectives": [
+          "Design centralized Security Tooling & immutable Log Archive accounts cleanly.",
+          "Author non-overridable preventative guardrails via AWS SCPs or GCP Org Policies."
+        ],
+        "sections": [
+          {
+            "id": "log-archive",
+            "heading": "Tamper-Proof Security Log Accounts",
+            "bodyMarkdown": "Ship CloudTrail, VPC Flow Logs, and DNS logs into a dedicated S3 Object-Lock account unreadable/undeletable by workload account admins.",
+            "order": 0
+          },
+          {
+            "id": "scp-baselines",
+            "heading": "Baseline Preventive SCPs",
+            "bodyMarkdown": "Deny root user keys/actions, enforce IMDSv2, deny unencrypted KMS-absent storage volumes, and cap geographic regions cleanly.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:CLD:CONTAINER-ARCH",
+      "slug": "container-runtime-security-and-isolation",
+      "name": "Container Runtime Architecture and Isolation",
+      "parentSlug": null,
+      "shortDescription": "OCI image layers, containerd/runc isolation via namespaces/cgroups/seccomp/LSM, rootless runtimes, and socket/capability escapes.",
+      "secondaryDomainSlugs": ["operating-systems-internals"],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 45,
+      "aliases": [{ "alias": "Docker and OCI Security", "aliasType": "common_term" }],
+      "revision": {
+        "title": "Container Runtime Architecture and Isolation",
+        "summary": "Secure container runtimes drop all unneeded capabilities, disallow `--privileged`, block docker.sock mounts, run non-root UIDs, and pair seccomp with read-only rootfs.",
+        "bodyMarkdown": "Containers execute directly over the shared host Linux kernel. Running containers with `--privileged`, mounting `/var/run/docker.sock`, adding `CAP_SYS_ADMIN`, or granting host PID/network namespaces hands attackers trivial host takeover.\n\nHarden workloads with **rootless images (`USER 65532`)**, **`--read-only` root filesystem**, **`--cap-drop=ALL`**, minimal distroless/chainguard bases, and verified seccomp/AppArmor profiles.",
+        "learningObjectives": [
+          "Eliminate critical container breakout misconfigurations (`--privileged`, `docker.sock`, dangerous caps).",
+          "Build minimal distroless multi-stage OCI images pinned cleanly by immutable SHA-256 digests."
+        ],
+        "sections": [
+          {
+            "id": "image-hardening",
+            "heading": "Distroless Multi-Stage Image Builds",
+            "bodyMarkdown": "Strip shells, curl, package managers, and compilers from final runtime layers, compiling inside builder stages and copying only static binaries cleanly.",
+            "order": 0
+          },
+          {
+            "id": "runtime-sandboxing",
+            "heading": "gVisor and Kata MicroVM Runtimes",
+            "bodyMarkdown": "For running untrusted third-party code cleanly, gVisor intercepts syscalls in a Go user-space kernel while Kata isolates workloads inside dedicated KVM microVMs.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:CLD:IMAGE-SIGNING",
+      "slug": "oci-image-scanning-sbom-and-signing",
+      "name": "Container Image Scanning, Digest Pinning, and Cosign",
+      "parentSlug": "container-runtime-security-and-isolation",
+      "shortDescription": "Validating OCI container layers via Trivy vulnerability/secret scans, `@sha256:` pinning, and Sigstore/Cosign admission signatures.",
+      "secondaryDomainSlugs": ["application-security-engineering"],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 35,
+      "aliases": [{ "alias": "Container Signing", "aliasType": "common_term" }],
+      "revision": {
+        "title": "Container Image Scanning, Digest Pinning, and Cosign",
+        "summary": "Mutable image tags like `:latest` fail provenance; pin `@sha256` immutable digests signed cleanly via Sigstore Cosign and verified at cluster admission.",
+        "bodyMarkdown": "Tags (`node:22-alpine`) are mutable pointers that registries can overwrite silently. Production deployments pin immutable OCI manifest digests (`@sha256:...`), scan layers for OS/language CVEs and leaked build secrets before push, and enforce cryptographic signature admission policies via Kyverno/OPA Gatekeeper.",
+        "learningObjectives": [
+          "Audit Dockerfile layers safely so deleted build secrets never survive inside intermediate OCI layers.",
+          "Sign and verify OCI container digests cryptographically via Sigstore Cosign."
+        ],
+        "sections": [
+          {
+            "id": "layer-secrets",
+            "heading": "Intermediate Layer Secret Exposure",
+            "bodyMarkdown": "Copying `.env` or SSH keys in one `RUN` layer and deleting them in the next leaves secrets readable in image history (`docker history` / `tar` extraction); mount secrets strictly with `RUN --mount=type=secret`.",
+            "order": 0
+          },
+          {
+            "id": "cosign-verify",
+            "heading": "Keyless OIDC Signing With Cosign",
+            "bodyMarkdown": "Fulcio + Rekor issue short-lived certificate bindings tied cleanly to verified CI workflow OIDC identities.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:CLD:KUBERNETES-SEC",
+      "slug": "kubernetes-cluster-and-control-plane-security",
+      "name": "Kubernetes Cluster and Control Plane Security",
+      "parentSlug": null,
+      "shortDescription": "Hardening kube-apiserver, etcd encryption at rest, Kubernetes RBAC, Pod Security Standards, and NetworkPolicies.",
+      "secondaryDomainSlugs": [
+        "defensive-security-and-blue-teaming",
+        "identity-and-access-security"
+      ],
+      "difficulty": "advanced",
+      "estimatedMinutes": 50,
+      "aliases": [{ "alias": "Kubernetes Security", "aliasType": "common_term" }],
+      "revision": {
+        "title": "Kubernetes Cluster and Control Plane Security",
+        "summary": "Kubernetes security combines authenticated API server TLS/RBAC, encrypted etcd Secrets, restricted Pod Security Standards (`restricted`), and default-deny NetworkPolicies.",
+        "bodyMarkdown": "In Kubernetes, **`etcd` holds every Secret, ServiceAccount token, and cluster object**—making direct unencrypted access to etcd port `2379` equivalent to complete cluster admin compromise.\n\nDefense in depth enforces KMS/AES-GCM encryption at rest in `etcd`, disabling anonymous API auth, strictly limiting `cluster-admin` / wildcard `pods/exec` RBAC grants, enforcing `Pod Security Standards (Restricted)` at namespaces, and blocking flat all-pod traffic via `NetworkPolicy`.",
+        "learningObjectives": [
+          "Lock down `kube-apiserver`, `kubelet` webhook authentication, and `etcd` KMS envelope encryption.",
+          "Audit risky Kubernetes RBAC verbs (`escalate`, `bind`, `impersonate`, `create pods`, `secrets get`)."
+        ],
+        "sections": [
+          {
+            "id": "k8s-rbac-risks",
+            "heading": "Hidden RBAC Escalation Paths",
+            "bodyMarkdown": "Permissions to create pods in a namespace possessing a high-privilege ServiceAccount, or `secrets` read access cluster-wide, yield cluster compromise cleanly.",
+            "order": 0
+          },
+          {
+            "id": "kubelet-hardening",
+            "heading": "Securing Node Kubelet Endpoints",
+            "bodyMarkdown": "Disable read-only unauthenticated kubelet port `10255` and enforce `Webhook` authorization mode over `AlwaysAllow` cleanly.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:CLD:K8S-POD-SECURITY",
+      "slug": "kubernetes-pod-security-and-network-policies",
+      "name": "Kubernetes Pod Security Standards and NetworkPolicies",
+      "parentSlug": "kubernetes-cluster-and-control-plane-security",
+      "shortDescription": "Enforcing Restricted Pod Security Admission, `automountServiceAccountToken: false`, and CNI Layer-3/4/7 NetworkPolicies.",
+      "secondaryDomainSlugs": ["networking-and-network-security"],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 35,
+      "aliases": [{ "alias": "Kubernetes NetworkPolicy", "aliasType": "common_term" }],
+      "revision": {
+        "title": "Kubernetes Pod Security Standards and NetworkPolicies",
+        "summary": "Default Kubernetes namespaces allow open pod-to-pod traffic and auto-mount tokens; Restricted PSS and CNI NetworkPolicies lock workloads into zero-trust isolation.",
+        "bodyMarkdown": "Applying the `pod-security.kubernetes.io/enforce: restricted` label mandates `runAsNonRoot: true`, `allowPrivilegeEscalation: false`, `seccompProfile: RuntimeDefault`, and drops `ALL` capabilities. Pairing pods with default-deny ingress/egress **NetworkPolicies** (enforced by CNI plugins like Cilium or Calico—not basic kubenet) isolates databases and blocks IMDS calls cleanly.",
+        "learningObjectives": [
+          "Configure Restricted Pod Security Admission labels and `automountServiceAccountToken: false`.",
+          "Write default-deny Kubernetes ingress and egress NetworkPolicies cleanly."
+        ],
+        "sections": [
+          {
+            "id": "sa-tokens",
+            "heading": "ServiceAccount Token Hygiene",
+            "bodyMarkdown": "Disable auto-mounting tokens where pods do not query the Kubernetes API, and rely exclusively on time-bound projected `TokenRequest` tokens.",
+            "order": 0
+          },
+          {
+            "id": "egress-imds",
+            "heading": "Blocking Pod-to-IMDS Egress",
+            "bodyMarkdown": "Explicitly deny egress to `169.254.169.254/32` inside CNI NetworkPolicies alongside cloud host firewall enforcement.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:CLD:K8S-ADMISSION",
+      "slug": "kubernetes-admission-controllers-and-policy-as-code",
+      "name": "Admission Controllers, OPA Gatekeeper, and Kyverno",
+      "parentSlug": "kubernetes-cluster-and-control-plane-security",
+      "shortDescription": "Validating and mutating admission webhooks enforcing cluster-wide security policies cleanly before resources persist into etcd.",
+      "secondaryDomainSlugs": ["governance-risk-and-compliance"],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 30,
+      "aliases": [{ "alias": "Policy-as-Code", "aliasType": "common_term" }],
+      "revision": {
+        "title": "Admission Controllers, OPA Gatekeeper, and Kyverno",
+        "summary": "Admission webhooks act as cluster gatekeepers, rejecting unsafe manifests lacking digests, limits, or allowed registries before etcd persistence.",
+        "bodyMarkdown": "Built-in `ValidatingAdmissionPolicy` (CEL) alongside Kyverno and OPA Gatekeeper verify every `kubectl apply` or GitOps sync cleanly at `kube-apiserver` admission—forbidding hostPath mounts, external LoadBalancers, unsigned images, or unapproved namespaces consistently.",
+        "learningObjectives": [
+          "Distinguish mutating vs validating admission phases cleanly.",
+          "Handle webhook failure policies (`Fail` vs `Ignore`) without causing control-plane deadlocks on `kube-system`."
+        ],
+        "sections": [
+          {
+            "id": "namespace-exclusions",
+            "heading": "Safe Webhook Failure Scopes",
+            "bodyMarkdown": "Exclude `kube-system` cleanly from heavy remote admission loops so cluster node recovery never blocks if policy webhook pods restart.",
+            "order": 0
+          },
+          {
+            "id": "cel-native",
+            "heading": "Native CEL ValidatingAdmissionPolicy",
+            "bodyMarkdown": "Modern Kubernetes runs lightweight CEL rules directly inside `kube-apiserver`, eliminating external webhook latency for common invariants.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:CLD:IAC-SECURITY",
+      "slug": "infrastructure-as-code-iac-security",
+      "name": "Infrastructure-as-Code (IaC) Security and State Protection",
+      "parentSlug": null,
+      "shortDescription": "Securing Terraform/OpenTofu/Bicep/CloudFormation configs with Checkov/Trivy scans, encrypted state backends, and drift detection.",
+      "secondaryDomainSlugs": [
+        "application-security-engineering",
+        "defensive-security-and-blue-teaming"
+      ],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 40,
+      "aliases": [{ "alias": "IaC Security", "aliasType": "common_term" }],
+      "revision": {
+        "title": "Infrastructure-as-Code (IaC) Security and State Protection",
+        "summary": "IaC empowers deterministic security templates—provided `terraform.tfstate` secrets stay encrypted behind tight IAM and PR plans undergo automated policy checks.",
+        "bodyMarkdown": "Terraform state files often store initial DB master passwords, TLS private keys, and resource outputs **in plaintext JSON inside remote backends**. Protect state buckets with strict KMS encryption, versioning, access logging, and limited CI apply roles.\n\nValidate pull requests automatically via Checkov, Trivy config, and `terraform plan` previews gated by peer approval.",
+        "learningObjectives": [
+          "Harden remote IaC state buckets (`tfstate`) against unauthorized reads and secret leakage.",
+          "Scan Terraform/CloudFormation templates pre-merge against insecure `0.0.0.0/0` rules and missing encryption."
+        ],
+        "sections": [
+          {
+            "id": "state-secrets",
+            "heading": "Why State Files Are High-Value Secrets",
+            "bodyMarkdown": "Never commit `.tfstate` to git; use remote state backends with strict least-privilege IAM decoupled from normal developers.",
+            "order": 0
+          },
+          {
+            "id": "drift-checks",
+            "heading": "Scheduled Drift Detection",
+            "bodyMarkdown": "Detect manual out-of-band console security-group changes continuously via scheduled `plan` diffing and CloudTrail alerts.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:CLD:CLOUD-NETWORKING",
+      "slug": "cloud-vpc-segmentation-privatelink-and-egress",
+      "name": "Cloud VPC Architecture, PrivateLink, and Egress Control",
+      "parentSlug": null,
+      "shortDescription": "Isolated private subnets, stateful Security Groups vs stateless NACLs, VPC Flow Logs, PrivateLink endpoints, and egress proxies.",
+      "secondaryDomainSlugs": ["networking-and-network-security"],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 40,
+      "aliases": [{ "alias": "Cloud Networking Security", "aliasType": "common_term" }],
+      "revision": {
+        "title": "Cloud VPC Architecture, PrivateLink, and Egress Control",
+        "summary": "Keep databases and internal services inside non-public subnets connected to managed cloud APIs privately via VPC Endpoints/PrivateLink.",
+        "bodyMarkdown": "Modern cloud workloads avoid assigning public IPv4 addresses to backend instances or databases. Traffic routes through edge load balancers/WAFs into private compute subnets accessing S3/KMS/Secrets Manager strictly over **VPC Interface Endpoints / PrivateLink** governed by endpoint policies.",
+        "learningObjectives": [
+          "Distinguish stateful Security Groups cleanly from stateless subnet Network ACLs.",
+          "Lock VPC Endpoint Policies to approved bucket/org ARNs to stop data exfiltration to attacker AWS accounts."
+        ],
+        "sections": [
+          {
+            "id": "endpoint-exfil",
+            "heading": "VPC Endpoint Exfiltration Guardrails",
+            "bodyMarkdown": "Without an S3/Storage VPC Endpoint Policy restricting `aws:PrincipalOrgID` or `aws:ResourceAccount`, malware inside a private VPC can still upload stolen data to external S3 buckets via the provider gateway!",
+            "order": 0
+          },
+          {
+            "id": "flow-logs",
+            "heading": "VPC Flow Logs & DNS Query Logs",
+            "bodyMarkdown": "Enable centralized VPC Flow Logs and Route53 Resolver DNS Query Logging cleanly to spot C2 beaconing.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:CLD:SERVERLESS-SEC",
+      "slug": "serverless-and-faas-security-architecture",
+      "name": "Serverless Function (FaaS) and Event-Driven Security",
+      "parentSlug": null,
+      "shortDescription": "Mitigating event-injection (`S3/SQS/SNS` triggers), execution-role scoping, `/tmp` persistence across warm invocations, and cold-start secrets.",
+      "secondaryDomainSlugs": ["application-security-engineering", "web-and-api-security"],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 30,
+      "aliases": [{ "alias": "Serverless Security", "aliasType": "common_term" }],
+      "revision": {
+        "title": "Serverless Function (FaaS) and Event-Driven Security",
+        "summary": "FaaS shifts OS patching to providers cleanly yet concentrates risk onto per-function IAM roles, untrusted asynchronous event triggers, and warm sandbox reuse.",
+        "bodyMarkdown": "Functions invoked via S3 object uploads, Kafka/SQS queues, or API Gateway still process untrusted payloads (filenames containing shell/SQL payloads, oversized nested JSON). Assign each Lambda/Cloud Function its own minimal IAM role, purge ephemeral `/tmp` state per invocation, and verify event schema strictly.",
+        "learningObjectives": [
+          "Validate asynchronous event payloads (S3 keys, SQS bodies) cleanly as untrusted user input.",
+          "Eliminate wildcard shared execution roles across serverless microservices."
+        ],
+        "sections": [
+          {
+            "id": "warm-container",
+            "heading": "Warm Sandbox State Leakage",
+            "bodyMarkdown": "Never cache user-specific temporary files in `/tmp` or mutable globals across warm FaaS invocations.",
+            "order": 0
+          },
+          {
+            "id": "resource-quotas",
+            "heading": "Concurrency Caps & Financial DoS",
+            "bodyMarkdown": "Configure reserved concurrency limits cleanly so recursive event loops or flood traffic cannot exhaust account limits.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:CLD:CLOUD-STORAGE",
+      "slug": "cloud-object-storage-and-kms-encryption",
+      "name": "Object Storage Access Control, KMS, and Ransomware Resilience",
+      "parentSlug": null,
+      "shortDescription": "Account-level Public Access Block, Bucket Policies vs legacy ACLs, SSE-KMS key policies, and S3 Object Lock WORM immutability.",
+      "secondaryDomainSlugs": [
+        "cryptography-and-post-quantum-cryptography",
+        "digital-forensics-and-incident-response"
+      ],
+      "difficulty": "beginner",
+      "estimatedMinutes": 35,
+      "aliases": [{ "alias": "Cloud Storage Security", "aliasType": "common_term" }],
+      "revision": {
+        "title": "Object Storage Access Control, KMS, and Ransomware Resilience",
+        "summary": "Cloud storage protection combines Account Public Access Blocks, KMS customer-managed key isolation, TLS-only bucket policies, and WORM Object Lock against cloud ransomware.",
+        "bodyMarkdown": "Misconfigured S3 buckets and Azure Blob containers remain leading causes of data leaks. Enforce **Account-Wide Block Public Access**, disable legacy ACLs (`BucketOwnerEnforced`), require `aws:SecureTransport: true`, and protect critical backups behind **Object Lock (Compliance WORM)** plus dedicated KMS key separation against cloud-ransomware `kms:ScheduleKeyDeletion` sabotage.",
+        "learningObjectives": [
+          "Apply Account Public Access Blocks, TLS-only bucket conditions, and Server Access Logging.",
+          "Design immutable WORM backup buckets resistant even to compromised admin API keys."
+        ],
+        "sections": [
+          {
+            "id": "kms-defense",
+            "heading": "Key Policies & Cross-Account Protection",
+            "bodyMarkdown": "Use dedicated KMS CMK key policies cleanly so S3 reads require both IAM permission and KMS `Decrypt` authorization.",
+            "order": 0
+          },
+          {
+            "id": "worm-backups",
+            "heading": "Combating Cloud Storage Ransomware",
+            "bodyMarkdown": "Attackers with admin credentials delete backups or re-encrypt objects under external KMS keys—Compliance-mode Object Lock prevents deletion or overwriting until retention expires.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:CLD:CSPM-CDR",
+      "slug": "cspm-cwpp-and-cloud-detection-response",
+      "name": "CSPM, CWPP, and Cloud Detection & Response (CDR)",
+      "parentSlug": null,
+      "shortDescription": "Continuous multi-cloud configuration posture scanning (`CSPM`), runtime agent/eBPF workload defense (`CWPP`), and CloudTrail anomaly hunting.",
+      "secondaryDomainSlugs": ["defensive-security-and-blue-teaming"],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 35,
+      "aliases": [
+        { "alias": "CSPM", "aliasType": "acronym" },
+        { "alias": "CNAPP", "aliasType": "acronym" }
+      ],
+      "revision": {
+        "title": "CSPM, CWPP, and Cloud Detection & Response (CDR)",
+        "summary": "CNAPP platforms unify graph attack-path analysis (CSPM), agentless snapshot/container scanning, and real-time API/eBPF runtime detection (CDR).",
+        "bodyMarkdown": "Static vulnerability lists overwhelm teams with false urgency. Modern CNAPP prioritizes **toxic combinations**—such as an internet-exposed container with a known RCE CVE **and** an overly broad IAM role granting secret access—pairing posture graphs cleanly with real-time CloudTrail/K8s Audit/eBPF detection.",
+        "learningObjectives": [
+          "Prioritize cloud risks using toxic-combination attack path analysis rather than flat CVSS counts.",
+          "Detect high-confidence CloudTrail persistence signals cleanly (`CreateAccessKey`, `PutBucketPolicy`, `StopLogging`)."
+        ],
+        "sections": [
+          {
+            "id": "toxic-paths",
+            "heading": "Attack Path Prioritization",
+            "bodyMarkdown": "Fixing public ingress or removing unnecessary IAM secret-read permissions severs entire attack chains faster than patching isolated low-exposure packages.",
+            "order": 0
+          },
+          {
+            "id": "cdr-signals",
+            "heading": "Critical Control-Plane Alerts",
+            "bodyMarkdown": "Alert immediately on impossible IAM sessions, new access keys on root/CI roles, snapshot public shares, and logging tampering.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:CLD:IMDSV2-SSRF",
+      "slug": "ec2-imdsv2-and-cloud-metadata-protection",
+      "name": "Cloud Instance Metadata Hardening (IMDSv2 & Azure/GCP)",
+      "parentSlug": "cloud-iam-policies-roles-and-imds",
+      "shortDescription": "Requiring session headers (`IMDSv2`), hop-limit `= 1` for containers, `Metadata-Flavor: Google`, and blocking `169.254.169.254`.",
+      "secondaryDomainSlugs": ["web-and-api-security", "offensive-security-and-red-teaming"],
+      "difficulty": "beginner",
+      "estimatedMinutes": 30,
+      "aliases": [{ "alias": "IMDSv2", "aliasType": "common_term" }],
+      "revision": {
+        "title": "Cloud Instance Metadata Hardening (IMDSv2 & Azure/GCP)",
+        "summary": "IMDSv2 session tokens plus `http_put_response_hop_limit = 1` neutralize classical web-to-cloud SSRF credential harvesting.",
+        "bodyMarkdown": "On older IMDSv1 instances, any unauthenticated `GET http://169.254.169.254/latest/meta-data/iam/security-credentials/` SSRF vulnerability directly leaks short-lived IAM role keys cleanly! Enforcing **IMDSv2 (`HttpTokens=required`)** demands a `PUT` token request rejected by standard GET SSRFs—while `HttpPutResponseHopLimit=1` prevents bridge-mode Docker/Kubernetes pods cleanly from reaching host IMDS.",
+        "learningObjectives": [
+          "Configure `HttpTokens=required` and `HttpPutResponseHopLimit=1` consistently in instance templates.",
+          "Contrast AWS IMDSv2 session tokens with GCP `Metadata-Flavor: Google` and Azure `Metadata: true` headers."
+        ],
+        "sections": [
+          {
+            "id": "hop-limit",
+            "heading": "Why Container Workloads Require Hop Limit 1",
+            "bodyMarkdown": "NAT/bridge packets routed through container virtual NICs decrement TTL by 1—blocking `hop-limit=1` IMDS responses cleanly.",
+            "order": 0
+          },
+          {
+            "id": "ecs-irsa",
+            "heading": "Scoped Workload Credentials (IRSA / Pod Identity)",
+            "bodyMarkdown": "Assign fine-grained per-pod identities via OIDC/IRSA instead of letting every pod on a Kubernetes worker node inherit massive instance-profile privileges.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:CLD:WORKLOAD-FEDERATION",
+      "slug": "cloud-oidc-workload-identity-federation",
+      "name": "Workload Identity Federation (IRSA, Pod Identity, GKE WIF)",
+      "parentSlug": "cloud-iam-policies-roles-and-imds",
+      "shortDescription": "Exchanging signed OIDC JWT assertions cleanly for temporary STS tokens across Kubernetes, GitHub Actions, and multi-cloud runners.",
+      "secondaryDomainSlugs": ["identity-and-access-security"],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 35,
+      "aliases": [{ "alias": "IRSA", "aliasType": "acronym" }],
+      "revision": {
+        "title": "Workload Identity Federation (IRSA, Pod Identity, GKE WIF)",
+        "summary": "Workload Identity Federation completely replaces static AWS_ACCESS_KEY_ID/GCP JSON keyfiles with bound short-lived OIDC token exchanges.",
+        "bodyMarkdown": "Long-lived JSON service-account private keys or static IAM access keys remain primary breach accelerants. OIDC trust policies validate `sub` claims strictly (`repo:org/app:ref:refs/heads/main`, `system:serviceaccount:prod:api`), scoping trust uniquely per workload.",
+        "learningObjectives": [
+          "Eliminate long-lived IAM user keys and GCP service-account key JSON downloads.",
+          "Author non-wildcard `sub` and `aud` trust conditions preventing cross-repo/cross-namespace spoofing."
+        ],
+        "sections": [
+          {
+            "id": "sub-wildcard-trap",
+            "heading": "Beware Overly Broad OIDC `sub` Claims",
+            "bodyMarkdown": "Trusting `*` cleanly across an entire GitHub organization allows any unprivileged test repo fork to assume production deploy roles!",
+            "order": 0
+          },
+          {
+            "id": "irsa-flow",
+            "heading": "Kubernetes Projected ServiceAccount Exchange",
+            "bodyMarkdown": "Kubelet projects bound short-TTL OIDC tokens into pods cleanly read automatically by modern AWS/GCP/Azure SDKs.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:CLD:IAM-PRIVESC",
+      "slug": "cloud-iam-privilege-escalation-paths",
+      "name": "Cloud IAM Privilege Escalation and `PassRole` Chains",
+      "parentSlug": "cloud-iam-policies-roles-and-imds",
+      "shortDescription": "Graph attack paths chaining `iam:PassRole`, `CreatePolicyVersion`, `AttachRolePolicy`, Lambda code edits, or KMS decryption to full account admin.",
+      "secondaryDomainSlugs": [
+        "offensive-security-and-red-teaming",
+        "identity-and-access-security"
+      ],
+      "difficulty": "advanced",
+      "estimatedMinutes": 40,
+      "aliases": [{ "alias": "Cloud IAM Escalation", "aliasType": "common_term" }],
+      "revision": {
+        "title": "Cloud IAM Privilege Escalation and `PassRole` Chains",
+        "summary": "Granting seemingly developer-friendly permissions (`iam:PassRole` + `lambda:CreateFunction`, `glue:CreateDevEndpoint`) yields hidden administrator takeover.",
+        "bodyMarkdown": "Over twenty known IAM permission combinations permit privilege escalation inside AWS/GCP/Azure without touching OS kernels—such as passing an existing Admin role via `iam:PassRole` cleanly to a brand-new Lambda/EC2 instance executing attacker code, updating default policy versions, or forcing password/access-key creation for admin identities.",
+        "learningObjectives": [
+          "Audit `iam:PassRole`, `SetDefaultPolicyVersion`, `UpdateAssumeRolePolicy`, and `UpdateFunctionCode` chains cleanly.",
+          "Restrict escalation blast radius cleanly using IAM Permission Boundaries."
+        ],
+        "sections": [
+          {
+            "id": "passrole-guard",
+            "heading": "Scoping `iam:PassRole` With Resource & Service Conditions",
+            "bodyMarkdown": "Always restrict `Resource` ARNs and enforce `aws:PassedToService` conditions so roles can never be passed unexpectedly into unrestricted compute services.",
+            "order": 0
+          },
+          {
+            "id": "permission-boundaries",
+            "heading": "Developer Self-Service via Permission Boundaries",
+            "bodyMarkdown": "Developers who need `iam:CreateRole` must only create roles explicitly capped below an organization Permission Boundary ARN.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:CLD:ROOTLESS-BUILD",
+      "slug": "rootless-containers-and-distroless-images",
+      "name": "Rootless Containers and Distroless Minimal Base Images",
+      "parentSlug": "container-runtime-security-and-isolation",
+      "shortDescription": "Dropping UID 0 both inside images (`USER nonroot`) and daemons (Podman/rootless containerd) while removing shells (`sh`, `curl`, `apt`) cleanly.",
+      "secondaryDomainSlugs": ["operating-systems-internals"],
+      "difficulty": "beginner",
+      "estimatedMinutes": 30,
+      "aliases": [{ "alias": "Distroless Images", "aliasType": "common_term" }],
+      "revision": {
+        "title": "Rootless Containers and Distroless Minimal Base Images",
+        "summary": "Distroless images omit shells and package managers cleanly—turning trivial RCE command attempts (`sh -c curl ...`) into dead ends without tooling.",
+        "bodyMarkdown": "Shipping full `ubuntu:latest` images embeds hundreds of vulnerable system libraries, compilers, package managers, and shells for attackers! Distroless / scratch multi-stage images contain ONLY the compiled runtime binary, CA certs, tzdata, and a non-root numeric UID (`USER 65532:65532`).",
+        "learningObjectives": [
+          "Refactor monolithic Dockerfiles cleanly into multi-stage non-root distroless builds.",
+          "Verify container process UID/GID separation and read-only rootfs compatibility."
+        ],
+        "sections": [
+          {
+            "id": "numeric-user",
+            "heading": "Always Use Numeric Non-Root UIDs (`65532`)",
+            "bodyMarkdown": "Kubernetes `runAsNonRoot: true` cannot validate symbolic usernames without reading `/etc/passwd`; numeric `USER 65532` enables unambiguous admission enforcement cleanly.",
+            "order": 0
+          },
+          {
+            "id": "ephemeral-debug",
+            "heading": "Debugging Distroless Without Shells",
+            "bodyMarkdown": "Attach ephemeral debug containers (`kubectl debug -it --image=...`) during rare live troubleshooting instead of leaving `curl`/`bash` permanently inside prod images.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:CLD:GVISOR-KATA",
+      "slug": "container-sandbox-isolation-gvisor-and-kata",
+      "name": "Sandboxed Container Runtimes: gVisor and Kata Containers",
+      "parentSlug": "container-runtime-security-and-isolation",
+      "shortDescription": "Hardware/user-space kernel isolation (`RuntimeClass`) defending multi-tenant CI runners, AI sandboxes, and untrusted workloads cleanly.",
+      "secondaryDomainSlugs": ["operating-systems-internals"],
+      "difficulty": "advanced",
+      "estimatedMinutes": 35,
+      "aliases": [{ "alias": "MicroVM Containers", "aliasType": "common_term" }],
+      "revision": {
+        "title": "Sandboxed Container Runtimes: gVisor and Kata Containers",
+        "summary": "gVisor intercepts syscalls in a Go user-space Sentry kernel, while Kata Containers launches each Kubernetes pod cleanly inside a lightweight hardware VM.",
+        "bodyMarkdown": "Running untrusted customer code, third-party plugins, or arbitrary build steps using regular `runc` exposes the entire shared host Linux kernel cleanly to zero-day syscall bugs. Deploying **gVisor** or **Kata Containers (`RuntimeClass`)** preserves standard OCI pod workflows cleanly while inserting a hard security boundary.",
+        "learningObjectives": [
+          "Compare kernel-sharing `runc` against user-space kernel interception (gVisor) and KVM VMs (Kata).",
+          "Assign `RuntimeClass` selectively onto multi-tenant untrusted pods cleanly."
+        ],
+        "sections": [
+          {
+            "id": "gvisor-sentry",
+            "heading": "gVisor Go Sentry & Gofer",
+            "bodyMarkdown": "Over 70% of Linux syscalls execute cleanly inside Go memory-safe code without ever touching host kernel ring-0.",
+            "order": 0
+          },
+          {
+            "id": "kata-kvm",
+            "heading": "Kata Hardware Hypervisor Isolation",
+            "bodyMarkdown": "Provides separate guest kernel + Intel VT-x/SEV isolation cleanly alongside Kubernetes pods.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:CLD:DOCKER-BREAKOUT",
+      "slug": "container-escape-vectors-sockets-and-privileged",
+      "name": "Container Breakout Vectors: Docker Sockets & Capabilities",
+      "parentSlug": "container-runtime-security-and-isolation",
+      "shortDescription": "Why `--privileged`, hostPath `/`, `docker.sock` bind mounts, `CAP_SYS_ADMIN` `release_agent`, and hostPID yield instant host root takeover.",
+      "secondaryDomainSlugs": ["offensive-security-and-red-teaming", "operating-systems-internals"],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 35,
+      "aliases": [{ "alias": "Container Escapes", "aliasType": "common_term" }],
+      "revision": {
+        "title": "Container Breakout Vectors: Docker Sockets & Capabilities",
+        "summary": "Mounting `/var/run/docker.sock` or running `--privileged` invalidates container boundaries cleanly—trivial API/mount access yields full host root.",
+        "bodyMarkdown": "Binding `/var/run/docker.sock` cleanly into Jenkins or monitoring containers lets anyone compromising that pod spin up a new `--privileged -v /:/host` container running arbitrary host root commands! Replace socket mounts strictly with rootless BuildKit/Kaniko builders or tightly restricted Kubernetes Jobs.",
+        "learningObjectives": [
+          "Identify immediate host-takeover flags (`--privileged`, `hostPID`, `hostNetwork`, writable `/var/run/docker.sock`).",
+          "Replace Docker-in-Docker socket mounts safely using rootless Kaniko or BuildKit."
+        ],
+        "sections": [
+          {
+            "id": "cgroup-escape",
+            "heading": "CAP_SYS_ADMIN Cgroup Release-Agent Abuse",
+            "bodyMarkdown": "Holding `CAP_SYS_ADMIN` allows mounting cgroupfs inside a container and writing `release_agent` scripts executed automatically as host root.",
+            "order": 0
+          },
+          {
+            "id": "hostpid-proc",
+            "heading": "HostPID Cross-Namespace Access",
+            "bodyMarkdown": "`hostPID: true` exposes host `/proc/<pid>/root` and signals to containers unless capability/LSM blocks apply.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:CLD:ETCD-SECRETS",
+      "slug": "kubernetes-secrets-etcd-encryption-and-external-kms",
+      "name": "Kubernetes Secrets, etcd KMS Encryption, and External Vaults",
+      "parentSlug": "kubernetes-cluster-and-control-plane-security",
+      "shortDescription": "Why default Base64 Kubernetes `Secret` objects remain unencrypted in etcd until `EncryptionConfiguration` (`kms v2`) or External Secrets Operator.",
+      "secondaryDomainSlugs": ["cryptography-and-post-quantum-cryptography"],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 30,
+      "aliases": [{ "alias": "etcd Encryption", "aliasType": "common_term" }],
+      "revision": {
+        "title": "Kubernetes Secrets, etcd KMS Encryption, and External Vaults",
+        "summary": "Base64 encoding provides zero confidentiality; enable `kms` v2 envelope encryption inside `etcd` and keep secrets out of GitOps repositories via SealedSecrets/External Secrets.",
+        "bodyMarkdown": "Kubernetes `Secret` YAML files are simply Base64-encoded plaintext stored cleanly inside etcd snapshots unless `EncryptionConfiguration` (`kms v2` provider backed by cloud HSM/Vault) wraps every secret at rest. Furthermore, RBAC grants reading cluster Secrets expose workloads silently cleanly unless segregated tightly by namespace.",
+        "learningObjectives": [
+          "Verify `etcd` KMS v2 encryption configuration on Kubernetes API servers.",
+          "Decouple sensitive secrets cleanly out of Git repositories via CSI Secrets Store / External Secrets Operator."
+        ],
+        "sections": [
+          {
+            "id": "secret-rbac",
+            "heading": "Scoping Secret Reads With Namespace RBAC",
+            "bodyMarkdown": "Avoid cluster-wide `secrets` `get/list/watch` bindings cleanly; mount secrets strictly to target pods via projected volumes.",
+            "order": 0
+          },
+          {
+            "id": "csi-driver",
+            "heading": "Ephemeral Secrets Store CSI Mounting",
+            "bodyMarkdown": "Fetch Vault/AWS secrets cleanly at pod startup into memory `tmpfs` volumes instead of creating persistent etcd `Secret` objects.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:CLD:K8S-RBAC-AUDIT",
+      "slug": "kubernetes-rbac-escalation-vectors-and-auditing",
+      "name": "Kubernetes RBAC Escalation Vectors and Least Privilege",
+      "parentSlug": "kubernetes-cluster-and-control-plane-security",
+      "shortDescription": "Dangerous Kubernetes RBAC verb/resource pairs (`bind`, `escalate`, `impersonate`, `pods/exec`, `pods create`, `mutatingwebhookconfigurations`).",
+      "secondaryDomainSlugs": [
+        "identity-and-access-security",
+        "offensive-security-and-red-teaming"
+      ],
+      "difficulty": "advanced",
+      "estimatedMinutes": 35,
+      "aliases": [{ "alias": "K8s RBAC Security", "aliasType": "common_term" }],
+      "revision": {
+        "title": "Kubernetes RBAC Escalation Vectors and Least Privilege",
+        "summary": "Over-permissive Kubernetes Roles like `create pods`, `patch deployments`, or `impersonate` allow horizontal/vertical compromise across namespaces cleanly.",
+        "bodyMarkdown": "An identity permitted ONLY to `create pods` in a namespace holding one privileged admin ServiceAccount simply spawns a sleeping pod mounting that target SA token! Regularly audit RBAC graphs via tools checking non-trivial verbs (`escalate`, `bind`, `impersonate`, `pods/attach`, `pods/exec`, `nodes/proxy`, `CSR approval`).",
+        "learningObjectives": [
+          "Trace indirect RBAC privilege escalation graphs (`create pods` + target ServiceAccount mount).",
+          "Restrict `pods/exec`, `portforward`, and CSR signing approvals cleanly to break-glass roles."
+        ],
+        "sections": [
+          {
+            "id": "implicit-exec",
+            "heading": "Direct & Indirect Secret Harvest Risks",
+            "bodyMarkdown": "Controlling `deployments` or `daemonsets` permits mounting arbitrary hostPaths (`nodes`) cleanly unless Restricted Pod Security Admission stops privileged pod specs.",
+            "order": 0
+          },
+          {
+            "id": "audit-logs-k8s",
+            "heading": "Kubernetes Audit Policy Signals",
+            "bodyMarkdown": "Monitor `pods/exec`, ClusterRoleBinding writes, anonymous hits, and webhook modifications centrally inside SIEM.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:CLD:CILIUM-EBPF",
+      "slug": "service-mesh-mtls-and-ebpf-cni-enforcement",
+      "name": "Service Mesh mTLS and eBPF CNI Security (Cilium/Istio)",
+      "parentSlug": "kubernetes-pod-security-and-network-policies",
+      "shortDescription": "Zero-trust pod-to-pod mTLS encryption, L7 HTTP method/path NetworkPolicy filtering (`CiliumNetworkPolicy`), and wire-speed eBPF enforcement.",
+      "secondaryDomainSlugs": ["networking-and-network-security"],
+      "difficulty": "advanced",
+      "estimatedMinutes": 35,
+      "aliases": [{ "alias": "Service Mesh mTLS", "aliasType": "common_term" }],
+      "revision": {
+        "title": "Service Mesh mTLS and eBPF CNI Security (Cilium/Istio)",
+        "summary": "eBPF CNIs (Cilium) and service meshes (Istio/Linkerd) layer mutual TLS and L7 path/DNS-aware NetworkPolicies cleanly across east-west microservice hops.",
+        "bodyMarkdown": "Standard Kubernetes `NetworkPolicy` handles L3/L4 IPs and ports exclusively—yet microservice lateral movement often rides permitted TCP ports cleanly across open HTTP endpoints! Cilium & Istio add **L7 AuthorizationPolicy** (`allow POST /api/orders` only from `checkout-sa` carrying valid mTLS SPIFFE ID).",
+        "learningObjectives": [
+          "Compare L3/4 NetworkPolicies cleanly against L7 identity-aware Service Mesh AuthorizationPolicies.",
+          "Enforce `STRICT` mTLS mode so plain HTTP pod traffic never slips in unauthenticated (`PERMISSIVE` pitfalls)."
+        ],
+        "sections": [
+          {
+            "id": "strict-mtls",
+            "heading": "Closing `PERMISSIVE` Mesh Downgrade",
+            "bodyMarkdown": "Migration mode `PERMISSIVE` accepts cleartext fallback; enforce `STRICT` cleanly across production namespaces once sidecars/ambient meshes roll out.",
+            "order": 0
+          },
+          {
+            "id": "dns-policies",
+            "heading": "FQDN Egress Filtering",
+            "bodyMarkdown": "Cilium DNS-aware egress policies block container C2 callbacks to arbitrary external domains dynamically.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:CLD:TF-DRIFT-POLICY",
+      "slug": "iac-policy-as-code-and-state-locking",
+      "name": "Static IaC Guardrails, Checkov, and State Drift Response",
+      "parentSlug": "infrastructure-as-code-iac-security",
+      "shortDescription": "Running automated Checkov/Trivy/tfsec checks across Terraform/Bicep diffs, gating destructive state applies, and locking remote backends cleanly.",
+      "secondaryDomainSlugs": ["application-security-engineering"],
+      "difficulty": "beginner",
+      "estimatedMinutes": 30,
+      "aliases": [{ "alias": "Checkov and tfsec", "aliasType": "common_term" }],
+      "revision": {
+        "title": "Static IaC Guardrails, Checkov, and State Drift Response",
+        "summary": "Evaluating Terraform plans cleanly pre-apply catches open security groups, public buckets, and unencrypted databases before cloud API provisioning.",
+        "bodyMarkdown": "Running static analysis over raw `.tf` HCL catches simple defaults, whereas scanning computed **`terraform show -json tfplan`** catches dynamic variable resolutions, module inputs, and `for_each` firewall rules accurately before apply!",
+        "learningObjectives": [
+          "Analyze resolved Terraform plan JSON (`tfplan.json`) rather than raw `.tf` files alone.",
+          "Enforce backend state locking and restricted apply-only CI roles."
+        ],
+        "sections": [
+          {
+            "id": "plan-vs-hcl",
+            "heading": "Plan-Time Policy Checks",
+            "bodyMarkdown": "Checking generated plan outputs evaluates concrete resolved CIDRs, KMS IDs, and IAM JSON policies cleanly.",
+            "order": 0
+          },
+          {
+            "id": "least-priv-apply",
+            "heading": "Read-Only PR Plans vs Protected Main Apply",
+            "bodyMarkdown": "Split CI pipelines so unmerged PR previews run read-only `plan` roles without write IAM permissions!",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:CLD:VPC-WAF-EDGE",
+      "slug": "cloud-edge-waf-ddos-and-egress-filtering",
+      "name": "Cloud Edge Protection, WAF Rules, and Egress Filtering",
+      "parentSlug": "cloud-vpc-segmentation-privatelink-and-egress",
+      "shortDescription": "Protecting public origins behind CDN/Anycast DDoS shields (`origin cloaking`), managed OWASP WAF rulesets, and NAT/Domain egress proxies.",
+      "secondaryDomainSlugs": ["networking-and-network-security", "web-and-api-security"],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 30,
+      "aliases": [{ "alias": "Origin Cloaking", "aliasType": "common_term" }],
+      "revision": {
+        "title": "Cloud Edge Protection, WAF Rules, and Egress Filtering",
+        "summary": "Cloudflare/AWS WAF layers protect HTTP applications cleanly ONLY when direct public access to backend ALB/origin IPs is blocked strictly (`origin cloaking`).",
+        "bodyMarkdown": "If your backend cloud Load Balancer accepts TCP connections from `0.0.0.0/0` globally, attackers simply bypass Cloudflare/WAF by hitting your underlying public IP directly! Lock backend load balancers cleanly using **Authenticated Origin Pulls (mTLS)** + strict CDN prefix allowlists, while routing outbound VPC egress through domain-allowlisted firewalls.",
+        "learningObjectives": [
+          "Prevent origin-IP WAF bypasses cleanly via CDN IP allowlists and mTLS Origin Pulls.",
+          "Restrict outbound VPC NAT gateway egress against data exfiltration and malware callbacks."
+        ],
+        "sections": [
+          {
+            "id": "origin-bypass",
+            "heading": "Stopping Direct-to-Origin Attacks",
+            "bodyMarkdown": "Verify origin load balancers reject unauthenticated non-CDN clients cleanly via Security Groups + custom origin secrets/mTLS.",
+            "order": 0
+          },
+          {
+            "id": "waf-limits",
+            "heading": "WAF Is Defense-in-Depth Only",
+            "bodyMarkdown": "Never leave known SQLi/SSRF bugs unpatched assuming WAF regexes block every bypass cleanly.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:CLD:MULTI-CLOUD-KEY",
+      "slug": "cloud-kms-cmk-hsm-and-byok-controls",
+      "name": "Cloud KMS Architecture, CMKs, BYOK, and CloudHSM",
+      "parentSlug": "cloud-object-storage-and-kms-encryption",
+      "shortDescription": "Comparing provider-managed keys, Customer Managed Keys (`CMK`), Bring Your Own Key (`BYOK`), External Key Stores (`XKS`), and dedicated FIPS 140-3 HSMs.",
+      "secondaryDomainSlugs": [
+        "cryptography-and-post-quantum-cryptography",
+        "governance-risk-and-compliance"
+      ],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 30,
+      "aliases": [{ "alias": "Cloud KMS", "aliasType": "common_term" }],
+      "revision": {
+        "title": "Cloud KMS Architecture, CMKs, BYOK, and CloudHSM",
+        "summary": "Customer-Managed Keys (`CMK`) grant granular cross-account grant control, instant revocation auditing, and CloudTrail key-usage logs beyond default provider keys.",
+        "bodyMarkdown": "Unlike opaque default provider-managed encryption (`aws/s3`), **Customer Managed Keys (CMKs)** provide explicit Key Policies enforcing separation of duties (key admins cannot `kms:Decrypt` data; workload roles cannot `kms:ScheduleKeyDeletion`!), instant cryptographic quarantine via policy revocation, and compliance audit logs.",
+        "learningObjectives": [
+          "Separate KMS key administration duties cleanly from data-plane `Encrypt`/`Decrypt` IAM grants.",
+          "Evaluate CMK vs BYOK vs dedicated single-tenant CloudHSM cost and compliance requirements."
+        ],
+        "sections": [
+          {
+            "id": "kms-grants",
+            "heading": "Auditing Key Policies & `viaService`",
+            "bodyMarkdown": "Use `kms:ViaService` conditions cleanly so decrypted S3/EBS keys cannot be exported across unauthorized control planes.",
+            "order": 0
+          },
+          {
+            "id": "deletion-guard",
+            "heading": "Preventing Malicious Key Destruction",
+            "bodyMarkdown": "Require waiting windows (7–30 days) and MFA/SCP guardrails before any key deletion executes.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:CLD:SAAS-SSPM",
+      "slug": "saas-security-posture-sspm-and-oauth-apps",
+      "name": "SaaS Security Posture Management (SSPM) & OAuth App Risk",
+      "parentSlug": "cspm-cwpp-and-cloud-detection-response",
+      "shortDescription": "Governing shadow OAuth app consent grants, M365/Google Workspace/GitHub/Slack MFA policies, API token sprawl, and audit-log retention.",
+      "secondaryDomainSlugs": [
+        "identity-and-access-security",
+        "defensive-security-and-blue-teaming"
+      ],
+      "difficulty": "beginner",
+      "estimatedMinutes": 30,
+      "aliases": [{ "alias": "SSPM", "aliasType": "acronym" }],
+      "revision": {
+        "title": "SaaS Security Posture Management (SSPM) & OAuth App Risk",
+        "summary": "Ill-governed OAuth consent grants in Google Workspace, Microsoft 365, GitHub, and Slack let attackers maintain persistent email/file API access without touching endpoints.",
+        "bodyMarkdown": "Modern enterprise breaches routinely pivot through consented third-party OAuth integrations (`consent phishing`). SSPM enforces SSO + phishing-resistant MFA across SaaS consoles, restricts unapproved user OAuth app consent grants behind Admin Approval queues, and monitors external guest sharing links.",
+        "learningObjectives": [
+          "Prevent illicit OAuth consent phishing cleanly in Entra ID and Google Workspace.",
+          "Audit stale SaaS Personal Access Tokens (PATs), webhook integrations, and external org guests."
+        ],
+        "sections": [
+          {
+            "id": "consent-phishing",
+            "heading": "Blocking Malicious OAuth App Consent",
+            "bodyMarkdown": "Disable unrestricted user consent for `Mail.Read`/`Files.ReadWrite.All` scopes; route requests through verified publisher admin approvals.",
+            "order": 0
+          },
+          {
+            "id": "saas-logs",
+            "heading": "Exporting SaaS Logs to SIEM",
+            "bodyMarkdown": "Ingest Okta/Entra, GitHub Audit, Slack, and Google Workspace logs centrally to catch mass file downloads cleanly.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:CLD:CLOUD-CDR-SIGNALS",
+      "slug": "cloudtrail-gcp-audit-and-k8s-audit-hunting",
+      "name": "Hunting Cloud Control-Plane Telemetry (CloudTrail & K8s Audit)",
+      "parentSlug": "cspm-cwpp-and-cloud-detection-response",
+      "shortDescription": "High-fidelity detection rules for stolen STS credentials (`userAgent` / IP shifts), backdoor IAM role creation, `GetSecretValue` anomalies, and K8s exec.",
+      "secondaryDomainSlugs": [
+        "defensive-security-and-blue-teaming",
+        "digital-forensics-and-incident-response"
+      ],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 35,
+      "aliases": [{ "alias": "CloudThreat Hunting", "aliasType": "common_term" }],
+      "revision": {
+        "title": "Hunting Cloud Control-Plane Telemetry (CloudTrail & K8s Audit)",
+        "summary": "When cloud instance IAM credentials leak via SSRF or `.env` theft, CloudTrail captures calls originating immediately from external residential/VPN IPs outside cloud VPCs.",
+        "bodyMarkdown": "Recognizing an instance role (`AROA...`) invoking `sts:GetCallerIdentity`, `iam:ListRoles`, or `secretsmanager:GetSecretValue` from non-EC2 external IPs (`sourceIPAddress` vs `EC2` ASN) produces near-zero false positives for stolen temporary credentials (`GuardDuty UnauthorizedAccess`).",
+        "learningObjectives": [
+          "Detect EC2/GCE instance credential reuse from external non-cloud IP ranges immediately.",
+          "Correlate `AssumeRole` session names, `userAgent` mismatches (`kali/pacu`), and logging disruptions."
+        ],
+        "sections": [
+          {
+            "id": "recon-bursts",
+            "heading": "Detecting Enumeration Bursts",
+            "bodyMarkdown": "Automated red-team frameworks (`Pacu`, `ScoutSuite`) issue rapid `AccessDenied` bursts across dozens of APIs in seconds—high-signal intrusion triage!",
+            "order": 0
+          },
+          {
+            "id": "k8s-audit",
+            "heading": "Kubernetes Audit Log Alerts",
+            "bodyMarkdown": "Alert on anonymous `system:anonymous` calls, `pods/exec` onto prod namespaces, privileged hostPath pods, and `kube-system` Secret reads.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:CLD:SERVERLESS-EVENT-INJ",
+      "slug": "serverless-event-injection-and-layer-poisoning",
+      "name": "Serverless Event Injection, Cold Secrets, and Layer Security",
+      "parentSlug": "serverless-and-faas-security-architecture",
+      "shortDescription": "Sanitizing S3/EventBridge/DynamoDB Stream trigger fields cleanly, avoiding untrusted Lambda Layers, and caching KMS secrets safely in runtime extensions.",
+      "secondaryDomainSlugs": ["application-security-engineering"],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 25,
+      "aliases": [{ "alias": "Lambda Security", "aliasType": "common_term" }],
+      "revision": {
+        "title": "Serverless Event Injection, Cold Secrets, and Layer Security",
+        "summary": "Even HTTP-less functions triggered by S3 uploads (`event.Records[0].s3.object.key`) parse attacker-controlled filenames that can trigger command or path injection.",
+        "bodyMarkdown": "Never interpolate S3 object keys into FFmpeg/ImageMagick CLI shell strings (`shell=true`); pass unique temporary filenames (`uuid`) via `execFile` argument arrays, inspect secret rotation via AWS Parameters & Secrets Extension rather than plaintext Lambda `Environment` variables readable by `lambda:GetFunctionConfiguration`, and verify layer hashes strictly.",
+        "learningObjectives": [
+          "Validate non-HTTP async event trigger fields safely prior to storage/CLI operations.",
+          "Compare plaintext Lambda env vars against KMS-fetched secret extensions cleanly."
+        ],
+        "sections": [
+          {
+            "id": "env-read-risk",
+            "heading": "Lambda Environment Variable Exposure",
+            "bodyMarkdown": "Anyone with read-only audit IAM (`lambda:GetFunction`) reads plaintext `environment.variables` unless encrypted or fetched cleanly via Secrets Manager at init.",
+            "order": 0
+          },
+          {
+            "id": "layer-trust",
+            "heading": "Pinning Signed Serverless Layers",
+            "bodyMarkdown": "Verify third-party ARN ownership and AWS Signer code-signing configs before deploying shared Lambda layers.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:CLD:MULTI-TENANT-ISOLATION",
+      "slug": "multi-tenant-cloud-isolation-silo-bridge-pool",
+      "name": "Multi-Tenant SaaS Cloud Isolation Patterns (Silo, Bridge, Pool)",
+      "parentSlug": "cloud-shared-responsibility-and-control-plane",
+      "shortDescription": "Evaluating compute, storage, KMS key, and DB isolation models across Silo (per-tenant VPC/DB), Bridge, and Pool (ABAC/RLS) cloud architectures cleanly.",
+      "secondaryDomainSlugs": ["application-security-engineering"],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 35,
+      "aliases": [{ "alias": "Cloud Tenant Isolation", "aliasType": "common_term" }],
+      "revision": {
+        "title": "Multi-Tenant SaaS Cloud Isolation Patterns (Silo, Bridge, Pool)",
+        "summary": "Cloud multi-tenancy balances isolation boundaries cleanly across dedicated Silo accounts/KMS keys vs pooled Postgres RLS + STS scoped session tags.",
+        "bodyMarkdown": "When multi-tenant apps share S3 buckets or DynamoDB tables (**Pool model**), scope every dynamically issued AWS STS assumption via **`sts:TagSession` + ABAC IAM condition `${aws:PrincipalTag/tenant_id}`** cleanly so compromised Tenant A compute workers can never read Tenant B keys—enforced directly cleanly inside Cloud IAM beyond application `if` code.",
+        "learningObjectives": [
+          "Implement AWS STS Session Tag ABAC isolation across pooled cloud storage buckets cleanly.",
+          "Decide responsibly cleanly when regulated customers require per-tenant KMS keys (`CMK`) or dedicated Silo clusters."
+        ],
+        "sections": [
+          {
+            "id": "sts-abac",
+            "heading": "IAM ABAC Session Tag Enforcement",
+            "bodyMarkdown": "Scope pooled S3 reads strictly via `Resource: arn:aws:s3:::bucket/${aws:PrincipalTag/tenant_id}/*` at STS issue time.",
+            "order": 0
+          },
+          {
+            "id": "noisy-neighbor",
+            "heading": "Per-Tenant Rate & Quota Partitioning",
+            "bodyMarkdown": "Enforce tenant-level token buckets cleanly so one spiked or hostile tenant never degrades shared API pools.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:CLD:AZURE-GCP-IAM",
+      "slug": "azure-rbac-pim-and-gcp-iam-hierarchies",
+      "name": "Multi-Cloud IAM Models: Azure RBAC/PIM and GCP Resource Hierarchy",
+      "parentSlug": "cloud-iam-policies-roles-and-imds",
+      "shortDescription": "Understanding Azure Management Group -> Subscription -> Resource Group inheritance & Conditional Access PIM vs GCP Organization -> Folder -> Project IAM bindings cleanly.",
+      "secondaryDomainSlugs": ["identity-and-access-security"],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 35,
+      "aliases": [{ "alias": "Multi-Cloud IAM", "aliasType": "common_term" }],
+      "revision": {
+        "title": "Multi-Cloud IAM Models: Azure RBAC/PIM and GCP Resource Hierarchy",
+        "summary": "Azure RBAC and GCP IAM bind roles cleanly across hierarchical trees (Org -> Folder -> Project/Subscription), making top-node `Owner` roles extremely dangerous cleanly.",
+        "bodyMarkdown": "In GCP IAM, policies inherit **strictly additively downward** from Organization & Folders—so assigning `roles/editor` or `iam.serviceAccountTokenCreator` at the Org/Folder root grants access cleanly across *every production project below*! Enforce **Privileged Identity Management (`PIM` in Entra/Azure)** and **GCP PAM** so elevated cloud roles activate strictly JIT cleanly with approval.",
+        "learningObjectives": [
+          "Audit additive hierarchical IAM inheritance in GCP Folders and Azure Management Groups cleanly.",
+          "Eliminate standing `Owner`/`Contributor`/`Editor` grants using JIT PIM and granular custom roles."
+        ],
+        "sections": [
+          {
+            "id": "gcp-sa-impersonate",
+            "heading": "GCP Service Account Impersonation Chains",
+            "bodyMarkdown": "Granting `roles/iam.serviceAccountTokenCreator` broadly lets callers mint OAuth tokens for powerful privileged targets cleanly.",
+            "order": 0
+          },
+          {
+            "id": "azure-mi",
+            "heading": "Managed Identities Over Service Principal Secrets",
+            "bodyMarkdown": "Always use System/User-Assigned Azure Managed Identities rather than long-lived App Registration client secrets inside VMs/Functions.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:CLD:K8S-SUPPLY-IMAGE",
+      "slug": "kubernetes-admission-signature-and-provenance-verification",
+      "name": "Admission Image Verification (Kyverno + Cosign/Notation)",
+      "parentSlug": "oci-image-scanning-sbom-and-signing",
+      "shortDescription": "Blocking unsigned, mutable-tag (`:latest`), and non-approved registry container pods directly cleanly at Kubernetes API server admission.",
+      "secondaryDomainSlugs": ["application-security-engineering"],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 30,
+      "aliases": [{ "alias": "Signed Admission Control", "aliasType": "common_term" }],
+      "revision": {
+        "title": "Admission Image Verification (Kyverno + Cosign/Notation)",
+        "summary": "Admit ONLY immutable `@sha256` OCI digests carrying verified Sigstore Cosign/Notary v2 CI signatures cleanly onto production Kubernetes clusters.",
+        "bodyMarkdown": "Even if an attacker compromises a developer laptop or gains direct Kubernetes `Deployment` edit permissions, Kyverno `verifyImages` mutates tags cleanly to `@sha256` digests and validates cryptographic signatures against your CI OIDC issuer (`Fulcio`) before `kubelet` ever pulls untrusted containers cleanly.",
+        "learningObjectives": [
+          "Write Kyverno `verifyImages` rules validating CI workflow identities and digests at Kubernetes admission.",
+          "Prohibit arbitrary external public DockerHub `:latest` pulls consistently across prod namespaces."
+        ],
+        "sections": [
+          {
+            "id": "digest-mutation",
+            "heading": "Mutating Mutable Tags -> Digests",
+            "bodyMarkdown": "Require immutable digests or configure Kyverno automatically cleanly to resolve and pin exact verified `sha256` digests during admission.",
+            "order": 0
+          },
+          {
+            "id": "private-mirrors",
+            "heading": "Dedicated Private Registry Mirrors",
+            "bodyMarkdown": "Mirror third-party dependencies cleanly inside vetted private ECR/GAR registries blocking unexpected DockerHub upstream tampering/rate issues cleanly.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:CLD:K8S-RUNTIME-FALCO",
+      "slug": "kubernetes-runtime-threat-detection-falco-and-tetragon",
+      "name": "Kubernetes Runtime eBPF Security (Falco & Tetragon)",
+      "parentSlug": "kubernetes-cluster-and-control-plane-security",
+      "shortDescription": "Detecting live container post-exploitation anomalies cleanly (`shell spawned in prod pod`, `SA token read outside API client`, `/etc/shadow` read, unexpected crypto-mining binaries) via eBPF.",
+      "secondaryDomainSlugs": [
+        "defensive-security-and-blue-teaming",
+        "operating-systems-internals"
+      ],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 35,
+      "aliases": [{ "alias": "Kubernetes Runtime eBPF", "aliasType": "common_term" }],
+      "revision": {
+        "title": "Kubernetes Runtime eBPF Security (Falco & Tetragon)",
+        "summary": "Cloud-native eBPF agents (`Falco`, `Cilium Tetragon`) inspect container syscalls invisibly from the host kernel, enforcing kill/alert policies even cleanly without in-container agents.",
+        "bodyMarkdown": "Traditional endpoint EDR packages break inside read-only Distroless pods! Running eBPF DaemonSets (**Falco** alerting / **Tetragon** `SIGKILL` inline enforcement!) sees every pod's `execve`, `connect`, and file open enriched cleanly with exact Kubernetes Pod Name, Namespace, Container Image, and Labels cleanly from host kernel tracepoints.",
+        "learningObjectives": [
+          "Explain how eBPF DaemonSets instrument Distroless pods cleanly with zero container binary modifications.",
+          "Configure high-precision alerts for interactive `/bin/sh` execution, SA token exfil, and unexpected package installs inside prod pods."
+        ],
+        "sections": [
+          {
+            "id": "pod-drift",
+            "heading": "Immutable Container Drift Prevention",
+            "bodyMarkdown": "Production containers should NEVER execute new binaries written dynamically after startup (`drift detection`)—block `MEMFD`/unverified `/tmp` drops immediately cleanly!",
+            "order": 0
+          },
+          {
+            "id": "tetragon-kill",
+            "heading": "Synchronous Inline Prevention via Tetragon",
+            "bodyMarkdown": "Tetragon hooks kernel LSM/syscalls synchronously so malicious container escapes terminate inside kernel space cleanly before syscalls return.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:CLD:CLOUD-BACKUP-RANSOM",
+      "slug": "cloud-snapshot-sharing-and-cross-account-vaults",
+      "name": "Cloud Snapshot Isolation and Cross-Account Vault Locks",
+      "parentSlug": "cloud-object-storage-and-kms-encryption",
+      "shortDescription": "Replicating immutable EBS/RDS backups automatically across isolated dedicated Security/Backup AWS accounts protected via KMS separation & Vault Lock cleanly.",
+      "secondaryDomainSlugs": [
+        "defensive-security-and-blue-teaming",
+        "digital-forensics-and-incident-response"
+      ],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 30,
+      "aliases": [{ "alias": "Cross-Account Backup Vault", "aliasType": "common_term" }],
+      "revision": {
+        "title": "Cloud Snapshot Isolation and Cross-Account Vault Locks",
+        "summary": "Same-account cloud backups disappear within two API calls when admin keys breach; copy locked snapshots asynchronously cleanly into an isolated WORM Backup Account.",
+        "bodyMarkdown": "Modern cloud extortion crews call `ec2:DeleteSnapshot`, `rds:DeleteDBSnapshot`, and `backup:DeleteRecoveryPoint` instantaneously after escalating inside workload accounts! Automatically replicate nightly encrypted snapshots cleanly to a **separate locked Organization Backup Account** governed by AWS Backup Vault Lock (Compliance Mode) + Org SCP blocking root deletion.",
+        "learningObjectives": [
+          "Architect cross-account immutable snapshot replication resilient to workload Admin key takeover.",
+          "Block accidental/malicious public AMI & EBS snapshot exposure via Account-Level Public Block settings cleanly."
+        ],
+        "sections": [
+          {
+            "id": "public-snapshots",
+            "heading": "Eliminating Public EBS/RDS Snapshots",
+            "bodyMarkdown": "Enable Account-wide `BlockPublicSnapshots` and `BlockPublicAMIs` continuously across all active & unused AWS regions cleanly!",
+            "order": 0
+          },
+          {
+            "id": "vault-lock",
+            "heading": "Compliance Vault Lock Cool-Off Windows",
+            "bodyMarkdown": "Once Compliance Vault Lock grace periods expire, not even AWS support or root users can purge retention snapshots prematurely.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:CLD:CLOUD-COST-DOS",
+      "slug": "cloud-budget-alerts-rate-quotas-and-edow",
+      "name": "Denial of Wallet (EDoW) & Resource Quota Engineering",
+      "parentSlug": "serverless-and-faas-security-architecture",
+      "shortDescription": "Defending autoscaling cloud/serverless APIs against Economic Denial of Sustainability (`EDoW`), runaway log ingestion bills, recursive S3 triggers, and unthrottled AI/search abuse cleanly.",
+      "secondaryDomainSlugs": ["web-and-api-security", "governance-risk-and-compliance"],
+      "difficulty": "beginner",
+      "estimatedMinutes": 25,
+      "aliases": [{ "alias": "Denial of Wallet", "aliasType": "common_term" }],
+      "revision": {
+        "title": "Denial of Wallet (EDoW) & Resource Quota Engineering",
+        "summary": "Pay-per-execution autoscaling eliminates simple availability crashes cleanly while replacing them with massive unexpected financial bills (`Denial of Wallet`) unless capped cleanly.",
+        "bodyMarkdown": "Unauthenticated endpoints invoking expensive Lambda compute, external paid APIs, S3 egress, or LLM inference tokens without WAF rate limiting & hard reserved concurrency caps expose zero-budget architectures cleanly to overnight five-figure billing spikes! Apply **API Gateway throttling**, **per-function concurrency caps**, **WAF Edge Rate Limiting**, and **Billing Anomaly Kill-Alarms** cleanly.",
+        "learningObjectives": [
+          "Prevent infinite serverless trigger loops (`Lambda writing back into identical triggering S3 bucket/prefix`).",
+          "Enforce WAF edge throttling and account billing anomaly alarms on zero-budget cloud apps."
+        ],
+        "sections": [
+          {
+            "id": "recursive-loop",
+            "heading": "Breaking S3/SQS Infinite Trigger Loops",
+            "bodyMarkdown": "Explicitly isolate upload buckets (`uploads/`) cleanly from processed output prefixes (`processed/`) + enable Cloud loop-detection breakers.",
+            "order": 0
+          },
+          {
+            "id": "egress-cap",
+            "heading": "Guarding CDN & Object Storage Egress Bills",
+            "bodyMarkdown": "Serve public static artifacts strictly behind Cloudflare/CDN caching rules & WAF hotlink/bot protection rather than uncached raw cloud storage URLs.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:CLD:CONFIDENTIAL-COMPUTE",
+      "slug": "confidential-computing-tee-sev-snp-and-tdx",
+      "name": "Cloud Confidential Computing (AMD SEV-SNP, Intel TDX, Nitro)",
+      "parentSlug": "cloud-shared-responsibility-and-control-plane",
+      "shortDescription": "Hardware-encrypted VM memory enclaves shielding runtime secrets even against privileged cloud host hypervisors, alongside isolated AWS Nitro Enclave attestation.",
+      "secondaryDomainSlugs": [
+        "operating-systems-internals",
+        "cryptography-and-post-quantum-cryptography"
+      ],
+      "difficulty": "advanced",
+      "estimatedMinutes": 35,
+      "aliases": [{ "alias": "Confidential Computing", "aliasType": "common_term" }],
+      "revision": {
+        "title": "Cloud Confidential Computing (AMD SEV-SNP, Intel TDX, Nitro)",
+        "summary": "Traditional cloud encryption stops at disks (`at-rest`) and TLS (`in-transit`); Confidential Computing encrypts CPU RAM (`in-use`) inside attested hardware TEEs cleanly.",
+        "bodyMarkdown": "Regulated AI/healthcare/key-custody workloads running on shared cloud hosts minimize provider trust cleanly via **AMD SEV-SNP** and **Intel TDX** (encrypting entire VM RAM cleanly with per-VM CPU hardware keys unreachable by host Linux/KVM!). Combined with KMS Key Policies trusting ONLY valid cryptographically attested TEE measurements cleanly, even rogue host administrators cannot extract active keys.",
+        "learningObjectives": [
+          "Contrast standard VM cloud encryption cleanly against Confidential VM RAM hardware encryption (`in-use protection`).",
+          "Tie Cloud KMS key release policies directly onto signed hardware TEE attestation quotes cleanly."
+        ],
+        "sections": [
+          {
+            "id": "attestation-kms",
+            "heading": "Attestation-Gated Secret Release",
+            "bodyMarkdown": "Enclaves verify hardware AMD/Intel/Nitro quotes directly cleanly against KMS/Attestation services prior to unsealing database keys cleanly.",
+            "order": 0
+          },
+          {
+            "id": "tee-limits",
+            "heading": "Side-Channel & I/O Boundary Caveats",
+            "bodyMarkdown": "Confidential VMs still interact cleanly with untrusted host virtual NICs/disks—always terminate TLS and verify disk integrity (`dm-verity`) *inside* the guest enclave itself!",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:CLD:GITOPS-SECURITY",
+      "slug": "gitops-argocd-flux-and-cluster-pull-security",
+      "name": "GitOps Security Architecture (ArgoCD & Flux Pull Delivery)",
+      "parentSlug": "kubernetes-cluster-and-control-plane-security",
+      "shortDescription": "Isolating production Kubernetes credentials cleanly inside clusters via GitOps pull agents rather than handing unrestricted cluster-admin kubeconfigs outward into external CI pipelines cleanly.",
+      "secondaryDomainSlugs": ["application-security-engineering"],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 30,
+      "aliases": [{ "alias": "GitOps Security", "aliasType": "common_term" }],
+      "revision": {
+        "title": "GitOps Security Architecture (ArgoCD & Flux Pull Delivery)",
+        "summary": "Pull-based GitOps reconciles desired manifests cleanly from signed protected branches inside clusters—eliminating external `KUBECONFIG` admin credential push leaks in CI.",
+        "bodyMarkdown": "Conventional push pipelines grant external GitHub Actions runners global `cluster-admin` kubeconfigs cleanly! With **GitOps (`ArgoCD` / `Flux`)**, external CI ONLY pushes signed OCI digests cleanly while cluster pull controllers watch GPG-verified `main` branches (`AppProject` namespace scoping prevents multi-tenant Argo apps deploying outside designated namespaces cleanly!).",
+        "learningObjectives": [
+          "Replace outbound external CI `cluster-admin` push tokens with pull-based GitOps reconciliation cleanly.",
+          "Enforce strict ArgoCD `AppProject` source-repo and destination-namespace allowlists cleanly preventing multi-tenant lateral escalations."
+        ],
+        "sections": [
+          {
+            "id": "argocd-multi-tenant",
+            "heading": "Closing Shared ArgoCD Privilege Escalation",
+            "bodyMarkdown": "Unrestricted `Application` CRDs in user namespaces allow deploying pods into `kube-system` unless scoped cleanly inside strict `AppProject` boundaries.",
+            "order": 0
+          },
+          {
+            "id": "helm-secrets",
+            "heading": "Encrypted Manifests (`SOPS`/`SealedSecrets`)",
+            "bodyMarkdown": "Keep sensitive app config outside plaintext Git commits using age/KMS-encrypted SOPS files decrypted strictly inside clusters.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:CLD:CLOUD-DNS-TAKEDOWN",
+      "slug": "cloud-dns-and-elastic-ip-dangling-hygiene",
+      "name": "Cloud IP Reuse & Dangling DNS Takeover Prevention",
+      "parentSlug": "cloud-vpc-segmentation-privatelink-and-egress",
+      "shortDescription": "Preventing external hijacks cleanly when Ephemeral Cloud IPs or CloudFront/AppEngine domains release back into shared cloud pools while DNS `A`/`CNAME` records persist cleanly.",
+      "secondaryDomainSlugs": [
+        "offensive-security-and-red-teaming",
+        "networking-and-network-security"
+      ],
+      "difficulty": "beginner",
+      "estimatedMinutes": 25,
+      "aliases": [{ "alias": "IP Reuse Takeover", "aliasType": "common_term" }],
+      "revision": {
+        "title": "Cloud IP Reuse & Dangling DNS Takeover Prevention",
+        "summary": "Releasing an AWS Elastic IP or Azure IP back cleanly into public cloud pools before deleting Route53/Cloudflare `A` records lets external tenants spin up that recycled IP and serve under your domain!",
+        "bodyMarkdown": "Both static IPs and cloud service `CNAME` aliases circulate continuously across shared multi-tenant pools! Integrate automated DNS teardown directly into IaC destroy workflows (`Terraform` destroys DNS entries cleanly first!) and deploy daily scanners querying public DNS zones against owned active cloud allocations cleanly.",
+        "learningObjectives": [
+          "Identify both dangling `CNAME` hostnames AND stale recycled cloud `A`-record public IP exposures cleanly.",
+          "Enforce DNS-removal-first ordering cleanly across CI/Terraform deprovisioning lifecycles."
+        ],
+        "sections": [
+          {
+            "id": "eip-recycling",
+            "heading": "Public IPv4 Recycling Attacks",
+            "bodyMarkdown": "Because cloud IPv4 blocks rotate cleanly among customers hourly, any forgotten `A` record pointing to an old released EC2 IP quickly routes user traffic to strangers cleanly!",
+            "order": 0
+          },
+          {
+            "id": "route53-alias",
+            "heading": "Prefer Cloud Native Alias Records Where Safe",
+            "bodyMarkdown": "Continuous CI monitors scanning all `A`/`CNAME` records against active organization cloud inventories eliminate dormant subdomain rot cleanly.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:CLD:FINOPS-CLOUDTRAIL-LOG",
+      "slug": "centralized-multi-region-cloudtrail-and-siem-pipelines",
+      "name": "Multi-Region Audit Trails: CloudTrail, Azure Monitor, & GCP Logs",
+      "parentSlug": "multi-account-landing-zones-and-scps",
+      "shortDescription": "Mandating all-region Management + S3 Data Events trails encrypted via CMK inside centralized Log Archive accounts so attackers hiding inside unused regions (`ap-east-1`) leave complete trails cleanly.",
+      "secondaryDomainSlugs": [
+        "defensive-security-and-blue-teaming",
+        "digital-forensics-and-incident-response"
+      ],
+      "difficulty": "beginner",
+      "estimatedMinutes": 30,
+      "aliases": [{ "alias": "Cloud Audit Logging", "aliasType": "common_term" }],
+      "revision": {
+        "title": "Multi-Region Audit Trails: CloudTrail, Azure Monitor, & GCP Logs",
+        "summary": "Without multi-region Organization trails cleanly enabled everywhere, attackers launch crypto/backdoor infra silently inside unused overseas regions blindly bypassing regional SOC dashboards!",
+        "bodyMarkdown": "Configure Organization-wide multi-region trails covering every active and opt-in AWS region (`IncludeGlobalServiceEvents = true`, `IsMultiRegionTrail = true`), capture **KMS + IAM + STS + S3/Secrets Data Events** cleanly, enable Log File Validation digests, and forward securely directly into dedicated immutable Security/Log Archive storage cleanly.",
+        "learningObjectives": [
+          "Explain why single-region audit trails fail against global STS/IAM pivots or unused-region attacker compute launches.",
+          "Pair Organization Management logs selectively cleanly with high-value S3/Secret Data Event monitoring."
+        ],
+        "sections": [
+          {
+            "id": "data-events",
+            "heading": "Management Events vs Data Events",
+            "bodyMarkdown": "Standard CloudTrail logs bucket creation (`Management`) cleanly without logging individual S3 file downloads (`GetObject` Data Events)—enable Data Events selectively cleanly on sensitive PII/secret buckets!",
+            "order": 0
+          },
+          {
+            "id": "digest-verify",
+            "heading": "Cryptographic CloudTrail Digest Verification",
+            "bodyMarkdown": "Enable SHA-256 log-file integrity validation digests so any post-hoc bucket log deletion/tampering triggers cryptographic proof errors cleanly.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    }
+  ]
+}

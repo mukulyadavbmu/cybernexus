@@ -1,0 +1,909 @@
+{
+  "domainSlug": "cryptography-and-post-quantum-cryptography",
+  "wave": "m12.2",
+  "concepts": [
+    {
+      "canonicalId": "CNX:CRYPTO:SYMMETRIC-AEAD",
+      "slug": "symmetric-ciphers-modes-and-aead-primitives",
+      "name": "Symmetric Cryptography, Block Modes, and AEAD",
+      "parentSlug": null,
+      "shortDescription": "Confidentiality + integrity via AES-GCM and ChaCha20-Poly1305 AEAD, why unauthenticated ECB/CBC padding fails, and nonces/AAD invariants cleanly.",
+      "secondaryDomainSlugs": [
+        "application-security-engineering",
+        "networking-and-network-security"
+      ],
+      "difficulty": "beginner",
+      "estimatedMinutes": 45,
+      "aliases": [
+        { "alias": "AEAD", "aliasType": "acronym" },
+        { "alias": "Authenticated Encryption", "aliasType": "common_term" }
+      ],
+      "revision": {
+        "title": "Symmetric Cryptography, Block Modes, and AEAD",
+        "summary": "Modern systems exclusively adopt Authenticated Encryption with Associated Data (`AES-256-GCM`, `ChaCha20-Poly1305`), binding integrity MACs tightly to ciphertext cleanly.",
+        "bodyMarkdown": "Never use raw ECB (leaks plaintext structural patterns!) or unauthenticated CBC without Encrypt-then-MAC (`padding oracle attacks`)! **AEAD** modes generate both encrypted ciphertext AND a cryptographic authentication tag over ciphertext + **Associated Data (AAD)**—failing cleanly with error BEFORE returning unauthenticated bytes if a single bit is tampered.",
+        "learningObjectives": [
+          "Explain why ECB leaks block patterns and why unauthenticated CBC invites padding-oracle decryption.",
+          "Enforce strict nonce uniqueness cleanly under AES-GCM vs nonce-extended XChaCha20-Poly1305 or AES-GCM-SIV."
+        ],
+        "sections": [
+          {
+            "id": "nonce-reuse",
+            "heading": "Catastrophic Nonce Reuse Hazards",
+            "bodyMarkdown": "Reusing a 96-bit nonce once under the same AES-GCM key immediately reveals plaintext XOR differences AND leaks the GMAC polynomial GHASH authentication key (`Forbidden Attack`)! Use deterministic monotonic counters or 192-bit random nonces (`XChaCha20-Poly1305`).",
+            "order": 0
+          },
+          {
+            "id": "aead-aad",
+            "heading": "Binding Context Into AAD",
+            "bodyMarkdown": "Include protocol versions, tenant IDs, and header metadata cleanly inside AAD so valid ciphertexts cannot swap context stealthily.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:CRYPTO:NONCE-MISUSE-RES",
+      "slug": "aes-gcm-siv-xchacha20-and-nonce-hygiene",
+      "name": "Nonce-Misuse Resistant AEAD (`AES-GCM-SIV` & `XChaCha20`)",
+      "parentSlug": "symmetric-ciphers-modes-and-aead-primitives",
+      "shortDescription": "Solving 96-bit random nonce birthday collisions (`2^32` limit under GCM!) via 192-bit extended nonces (`XChaCha20-Poly1305`) and deterministic SIV tags (`RFC 8452`).",
+      "secondaryDomainSlugs": ["application-security-engineering"],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 30,
+      "aliases": [{ "alias": "Nonce Hygiene", "aliasType": "common_term" }],
+      "revision": {
+        "title": "Nonce-Misuse Resistant AEAD (`AES-GCM-SIV` & `XChaCha20`)",
+        "summary": "Random 96-bit nonces collide cleanly after `~2^32` encryptions under one key; use XChaCha20 (192-bit nonces), key rotation/HKDF subkeys, or AES-GCM-SIV.",
+        "bodyMarkdown": "Distributed stateless microservices cannot safely maintain shared monotonic nonce counters across pods cleanly—making random `crypto.randomBytes(12)` under `AES-GCM` dangerous once high volume hits birthday collision bounds! **XChaCha20-Poly1305** stretches random nonces comfortably to 192 bits (`2^96` safety!), while **AES-GCM-SIV** reveals only identical-plaintext equality even under accidental nonce reuse.",
+        "learningObjectives": [
+          "Calculate NIST 96-bit random nonce collision safety caps (`~2^32` messages per key).",
+          "Choose XChaCha20-Poly1305, AES-GCM-SIV, or per-message HKDF-derived ephemeral AES-GCM keys cleanly."
+        ],
+        "sections": [
+          {
+            "id": "ephemeral-hkdf",
+            "heading": "Per-Message Salt + HKDF Key Derivation",
+            "bodyMarkdown": "Deriving fresh one-time AEAD keys (`HKDF(master, random_256_salt)`) paired with constant zero nonce neutralizes nonce collisions cleanly even with AES-256-GCM!",
+            "order": 0
+          },
+          {
+            "id": "gcm-siv",
+            "heading": "How SIV Neutralizes Authentication Key Theft",
+            "bodyMarkdown": "AES-GCM-SIV derives the encryption IV pseudorandomly directly from the full message SIV tag first cleanly.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:CRYPTO:HASHING-HMAC-KDF",
+      "slug": "cryptographic-hashes-hmac-hkdf-and-password-kdfs",
+      "name": "Hash Functions, HMAC, HKDF, and Password KDFs (Argon2id)",
+      "parentSlug": null,
+      "shortDescription": "Collision/preimage resistance (`SHA-256`/`SHA-3`/`BLAKE3`), defeating length-extension via HMAC, domain-separated HKDF key expansion, and memory-hard Argon2id hashing.",
+      "secondaryDomainSlugs": ["application-security-engineering", "web-and-api-security"],
+      "difficulty": "beginner",
+      "estimatedMinutes": 45,
+      "aliases": [
+        { "alias": "HMAC and HKDF", "aliasType": "common_term" },
+        { "alias": "Argon2id", "aliasType": "common_term" }
+      ],
+      "revision": {
+        "title": "Hash Functions, HMAC, HKDF, and Password KDFs (Argon2id)",
+        "summary": "Never conflate fast digests (`SHA-256`), keyed MACs (`HMAC`), uniform-key expansion (`HKDF`), and deliberately slow memory-hard password hashes (`Argon2id`).",
+        "bodyMarkdown": "Using fast SHA-256 directly on passwords allows modern GPUs to brute-force billions of guesses/second cleanly—and hashing `SHA256(secret || msg)` enables **length-extension attacks** on Merkle-Damgard digests! Instead:\n- **Passwords ->** `Argon2id` (memory-hard + time-hard) or `scrypt`/`bcrypt`\n- **Message Auth ->** `HMAC-SHA256` (compared strictly via constant-time `timingSafeEqual`)\n- **High-entropy key derivation ->** `HKDF` (`Extract + Expand` with explicit domain `info` strings).",
+        "learningObjectives": [
+          "Match cryptographic primitives strictly by threat goal: SHA-256 vs HMAC vs HKDF vs Argon2id.",
+          "Eliminate Merkle-Damgard length-extension hazards via HMAC, SHA-3, or BLAKE2/3."
+        ],
+        "sections": [
+          {
+            "id": "length-ext",
+            "heading": "Merkle-Damgard Length Extension Hazard",
+            "bodyMarkdown": "Given `SHA256(key || msg)` and `len(key || msg)`, attackers compute `SHA256(key || msg || pad || extra)` without knowing `key`! Always use `HMAC`.",
+            "order": 0
+          },
+          {
+            "id": "hkdf-sep",
+            "heading": "HKDF Context Domain Separation",
+            "bodyMarkdown": "Always pass distinct protocol strings (`'cybernexus-enc-v1'`, `'cybernexus-mac-v1'`) into HKDF `info` cleanly when splitting encryption and MAC keys.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:CRYPTO:CSPRNG-ENTROPY",
+      "slug": "csprng-entropy-sources-and-bias-free-generation",
+      "name": "Cryptographic PRNGs (CSPRNG) and Entropy Hygiene",
+      "parentSlug": "cryptographic-hashes-hmac-hkdf-and-password-kdfs",
+      "shortDescription": "Why non-cryptographic PRNGs (`Math.random()`, Mersenne Twister, LCG, `rand()`) fail fatally for tokens/nonces, using OS CSPRNGs (`getrandom`/`WebCrypto`), and avoiding modulo bias.",
+      "secondaryDomainSlugs": ["application-security-engineering", "computer-science-fundamentals"],
+      "difficulty": "beginner",
+      "estimatedMinutes": 30,
+      "aliases": [{ "alias": "CSPRNG", "aliasType": "acronym" }],
+      "revision": {
+        "title": "Cryptographic PRNGs (CSPRNG) and Entropy Hygiene",
+        "summary": "Observing a handful of `Math.random()` or Mersenne Twister outputs predicts every future/past output; tokens, nonces, and keys demand OS CSPRNG APIs (`crypto.randomBytes`/`getrandom`).",
+        "bodyMarkdown": "Session IDs, CSRF tokens, password reset tokens, and cryptographic keys must strictly consume OS kernel **CSPRNGs** (`getrandom(2)`, `BCryptGenRandom`, `crypto.getRandomValues`, `secrets` in Python)—never `Math.random()`, `time(NULL)`, or `random.randint()`! Remember also rejection-sampling when turning random bytes cleanly into arbitrary-range passwords without modulo bias.",
+        "learningObjectives": [
+          "Audit codebases cleanly rejecting `Math.random()`, `srand(time())`, and Python `random` inside security flows.",
+          "Implement unbiased rejection sampling cleanly when mapping uniform random bytes into character alphabets."
+        ],
+        "sections": [
+          {
+            "id": "predictable-prng",
+            "heading": "V8 XorShift128+ State Recovery",
+            "bodyMarkdown": "Observing merely 3–5 numeric outputs from `Math.random()` lets attackers solve internal Z3 bitvectors and predict all future/past reset tokens cleanly!",
+            "order": 0
+          },
+          {
+            "id": "modulo-bias",
+            "heading": "Rejection Sampling Against Modulo Bias",
+            "bodyMarkdown": "Sampling `[0..255] % 62` skews early characters by 1.6%; discard bytes `>= floor(256/N)*N` safely (`crypto.randomInt`).",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:CRYPTO:ASYMMETRIC-ECC",
+      "slug": "asymmetric-cryptography-ecc-x25519-and-ed25519",
+      "name": "Public-Key Cryptography: RSA, ECDH (`X25519`), and `Ed25519`",
+      "parentSlug": null,
+      "shortDescription": "Modern Elliptic Curve Diffie-Hellman (`X25519`), deterministic Edwards signatures (`Ed25519`), why `PKCS#1 v1.5` RSA fails padding/Bleichenbacher traps, and hybrid encryption.",
+      "secondaryDomainSlugs": ["mathematics-for-cybersecurity", "networking-and-network-security"],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 45,
+      "aliases": [
+        { "alias": "Elliptic Curve Cryptography", "aliasType": "common_term" },
+        { "alias": "Ed25519 and X25519", "aliasType": "common_term" }
+      ],
+      "revision": {
+        "title": "Public-Key Cryptography: RSA, ECDH (`X25519`), and `Ed25519`",
+        "summary": "Modern new designs strongly prefer safe Bernstein curves (`X25519`, `Ed25519`) or `P-256` with `RSA-OAEP`/`PSS` strictly for legacy interoperability—avoiding brittle `PKCS#1 v1.5`.",
+        "bodyMarkdown": "Asymmetric keys enable **Key Agreement** (`ECDH`/`X25519`) and **Digital Signatures** (`Ed25519`, `ECDSA`, `RSA-PSS`). Legacy textbook RSA without padding or PKCS#1 v1.5 suffers subtle Bleichenbacher timing/padding-oracle attacks cleanly, whereas naive ECDSA reusing deterministic/low-entropy nonce `k` leaks private signing keys permanently (`PS3 ECDSA hack`)—making **`Ed25519` (RFC 8032)** + **`X25519`** vastly safer cleanly.",
+        "learningObjectives": [
+          "Prefer Curve25519 (`X25519`/`Ed25519`) cleanly over raw `RSA PKCS#1 v1.5` for modern protocols.",
+          "Understand catastrophic ECDSA `k`-nonce reuse and why deterministic RFC 6979 / Ed25519 defeats it cleanly."
+        ],
+        "sections": [
+          {
+            "id": "ecdsa-nonce-leak",
+            "heading": "ECDSA Nonce `k` Reuse Breaks Private Keys Instantly",
+            "bodyMarkdown": "Sign two different messages with the same ephemeral ECDSA `k` and anyone computes `privkey` trivially by basic modular subtraction!",
+            "order": 0
+          },
+          {
+            "id": "hybrid-kem",
+            "heading": "Hybrid Key Encapsulation (`KEM + DEM`)",
+            "bodyMarkdown": "Never encrypt bulk documents directly with RSA/ECC—perform `X25519/HPKE` key agreement + HKDF cleanly into AES-256-GCM / ChaCha20-Poly1305.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:CRYPTO:PKI-X509",
+      "slug": "pki-x509-certificates-ct-logs-and-revocation",
+      "name": "Public Key Infrastructure (PKI), X.509 Chains, and CT Logs",
+      "parentSlug": null,
+      "shortDescription": "Root/Intermediate CAs, SAN vs deprecated CN matching, OCSP Stapling, Certificate Transparency (`SCT`s), ACME (`Let's Encrypt`), and short-lived certificates.",
+      "secondaryDomainSlugs": ["networking-and-network-security", "identity-and-access-security"],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 45,
+      "aliases": [
+        { "alias": "PKI and X.509", "aliasType": "common_term" },
+        { "alias": "Certificate Transparency", "aliasType": "common_term" }
+      ],
+      "revision": {
+        "title": "Public Key Infrastructure (PKI), X.509 Chains, and CT Logs",
+        "summary": "Public WebPKI combines trusted CA Root Stores, SAN hostname verification, CT public audit logs, short 47–90 day ACME lifecycles, and soft-fail revocation reality cleanly.",
+        "bodyMarkdown": "Browsers trust websites through signed X.509 chains anchoring back to Root Stores (`Mozilla NSS`/`Apple`/`Microsoft`). Verifiers MUST verify valid date bounds, `BasicConstraints: CA=true` ONLY on intermediates/roots, `Subject Alternative Name (SAN)` exact/wildcard rules (ignoring legacy `CN` cleanly!), valid signature paths, and **Certificate Transparency SCT logs** preventing silent rogue CA issuance.",
+        "learningObjectives": [
+          "Verify every mandatory X.509 validation rule including SAN matching, EKU checks, and BasicConstraints.",
+          "Explain why short-lived ACME certificates (`7–47 days`) outperform fragile soft-fail CRL/OCSP network lookups cleanly."
+        ],
+        "sections": [
+          {
+            "id": "soft-fail-ocsp",
+            "heading": "Limitations of Traditional CRL / OCSP",
+            "bodyMarkdown": "Browsers treat unreachable OCSP checks as 'soft-fail OK' cleanly due to reliability/privacy leaks; modern WebPKI favors short lifetimes + CRLite compressed revocation filters cleanly.",
+            "order": 0
+          },
+          {
+            "id": "acme-automation",
+            "heading": "Automated Zero-Touch ACME Renewal",
+            "bodyMarkdown": "Automated ACME (`HTTP-01`, `DNS-01`) enables 90/47-day cert rotation seamlessly eliminating catastrophic production expiration outages.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:CRYPTO:POST-QUANTUM-NIST",
+      "slug": "post-quantum-cryptography-ml-kem-and-ml-dsa",
+      "name": "Post-Quantum Cryptography: ML-KEM (Kyber), ML-DSA (Dilithium), & SLH-DSA",
+      "parentSlug": null,
+      "shortDescription": "Threat of Shor's algorithm & Harvest-Now-Decrypt-Later (`HNDL`), NIST FIPS 203 (`ML-KEM`), FIPS 204 (`ML-DSA`), FIPS 205 (`SLH-DSA`), and Hybrid PQC key exchange.",
+      "secondaryDomainSlugs": [
+        "quantum-computing-and-quantum-security",
+        "mathematics-for-cybersecurity"
+      ],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 50,
+      "aliases": [
+        { "alias": "Post-Quantum Cryptography", "aliasType": "common_term" },
+        { "alias": "PQC (FIPS 203/204/205)", "aliasType": "acronym" }
+      ],
+      "revision": {
+        "title": "Post-Quantum Cryptography: ML-KEM (Kyber), ML-DSA (Dilithium), & SLH-DSA",
+        "summary": "Cryptographically relevant quantum computers break RSA/ECDH/ECDSA via Shor's algorithm cleanly; migrate confidential traffic urgently to Hybrid X25519+ML-KEM-768 against Harvest-Now-Decrypt-Later!",
+        "bodyMarkdown": "Because nation-state interceptors record long-lived sensitive TLS captures today waiting for future quantum computers (**Harvest Now, Decrypt Later / HNDL**), migrating *confidentiality* (`KEM`) carries far greater urgency than signatures! NIST finalized standardized lattice-based **`ML-KEM` (FIPS 203)** and **`ML-DSA` (FIPS 204)** plus stateless hash-based **`SLH-DSA` (FIPS 205)**—deployed safely cleanly today inside **Hybrid X25519+ML-KEM-768** key agreement across TLS 1.3 and Signal.",
+        "learningObjectives": [
+          "Contrast Shor's exponential threat on asymmetric RSA/ECC vs Grover's quadratic impact on AES-128/SHA-256 (AES-256 stays quantum-safe!).",
+          "Prioritize Hybrid Key Agreement (`X25519MLKEM768`) immediately against Harvest-Now-Decrypt-Later (`HNDL`)."
+        ],
+        "sections": [
+          {
+            "id": "hndl-urgency",
+            "heading": "Why KEM Migration Outpaces Signatures",
+            "bodyMarkdown": "Signatures authenticate real-time connections today (can't retroactively forge past 2026 handshakes later in 2035!), whereas recorded HNDL ciphertexts remain decryptable forever unless ML-KEM wraps session keys today!",
+            "order": 0
+          },
+          {
+            "id": "hybrid-security",
+            "heading": "Dual Classical + PQC Hybrid Composition",
+            "bodyMarkdown": "Combining `X25519` + `ML-KEM-768` ensures attackers must simultaneously break BOTH classical ECDH and module-lattice LWE cleanly!",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:CRYPTO:CRYPTO-AGILITY",
+      "slug": "cryptographic-agility-and-pqc-migration-inventory",
+      "name": "Cryptographic Agility and PQC Migration Planning",
+      "parentSlug": "post-quantum-cryptography-ml-kem-and-ml-dsa",
+      "shortDescription": "Discovering hidden hardcoded RSA/ECDSA certificates and custom cryptography via CBOM (`Cryptographic Bill of Materials`) inventories cleanly so primitives swap seamlessly.",
+      "secondaryDomainSlugs": [
+        "governance-risk-and-compliance",
+        "application-security-engineering"
+      ],
+      "difficulty": "beginner",
+      "estimatedMinutes": 35,
+      "aliases": [{ "alias": "Crypto-Agility", "aliasType": "common_term" }],
+      "revision": {
+        "title": "Cryptographic Agility and PQC Migration Planning",
+        "summary": "Crypto-agility decouples applications cleanly from rigid algorithm identifiers and fixed TLS buffer sizes via CBOM inventories and provider abstractions.",
+        "bodyMarkdown": "Migrating from SHA-1 or 3DES previously took enterprises over a decade cleanly because custom firmware baked cipher names and 256-byte buffer caps directly in code! Prepare for PQC cleanly by compiling a **Cryptographic Bill of Materials (`CBOM`)**, checking MTU/UDP packet fragmentation limits on larger ML-KEM/ML-DSA keys (`~1–2.4 KB`), and avoiding bespoke hardcoded crypto code.",
+        "learningObjectives": [
+          "Audit organizational TLS endpoints, VPNs, KMS keys, and codebase primitives into a structured CBOM.",
+          "Plan network/storage payload size accommodations cleanly for larger lattice signatures (`ML-DSA`) and ciphertexts."
+        ],
+        "sections": [
+          {
+            "id": "pqc-size-budget",
+            "heading": "Evaluating Larger PQC Key & Signature Sizes",
+            "bodyMarkdown": "`Ed25519` signatures take 64 bytes whereas `ML-DSA-65` takes 3,309 bytes—audit TCP/UDP handshake fragmentation, JWT payload sizes, and embedded NVRAM caps early!",
+            "order": 0
+          },
+          {
+            "id": "no-algo-neg",
+            "heading": "Strict Versioned Protocol IDs Over Arbitrary Header Negotiation",
+            "bodyMarkdown": "Avoid JWT `alg` agility pitfalls (`alg: none`/HS-RS confusion): pin explicit trusted server cipher profiles rather than letting callers select arbitrary algorithms.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:CRYPTO:IMPL-SIDE-CHANNELS",
+      "slug": "cryptographic-constant-time-and-timing-side-channels",
+      "name": "Constant-Time Implementation & Timing Side-Channel Defenses",
+      "parentSlug": null,
+      "shortDescription": "Eliminating secret-dependent branches (`if (a[i] !== b[i])`), array-index cache lookups, early-exit string equality (`===`!), and power/EM leakage (`DPA`) cleanly.",
+      "secondaryDomainSlugs": ["hardware-and-silicon-security", "application-security-engineering"],
+      "difficulty": "advanced",
+      "estimatedMinutes": 40,
+      "aliases": [{ "alias": "Timing Side-Channels", "aliasType": "common_term" }],
+      "revision": {
+        "title": "Constant-Time Implementation & Timing Side-Channel Defenses",
+        "summary": "Mathematically secure ciphers leak private keys completely if software varies execution latency or cache lookups cleanly depending on secret bits.",
+        "bodyMarkdown": "Naive byte-by-byte equality checking (`for i in len: if sig[i] != expected[i] return false`) leaks exact valid HMAC signatures byte by byte remotely cleanly via statistical timing requests! Production code MUST use fixed-work **constant-time primitives** (`crypto.timingSafeEqual`, bitwise mask swaps without secret-dependent branches or secret-indexed lookup tables).",
+        "learningObjectives": [
+          "Explain why naive `===` signature checks and S-box RAM lookup tables leak secret bits over networks and shared L1 caches.",
+          "Verify constant-time execution using `timingSafeEqual` / `ctgrind` / `dudect`."
+        ],
+        "sections": [
+          {
+            "id": "mac-equal",
+            "heading": "Always Compare Digests via Double-HMAC or `timingSafeEqual`",
+            "bodyMarkdown": "Even if attackers forge length mismatches, hash both candidate and expected MACs or zero-pad strictly before constant-time bitwise OR accumulation.",
+            "order": 0
+          },
+          {
+            "id": "compiler-opt",
+            "heading": "Compiler Optimizations Undoing Constant Time",
+            "bodyMarkdown": "Aggressively optimizing C compilers (`-O3`) occasionally transform conditional bitmasks back into secret branches cleanly—verify sensitive assembly output (`ctgrind`).",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:CRYPTO:E2EE-SIGNAL",
+      "slug": "end-to-end-encryption-x3dh-and-double-ratchet",
+      "name": "End-to-End Encryption Protocols: Signal X3DH & Double Ratchet",
+      "parentSlug": "asymmetric-cryptography-ecc-x25519-and-ed25519",
+      "shortDescription": "Forward Secrecy & Post-Compromise Security via asynchronous PreKey bundles (`X3DH`/`PQXDH`) and symmetric/DH Double Ratchet chains.",
+      "secondaryDomainSlugs": ["governance-risk-and-compliance", "networking-and-network-security"],
+      "difficulty": "advanced",
+      "estimatedMinutes": 40,
+      "aliases": [{ "alias": "Double Ratchet", "aliasType": "common_term" }],
+      "revision": {
+        "title": "End-to-End Encryption Protocols: Signal X3DH & Double Ratchet",
+        "summary": "Signal's X3DH/PQXDH + Double Ratchet architecture delivers both Forward Secrecy (past keys remain safe!) and Post-Compromise Self-Healing (future messages heal cleanly).",
+        "bodyMarkdown": "Plain static asymmetric encryption decrypts an entire lifetime of captured historical traffic if one endpoint key leaks later! **Signal (`Double Ratchet`)** steps ephemeral X25519 Diffie-Hellman ratchets forward cleanly on every back-and-forth turn + symmetric KDF chains cleanly per message—deleting old message keys immediately cleanly while upgrading cleanly via **`PQXDH` (`ML-KEM-1024`)**.",
+        "learningObjectives": [
+          "Distinguish Forward Secrecy (past messages protected) vs Post-Compromise Security (future self-healing).",
+          "Trace asynchronous X3DH / PQXDH PreKey setup cleanly without needing simultaneous online peers."
+        ],
+        "sections": [
+          {
+            "id": "pqxdh-upgrade",
+            "heading": "PQXDH Quantum-Resistant Handshake",
+            "bodyMarkdown": "Combines classical Identity/Signed-PreKey Curve25519 DH terms cleanly alongside post-quantum ML-KEM encapsulation cleanly into initial shared secrets.",
+            "order": 0
+          },
+          {
+            "id": "safety-numbers",
+            "heading": "Key Verification UX (`Safety Numbers`)",
+            "bodyMarkdown": "Without fingerprint comparison / Key Transparency (`CONIKS`/Auditable Directory), compromised relay servers could still substitute initial PreKey bundles silently cleanly!",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:CRYPTO:SSH-TLS-HPKE",
+      "slug": "hpke-rfc-9180-and-modern-hybrid-encryption",
+      "name": "Hybrid Public Key Encryption (HPKE — RFC 9180)",
+      "parentSlug": "asymmetric-cryptography-ecc-x25519-and-ed25519",
+      "shortDescription": "Standardized single-shot public-key encryption cleanly combining KEM (`X25519`/`P-256`/`X25519+MLKEM`), KDF (`HKDF`), and AEAD (`AES-GCM`/`ChaCha20`), powering TLS ECH and OHTTP cleanly.",
+      "secondaryDomainSlugs": ["networking-and-network-security", "web-and-api-security"],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 30,
+      "aliases": [{ "alias": "HPKE (RFC 9180)", "aliasType": "acronym" }],
+      "revision": {
+        "title": "Hybrid Public Key Encryption (HPKE — RFC 9180)",
+        "summary": "HPKE eliminates bespoke brittle `ECIES` crypto gluing cleanly by offering one formally-analyzed KEM + KDF + AEAD standard (`RFC 9180`).",
+        "bodyMarkdown": "Historically, teams improvised ad-hoc custom `ECIES` schemes making subtle nonce or KDF context errors! **HPKE (RFC 9180)** standardizes Base, PSK, and Auth modes cleanly powering modern **TLS 1.3 Encrypted ClientHello (`ECH`)**, **Oblivious HTTP (`OHTTP`)**, and **MLS** group messaging.",
+        "learningObjectives": [
+          "Adopt RFC 9180 HPKE instead of custom ad-hoc ECDH + AES-GCM glue code cleanly.",
+          "Explain how HPKE powers TLS Encrypted ClientHello (`ECH`) protecting SNI hostname privacy cleanly."
+        ],
+        "sections": [
+          {
+            "id": "kem-kdf-aead",
+            "heading": "Composable HPKE Triples",
+            "bodyMarkdown": "Select cleanly audited `(DHKEM(X25519, HKDF-SHA256), HKDF-SHA256, ChaCha20Poly1305)` ciphersuites cleanly.",
+            "order": 0
+          },
+          {
+            "id": "ohttp-privacy",
+            "heading": "Anonymizing Requests via Oblivious HTTP (OHTTP)",
+            "bodyMarkdown": "Encapsulates telemetry/DNS queries cleanly inside HPKE toward target origins through non-colluding blind relays.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:CRYPTO:ZERO-KNOWLEDGE-MPC",
+      "slug": "zero-knowledge-proofs-mpc-and-threshold-signatures",
+      "name": "Threshold Cryptography (MPC/TSS) and Zero-Knowledge Proofs",
+      "parentSlug": null,
+      "shortDescription": "Splitting signing authority across `t-of-n` threshold shares (`FROST`/`TSS`) without assembling single-point-of-failure keys cleanly, plus privacy-preserving `zk-SNARK` proofs.",
+      "secondaryDomainSlugs": ["blockchain-and-web3-security", "mathematics-for-cybersecurity"],
+      "difficulty": "advanced",
+      "estimatedMinutes": 45,
+      "aliases": [
+        { "alias": "Threshold Signatures (TSS)", "aliasType": "common_term" },
+        { "alias": "Zero-Knowledge Proofs", "aliasType": "common_term" }
+      ],
+      "revision": {
+        "title": "Threshold Cryptography (MPC/TSS) and Zero-Knowledge Proofs",
+        "summary": "Multi-Party Threshold Signatures compute valid standard Ed25519/ECDSA signatures via `t-of-n` distributed shares without ever reconstructing the whole private key in one memory location!",
+        "bodyMarkdown": "Rather than keeping one sensitive RSA/Ed25519/custody master key sitting inside a single HSM or cloud VM cleanly, **Threshold Signature Schemes (`FROST`, `DKLs`)** keep distributed key shares across independent hardware signers (`t-of-n`)—proving quorum natively while emitting ordinary compact signatures! Meanwhile, **Zero-Knowledge Proofs (`zk-SNARK`/`zk-STARK`)** prove validity (`age >= 18`, `solvency`) without revealing secret witness inputs cleanly.",
+        "learningObjectives": [
+          "Contrast standard Shamir Secret Sharing (which reconstructs whole keys into RAM during use!) vs active MPC/TSS signing.",
+          "State completeness, soundness, and zero-knowledge properties rigorously for ZKP verification."
+        ],
+        "sections": [
+          {
+            "id": "shamir-vs-tss",
+            "heading": "Shamir Key Splitting vs Active MPC Signing",
+            "bodyMarkdown": "Traditional Shamir reconstruction temporarily forms a vulnerable single secret copy during signing; MPC/TSS signs directly across shares without assembly!",
+            "order": 0
+          },
+          {
+            "id": "zk-audit-risk",
+            "heading": "Under-Constrained ZKP Arithmetic Bugs",
+            "bodyMarkdown": "Missing range-check constraints cleanly inside R1CS/Plonkish ZK circuits rank among top critical Web3 vulnerabilities!",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:CRYPTO:HSM-FIPS-140",
+      "slug": "hsms-fips-140-3-and-key-ceremonies",
+      "name": "Hardware Security Modules (HSMs), FIPS 140-3, & Key Ceremonies",
+      "parentSlug": "pki-x509-certificates-ct-logs-and-revocation",
+      "shortDescription": "Tamper-responsive hardware cryptography validation levels (`FIPS 140-3 Levels 1–4`), dual-control M-of-N Root CA key ceremonies, and non-exportable PKCS#11 operations cleanly.",
+      "secondaryDomainSlugs": ["hardware-and-silicon-security", "governance-risk-and-compliance"],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 35,
+      "aliases": [{ "alias": "HSM and FIPS 140-3", "aliasType": "common_term" }],
+      "revision": {
+        "title": "Hardware Security Modules (HSMs), FIPS 140-3, & Key Ceremonies",
+        "summary": "HSMs perform root CA signing and KMS wrapping exclusively inside tamper-evident silicon boundaries cleanly preventing physical extraction of private keys.",
+        "bodyMarkdown": "Compromising a public Root CA private key destroys trust for millions cleanly! Root CAs stay strictly **offline inside air-gapped safes** behind FIPS 140-3 Level 3/4 Hardware Security Modules accessed exclusively during multi-witness video-recorded **M-of-N physical smartcard ceremonies**, while operational online Issuing Intermediates perform routine day-to-day ACME/TLS issuance cleanly.",
+        "learningObjectives": [
+          "Compare FIPS 140-3 Assurance Levels 1–4 physical tamper detection vs software crypto libraries.",
+          "Explain why offline air-gapped Root CAs sign short-scoped online Intermediate CAs rather than end-entity certificates directly."
+        ],
+        "sections": [
+          {
+            "id": "two-tier-pki",
+            "heading": "Two-Tier & Three-Tier Enterprise PKI",
+            "bodyMarkdown": "If an online Intermediate CA breaches, the offline Root CA revokes that intermediate cleanly without replacing installed enterprise Root trusts globally.",
+            "order": 0
+          },
+          {
+            "id": "key-nonexport",
+            "heading": "Non-Extractable HSM Attributes (`CKA_EXTRACTABLE=FALSE`)",
+            "bodyMarkdown": "Force PKCS#11/KMS key creation inside HSM boundaries with export explicitly prohibited forever.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:CRYPTO:HASH-BASED-SLH",
+      "slug": "stateful-and-stateless-hash-signatures-lms-xmss-slh-dsa",
+      "name": "Post-Quantum Hash Signatures: LMS/XMSS & SLH-DSA (SPHINCS+)",
+      "parentSlug": "post-quantum-cryptography-ml-kem-and-ml-dsa",
+      "shortDescription": "Understanding conservative hash-only PQC guarantees (relying solely on SHA-256/SHAKE collision security!), stateful one-time-key state-loss risks (`LMS`/`XMSS`) vs stateless `SLH-DSA`.",
+      "secondaryDomainSlugs": ["quantum-computing-and-quantum-security"],
+      "difficulty": "advanced",
+      "estimatedMinutes": 35,
+      "aliases": [{ "alias": "SLH-DSA / LMS / XMSS", "aliasType": "common_term" }],
+      "revision": {
+        "title": "Post-Quantum Hash Signatures: LMS/XMSS & SLH-DSA (SPHINCS+)",
+        "summary": "Stateful LMS/XMSS deliver compact fast firmware verification securely cleanly—yet ANY VM snapshot rollback reusing a leaf key once forfeits total private key security!",
+        "bodyMarkdown": "While `ML-DSA` bases security on structured lattices, **Hash-Based Signatures (`LMS`, `XMSS`, `SLH-DSA`)** depend exclusively on well-studied hash properties—making them trusted conservative choices cleanly for long-lived UEFI/firmware Secure Boot roots (`CNSA 2.0`)! Crucially: **stateful LMS/XMSS** MUST never copy VM snapshots or reuse state indices (`WOTS+`), whereas **stateless `SLH-DSA` (FIPS 205)** avoids state management completely cleanly in exchange for larger ~8–17 KB signatures.",
+        "learningObjectives": [
+          "Explain why duplicating or restoring VM snapshots breaks stateful LMS/XMSS signatures catastrophically.",
+          "Deploy stateless `SLH-DSA` safely where distributed signing cannot coordinate monotonic leaf index state."
+        ],
+        "sections": [
+          {
+            "id": "stateful-hazard",
+            "heading": "Why VM Snapshots Kill Stateful XMSS/LMS Keys",
+            "bodyMarkdown": "Signing two different firmware versions with the exact same Merkle WOTS+ leaf index exposes half the one-time secret digits instantaneously!",
+            "order": 0
+          },
+          {
+            "id": "cnsa-2-firmware",
+            "heading": "CNSA 2.0 Hardware Firmware Roots",
+            "bodyMarkdown": "Verify-only HSM/ROM firmware roots consume tiny verification footprints nicely using LMS/XMSS burned cleanly inside single-purpose HSM hardware counters.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:CRYPTO:AES-INTERNALS",
+      "slug": "aes-block-cipher-padding-oracles-and-xts",
+      "name": "Block Cipher Modes: CBC Padding Oracles, CTR, GCM, & XTS",
+      "parentSlug": "symmetric-ciphers-modes-and-aead-primitives",
+      "shortDescription": "Understanding CBC byte-flipping & Vaudenay PKCS#7 padding oracle decryption, CTR stream key reuse (`two-time pad`), and sector-tweak XTS tradeoffs cleanly.",
+      "secondaryDomainSlugs": ["web-and-api-security", "mathematics-for-cybersecurity"],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 35,
+      "aliases": [{ "alias": "Padding Oracle Attack", "aliasType": "common_term" }],
+      "revision": {
+        "title": "Block Cipher Modes: CBC Padding Oracles, CTR, GCM, & XTS",
+        "summary": "Unauthenticated AES-CBC leaks full arbitrary plaintext cleanly whenever servers distinguish `Invalid Padding` vs `Bad Data` (`Padding Oracle`)—always enforce AEAD (`GCM`/`ChaCha20`).",
+        "bodyMarkdown": "In **AES-CBC**, decrypting each ciphertext block XORs raw block-cipher output directly with the preceding ciphertext block! Any tiny behavioral discrepancy (different HTTP status `500` vs `400`, or subtle response timing between invalid PKCS#7 padding and application errors) allows full key-free plaintext decryption cleanly (`256 queries/byte`) AND ciphertext forging via bit flipping!",
+        "learningObjectives": [
+          "Execute safe diagnostic checks identifying vulnerable unauthenticated CBC padding oracle error leaks.",
+          "Contrast stream-mode CTR nonce reuse (`C1 XOR C2 = P1 XOR P2`) vs AES-XTS disk sector encryption tradeoffs."
+        ],
+        "sections": [
+          {
+            "id": "etm-mac",
+            "heading": "Encrypt-then-MAC (`EtM`) vs MAC-then-Encrypt",
+            "bodyMarkdown": "Legacy SSL/TLS MAC-then-Encrypt (`MtE`) still allowed timing padding oracles unless strict Encrypt-then-MAC (`verify MAC FIRST cleanly before touching padding!`) or native AEAD runs.",
+            "order": 0
+          },
+          {
+            "id": "ctr-pad",
+            "heading": "CTR Keystream Reuse Catastrophe",
+            "bodyMarkdown": "Because CTR generates an XOR stream directly from `(Key, Nonce+Counter)`, repeating a `(Key, Nonce)` leaks plaintexts trivially cleanly via `C1 ^ C2`.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:CRYPTO:PASSWORD-KDFS-COMPARE",
+      "slug": "password-hashing-argon2id-scrypt-bcrypt-pbkdf2",
+      "name": "Password Hashing Tuning: Argon2id, scrypt, bcrypt, & PBKDF2",
+      "parentSlug": "cryptographic-hashes-hmac-hkdf-and-password-kdfs",
+      "shortDescription": "Selecting OWASP Password Storage parameters (`Argon2id 19–64 MiB`, `scrypt`), why PBKDF2-SHA256 falls behind GPUs/ASICs cleanly, `bcrypt` 72-byte silent truncation trap, and peppering.",
+      "secondaryDomainSlugs": ["identity-and-access-security", "application-security-engineering"],
+      "difficulty": "beginner",
+      "estimatedMinutes": 35,
+      "aliases": [{ "alias": "Password Hashing", "aliasType": "common_term" }],
+      "revision": {
+        "title": "Password Hashing Tuning: Argon2id, scrypt, bcrypt, & PBKDF2",
+        "summary": "Adopt memory-hard `Argon2id` cleanly with unique 16-byte random salts (`and optional server HSM pepper`)—never unsalted digests or silent 72-byte `bcrypt` password truncation!",
+        "bodyMarkdown": "GPUs crush computation-only algorithms (`PBKDF2`) cleanly via parallel ALUs unless starved of fast VRAM cleanly by memory-hard **Argon2id** (`19 MiB+`, `t=2`, `p=1` per OWASP minimum!). Beware **`bcrypt`'s historical traps**: silent truncation at 72 bytes AND `NUL` byte stops in older C implementations—pre-hash or mandate Argon2id cleanly!",
+        "learningObjectives": [
+          "Configure OWASP-compliant `Argon2id` memory/iteration/parallelism parameters protecting logins against offline GPU cracking cleanly.",
+          "Identify legacy `bcrypt` 72-byte truncation and DoS hashing length bugs (`cap password inputs < 4KB`)."
+        ],
+        "sections": [
+          {
+            "id": "pepper-defense",
+            "heading": "Adding Secret Application `Pepper` Keys",
+            "bodyMarkdown": "HMAC-ing stored Argon2id hashes with a hardware/Vault-only secret `pepper` protects passwords even if read-only SQL dumps leak cleanly without app Vault access!",
+            "order": 0
+          },
+          {
+            "id": "rehash-upgrade",
+            "heading": "Seamless Lazy Upgrade on Login",
+            "bodyMarkdown": "Re-hash legacy PBKDF2/bcrypt users transparently onto Argon2id cleanly during successful password logins.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:CRYPTO:RSA-OAEP-PSS",
+      "slug": "rsa-oaep-encryption-pss-signatures-and-pitfalls",
+      "name": "Safe RSA Usage: OAEP, PSS, Key Lengths, & Bleichenbacher Flaws",
+      "parentSlug": "asymmetric-cryptography-ecc-x25519-and-ed25519",
+      "shortDescription": "Why RSA-2048/3072 requires `RSA-OAEP` (`SHA-256`) & `RSA-PSS` exclusively—avoiding small exponent `e=3` cube roots, textbook unpadded RSA, and PKCS#1 v1.5 Bleichenbacher margin leaks cleanly.",
+      "secondaryDomainSlugs": ["mathematics-for-cybersecurity"],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 35,
+      "aliases": [{ "alias": "RSA-OAEP & PSS", "aliasType": "common_term" }],
+      "revision": {
+        "title": "Safe RSA Usage: OAEP, PSS, Key Lengths, & Bleichenbacher Flaws",
+        "summary": "Modern interoperability requiring RSA MUST strictly enforce `RSA-OAEP` (encryption) + `RSA-PSS` (signatures) with `>= 2048/3072`-bit moduli (`e=65537`), never PKCS#1 v1.5.",
+        "bodyMarkdown": "Textbook `m^e mod n` RSA has zero semantic security cleanly (deterministic encryptions leak small messages directly via integer cube roots!). Legacy PKCS#1 v1.5 encryption succumbed repeatedly to adaptive **Bleichenbacher Million-Message Padding Oracles (`ROBOT`, TLS 1.2 RSA)**. Enforce `OAEP-SHA256` and `PSS-SHA256` cleanly—or prefer Curve25519 + Hybrid PQC everywhere possible.",
+        "learningObjectives": [
+          "Audit legacy configs cleanly replacing `RSA_PKCS1_PADDING` with `OAEP` / `PSS` or ECDH/Ed25519.",
+          "Explain why `RSA-2048` provides ~112-bit security while PQC renders all classical RSA vulnerable long-term."
+        ],
+        "sections": [
+          {
+            "id": "robot-attack",
+            "heading": "ROBOT & PKCS#1 v1.5 Adaptive Oracles",
+            "bodyMarkdown": "Even TLS 1.3 removed RSA Key Transport completely cleanly specifically to eliminate Bleichenbacher padding oracles forever cleanly.",
+            "order": 0
+          },
+          {
+            "id": "prime-gen",
+            "heading": "Prime Generation (`ROCA` & Entropy Risks)",
+            "bodyMarkdown": "Faulty IoT/smartcard prime generators (`Infineon ROCA`) factored keys cheaply in days via structured prime shortcuts (`always use vetted FIPS CSPRNGs`).",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:CRYPTO:TLS-CIPHERS-HANDSHAKE",
+      "slug": "tls-1-3-record-layer-0rtt-and-ech",
+      "name": "TLS 1.3 Record Protection, 0-RTT Replay Risks, & Encrypted ClientHello",
+      "parentSlug": "pki-x509-certificates-ct-logs-and-revocation",
+      "shortDescription": "Inside TLS 1.3 (`RFC 8446`) ephemeral key derivation, why `0-RTT` Early Data permits non-idempotent replay attacks cleanly, and privacy protection via Encrypted ClientHello (`ECH`).",
+      "secondaryDomainSlugs": ["networking-and-network-security", "governance-risk-and-compliance"],
+      "difficulty": "advanced",
+      "estimatedMinutes": 35,
+      "aliases": [{ "alias": "TLS 1.3 Internals", "aliasType": "common_term" }],
+      "revision": {
+        "title": "TLS 1.3 Record Protection, 0-RTT Replay Risks, & Encrypted ClientHello",
+        "summary": "TLS 1.3 encrypts certificates cleanly during handshakes and achieves 1-RTT speed—while warning engineers never to enable 0-RTT Early Data on non-idempotent POST/payment mutations!",
+        "bodyMarkdown": "In **TLS 1.3 0-RTT**, clients piggyback early HTTP bytes onto `ClientHello` before receiving a fresh server handshake nonce—meaning passive network MitMs can **replay valid 0-RTT frames cleanly**! Reject `0-RTT` across non-idempotent state endpoints (`POST /transfer`) via `Early-Data: 1` `425 Too Early` checks, and adopt **ECH (`HPKE`)** to encrypt exposed ClientHello SNI hostnames cleanly.",
+        "learningObjectives": [
+          "Mitigate TLS 1.3 `0-RTT` Early Data replay attacks cleanly by rejecting `POST`/non-idempotent calls cleanly.",
+          "Explain how Encrypted ClientHello (`ECH`) closes plaintext TLS SNI tracking leaks via DNS HTTPS SVCB configs."
+        ],
+        "sections": [
+          {
+            "id": "early-data-425",
+            "heading": "Guarding `0-RTT` With HTTP `425 Too Early`",
+            "bodyMarkdown": "Origin gateways accepting 0-RTT MUST check reverse-proxy `Early-Data: 1` flags cleanly and return `425 Too Early` for any non-idempotent action.",
+            "order": 0
+          },
+          {
+            "id": "tls-downgrade-canary",
+            "heading": "Anti-Downgrade ServerRandom Sentinel",
+            "bodyMarkdown": "TLS 1.3 embeds fixed magic bytes cleanly into the bottom of TLS 1.2/1.1 `ServerHello.Random` detecting active handshake downgrade attacks!",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:CRYPTO:MLKEM-LATTICE",
+      "slug": "lattice-cryptography-lwe-mlwe-and-ml-kem",
+      "name": "Lattice Cryptography Foundations: LWE, Module-LWE, & ML-KEM",
+      "parentSlug": "post-quantum-cryptography-ml-kem-and-ml-dsa",
+      "shortDescription": "Intuition cleanly behind Learning With Errors (`A*s + e = t mod q`), Module-LWE trade-offs powering FIPS 203 ML-KEM-768/1024, Fujisaki-Okamoto CCA2 transform, and FO decryption-failure risks.",
+      "secondaryDomainSlugs": [
+        "mathematics-for-cybersecurity",
+        "quantum-computing-and-quantum-security"
+      ],
+      "difficulty": "advanced",
+      "estimatedMinutes": 40,
+      "aliases": [{ "alias": "ML-KEM / LWE", "aliasType": "common_term" }],
+      "revision": {
+        "title": "Lattice Cryptography Foundations: LWE, Module-LWE, & ML-KEM",
+        "summary": "Module Learning With Errors (`MLWE`) hides secret vectors cleanly inside modular linear equations perturbed with small centered binomial noise—resisting known quantum speedup algorithms.",
+        "bodyMarkdown": "Solving `A * s = t mod q` without noise takes trivial Gaussian elimination (`O(n^3)`); injecting tiny centered noise `e` (**Learning With Errors**) transforms recovery cleanly into hard worst-case shortest-vector lattice geometry! **ML-KEM (`FIPS 203`)** converts passive CPA lattice encryption safely into IND-CCA2 key encapsulation via the deterministic **Fujisaki-Okamoto re-encryption check** cleanly preventing chosen-ciphertext oracle extraction.",
+        "learningObjectives": [
+          "Describe intuitively why adding tiny noise `e` prevents linear-algebra Gaussian elimination cleanly over finite rings.",
+          "Explain why constant-time implicit rejection inside ML-KEM Fujisaki-Okamoto (`KyberSlash`) implementation is essential."
+        ],
+        "sections": [
+          {
+            "id": "kyberslash",
+            "heading": "Side-Channel Lessons (`KyberSlash` Division Timing)",
+            "bodyMarkdown": "Notice early ML-KEM codebases accidentally used variable-time CPU integer division instructions (`/` mod q) leaking message bits via timing cleanly—requiring fixed Barrett/Montgomery reduction!",
+            "order": 0
+          },
+          {
+            "id": "param-sets",
+            "heading": "ML-KEM-512 vs 768 vs 1024 Tiers",
+            "bodyMarkdown": "Select **ML-KEM-768** (~AES-192 NIST Cat 3, ~1.1KB public keys) cleanly as standard general baseline and **ML-KEM-1024** for top-tier CNSA 2.0 classification.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:CRYPTO:MLDSA-SIGNATURES",
+      "slug": "ml-dsa-fiat-shamir-with-aborts-and-dilithium",
+      "name": "Lattice Signatures: ML-DSA (FIPS 204) & Fiat-Shamir With Aborts",
+      "parentSlug": "post-quantum-cryptography-ml-kem-and-ml-dsa",
+      "shortDescription": "Module-LWE / Module-SIS lattice signature guarantees cleanly under `ML-DSA-44/65/87`, why rejection sampling ('aborts') protects signing keys, and deterministic vs hedged signing modes.",
+      "secondaryDomainSlugs": [
+        "mathematics-for-cybersecurity",
+        "quantum-computing-and-quantum-security"
+      ],
+      "difficulty": "advanced",
+      "estimatedMinutes": 35,
+      "aliases": [{ "alias": "ML-DSA (FIPS 204)", "aliasType": "common_term" }],
+      "revision": {
+        "title": "Lattice Signatures: ML-DSA (FIPS 204) & Fiat-Shamir With Aborts",
+        "summary": "ML-DSA computes short zero-knowledge lattice signature vectors cleanly while rejecting signatures falling near secret-bounds (`Fiat-Shamir with Aborts`) so statistical hints don't leak keys.",
+        "bodyMarkdown": "Adding a secret vector directly onto a challenge response would leak the secret key bounds linearly across thousands of signatures! Lyubashevsky's **Fiat-Shamir with Aborts** draws fresh random masking polynomials repeatedly and **discards/retries** any candidate output spilling outside a safe distribution box cleanly before releasing valid signatures—with FIPS 204 supporting hedged randomized mode (`default`) against fault-injection side channels cleanly.",
+        "learningObjectives": [
+          "Explain why ML-DSA executes retry rejection loops cleanly during signature generation to hide secret bounds.",
+          "Prefer `ML-DSA-65` / `ML-DSA-87` hedged signing cleanly over unhedged deterministic signing on exposed smartcards/HSMs."
+        ],
+        "sections": [
+          {
+            "id": "hedged-signing",
+            "heading": "Hedged vs Deterministic Signing Variants",
+            "bodyMarkdown": "Mixing fresh local 256-bit OS entropy (`hedged mode`) stops physical differential fault attacks against signing keys cleanly while staying deterministic-safe under RNG degradation.",
+            "order": 0
+          },
+          {
+            "id": "fn-dsa-falcon",
+            "heading": "Compact Signatures via FN-DSA (FALCON)",
+            "bodyMarkdown": "When tight ~666-byte signatures matter (DNSSEC/IoT), NIST **FN-DSA** trades intricate floating-point NTRU Gaussian sampling (`tricky constant-time hardware`) for compactness vs ML-DSA's pure integer safety!",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:CRYPTO:ACME-SHORT-PKI",
+      "slug": "acme-protocol-short-lived-certs-and-dns-validation",
+      "name": "Automated PKI (`ACME` RFC 8555) & Short-Lived X.509 Rotation",
+      "parentSlug": "pki-x509-certificates-ct-logs-and-revocation",
+      "shortDescription": "Zero-touch automated domain validation (`HTTP-01`, `DNS-01`, `TLS-ALPN-01`), CAA DNS records limiting rogue CAs cleanly (`0 issue \"letsencrypt.org\"`), and migrating cleanly toward 47-day/7-day lifetimes.",
+      "secondaryDomainSlugs": ["networking-and-network-security", "cloud-and-container-security"],
+      "difficulty": "beginner",
+      "estimatedMinutes": 30,
+      "aliases": [{ "alias": "ACME Protocol", "aliasType": "common_term" }],
+      "revision": {
+        "title": "Automated PKI (`ACME` RFC 8555) & Short-Lived X.509 Rotation",
+        "summary": "Manual annual certificate CSR renewals cause catastrophic production outages; ACME + DNS `CAA` records automate 47–90 day rotation cleanly and guard domain issuance policy.",
+        "bodyMarkdown": "Modern CA/Browser Forum ballots compress maximum TLS certificate lifetimes progressively down from 398 days toward **47 days**—making manual Excel renewal tracking obsolete! Deploy **ACME (`RFC 8555`)** automation (`certbot`, `Caddy`, `cert-manager`) cleanly paired with strict **DNS `CAA` records** naming your authorized issuers + `issuewild` limits!",
+        "learningObjectives": [
+          "Compare ACME `HTTP-01` (public port 80), `TLS-ALPN-01` (port 443), and `DNS-01` (wildcards & private internal servers) validation flows.",
+          "Configure DNS `CAA` + `accounturi` locking so external attackers briefly holding HTTP control cannot obtain certs from unauthorized CAs."
+        ],
+        "sections": [
+          {
+            "id": "caa-lock",
+            "heading": "DNS CAA + ACME Account URI Pinning",
+            "bodyMarkdown": "Publishing `example.com CAA 0 issue \"letsencrypt.org; accounturi=https://...\"` blocks unauthorized Let's Encrypt issuance cleanly even by external accounts!",
+            "order": 0
+          },
+          {
+            "id": "internal-acme",
+            "heading": "Internal Private ACME CAs (`step-ca` / Vault)",
+            "bodyMarkdown": "Issue 24-hour mTLS certificates automatically cleanly across internal Kubernetes/micro-services via internal private ACME servers!",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:CRYPTO:POWER-FAULT-SCA",
+      "slug": "hardware-power-dpa-cpa-and-fault-injection",
+      "name": "Physical Cryptanalysis: Differential Power (DPA) & Fault Injection",
+      "parentSlug": "cryptographic-constant-time-and-timing-side-channels",
+      "shortDescription": "Extracting smartcard/IoT keys physically cleanly via Correlation Power Analysis (`CPA`), EM probes, and clock/voltage glitching (`RSA-CRT Bellcore attack`), defended via masking + dual-checks.",
+      "secondaryDomainSlugs": [
+        "hardware-and-silicon-security",
+        "iot-and-embedded-systems-security"
+      ],
+      "difficulty": "advanced",
+      "estimatedMinutes": 35,
+      "aliases": [{ "alias": "DPA & Fault Attacks", "aliasType": "common_term" }],
+      "revision": {
+        "title": "Physical Cryptanalysis: Differential Power (DPA) & Fault Injection",
+        "summary": "Unshielded smartcards and embedded SoCs leak Hamming-weight AES keys passively via current-draw traces (`CPA`) or succumb to voltage glitches causing faulty RSA-CRT signatures (`Bellcore`).",
+        "bodyMarkdown": "Constant execution timing defeats remote network attackers yet doesn't protect unattended hardware chips cleanly! Recording power-rail oscilloscope traces across 1,000 AES operations lets **Correlation Power Analysis (`CPA`)** deduce subkey bytes statistically cleanly—while a single voltage glitch during RSA-CRT signing (`Bellcore Fault Attack`) factors `n = p * q` instantly (`gcd(sig_fault - sig_valid, n)`) unless masked AND verified post-computation cleanly!",
+        "learningObjectives": [
+          "Explain how RSA-CRT Bellcore fault injection extracts prime factors `p` cleanly from ONE corrupted signature unless checked post-sign.",
+          "Describe Boolean/arithmetic cryptographic masking shielding IoT chips against CPA power traces cleanly."
+        ],
+        "sections": [
+          {
+            "id": "bellcore-fix",
+            "heading": "Verify Signature After Compute Before Returning",
+            "bodyMarkdown": "Hardware RSA-CRT modules verify `(sig^e mod n) == padded_hash` immediately cleanly before outputting any signature externally, neutralizing Bellcore completely!",
+            "order": 0
+          },
+          {
+            "id": "masking-hiding",
+            "heading": "Boolean Share Masking & Shuffling",
+            "bodyMarkdown": "Splitting sensitive intermediate bytes randomly (`x = x_1 ^ x_2`) decorrelates instantaneous power rails from secret plaintext bits.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:CRYPTO:KEY-WRAP-RFC3394",
+      "slug": "cryptographic-key-wrapping-key-separation-and-zeroization",
+      "name": "Key Lifecycle: Key Wrap, Usage Separation, & Secure Zeroization",
+      "parentSlug": "cryptographic-hashes-hmac-hkdf-and-password-kdfs",
+      "shortDescription": "Why identical cryptographic key bytes MUST NEVER serve both encryption and signing (`key separation`), RFC 3394 AES Key Wrap, and explicit secret memory zeroing defeating compiler Dead-Store Elimination cleanly.",
+      "secondaryDomainSlugs": [
+        "application-security-engineering",
+        "programming-and-software-engineering"
+      ],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 30,
+      "aliases": [{ "alias": "Key Separation Principle", "aliasType": "common_term" }],
+      "revision": {
+        "title": "Key Lifecycle: Key Wrap, Usage Separation, & Secure Zeroization",
+        "summary": "Reusing one RSA/ECC/symmetric key across signing, key agreement, and encryption opens cross-protocol algebraic traps cleanly—derive separate purpose keys cleanly via HKDF.",
+        "bodyMarkdown": "Never use the exact same key pair for Ed25519 signing AND X25519 encryption or AES-CBC AND CBC-MAC cleanly (reusing the same AES key across CBC encryption & CBC-MAC tags breaks authenticity completely!)! Derive distinct subkeys via **HKDF context info tags**, obey **compiler-safe memory wiping (`explicit_bzero` / `SecureZeroMemory`)** so `-O2` doesn't delete your `memset(key, 0)` optimization silently (`Dead Store Elimination`), and rotate compromised keys promptly.",
+        "learningObjectives": [
+          "Prevent cross-protocol cryptographic collisions cleanly by enforcing strict cryptographic key separation.",
+          "Ensure zeroization routines survive compiler dead-store optimization cleanly (`explicit_bzero` / `zeroize`)."
+        ],
+        "sections": [
+          {
+            "id": "dead-store-elim",
+            "heading": "Compiler Dead-Store Elimination Trap",
+            "bodyMarkdown": "Calling `memset(secret, 0, len)` right before `return` gets silently deleted completely by modern C optimizers because `secret` dies locally—use `explicit_bzero` or Rust `ZeroizeOnDrop`!",
+            "order": 0
+          },
+          {
+            "id": "cbc-mac-trap",
+            "heading": "Never Reuse Encryption Keys Inside MACs",
+            "bodyMarkdown": "Using identical keys across CBC encryption + CBC-MAC allows trivial algebraic forgery; derive disjoint `enc_key` and `mac_key` subkeys via HKDF.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:CRYPTO:JWT-JWE-JWK",
+      "slug": "jose-standards-jws-jwe-jwk-and-eddsa",
+      "name": "JOSE Cryptography Standards: JWS, JWE, JWK, & EdDSA",
+      "parentSlug": "asymmetric-cryptography-ecc-x25519-and-ed25519",
+      "shortDescription": "Choosing authenticated confidentiality (`JWE RFC 7516`) over plain Base64 signed `JWS`, strict JWK key pinning (`preventing SSRF jku/x5u header fetches!`), and EdDSA adoption cleanly.",
+      "secondaryDomainSlugs": ["web-and-api-security", "identity-and-access-security"],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 30,
+      "aliases": [{ "alias": "JOSE / JWE / JWS", "aliasType": "acronym" }],
+      "revision": {
+        "title": "JOSE Cryptography Standards: JWS, JWE, JWK, & EdDSA",
+        "summary": "Signed JWTs (`JWS`) provide zero confidentiality—everyone reads base64 payloads! Use `JWE` for encrypted claims cleanly, enforce strict server algorithm allowlists, and ignore untrusted `jwk`/`jku` token headers.",
+        "bodyMarkdown": "Attackers hijack weak JOSE verifiers by sending self-signed `jwk` public keys embedded inside headers cleanly or SSRF target URLs inside `jku` / `x5u` headers! Production APIs MUST completely ignore inline header key hints unless explicitly resolving vetted `kid` identifiers from pre-trusted static JWKS endpoints—and use **JWE (`alg: ECDH-ES+A256KW`, `enc: A256GCM`)** whenever confidentiality is required.",
+        "learningObjectives": [
+          "Explain JWS signed integrity vs JWE confidentiality+integrity (`RFC 7516`).",
+          "Eliminate JWT `alg: none`, HS256/RS256 key confusion, and untrusted `jku`/`x5u` SSRF/header-key injection cleanly."
+        ],
+        "sections": [
+          {
+            "id": "pin-alg",
+            "heading": "Hard-Code Allowed Algorithms on Server Side",
+            "bodyMarkdown": "Never follow the untrusted token's `header.alg` dynamically without pinning explicit asymmetric server-expected suites like `[\"EdDSA\", \"ES256\"]` cleanly!",
+            "order": 0
+          },
+          {
+            "id": "ignore-inline-jwk",
+            "heading": "Reject Embedded `jwk`, `jku`, & `x5u`",
+            "bodyMarkdown": "Resolving cryptographic verification keys cleanly from external URLs specified *inside an untrusted token* invites instant SSRF + key substitution cleanly.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    }
+  ]
+}

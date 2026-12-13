@@ -1,0 +1,2062 @@
+{
+  "resources": [
+    {
+      "slug": "ostep-operating-systems-three-easy-pieces",
+      "wave": "m12.1",
+      "title": "Operating Systems: Three Easy Pieces",
+      "url": "http://pages.cs.wisc.edu/~remzi/OSTEP/",
+      "resourceTypeKey": "book",
+      "description": "Free university operating systems textbook covering virtualization of CPU and memory, processes, threads, page tables, concurrency locks, and persistence.",
+      "publisher": "Arpaci-Dusseau Books",
+      "author": "Remzi H. Arpaci-Dusseau, Andrea C. Arpaci-Dusseau",
+      "difficulty": "beginner",
+      "accessType": "free",
+      "language": "en",
+      "estimatedMinutes": 1800,
+      "publicationDate": "2018-09-01",
+      "license": "Free online edition",
+      "typeMetadata": {
+        "edition": "1.10"
+      },
+      "conceptLinks": [
+        {
+          "conceptSlug": "processes-and-isolation",
+          "associationType": "primary_reference",
+          "relevanceDescription": "Provides foundational chapters on process abstraction, limited direct execution, and context switching.",
+          "displayOrder": 0
+        },
+        {
+          "conceptSlug": "virtual-memory-and-paging",
+          "associationType": "primary_reference",
+          "relevanceDescription": "Explains address spaces, paging, TLBs, and multi-level page tables in depth.",
+          "displayOrder": 1
+        },
+        {
+          "conceptSlug": "mutexes-and-semaphores",
+          "associationType": "primary_reference",
+          "relevanceDescription": "Covers locks, condition variables, semaphores, and classical concurrency bugs.",
+          "displayOrder": 2
+        }
+      ]
+    },
+    {
+      "slug": "linux-man7-capabilities",
+      "wave": "m12.1",
+      "title": "Linux capabilities(7) Manual Page",
+      "url": "https://man7.org/linux/man-pages/man7/capabilities.7.html",
+      "resourceTypeKey": "official_documentation",
+      "description": "Authoritative Linux programmer manual page specifying POSIX-derived thread capability sets, privilege boundaries, and kernel syscall permission checks.",
+      "publisher": "Linux man-pages project",
+      "author": "Michael Kerrisk et al.",
+      "difficulty": "intermediate",
+      "accessType": "free",
+      "language": "en",
+      "estimatedMinutes": 45,
+      "typeMetadata": {
+        "platform": "Linux",
+        "section": "7"
+      },
+      "conceptLinks": [
+        {
+          "conceptSlug": "system-calls-and-privilege-rings",
+          "associationType": "primary_reference",
+          "relevanceDescription": "Documents fine-grained kernel privilege checks that replace monolithic root uid=0 authority.",
+          "displayOrder": 0
+        },
+        {
+          "conceptSlug": "processes-and-isolation",
+          "associationType": "supplemental",
+          "relevanceDescription": "Explains bounding, permitted, effective, and ambient capability sets inherited across execve.",
+          "displayOrder": 1
+        }
+      ]
+    },
+    {
+      "slug": "linux-kernel-ext4-docs",
+      "wave": "m12.1",
+      "title": "Linux Kernel Ext4 Data Structures and Algorithms Documentation",
+      "url": "https://docs.kernel.org/filesystems/ext4/",
+      "resourceTypeKey": "official_documentation",
+      "description": "Official Linux kernel documentation describing on-disk superblocks, block groups, inode structures, extents, and journaling guarantees in ext4.",
+      "publisher": "The Linux Kernel Organization",
+      "author": null,
+      "difficulty": "advanced",
+      "accessType": "free",
+      "language": "en",
+      "estimatedMinutes": 90,
+      "typeMetadata": {
+        "subsystem": "filesystems"
+      },
+      "conceptLinks": [
+        {
+          "conceptSlug": "file-systems-and-permissions",
+          "associationType": "deep_dive",
+          "relevanceDescription": "Details kernel filesystem layout, directory indexing, and metadata persistence.",
+          "displayOrder": 0
+        },
+        {
+          "conceptSlug": "posix-permissions-and-inodes",
+          "associationType": "primary_reference",
+          "relevanceDescription": "Explains inode layout, permission bits, extended attributes, and hard-link semantics.",
+          "displayOrder": 1
+        }
+      ]
+    },
+    {
+      "slug": "tldp-advanced-bash-scripting",
+      "wave": "m12.1",
+      "title": "Advanced Bash-Scripting Guide",
+      "url": "https://tldp.org/LDP/abs/html/",
+      "resourceTypeKey": "tutorial",
+      "description": "Comprehensive reference tutorial on Bourne-Again shell pipelines, file descriptor redirection, process substitution, subshells, and exit status handling.",
+      "publisher": "The Linux Documentation Project",
+      "author": "Mendel Cooper",
+      "difficulty": "beginner",
+      "accessType": "free",
+      "language": "en",
+      "estimatedMinutes": 360,
+      "typeMetadata": {
+        "format": "HTML Guide"
+      },
+      "conceptLinks": [
+        {
+          "conceptSlug": "linux-shell-and-cli-fundamentals",
+          "associationType": "primary_reference",
+          "relevanceDescription": "Provides worked examples for shell quoting, variables, and automation safety.",
+          "displayOrder": 0
+        },
+        {
+          "conceptSlug": "shell-pipelines-and-redirection",
+          "associationType": "tutorial",
+          "relevanceDescription": "Covers file descriptors, pipes, process chaining, and safe quoting practices.",
+          "displayOrder": 1
+        },
+        {
+          "conceptSlug": "standard-streams-stdin-stdout-stderr",
+          "associationType": "tutorial",
+          "relevanceDescription": "Demonstrates separating diagnostic error output from data pipelines.",
+          "displayOrder": 2
+        }
+      ]
+    },
+    {
+      "slug": "unicode-tr39-security-mechanisms",
+      "wave": "m12.1",
+      "title": "Unicode Technical Standard #39: Unicode Security Mechanisms",
+      "url": "https://www.unicode.org/reports/tr39/",
+      "resourceTypeKey": "standard_specification",
+      "description": "Normative Unicode specification addressing homoglyph confusables, mixed-script spoofing, normalization evasion, and identifier security profiles.",
+      "publisher": "Unicode Consortium",
+      "author": "Mark Davis, Michel Suignard",
+      "difficulty": "advanced",
+      "accessType": "free",
+      "language": "en",
+      "estimatedMinutes": 75,
+      "typeMetadata": {
+        "issuing_organization": "Unicode Consortium",
+        "standard_identifier": "UTS #39"
+      },
+      "conceptLinks": [
+        {
+          "conceptSlug": "utf-8-security-normalization-risks",
+          "associationType": "specification",
+          "relevanceDescription": "Defines confusable detection, skeleton normalization, and mixed-script identifier validation.",
+          "displayOrder": 0
+        },
+        {
+          "conceptSlug": "unicode-and-utf-8",
+          "associationType": "deep_dive",
+          "relevanceDescription": "Connects Unicode normalization forms to parser security invariants.",
+          "displayOrder": 1
+        }
+      ]
+    },
+    {
+      "slug": "ietf-rfc3629-utf8",
+      "wave": "m12.1",
+      "title": "RFC 3629: UTF-8, a transformation format of ISO 10646",
+      "url": "https://www.rfc-editor.org/info/rfc3629",
+      "resourceTypeKey": "rfc_document",
+      "description": "IETF standard defining valid UTF-8 multi-byte sequences, code-point range constraints, and overlong encoding prohibition.",
+      "publisher": "IETF",
+      "author": "Francois Yergeau",
+      "difficulty": "intermediate",
+      "accessType": "free",
+      "language": "en",
+      "estimatedMinutes": 40,
+      "publicationDate": "2003-11-01",
+      "typeMetadata": {
+        "issuing_organization": "IETF",
+        "standard_identifier": "RFC 3629",
+        "version": "STD 63"
+      },
+      "conceptLinks": [
+        {
+          "conceptSlug": "unicode-and-utf-8",
+          "associationType": "specification",
+          "relevanceDescription": "Specifies UTF-8 bit-prefix encoding rules and security considerations for overlong forms.",
+          "displayOrder": 0
+        },
+        {
+          "conceptSlug": "ascii-encoding",
+          "associationType": "supplemental",
+          "relevanceDescription": "Demonstrates backward compatibility between 7-bit US-ASCII and UTF-8.",
+          "displayOrder": 1
+        }
+      ]
+    },
+    {
+      "slug": "ietf-rfc8259-json",
+      "wave": "m12.1",
+      "title": "RFC 8259: The JavaScript Object Notation (JSON) Data Interchange Format",
+      "url": "https://www.rfc-editor.org/info/rfc8259",
+      "resourceTypeKey": "rfc_document",
+      "description": "IETF standard specifying JSON grammar, UTF-8 encoding requirement, number precision caveats, and duplicate-key interoperability hazards.",
+      "publisher": "IETF",
+      "author": "Tim Bray",
+      "difficulty": "beginner",
+      "accessType": "free",
+      "language": "en",
+      "estimatedMinutes": 35,
+      "publicationDate": "2017-12-01",
+      "typeMetadata": {
+        "issuing_organization": "IETF",
+        "standard_identifier": "RFC 8259",
+        "version": "STD 90"
+      },
+      "conceptLinks": [
+        {
+          "conceptSlug": "json-schema-and-serialization",
+          "associationType": "specification",
+          "relevanceDescription": "Authoritative JSON grammar including interoperability security notes on duplicate object names.",
+          "displayOrder": 0
+        },
+        {
+          "conceptSlug": "structured-data-formats",
+          "associationType": "primary_reference",
+          "relevanceDescription": "Core specification of the web's dominant structured interchange encoding.",
+          "displayOrder": 1
+        }
+      ]
+    },
+    {
+      "slug": "json-schema-official-guide",
+      "wave": "m12.1",
+      "title": "Understanding JSON Schema",
+      "url": "https://json-schema.org/understanding-json-schema/",
+      "resourceTypeKey": "official_documentation",
+      "description": "Official documentation explaining structural schema validation, additionalProperties rejection, format constraints, and composition keywords.",
+      "publisher": "JSON Schema",
+      "author": "Michael Droettboom et al.",
+      "difficulty": "beginner",
+      "accessType": "free",
+      "language": "en",
+      "estimatedMinutes": 90,
+      "typeMetadata": {
+        "draft": "2020-12"
+      },
+      "conceptLinks": [
+        {
+          "conceptSlug": "json-schema-and-serialization",
+          "associationType": "primary_reference",
+          "relevanceDescription": "Explains strict boundary validation schemas for JSON API payloads.",
+          "displayOrder": 0
+        },
+        {
+          "conceptSlug": "openapi-schema-validation",
+          "associationType": "supplemental",
+          "relevanceDescription": "Forms the structural schema language embedded inside OpenAPI specifications.",
+          "displayOrder": 1
+        }
+      ]
+    },
+    {
+      "slug": "mitre-cwe-190-integer-overflow",
+      "wave": "m12.1",
+      "title": "MITRE CWE-190: Integer Overflow or Wraparound",
+      "url": "https://cwe.mitre.org/data/definitions/190.html",
+      "resourceTypeKey": "standard_specification",
+      "description": "Common Weakness Enumeration entry detailing causes, consequences, allocation under-sizing examples, and mitigations for integer overflow.",
+      "publisher": "MITRE Corporation",
+      "author": null,
+      "difficulty": "intermediate",
+      "accessType": "free",
+      "language": "en",
+      "estimatedMinutes": 25,
+      "typeMetadata": {
+        "issuing_organization": "MITRE",
+        "standard_identifier": "CWE-190"
+      },
+      "conceptLinks": [
+        {
+          "conceptSlug": "integer-overflow-and-underflow",
+          "associationType": "primary_reference",
+          "relevanceDescription": "Canonical vulnerability taxonomy entry linking arithmetic wraparound to heap corruption.",
+          "displayOrder": 0
+        },
+        {
+          "conceptSlug": "signed-twos-complement-arithmetic",
+          "associationType": "supplemental",
+          "relevanceDescription": "Shows how signed-to-unsigned casts violate bounds comparisons.",
+          "displayOrder": 1
+        }
+      ]
+    },
+    {
+      "slug": "mitre-cwe-367-toctou-race",
+      "wave": "m12.1",
+      "title": "MITRE CWE-367: Time-of-check Time-of-use (TOCTOU) Race Condition",
+      "url": "https://cwe.mitre.org/data/definitions/367.html",
+      "resourceTypeKey": "standard_specification",
+      "description": "Common Weakness Enumeration reference analyzing non-atomic resource checks, symlink switching attacks, and file-descriptor remediation patterns.",
+      "publisher": "MITRE Corporation",
+      "author": null,
+      "difficulty": "intermediate",
+      "accessType": "free",
+      "language": "en",
+      "estimatedMinutes": 25,
+      "typeMetadata": {
+        "issuing_organization": "MITRE",
+        "standard_identifier": "CWE-367"
+      },
+      "conceptLinks": [
+        {
+          "conceptSlug": "time-of-check-to-time-of-use-toctou",
+          "associationType": "primary_reference",
+          "relevanceDescription": "Defines the TOCTOU weakness class and atomic mitigation patterns.",
+          "displayOrder": 0
+        },
+        {
+          "conceptSlug": "race-conditions-and-deadlocks",
+          "associationType": "supplemental",
+          "relevanceDescription": "Demonstrates filesystem-level concurrency race exploitation.",
+          "displayOrder": 1
+        }
+      ]
+    },
+    {
+      "slug": "open-data-structures-textbook",
+      "wave": "m12.1",
+      "title": "Open Data Structures (An Introduction)",
+      "url": "https://opendatastructures.org/",
+      "resourceTypeKey": "book",
+      "description": "Open-access computer science textbook covering arrays, linked lists, hash tables, binary search trees, heaps, graphs, and asymptotic analysis.",
+      "publisher": "Athabasca University Press",
+      "author": "Pat Morin",
+      "difficulty": "beginner",
+      "accessType": "free",
+      "language": "en",
+      "estimatedMinutes": 1200,
+      "license": "CC BY 2.5 CA",
+      "typeMetadata": {
+        "isbn": "978-1927356388",
+        "edition": "0.1G"
+      },
+      "conceptLinks": [
+        {
+          "conceptSlug": "data-structures-fundamentals",
+          "associationType": "primary_reference",
+          "relevanceDescription": "Presents formal implementations and complexity proofs for core data structures.",
+          "displayOrder": 0
+        },
+        {
+          "conceptSlug": "hash-tables-and-collision-handling",
+          "associationType": "primary_reference",
+          "relevanceDescription": "Analyzes chaining, open addressing, and load-factor performance invariants.",
+          "displayOrder": 1
+        },
+        {
+          "conceptSlug": "algorithmic-complexity-and-big-o",
+          "associationType": "primary_reference",
+          "relevanceDescription": "Rigorous treatment of worst-case, expected, and amortized asymptotic bounds.",
+          "displayOrder": 2
+        }
+      ]
+    },
+    {
+      "slug": "sei-cert-c-integer-rules",
+      "wave": "m12.1",
+      "title": "SEI CERT C Coding Standard: Rule 04. Integers (INT)",
+      "url": "https://wiki.sei.cmu.edu/confluence/display/c/Rule+04.+Integers+%28INT%29",
+      "resourceTypeKey": "standard_specification",
+      "description": "Carnegie Mellon SEI CERT C rules for safe integer arithmetic, wrapping checks, precision loss prevention, and elimination of undefined signed overflow.",
+      "publisher": "Carnegie Mellon University SEI",
+      "author": "Robert C. Seacord et al.",
+      "difficulty": "intermediate",
+      "accessType": "free",
+      "language": "en",
+      "estimatedMinutes": 90,
+      "typeMetadata": {
+        "issuing_organization": "SEI CERT",
+        "standard_identifier": "CERT C INT"
+      },
+      "conceptLinks": [
+        {
+          "conceptSlug": "integer-overflow-and-underflow",
+          "associationType": "specification",
+          "relevanceDescription": "Prescriptive defensive rules (`INT30-C`, `INT32-C`, `INT35-C`) preventing wraparound flaws.",
+          "displayOrder": 0
+        },
+        {
+          "conceptSlug": "signed-twos-complement-arithmetic",
+          "associationType": "deep_dive",
+          "relevanceDescription": "Explains C standard undefined behavior vs two's-complement hardware assumptions.",
+          "displayOrder": 1
+        }
+      ]
+    },
+    {
+      "slug": "owasp-xxe-prevention-cheat-sheet",
+      "wave": "m12.1",
+      "title": "OWASP XML External Entity Prevention Cheat Sheet",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/XML_External_Entity_Prevention_Cheat_Sheet.html",
+      "resourceTypeKey": "official_documentation",
+      "description": "Actionable parser hardening guidance to disable DTDs, DOCTYPE declarations, and external entities across Java, .NET, Python, PHP, and Node.js parsers.",
+      "publisher": "OWASP Foundation",
+      "author": null,
+      "difficulty": "intermediate",
+      "accessType": "free",
+      "language": "en",
+      "estimatedMinutes": 35,
+      "typeMetadata": {
+        "category": "Cheat Sheet"
+      },
+      "conceptLinks": [
+        {
+          "conceptSlug": "xml-external-entity-xxe-injection",
+          "associationType": "primary_reference",
+          "relevanceDescription": "Exact parser flags needed to eliminate XXE and billion-laughs DoS across runtimes.",
+          "displayOrder": 0
+        },
+        {
+          "conceptSlug": "xml-and-dtd-risks",
+          "associationType": "primary_reference",
+          "relevanceDescription": "Demonstrates how XML DTD entity expansion creates file read and SSRF primitives.",
+          "displayOrder": 1
+        }
+      ]
+    },
+    {
+      "slug": "ietf-rfc5424-syslog-protocol",
+      "wave": "m12.1",
+      "title": "RFC 5424: The Syslog Protocol",
+      "url": "https://www.rfc-editor.org/info/rfc5424",
+      "resourceTypeKey": "rfc_document",
+      "description": "IETF standard specifying structured syslog message headers, RFC 3339 timestamps, severity/facility numeric codes, and structured-data elements.",
+      "publisher": "IETF",
+      "author": "Rainer Gerhards",
+      "difficulty": "intermediate",
+      "accessType": "free",
+      "language": "en",
+      "estimatedMinutes": 45,
+      "publicationDate": "2009-03-01",
+      "typeMetadata": {
+        "issuing_organization": "IETF",
+        "standard_identifier": "RFC 5424"
+      },
+      "conceptLinks": [
+        {
+          "conceptSlug": "syslog-network-event-collection",
+          "associationType": "specification",
+          "relevanceDescription": "Canonical protocol structure for syslog telemetry transmission and normalization.",
+          "displayOrder": 0
+        },
+        {
+          "conceptSlug": "structured-logging-principles",
+          "associationType": "supplemental",
+          "relevanceDescription": "Introduces RFC 5424 structured key-value blocks avoiding ad-hoc string parsing.",
+          "displayOrder": 1
+        }
+      ]
+    },
+    {
+      "slug": "ietf-rfc9293-tcp",
+      "wave": "m12.1",
+      "title": "RFC 9293: Transmission Control Protocol (TCP)",
+      "url": "https://www.rfc-editor.org/info/rfc9293",
+      "resourceTypeKey": "rfc_document",
+      "description": "Modern consolidated IETF specification for TCP covering the state machine, three-way handshake, sequence numbering, window scaling, congestion, and security considerations.",
+      "publisher": "IETF",
+      "author": "Wesley Eddy",
+      "difficulty": "intermediate",
+      "accessType": "free",
+      "language": "en",
+      "estimatedMinutes": 120,
+      "publicationDate": "2022-08-01",
+      "typeMetadata": {
+        "issuing_organization": "IETF",
+        "standard_identifier": "RFC 9293",
+        "version": "STD 7"
+      },
+      "conceptLinks": [
+        {
+          "conceptSlug": "transmission-control-protocol",
+          "associationType": "specification",
+          "relevanceDescription": "Authoritative modern TCP specification obsoleting RFC 793.",
+          "displayOrder": 0
+        },
+        {
+          "conceptSlug": "tcp-three-way-handshake",
+          "associationType": "specification",
+          "relevanceDescription": "Defines SYN, SYN-ACK, ACK ISN negotiation and state transitions.",
+          "displayOrder": 1
+        },
+        {
+          "conceptSlug": "tcp-flags-syn-ack-fin-rst",
+          "associationType": "specification",
+          "relevanceDescription": "Specifies every TCP control bit and RST/FIN connection teardown rules.",
+          "displayOrder": 2
+        }
+      ]
+    },
+    {
+      "slug": "ietf-rfc9000-quic",
+      "wave": "m12.1",
+      "title": "RFC 9000: QUIC: A UDP-Based Multiplexed and Secure Transport",
+      "url": "https://www.rfc-editor.org/info/rfc9000",
+      "resourceTypeKey": "rfc_document",
+      "description": "IETF transport standard defining QUIC multiplexed streams over UDP, connection migration IDs, mandatory TLS 1.3 handshake integration, and stateless reset protection.",
+      "publisher": "IETF",
+      "author": "Jana Iyengar, Martin Thomson",
+      "difficulty": "advanced",
+      "accessType": "free",
+      "language": "en",
+      "estimatedMinutes": 120,
+      "publicationDate": "2021-05-01",
+      "typeMetadata": {
+        "issuing_organization": "IETF",
+        "standard_identifier": "RFC 9000"
+      },
+      "conceptLinks": [
+        {
+          "conceptSlug": "quic-transport-protocol",
+          "associationType": "specification",
+          "relevanceDescription": "Defines QUIC framing, packet encryption boundaries, and anti-amplification padding rules.",
+          "displayOrder": 0
+        },
+        {
+          "conceptSlug": "user-datagram-protocol",
+          "associationType": "deep_dive",
+          "relevanceDescription": "Shows how modern encrypted reliable transport builds on top of UDP.",
+          "displayOrder": 1
+        }
+      ]
+    },
+    {
+      "slug": "ietf-rfc8446-tls-1-3",
+      "wave": "m12.1",
+      "title": "RFC 8446: The Transport Layer Security (TLS) Protocol Version 1.3",
+      "url": "https://www.rfc-editor.org/info/rfc8446",
+      "resourceTypeKey": "rfc_document",
+      "description": "IETF standard for TLS 1.3 removing legacy RSA key transport and static ciphers in favor of ephemeral ECDHE key exchange, AEAD encryption, and 1-RTT handshakes.",
+      "publisher": "IETF",
+      "author": "Eric Rescorla",
+      "difficulty": "advanced",
+      "accessType": "free",
+      "language": "en",
+      "estimatedMinutes": 150,
+      "publicationDate": "2018-08-01",
+      "typeMetadata": {
+        "issuing_organization": "IETF",
+        "standard_identifier": "RFC 8446"
+      },
+      "conceptLinks": [
+        {
+          "conceptSlug": "transport-layer-security-tls",
+          "associationType": "specification",
+          "relevanceDescription": "Canonical standard for modern transport authentication and channel confidentiality.",
+          "displayOrder": 0
+        },
+        {
+          "conceptSlug": "tls-1-3-handshake",
+          "associationType": "specification",
+          "relevanceDescription": "Details ClientHello key_share negotiation, encrypted ServerHello extensions, and Finished verification.",
+          "displayOrder": 1
+        },
+        {
+          "conceptSlug": "mutual-tls-mtls",
+          "associationType": "specification",
+          "relevanceDescription": "Specifies CertificateRequest and CertificateVerify frames for post-handshake and handshake client auth.",
+          "displayOrder": 2
+        }
+      ]
+    },
+    {
+      "slug": "ietf-rfc8200-ipv6",
+      "wave": "m12.1",
+      "title": "RFC 8200: Internet Protocol, Version 6 (IPv6) Specification",
+      "url": "https://www.rfc-editor.org/info/rfc8200",
+      "resourceTypeKey": "rfc_document",
+      "description": "Core Internet Standard defining the 128-bit IPv6 fixed header, extension header chaining order, fragmentation rules, and minimum path MTU guarantees.",
+      "publisher": "IETF",
+      "author": "Stephen E. Deering, Robert M. Hinden",
+      "difficulty": "intermediate",
+      "accessType": "free",
+      "language": "en",
+      "estimatedMinutes": 75,
+      "publicationDate": "2017-07-01",
+      "typeMetadata": {
+        "issuing_organization": "IETF",
+        "standard_identifier": "RFC 8200",
+        "version": "STD 86"
+      },
+      "conceptLinks": [
+        {
+          "conceptSlug": "ipv6-addressing-architecture",
+          "associationType": "specification",
+          "relevanceDescription": "Canonical IPv6 packet and extension-header standard.",
+          "displayOrder": 0
+        }
+      ]
+    },
+    {
+      "slug": "ietf-rfc4632-cidr",
+      "wave": "m12.1",
+      "title": "RFC 4632: Classless Inter-domain Routing (CIDR)",
+      "url": "https://www.rfc-editor.org/info/rfc4632",
+      "resourceTypeKey": "rfc_document",
+      "description": "Best Current Practice explaining classless IPv4 prefix length `/n` syntax, route aggregation to shrink BGP tables, and subnet allocation hierarchy.",
+      "publisher": "IETF",
+      "author": "Vince Fuller, Tony Li",
+      "difficulty": "beginner",
+      "accessType": "free",
+      "language": "en",
+      "estimatedMinutes": 40,
+      "publicationDate": "2006-08-01",
+      "typeMetadata": {
+        "issuing_organization": "IETF",
+        "standard_identifier": "RFC 4632",
+        "version": "BCP 122"
+      },
+      "conceptLinks": [
+        {
+          "conceptSlug": "cidr-notation-and-prefix-aggregation",
+          "associationType": "specification",
+          "relevanceDescription": "Defines variable-length subnet masks and longest-prefix match aggregation.",
+          "displayOrder": 0
+        },
+        {
+          "conceptSlug": "ipv4-addressing-and-subnetting",
+          "associationType": "primary_reference",
+          "relevanceDescription": "Explains deprecation of classful A/B/C boundaries.",
+          "displayOrder": 1
+        }
+      ]
+    },
+    {
+      "slug": "ietf-rfc1918-private-internets",
+      "wave": "m12.1",
+      "title": "RFC 1918: Address Allocation for Private Internets",
+      "url": "https://www.rfc-editor.org/info/rfc1918",
+      "resourceTypeKey": "rfc_document",
+      "description": "Best Current Practice reserving `10.0.0.0/8`, `172.16.0.0/12`, and `192.168.0.0/16` IPv4 prefixes for private internal networks and SSRF deny-list checks.",
+      "publisher": "IETF",
+      "author": "Yakov Rekhter, Robert Moskowitz, Daniel Karrenberg, Geert Jan de Groot, Eliot Lear",
+      "difficulty": "beginner",
+      "accessType": "free",
+      "language": "en",
+      "estimatedMinutes": 20,
+      "publicationDate": "1996-02-01",
+      "typeMetadata": {
+        "issuing_organization": "IETF",
+        "standard_identifier": "RFC 1918",
+        "version": "BCP 5"
+      },
+      "conceptLinks": [
+        {
+          "conceptSlug": "ipv4-addressing-and-subnetting",
+          "associationType": "specification",
+          "relevanceDescription": "Establishes the three non-routable private IPv4 ranges.",
+          "displayOrder": 0
+        },
+        {
+          "conceptSlug": "network-address-translation-nat",
+          "associationType": "supplemental",
+          "relevanceDescription": "Motivates SNAT/DNAT translation when RFC 1918 hosts access public networks.",
+          "displayOrder": 1
+        },
+        {
+          "conceptSlug": "url-validation-and-egress-allowlisting",
+          "associationType": "supplemental",
+          "relevanceDescription": "Baseline address ranges blocked by SSRF egress validation logic.",
+          "displayOrder": 2
+        }
+      ]
+    },
+    {
+      "slug": "ietf-rfc1035-dns",
+      "wave": "m12.1",
+      "title": "RFC 1035: Domain Names - Implementation and Specification",
+      "url": "https://www.rfc-editor.org/info/rfc1035",
+      "resourceTypeKey": "rfc_document",
+      "description": "Foundational DNS wire-format specification defining DNS headers, transaction IDs, resource record types, label compression pointers, and zone master files.",
+      "publisher": "IETF",
+      "author": "Paul Mockapetris",
+      "difficulty": "intermediate",
+      "accessType": "free",
+      "language": "en",
+      "estimatedMinutes": 90,
+      "publicationDate": "1987-11-01",
+      "typeMetadata": {
+        "issuing_organization": "IETF",
+        "standard_identifier": "RFC 1035",
+        "version": "STD 13"
+      },
+      "conceptLinks": [
+        {
+          "conceptSlug": "domain-name-system-dns",
+          "associationType": "specification",
+          "relevanceDescription": "Core wire protocol specification for DNS queries and responses.",
+          "displayOrder": 0
+        },
+        {
+          "conceptSlug": "dns-resource-records",
+          "associationType": "specification",
+          "relevanceDescription": "Defines A, NS, CNAME, SOA, PTR, MX, and TXT wire structures.",
+          "displayOrder": 1
+        }
+      ]
+    },
+    {
+      "slug": "ietf-rfc8484-dns-over-https",
+      "wave": "m12.1",
+      "title": "RFC 8484: DNS Queries over HTTPS (DoH)",
+      "url": "https://www.rfc-editor.org/info/rfc8484",
+      "resourceTypeKey": "rfc_document",
+      "description": "IETF specification encapsulating DNS wire-format messages inside encrypted HTTPS GET/POST exchanges over TCP port 443.",
+      "publisher": "IETF",
+      "author": "Paul Hoffman, Patrick McManus",
+      "difficulty": "intermediate",
+      "accessType": "free",
+      "language": "en",
+      "estimatedMinutes": 35,
+      "publicationDate": "2018-10-01",
+      "typeMetadata": {
+        "issuing_organization": "IETF",
+        "standard_identifier": "RFC 8484"
+      },
+      "conceptLinks": [
+        {
+          "conceptSlug": "encrypted-dns-doh-and-dot",
+          "associationType": "specification",
+          "relevanceDescription": "Standard defining DNS over HTTPS transport encryption and enterprise visibility tradeoffs.",
+          "displayOrder": 0
+        }
+      ]
+    },
+    {
+      "slug": "ietf-rfc4271-bgp-4",
+      "wave": "m12.1",
+      "title": "RFC 4271: A Border Gateway Protocol 4 (BGP-4)",
+      "url": "https://www.rfc-editor.org/info/rfc4271",
+      "resourceTypeKey": "rfc_document",
+      "description": "Core Internet inter-domain path-vector routing protocol specification defining AS_PATH updates, route selection rules, and finite state machine over TCP port 179.",
+      "publisher": "IETF",
+      "author": "Yakov Rekhter, Tony Li, Susan Hares",
+      "difficulty": "advanced",
+      "accessType": "free",
+      "language": "en",
+      "estimatedMinutes": 120,
+      "publicationDate": "2006-01-01",
+      "typeMetadata": {
+        "issuing_organization": "IETF",
+        "standard_identifier": "RFC 4271"
+      },
+      "conceptLinks": [
+        {
+          "conceptSlug": "border-gateway-protocol-bgp",
+          "associationType": "specification",
+          "relevanceDescription": "Canonical specification of inter-AS routing announcements and decision processes.",
+          "displayOrder": 0
+        }
+      ]
+    },
+    {
+      "slug": "ietf-rfc6811-rpki-rov",
+      "wave": "m12.1",
+      "title": "RFC 6811: BGP Prefix Origin Validation",
+      "url": "https://www.rfc-editor.org/info/rfc6811",
+      "resourceTypeKey": "rfc_document",
+      "description": "IETF standard describing how RPKI Route Origin Authorizations (ROAs) validate whether an originating AS is authorized to announce a specific IP prefix.",
+      "publisher": "IETF",
+      "author": "Pradosh Mohapatra et al.",
+      "difficulty": "advanced",
+      "accessType": "free",
+      "language": "en",
+      "estimatedMinutes": 45,
+      "publicationDate": "2013-01-01",
+      "typeMetadata": {
+        "issuing_organization": "IETF",
+        "standard_identifier": "RFC 6811"
+      },
+      "conceptLinks": [
+        {
+          "conceptSlug": "rpki-route-origin-validation",
+          "associationType": "specification",
+          "relevanceDescription": "Defines Valid, Invalid, and NotFound prefix origin states against signed ROAs.",
+          "displayOrder": 0
+        },
+        {
+          "conceptSlug": "border-gateway-protocol-bgp",
+          "associationType": "deep_dive",
+          "relevanceDescription": "Mitigates accidental and malicious BGP prefix hijacks via RPKI validation.",
+          "displayOrder": 1
+        }
+      ]
+    },
+    {
+      "slug": "ietf-rfc4301-ipsec-architecture",
+      "wave": "m12.1",
+      "title": "RFC 4301: Security Architecture for the Internet Protocol",
+      "url": "https://www.rfc-editor.org/info/rfc4301",
+      "resourceTypeKey": "rfc_document",
+      "description": "Authoritative IPsec architecture specification defining Security Associations, SPD/SAD databases, transport vs tunnel modes, AH, and ESP.",
+      "publisher": "IETF",
+      "author": "Stephen Kent, Karen Seo",
+      "difficulty": "advanced",
+      "accessType": "free",
+      "language": "en",
+      "estimatedMinutes": 90,
+      "publicationDate": "2005-12-01",
+      "typeMetadata": {
+        "issuing_organization": "IETF",
+        "standard_identifier": "RFC 4301"
+      },
+      "conceptLinks": [
+        {
+          "conceptSlug": "ipsec-ah-esp-and-ikev2",
+          "associationType": "specification",
+          "relevanceDescription": "Defines IPsec tunnel/transport modes and packet processing policies.",
+          "displayOrder": 0
+        }
+      ]
+    },
+    {
+      "slug": "ietf-rfc5905-ntpv4",
+      "wave": "m12.1",
+      "title": "RFC 5905: Network Time Protocol Version 4",
+      "url": "https://www.rfc-editor.org/info/rfc5905",
+      "resourceTypeKey": "rfc_document",
+      "description": "IETF specification of NTPv4 stratum hierarchies, clock synchronization filtering algorithms, and packet format considerations.",
+      "publisher": "IETF",
+      "author": "David Mills, Jim Martin, Jack Burbank, William Kasch",
+      "difficulty": "intermediate",
+      "accessType": "free",
+      "language": "en",
+      "estimatedMinutes": 60,
+      "publicationDate": "2010-06-01",
+      "typeMetadata": {
+        "issuing_organization": "IETF",
+        "standard_identifier": "RFC 5905"
+      },
+      "conceptLinks": [
+        {
+          "conceptSlug": "network-time-protocol-ntp",
+          "associationType": "specification",
+          "relevanceDescription": "Core specification of NTP time synchronization crucial for TLS validity and log forensics.",
+          "displayOrder": 0
+        }
+      ]
+    },
+    {
+      "slug": "ietf-rfc2827-bcp38-ingress-filtering",
+      "wave": "m12.1",
+      "title": "RFC 2827 (BCP 38): Network Ingress Filtering",
+      "url": "https://www.rfc-editor.org/info/rfc2827",
+      "resourceTypeKey": "rfc_document",
+      "description": "Best Current Practice recommending network edge ingress filtering of packets with forged source IP addresses outside legitimate customer allocations.",
+      "publisher": "IETF",
+      "author": "Paul Ferguson, Daniel Senie",
+      "difficulty": "intermediate",
+      "accessType": "free",
+      "language": "en",
+      "estimatedMinutes": 25,
+      "publicationDate": "2000-05-01",
+      "typeMetadata": {
+        "issuing_organization": "IETF",
+        "standard_identifier": "RFC 2827",
+        "version": "BCP 38"
+      },
+      "conceptLinks": [
+        {
+          "conceptSlug": "amplification-attacks-and-bcp-38",
+          "associationType": "specification",
+          "relevanceDescription": "Original BCP 38 defense stopping spoofed-source reflection amplification attacks.",
+          "displayOrder": 0
+        }
+      ]
+    },
+    {
+      "slug": "ietf-rfc4987-syn-flooding",
+      "wave": "m12.1",
+      "title": "RFC 4987: TCP SYN Flooding Attacks and Common Mitigations",
+      "url": "https://www.rfc-editor.org/info/rfc4987",
+      "resourceTypeKey": "rfc_document",
+      "description": "Informational RFC analyzing TCP SYN queue exhaustion attacks alongside SYN cache and cryptographic SYN cookie defenses.",
+      "publisher": "IETF",
+      "author": "Wesley Eddy",
+      "difficulty": "intermediate",
+      "accessType": "free",
+      "language": "en",
+      "estimatedMinutes": 35,
+      "publicationDate": "2007-08-01",
+      "typeMetadata": {
+        "issuing_organization": "IETF",
+        "standard_identifier": "RFC 4987"
+      },
+      "conceptLinks": [
+        {
+          "conceptSlug": "syn-flood-mechanics-and-syn-cookies",
+          "associationType": "specification",
+          "relevanceDescription": "Canonical taxonomy of half-open queue exhaustion and stateless SYN cookie encoding.",
+          "displayOrder": 0
+        },
+        {
+          "conceptSlug": "network-denial-of-service-resilience",
+          "associationType": "primary_reference",
+          "relevanceDescription": "Evaluates edge firewall and host-kernel SYN flood resilience tradeoffs.",
+          "displayOrder": 1
+        }
+      ]
+    },
+    {
+      "slug": "nist-sp-800-41r1-firewalls",
+      "wave": "m12.1",
+      "title": "NIST SP 800-41 Rev. 1: Guidelines on Firewalls and Firewall Policy",
+      "url": "https://csrc.nist.gov/pubs/sp/800/41/r1/final",
+      "resourceTypeKey": "standard_specification",
+      "description": "NIST guidelines comparing stateless packet filters, stateful inspection, application proxies, DMZ segmentation, and enterprise firewall rule lifecycle governance.",
+      "publisher": "NIST Computer Security Resource Center",
+      "author": "Karen Scarfone, Paul Hoffman",
+      "difficulty": "intermediate",
+      "accessType": "free",
+      "language": "en",
+      "estimatedMinutes": 90,
+      "publicationDate": "2009-09-28",
+      "typeMetadata": {
+        "issuing_organization": "NIST",
+        "standard_identifier": "SP 800-41",
+        "version": "Rev. 1"
+      },
+      "conceptLinks": [
+        {
+          "conceptSlug": "stateful-inspection-firewalls",
+          "associationType": "primary_reference",
+          "relevanceDescription": "Details stateful connection tracking tables and rule precedence best practices.",
+          "displayOrder": 0
+        },
+        {
+          "conceptSlug": "network-segmentation-and-dmz",
+          "associationType": "primary_reference",
+          "relevanceDescription": "Covers DMZ bastion zone topologies and firewall rule review hygiene.",
+          "displayOrder": 1
+        },
+        {
+          "conceptSlug": "stateless-packet-filters",
+          "associationType": "supplemental",
+          "relevanceDescription": "Contrasts stateless ACL rules against stateful firewall inspection.",
+          "displayOrder": 2
+        }
+      ]
+    },
+    {
+      "slug": "nist-sp-800-81-secure-dns",
+      "wave": "m12.1",
+      "title": "NIST SP 800-81 Rev. 3: Secure Domain Name System (DNS) Deployment Guide",
+      "url": "https://csrc.nist.gov/pubs/sp/800/81/r3/final",
+      "resourceTypeKey": "standard_specification",
+      "description": "NIST deployment standard covering authoritative vs recursive DNS separation, cache-poisoning defenses, DNSSEC signing and key rollover, and encrypted DNS.",
+      "publisher": "NIST Computer Security Resource Center",
+      "author": "Ramachandran Chandramouli, Scott Rose",
+      "difficulty": "intermediate",
+      "accessType": "free",
+      "language": "en",
+      "estimatedMinutes": 120,
+      "typeMetadata": {
+        "issuing_organization": "NIST",
+        "standard_identifier": "SP 800-81",
+        "version": "Rev. 3"
+      },
+      "conceptLinks": [
+        {
+          "conceptSlug": "dnssec-cryptographic-validation",
+          "associationType": "primary_reference",
+          "relevanceDescription": "Provides concrete enterprise guidance on DNSSEC validation and key management.",
+          "displayOrder": 0
+        },
+        {
+          "conceptSlug": "dns-cache-poisoning",
+          "associationType": "primary_reference",
+          "relevanceDescription": "Explains Kaminsky-style off-path poisoning threats and cryptographic/port randomization defenses.",
+          "displayOrder": 1
+        },
+        {
+          "conceptSlug": "dns-security-threats",
+          "associationType": "primary_reference",
+          "relevanceDescription": "Addresses split-horizon zones, zone transfer restrictions, and resolver hardening.",
+          "displayOrder": 2
+        }
+      ]
+    },
+    {
+      "slug": "nist-sp-800-94-idps",
+      "wave": "m12.1",
+      "title": "NIST SP 800-94: Guide to Intrusion Detection and Prevention Systems (IDPS)",
+      "url": "https://csrc.nist.gov/pubs/sp/800/94/final",
+      "resourceTypeKey": "standard_specification",
+      "description": "NIST architecture guide detailing network-based, host-based, wireless, and behavioral IDPS sensors, span taps vs inline placement, and alert tuning.",
+      "publisher": "NIST Computer Security Resource Center",
+      "author": "Karen Scarfone, Peter Mell",
+      "difficulty": "intermediate",
+      "accessType": "free",
+      "language": "en",
+      "estimatedMinutes": 120,
+      "publicationDate": "2007-02-20",
+      "typeMetadata": {
+        "issuing_organization": "NIST",
+        "standard_identifier": "SP 800-94",
+        "version": "Final"
+      },
+      "conceptLinks": [
+        {
+          "conceptSlug": "intrusion-detection-and-prevention-ids-ips",
+          "associationType": "primary_reference",
+          "relevanceDescription": "Core reference architecture for enterprise IDS/IPS telemetry and sensor management.",
+          "displayOrder": 0
+        },
+        {
+          "conceptSlug": "signature-based-detection",
+          "associationType": "primary_reference",
+          "relevanceDescription": "Contrasts signature rulesets against anomaly detection baselines.",
+          "displayOrder": 1
+        },
+        {
+          "conceptSlug": "inline-prevention-vs-passive-taps",
+          "associationType": "primary_reference",
+          "relevanceDescription": "Examines fail-open/fail-closed inline tradeoffs vs out-of-band SPAN/TAP monitoring.",
+          "displayOrder": 2
+        }
+      ]
+    },
+    {
+      "slug": "wireshark-official-documentation",
+      "wave": "m12.1",
+      "title": "Wireshark User's Guide and Official Documentation",
+      "url": "https://www.wireshark.org/docs/",
+      "resourceTypeKey": "tool_reference",
+      "description": "Official documentation for Wireshark and TShark covering capture filters (BPF), display filters, protocol dissectors, TLS key-log decryption, and stream reassembly.",
+      "publisher": "Wireshark Foundation",
+      "author": "Gerald Combs, Richard Sharpe et al.",
+      "difficulty": "beginner",
+      "accessType": "free",
+      "language": "en",
+      "estimatedMinutes": 120,
+      "typeMetadata": {
+        "official_website": "https://www.wireshark.org/",
+        "documentation_url": "https://www.wireshark.org/docs/",
+        "supported_platforms": ["Linux", "Windows", "macOS"]
+      },
+      "conceptLinks": [
+        {
+          "conceptSlug": "network-packet-capture-and-analysis",
+          "associationType": "primary_reference",
+          "relevanceDescription": "Authoritative guide to filtering, inspecting, and troubleshooting captured packet traces.",
+          "displayOrder": 0
+        },
+        {
+          "conceptSlug": "pcap-capture-architecture",
+          "associationType": "supplemental",
+          "relevanceDescription": "Explains BPF capture filters, PCAPng blocks, and snaplen truncation mechanics.",
+          "displayOrder": 1
+        },
+        {
+          "conceptSlug": "deep-packet-inspection-and-triage",
+          "associationType": "tutorial",
+          "relevanceDescription": "Practical workflow for filtering streams and spotting anomalous protocol payloads.",
+          "displayOrder": 2
+        }
+      ]
+    },
+    {
+      "slug": "wireguard-protocol-docs",
+      "wave": "m12.1",
+      "title": "WireGuard Protocol and Cryptography Specification",
+      "url": "https://www.wireguard.com/protocol/",
+      "resourceTypeKey": "official_documentation",
+      "description": "Technical overview of WireGuard's Noise_IKpsk2 handshake, fixed Curve25519/ChaCha20-Poly1305/BLAKE2s primitives, Cryptokey Routing table, and silent unauthenticated drops.",
+      "publisher": "WireGuard / Jason A. Donenfeld",
+      "author": "Jason A. Donenfeld",
+      "difficulty": "advanced",
+      "accessType": "free",
+      "language": "en",
+      "estimatedMinutes": 45,
+      "typeMetadata": {
+        "protocol_family": "Noise_IKpsk2"
+      },
+      "conceptLinks": [
+        {
+          "conceptSlug": "wireguard-cryptography-and-design",
+          "associationType": "primary_reference",
+          "relevanceDescription": "Directly documents WireGuard's opinionated cryptographic suite and minimal kernel state.",
+          "displayOrder": 0
+        },
+        {
+          "conceptSlug": "virtual-private-networks-and-tunneling",
+          "associationType": "supplemental",
+          "relevanceDescription": "Contrasts modern stateless VPN design against legacy IKE/IPsec negotiation.",
+          "displayOrder": 1
+        }
+      ]
+    },
+    {
+      "slug": "owasp-top-ten-project",
+      "wave": "m12.1",
+      "title": "OWASP Top 10 Web Application Security Risks",
+      "url": "https://owasp.org/www-project-top-ten/",
+      "resourceTypeKey": "standard_specification",
+      "description": "Globally recognized awareness standard cataloging critical web application risks including Broken Access Control, Injection, Cryptographic Failures, and SSRF.",
+      "publisher": "OWASP Foundation",
+      "author": null,
+      "difficulty": "beginner",
+      "accessType": "free",
+      "language": "en",
+      "estimatedMinutes": 90,
+      "typeMetadata": {
+        "issuing_organization": "OWASP",
+        "standard_identifier": "OWASP Top 10",
+        "version": "2021"
+      },
+      "conceptLinks": [
+        {
+          "conceptSlug": "broken-access-control",
+          "associationType": "primary_reference",
+          "relevanceDescription": "Details A01 Broken Access Control prevalence and root-cause remediation.",
+          "displayOrder": 0
+        },
+        {
+          "conceptSlug": "injection-vulnerabilities",
+          "associationType": "primary_reference",
+          "relevanceDescription": "Covers SQL, command, and template injection risk patterns.",
+          "displayOrder": 1
+        },
+        {
+          "conceptSlug": "server-side-request-forgery-ssrf",
+          "associationType": "primary_reference",
+          "relevanceDescription": "Introduces A10 Server-Side Request Forgery server-side trust boundary bypasses.",
+          "displayOrder": 2
+        }
+      ]
+    },
+    {
+      "slug": "owasp-api-security-top-10",
+      "wave": "m12.1",
+      "title": "OWASP API Security Top 10",
+      "url": "https://owasp.org/API-Security/",
+      "resourceTypeKey": "standard_specification",
+      "description": "OWASP taxonomy focused specifically on REST and GraphQL API vulnerabilities: BOLA, Broken Authentication, BOPLA/Mass Assignment, Unrestricted Resource Consumption, and BFLA.",
+      "publisher": "OWASP Foundation",
+      "author": null,
+      "difficulty": "intermediate",
+      "accessType": "free",
+      "language": "en",
+      "estimatedMinutes": 75,
+      "typeMetadata": {
+        "issuing_organization": "OWASP",
+        "standard_identifier": "OWASP API Security Top 10",
+        "version": "2023"
+      },
+      "conceptLinks": [
+        {
+          "conceptSlug": "api-security-architecture-and-hardening",
+          "associationType": "primary_reference",
+          "relevanceDescription": "Canonical threat taxonomy for backend HTTP/JSON API engineering.",
+          "displayOrder": 0
+        },
+        {
+          "conceptSlug": "broken-object-level-authorization-bola-idor",
+          "associationType": "primary_reference",
+          "relevanceDescription": "Ranks API1 BOLA as the top API risk and details ownership enforcement checks.",
+          "displayOrder": 1
+        },
+        {
+          "conceptSlug": "broken-function-level-authorization",
+          "associationType": "primary_reference",
+          "relevanceDescription": "Explains API5 administrative/privileged endpoint authorization bypasses.",
+          "displayOrder": 2
+        }
+      ]
+    },
+    {
+      "slug": "owasp-asvs-repository",
+      "wave": "m12.1",
+      "title": "OWASP Application Security Verification Standard (ASVS)",
+      "url": "https://github.com/OWASP/ASVS",
+      "resourceTypeKey": "repository",
+      "description": "Open engineering standard and verification checklist defining Level 1, 2, and 3 security requirements for authentication, session management, access control, and APIs.",
+      "publisher": "OWASP Foundation",
+      "author": "Andrew van der Stock, Josh Grossman et al.",
+      "difficulty": "intermediate",
+      "accessType": "free",
+      "language": "en",
+      "estimatedMinutes": 240,
+      "license": "CC BY-SA 4.0",
+      "typeMetadata": {
+        "host": "github.com",
+        "owner": "OWASP",
+        "repository_name": "ASVS",
+        "primary_language": "Markdown",
+        "default_branch": "master"
+      },
+      "conceptLinks": [
+        {
+          "conceptSlug": "web-authentication-foundations",
+          "associationType": "specification",
+          "relevanceDescription": "Provides concrete verification controls (V2) for credential verification and MFA.",
+          "displayOrder": 0
+        },
+        {
+          "conceptSlug": "session-management-and-http-cookies",
+          "associationType": "specification",
+          "relevanceDescription": "Establishes ASVS V3 requirements for token entropy, rotation, and termination.",
+          "displayOrder": 1
+        },
+        {
+          "conceptSlug": "rest-api-security-design",
+          "associationType": "specification",
+          "relevanceDescription": "Defines ASVS V13 RESTful input validation, framing, and content-type enforcement.",
+          "displayOrder": 2
+        }
+      ]
+    },
+    {
+      "slug": "owasp-cheat-sheet-series-repo",
+      "wave": "m12.1",
+      "title": "OWASP Cheat Sheet Series GitHub Repository",
+      "url": "https://github.com/OWASP/CheatSheetSeries",
+      "resourceTypeKey": "repository",
+      "description": "Community-maintained source repository of OWASP defensive guidance spanning HTTP headers, injection defenses, authentication, cryptography, and browser controls.",
+      "publisher": "OWASP Foundation",
+      "author": null,
+      "difficulty": "beginner",
+      "accessType": "free",
+      "language": "en",
+      "estimatedMinutes": 180,
+      "license": "CC BY-SA 4.0",
+      "typeMetadata": {
+        "host": "github.com",
+        "owner": "OWASP",
+        "repository_name": "CheatSheetSeries",
+        "primary_language": "Markdown",
+        "default_branch": "master"
+      },
+      "conceptLinks": [
+        {
+          "conceptSlug": "http-header-security",
+          "associationType": "supplemental",
+          "relevanceDescription": "Houses defensive header cheat sheets and reference server configurations.",
+          "displayOrder": 0
+        },
+        {
+          "conceptSlug": "context-aware-output-encoding",
+          "associationType": "supplemental",
+          "relevanceDescription": "Contains authoritative implementation checklists for XSS and HTML encoding.",
+          "displayOrder": 1
+        }
+      ]
+    },
+    {
+      "slug": "owasp-sql-injection-prevention",
+      "wave": "m12.1",
+      "title": "OWASP SQL Injection Prevention Cheat Sheet",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html",
+      "resourceTypeKey": "official_documentation",
+      "description": "Primary defensive guide demonstrating prepared statements with parameterized queries across major languages, strict allowlists for identifiers, and least-privilege DB roles.",
+      "publisher": "OWASP Foundation",
+      "author": null,
+      "difficulty": "beginner",
+      "accessType": "free",
+      "language": "en",
+      "estimatedMinutes": 45,
+      "typeMetadata": {
+        "category": "Cheat Sheet"
+      },
+      "conceptLinks": [
+        {
+          "conceptSlug": "sql-injection-sqli",
+          "associationType": "primary_reference",
+          "relevanceDescription": "Canonical reference explaining why structural binding neutralizes SQL injection.",
+          "displayOrder": 0
+        },
+        {
+          "conceptSlug": "parameterized-queries-and-orm-safety",
+          "associationType": "primary_reference",
+          "relevanceDescription": "Provides driver-level examples and identifier allowlist strategies.",
+          "displayOrder": 1
+        }
+      ]
+    },
+    {
+      "slug": "owasp-xss-prevention",
+      "wave": "m12.1",
+      "title": "OWASP Cross Site Scripting Prevention Cheat Sheet",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html",
+      "resourceTypeKey": "official_documentation",
+      "description": "Detailed guide organizing XSS defenses by browser parsing context: HTML element body, attributes, JavaScript blocks, CSS values, and DOM sinks.",
+      "publisher": "OWASP Foundation",
+      "author": null,
+      "difficulty": "beginner",
+      "accessType": "free",
+      "language": "en",
+      "estimatedMinutes": 50,
+      "typeMetadata": {
+        "category": "Cheat Sheet"
+      },
+      "conceptLinks": [
+        {
+          "conceptSlug": "cross-site-scripting-xss",
+          "associationType": "primary_reference",
+          "relevanceDescription": "Primary engineering playbook for neutralizing Reflected, Stored, and DOM XSS.",
+          "displayOrder": 0
+        },
+        {
+          "conceptSlug": "context-aware-output-encoding",
+          "associationType": "primary_reference",
+          "relevanceDescription": "Maps every HTML/JS/URL context to the required escaping routine.",
+          "displayOrder": 1
+        },
+        {
+          "conceptSlug": "dom-based-xss",
+          "associationType": "primary_reference",
+          "relevanceDescription": "Details DOM sink avoidance and HTML sanitizer integration (DOMPurify).",
+          "displayOrder": 2
+        }
+      ]
+    },
+    {
+      "slug": "owasp-ssrf-prevention",
+      "wave": "m12.1",
+      "title": "OWASP Server Side Request Forgery Prevention Cheat Sheet",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/Server_Side_Request_Forgery_Prevention_Cheat_Sheet.html",
+      "resourceTypeKey": "official_documentation",
+      "description": "Defense-in-depth blueprint covering schema/domain allowlists, IP/DNS-rebinding defenses, IMDSv2 enforcement, redirect re-validation, and egress segmentation.",
+      "publisher": "OWASP Foundation",
+      "author": null,
+      "difficulty": "intermediate",
+      "accessType": "free",
+      "language": "en",
+      "estimatedMinutes": 45,
+      "typeMetadata": {
+        "category": "Cheat Sheet"
+      },
+      "conceptLinks": [
+        {
+          "conceptSlug": "server-side-request-forgery-ssrf",
+          "associationType": "primary_reference",
+          "relevanceDescription": "Comprehensive SSRF mitigation hierarchy across app code and network egress.",
+          "displayOrder": 0
+        },
+        {
+          "conceptSlug": "cloud-metadata-ssrf-targets",
+          "associationType": "primary_reference",
+          "relevanceDescription": "Covers IMDSv2 session headers and blocking `169.254.169.254`.",
+          "displayOrder": 1
+        },
+        {
+          "conceptSlug": "url-validation-and-egress-allowlisting",
+          "associationType": "primary_reference",
+          "relevanceDescription": "Explains why regex URL checks fail and how to pin resolved IP addresses.",
+          "displayOrder": 2
+        }
+      ]
+    },
+    {
+      "slug": "owasp-csrf-prevention",
+      "wave": "m12.1",
+      "title": "OWASP Cross-Site Request Forgery Prevention Cheat Sheet",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.html",
+      "resourceTypeKey": "official_documentation",
+      "description": "Authoritative reference covering synchronizer tokens, double-submit cookies, SameSite cookie flags, custom request headers, and Fetch Metadata headers.",
+      "publisher": "OWASP Foundation",
+      "author": null,
+      "difficulty": "beginner",
+      "accessType": "free",
+      "language": "en",
+      "estimatedMinutes": 35,
+      "typeMetadata": {
+        "category": "Cheat Sheet"
+      },
+      "conceptLinks": [
+        {
+          "conceptSlug": "cross-site-request-forgery-csrf",
+          "associationType": "primary_reference",
+          "relevanceDescription": "Primary reference comparing token-based and header-based anti-CSRF strategies.",
+          "displayOrder": 0
+        },
+        {
+          "conceptSlug": "synchronizer-token-pattern",
+          "associationType": "primary_reference",
+          "relevanceDescription": "Details unpredictable per-session/per-request server-bound anti-CSRF tokens.",
+          "displayOrder": 1
+        },
+        {
+          "conceptSlug": "samesite-cookie-mitigations",
+          "associationType": "primary_reference",
+          "relevanceDescription": "Clarifies why `SameSite` acts as defense-in-depth rather than sole replacement.",
+          "displayOrder": 2
+        }
+      ]
+    },
+    {
+      "slug": "owasp-session-management",
+      "wave": "m12.1",
+      "title": "OWASP Session Management Cheat Sheet",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html",
+      "resourceTypeKey": "official_documentation",
+      "description": "Lifecycle guide for session ID entropy, opaque server-side tokens, HttpOnly/Secure/SameSite cookie flags, privilege-elevation rotation, and timeout revocation.",
+      "publisher": "OWASP Foundation",
+      "author": null,
+      "difficulty": "intermediate",
+      "accessType": "free",
+      "language": "en",
+      "estimatedMinutes": 50,
+      "typeMetadata": {
+        "category": "Cheat Sheet"
+      },
+      "conceptLinks": [
+        {
+          "conceptSlug": "session-management-and-http-cookies",
+          "associationType": "primary_reference",
+          "relevanceDescription": "Canonical best practices for stateful session stores and cookie hardening.",
+          "displayOrder": 0
+        },
+        {
+          "conceptSlug": "cookie-flags-httponly-secure-samesite",
+          "associationType": "primary_reference",
+          "relevanceDescription": "Details cookie attribute flags and `__Host-` / `__Secure-` naming prefixes.",
+          "displayOrder": 1
+        },
+        {
+          "conceptSlug": "session-fixation-and-hijacking",
+          "associationType": "primary_reference",
+          "relevanceDescription": "Explains pre-login identifier regeneration to neutralize session fixation.",
+          "displayOrder": 2
+        }
+      ]
+    },
+    {
+      "slug": "owasp-jwt-cheat-sheet",
+      "wave": "m12.1",
+      "title": "OWASP JSON Web Token Cheat Sheet",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/JSON_Web_Token_Cheat_Sheet.html",
+      "resourceTypeKey": "official_documentation",
+      "description": "Defensive checklist for JWT verification covering algorithm allowlisting, `alg: none` rejection, `kid` traversal prevention, key separation, and token revocation.",
+      "publisher": "OWASP Foundation",
+      "author": null,
+      "difficulty": "intermediate",
+      "accessType": "free",
+      "language": "en",
+      "estimatedMinutes": 35,
+      "typeMetadata": {
+        "category": "Cheat Sheet"
+      },
+      "conceptLinks": [
+        {
+          "conceptSlug": "json-web-tokens-jwt",
+          "associationType": "primary_reference",
+          "relevanceDescription": "Demonstrates secure claim validation (`iss`, `aud`, `exp`) and storage hygiene.",
+          "displayOrder": 0
+        },
+        {
+          "conceptSlug": "jwt-algorithm-confusion-risks",
+          "associationType": "primary_reference",
+          "relevanceDescription": "Covers RS256-to-HS256 key confusion, embedded `jwk`, and `kid` sanitization.",
+          "displayOrder": 1
+        }
+      ]
+    },
+    {
+      "slug": "owasp-csp-cheat-sheet",
+      "wave": "m12.1",
+      "title": "OWASP Content Security Policy Cheat Sheet",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/Content_Security_Policy_Cheat_Sheet.html",
+      "resourceTypeKey": "official_documentation",
+      "description": "Guidance on designing strict nonce-based CSP headers, eliminating `unsafe-inline`, locking down `object-src 'none'`, and monitoring `Content-Security-Policy-Report-Only`.",
+      "publisher": "OWASP Foundation",
+      "author": null,
+      "difficulty": "intermediate",
+      "accessType": "free",
+      "language": "en",
+      "estimatedMinutes": 40,
+      "typeMetadata": {
+        "category": "Cheat Sheet"
+      },
+      "conceptLinks": [
+        {
+          "conceptSlug": "content-security-policy-csp",
+          "associationType": "primary_reference",
+          "relevanceDescription": "Provides production policy templates and directive pitfalls.",
+          "displayOrder": 0
+        },
+        {
+          "conceptSlug": "csp-nonces-and-strict-dynamic",
+          "associationType": "primary_reference",
+          "relevanceDescription": "Explains strict CSP policies built with per-response cryptographic nonces.",
+          "displayOrder": 1
+        }
+      ]
+    },
+    {
+      "slug": "owasp-graphql-cheat-sheet",
+      "wave": "m12.1",
+      "title": "OWASP GraphQL Cheat Sheet",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/GraphQL_Cheat_Sheet.html",
+      "resourceTypeKey": "official_documentation",
+      "description": "Security hardening playbook for GraphQL endpoints addressing query depth/complexity limits, introspection access control, batch throttling, and field authorization.",
+      "publisher": "OWASP Foundation",
+      "author": null,
+      "difficulty": "intermediate",
+      "accessType": "free",
+      "language": "en",
+      "estimatedMinutes": 40,
+      "typeMetadata": {
+        "category": "Cheat Sheet"
+      },
+      "conceptLinks": [
+        {
+          "conceptSlug": "graphql-security-risks",
+          "associationType": "primary_reference",
+          "relevanceDescription": "Covers GraphQL resolver authorization, batching amplification, and depth checks.",
+          "displayOrder": 0
+        },
+        {
+          "conceptSlug": "rate-limiting-and-resource-quotas",
+          "associationType": "supplemental",
+          "relevanceDescription": "Explains cost-weighted query quotas beyond naive per-request counters.",
+          "displayOrder": 1
+        }
+      ]
+    },
+    {
+      "slug": "ietf-rfc9110-http-semantics",
+      "wave": "m12.1",
+      "title": "RFC 9110: HTTP Semantics",
+      "url": "https://www.rfc-editor.org/info/rfc9110",
+      "resourceTypeKey": "rfc_document",
+      "description": "Core HTTP standard defining request methods, safety and idempotency guarantees, status codes, content negotiation, and header field semantics across HTTP versions.",
+      "publisher": "IETF",
+      "author": "Roy Fielding, Mark Nottingham, Julian Reschke",
+      "difficulty": "intermediate",
+      "accessType": "free",
+      "language": "en",
+      "estimatedMinutes": 150,
+      "publicationDate": "2022-06-01",
+      "typeMetadata": {
+        "issuing_organization": "IETF",
+        "standard_identifier": "RFC 9110",
+        "version": "STD 97"
+      },
+      "conceptLinks": [
+        {
+          "conceptSlug": "hypertext-transfer-protocol-http",
+          "associationType": "specification",
+          "relevanceDescription": "Canonical semantics specification governing HTTP/1.1, HTTP/2, and HTTP/3.",
+          "displayOrder": 0
+        },
+        {
+          "conceptSlug": "http-request-methods-and-idempotency",
+          "associationType": "specification",
+          "relevanceDescription": "Normatively defines safe vs idempotent HTTP methods.",
+          "displayOrder": 1
+        },
+        {
+          "conceptSlug": "http-status-codes-and-redirects",
+          "associationType": "specification",
+          "relevanceDescription": "Specifies every status class including 307/308 method-preserving redirects.",
+          "displayOrder": 2
+        }
+      ]
+    },
+    {
+      "slug": "ietf-rfc9113-http-2",
+      "wave": "m12.1",
+      "title": "RFC 9113: HTTP/2",
+      "url": "https://www.rfc-editor.org/info/rfc9113",
+      "resourceTypeKey": "rfc_document",
+      "description": "Updated HTTP/2 protocol specification defining binary framing, HPACK header compression, multiplexed streams, strict lowercase header names, and H2 downgrade hazards.",
+      "publisher": "IETF",
+      "author": "Martin Thomson, Cory Benfield",
+      "difficulty": "advanced",
+      "accessType": "free",
+      "language": "en",
+      "estimatedMinutes": 90,
+      "publicationDate": "2022-06-01",
+      "typeMetadata": {
+        "issuing_organization": "IETF",
+        "standard_identifier": "RFC 9113"
+      },
+      "conceptLinks": [
+        {
+          "conceptSlug": "http-2-multiplexing-and-hpack",
+          "associationType": "specification",
+          "relevanceDescription": "Official binary HTTP/2 framing, stream state, and HPACK specification.",
+          "displayOrder": 0
+        },
+        {
+          "conceptSlug": "cl-te-and-te-cl-desynchronization",
+          "associationType": "deep_dive",
+          "relevanceDescription": "Documents mandatory validation requirements preventing H2-to-H1 request smuggling.",
+          "displayOrder": 1
+        }
+      ]
+    },
+    {
+      "slug": "ietf-rfc6749-oauth-2-0",
+      "wave": "m12.1",
+      "title": "RFC 6749: The OAuth 2.0 Authorization Framework",
+      "url": "https://www.rfc-editor.org/info/rfc6749",
+      "resourceTypeKey": "rfc_document",
+      "description": "Foundational specification defining OAuth 2.0 resource owner, client, resource server, and authorization server roles, scopes, and redirect-URI security rules.",
+      "publisher": "IETF",
+      "author": "Dick Hardt",
+      "difficulty": "intermediate",
+      "accessType": "free",
+      "language": "en",
+      "estimatedMinutes": 90,
+      "publicationDate": "2012-10-01",
+      "typeMetadata": {
+        "issuing_organization": "IETF",
+        "standard_identifier": "RFC 6749"
+      },
+      "conceptLinks": [
+        {
+          "conceptSlug": "oauth-2-0-authorization-framework",
+          "associationType": "specification",
+          "relevanceDescription": "Core OAuth 2.0 delegated authorization specification.",
+          "displayOrder": 0
+        }
+      ]
+    },
+    {
+      "slug": "ietf-rfc7636-pkce",
+      "wave": "m12.1",
+      "title": "RFC 7636: Proof Key for Code Exchange by OAuth Public Clients (PKCE)",
+      "url": "https://www.rfc-editor.org/info/rfc7636",
+      "resourceTypeKey": "rfc_document",
+      "description": "IETF specification binding an OAuth 2.0 authorization code to a client-generated ephemeral `code_verifier` via `S256` challenge hashes.",
+      "publisher": "IETF",
+      "author": "Nat Sakimura, John Bradley, Naveen Agarwal",
+      "difficulty": "intermediate",
+      "accessType": "free",
+      "language": "en",
+      "estimatedMinutes": 35,
+      "publicationDate": "2015-09-01",
+      "typeMetadata": {
+        "issuing_organization": "IETF",
+        "standard_identifier": "RFC 7636"
+      },
+      "conceptLinks": [
+        {
+          "conceptSlug": "authorization-code-flow-with-pkce",
+          "associationType": "specification",
+          "relevanceDescription": "Normative protocol binding `code_challenge` to `code_verifier`.",
+          "displayOrder": 0
+        },
+        {
+          "conceptSlug": "oauth-2-0-authorization-framework",
+          "associationType": "specification",
+          "relevanceDescription": "Prevents authorization code interception attacks on native and SPA clients.",
+          "displayOrder": 1
+        }
+      ]
+    },
+    {
+      "slug": "ietf-rfc7519-jwt",
+      "wave": "m12.1",
+      "title": "RFC 7519: JSON Web Token (JWT)",
+      "url": "https://www.rfc-editor.org/info/rfc7519",
+      "resourceTypeKey": "rfc_document",
+      "description": "IETF standard defining compact URL-safe JSON claims signed with JWS or encrypted with JWE, plus registered claims `iss`, `sub`, `aud`, `exp`, `nbf`, `iat`, and `jti`.",
+      "publisher": "IETF",
+      "author": "Michael B. Jones, John Bradley, Nat Sakimura",
+      "difficulty": "intermediate",
+      "accessType": "free",
+      "language": "en",
+      "estimatedMinutes": 45,
+      "publicationDate": "2015-05-01",
+      "typeMetadata": {
+        "issuing_organization": "IETF",
+        "standard_identifier": "RFC 7519"
+      },
+      "conceptLinks": [
+        {
+          "conceptSlug": "json-web-tokens-jwt",
+          "associationType": "specification",
+          "relevanceDescription": "Canonical JWT token format, claim registry, and validation requirements.",
+          "displayOrder": 0
+        }
+      ]
+    },
+    {
+      "slug": "ietf-rfc6797-hsts",
+      "wave": "m12.1",
+      "title": "RFC 6797: HTTP Strict Transport Security (HSTS)",
+      "url": "https://www.rfc-editor.org/info/rfc6797",
+      "resourceTypeKey": "rfc_document",
+      "description": "IETF specification enabling origins to declare via `Strict-Transport-Security` that browsers must upgrade all connections to HTTPS without downgrade prompts.",
+      "publisher": "IETF",
+      "author": "Jeff Hodges, Collin Jackson, Adam Barth",
+      "difficulty": "beginner",
+      "accessType": "free",
+      "language": "en",
+      "estimatedMinutes": 35,
+      "publicationDate": "2012-11-01",
+      "typeMetadata": {
+        "issuing_organization": "IETF",
+        "standard_identifier": "RFC 6797"
+      },
+      "conceptLinks": [
+        {
+          "conceptSlug": "strict-transport-security-hsts",
+          "associationType": "specification",
+          "relevanceDescription": "Canonical specification of `max-age` and `includeSubDomains` directives.",
+          "displayOrder": 0
+        },
+        {
+          "conceptSlug": "http-header-security",
+          "associationType": "supplemental",
+          "relevanceDescription": "Eliminates first-hop TLS-stripping downgrade risk.",
+          "displayOrder": 1
+        }
+      ]
+    },
+    {
+      "slug": "openid-connect-core-1-0",
+      "wave": "m12.1",
+      "title": "OpenID Connect Core 1.0 Specification",
+      "url": "https://openid.net/specs/openid-connect-core-1_0.html",
+      "resourceTypeKey": "standard_specification",
+      "description": "Identity layer specification built on top of OAuth 2.0 defining the signed ID Token, UserInfo endpoint, `nonce` claim validation, and session claims.",
+      "publisher": "OpenID Foundation",
+      "author": "Nat Sakimura, John Bradley, Michael B. Jones, Breno de Medeiros, Chuck Mortimore",
+      "difficulty": "intermediate",
+      "accessType": "free",
+      "language": "en",
+      "estimatedMinutes": 120,
+      "publicationDate": "2023-12-15",
+      "typeMetadata": {
+        "issuing_organization": "OpenID Foundation",
+        "standard_identifier": "OIDC Core",
+        "version": "1.0"
+      },
+      "conceptLinks": [
+        {
+          "conceptSlug": "openid-connect-oidc",
+          "associationType": "specification",
+          "relevanceDescription": "Normative specification of ID Token claims (`sub`, `iss`, `aud`, `nonce`) and authentication flows.",
+          "displayOrder": 0
+        },
+        {
+          "conceptSlug": "token-based-auth-and-federation",
+          "associationType": "primary_reference",
+          "relevanceDescription": "Distinguishes OIDC user identity assertions from raw OAuth 2.0 delegated API tokens.",
+          "displayOrder": 1
+        }
+      ]
+    },
+    {
+      "slug": "mdn-same-origin-policy",
+      "wave": "m12.1",
+      "title": "MDN Web Docs: Same-origin policy",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/Security/Same-origin_policy",
+      "resourceTypeKey": "official_documentation",
+      "description": "Developer reference explaining scheme+host+port origin computation, cross-origin read blocking, cross-origin writes vs reads, and DOM storage isolation.",
+      "publisher": "Mozilla Developer Network (MDN)",
+      "author": null,
+      "difficulty": "beginner",
+      "accessType": "free",
+      "language": "en",
+      "estimatedMinutes": 30,
+      "typeMetadata": {
+        "section": "Web Security"
+      },
+      "conceptLinks": [
+        {
+          "conceptSlug": "same-origin-policy-sop",
+          "associationType": "primary_reference",
+          "relevanceDescription": "Explains exact origin tuple matching and read/write browser isolation rules.",
+          "displayOrder": 0
+        },
+        {
+          "conceptSlug": "browser-security-model",
+          "associationType": "primary_reference",
+          "relevanceDescription": "Core reference for the fundamental web sandbox origin boundary.",
+          "displayOrder": 1
+        }
+      ]
+    },
+    {
+      "slug": "mdn-cors-guide",
+      "wave": "m12.1",
+      "title": "MDN Web Docs: Cross-Origin Resource Sharing (CORS)",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/CORS",
+      "resourceTypeKey": "official_documentation",
+      "description": "Technical guide explaining simple requests vs `OPTIONS` preflight checks, `Access-Control-Allow-Origin`, `Access-Control-Allow-Credentials`, and wildcard prohibitions.",
+      "publisher": "Mozilla Developer Network (MDN)",
+      "author": null,
+      "difficulty": "beginner",
+      "accessType": "free",
+      "language": "en",
+      "estimatedMinutes": 35,
+      "typeMetadata": {
+        "section": "HTTP"
+      },
+      "conceptLinks": [
+        {
+          "conceptSlug": "cross-origin-resource-sharing-cors",
+          "associationType": "primary_reference",
+          "relevanceDescription": "Authoritative walkthrough of CORS request/response headers.",
+          "displayOrder": 0
+        },
+        {
+          "conceptSlug": "cors-preflight-and-wildcard-misconfigurations",
+          "associationType": "primary_reference",
+          "relevanceDescription": "Explains credentialed preflight headers and reflected `Origin` vulnerabilities.",
+          "displayOrder": 1
+        }
+      ]
+    },
+    {
+      "slug": "portswigger-http-request-smuggling",
+      "wave": "m12.1",
+      "title": "PortSwigger Web Security Academy: HTTP Request Smuggling",
+      "url": "https://portswigger.net/web-security/request-smuggling",
+      "resourceTypeKey": "interactive_lab",
+      "description": "Free technical tutorial and interactive lab curriculum covering CL.TE, TE.CL, TE.TE obfuscation, and HTTP/2 downgrade request smuggling.",
+      "publisher": "PortSwigger",
+      "author": "James Kettle",
+      "difficulty": "advanced",
+      "accessType": "free",
+      "language": "en",
+      "estimatedMinutes": 180,
+      "typeMetadata": {
+        "labs_included": true
+      },
+      "conceptLinks": [
+        {
+          "conceptSlug": "http-request-smuggling-and-parsing",
+          "associationType": "hands_on_lab",
+          "relevanceDescription": "Hands-on attack labs demonstrating front-end/back-end framing mismatches.",
+          "displayOrder": 0
+        },
+        {
+          "conceptSlug": "cl-te-and-te-cl-desynchronization",
+          "associationType": "hands_on_lab",
+          "relevanceDescription": "Interactive exercises crafting CL.TE and TE.CL smuggled prefixes.",
+          "displayOrder": 1
+        }
+      ]
+    },
+    {
+      "slug": "portswigger-ssti-labs",
+      "wave": "m12.1",
+      "title": "PortSwigger Web Security Academy: Server-side Template Injection",
+      "url": "https://portswigger.net/web-security/server-side-template-injection",
+      "resourceTypeKey": "interactive_lab",
+      "description": "Interactive web security academy topic covering SSTI detection polyglots, Jinja2/Twig/Freemarker object-gadget chains, and logic-less template remediation.",
+      "publisher": "PortSwigger",
+      "author": "James Kettle",
+      "difficulty": "intermediate",
+      "accessType": "free",
+      "language": "en",
+      "estimatedMinutes": 120,
+      "typeMetadata": {
+        "labs_included": true
+      },
+      "conceptLinks": [
+        {
+          "conceptSlug": "server-side-template-injection-ssti",
+          "associationType": "hands_on_lab",
+          "relevanceDescription": "Demonstrates safely verifying SSTI without confusing XSS and escalating template evaluation.",
+          "displayOrder": 0
+        }
+      ]
+    },
+    {
+      "slug": "mitre-cwe-89-sql-injection",
+      "wave": "m12.1",
+      "title": "MITRE CWE-89: Improper Neutralization of Special Elements used in an SQL Command",
+      "url": "https://cwe.mitre.org/data/definitions/89.html",
+      "resourceTypeKey": "standard_specification",
+      "description": "MITRE CWE definition analyzing SQL Injection root causes, architectural mitigations, and language-specific examples.",
+      "publisher": "MITRE Corporation",
+      "author": null,
+      "difficulty": "beginner",
+      "accessType": "free",
+      "language": "en",
+      "estimatedMinutes": 25,
+      "typeMetadata": {
+        "issuing_organization": "MITRE",
+        "standard_identifier": "CWE-89"
+      },
+      "conceptLinks": [
+        {
+          "conceptSlug": "sql-injection-sqli",
+          "associationType": "primary_reference",
+          "relevanceDescription": "Standard weakness classification entry for SQL injection flaws.",
+          "displayOrder": 0
+        }
+      ]
+    },
+    {
+      "slug": "mitre-cwe-639-bola-idor",
+      "wave": "m12.1",
+      "title": "MITRE CWE-639: Authorization Bypass Through User-Controlled Key",
+      "url": "https://cwe.mitre.org/data/definitions/639.html",
+      "resourceTypeKey": "standard_specification",
+      "description": "Common Weakness Enumeration reference covering Insecure Direct Object References (IDOR / BOLA) and missing record-level ownership verification.",
+      "publisher": "MITRE Corporation",
+      "author": null,
+      "difficulty": "beginner",
+      "accessType": "free",
+      "language": "en",
+      "estimatedMinutes": 25,
+      "typeMetadata": {
+        "issuing_organization": "MITRE",
+        "standard_identifier": "CWE-639"
+      },
+      "conceptLinks": [
+        {
+          "conceptSlug": "broken-object-level-authorization-bola-idor",
+          "associationType": "primary_reference",
+          "relevanceDescription": "Authoritative taxonomy definition linking IDOR to user-controlled primary-key lookups.",
+          "displayOrder": 0
+        },
+        {
+          "conceptSlug": "broken-access-control",
+          "associationType": "supplemental",
+          "relevanceDescription": "Illustrates object-level authorization failures inside multi-tenant web applications.",
+          "displayOrder": 1
+        }
+      ]
+    },
+    {
+      "slug": "openapi-specification-latest",
+      "wave": "m12.1",
+      "title": "OpenAPI Specification (Latest Standard)",
+      "url": "https://spec.openapis.org/oas/latest.html",
+      "resourceTypeKey": "standard_specification",
+      "description": "Vendor-neutral REST API interface description specification covering typed schemas, security schemes, parameter constraints, and request body contracts.",
+      "publisher": "OpenAPI Initiative (Linux Foundation)",
+      "author": "Darrel Miller et al.",
+      "difficulty": "intermediate",
+      "accessType": "free",
+      "language": "en",
+      "estimatedMinutes": 90,
+      "typeMetadata": {
+        "issuing_organization": "OpenAPI Initiative",
+        "standard_identifier": "OAS 3.1"
+      },
+      "conceptLinks": [
+        {
+          "conceptSlug": "openapi-schema-validation",
+          "associationType": "specification",
+          "relevanceDescription": "Canonical standard for machine-readable REST endpoint and schema contracts.",
+          "displayOrder": 0
+        },
+        {
+          "conceptSlug": "rest-api-security-design",
+          "associationType": "supplemental",
+          "relevanceDescription": "Defines OpenAPI `securitySchemes` and strict schema constraint declarations.",
+          "displayOrder": 1
+        }
+      ]
+    },
+    {
+      "slug": "owasp-os-command-injection-defense",
+      "wave": "m12.1",
+      "title": "OWASP OS Command Injection Defense Cheat Sheet",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/OS_Command_Injection_Defense_Cheat_Sheet.html",
+      "resourceTypeKey": "official_documentation",
+      "description": "Defensive guide detailing why `shell=true` APIs expose metacharacter injection and how parameterized `execFile` / `argv` arrays neutralize command injection.",
+      "publisher": "OWASP Foundation",
+      "author": null,
+      "difficulty": "beginner",
+      "accessType": "free",
+      "language": "en",
+      "estimatedMinutes": 30,
+      "typeMetadata": {
+        "category": "Cheat Sheet"
+      },
+      "conceptLinks": [
+        {
+          "conceptSlug": "os-command-injection",
+          "associationType": "primary_reference",
+          "relevanceDescription": "Primary reference contrasting unsafe shell invocation against safe `argv` process execution.",
+          "displayOrder": 0
+        },
+        {
+          "conceptSlug": "shell-pipelines-and-redirection",
+          "associationType": "supplemental",
+          "relevanceDescription": "Highlights shell metacharacters (`;`, `|`, `$()`) parsed only when invoking `/bin/sh`.",
+          "displayOrder": 1
+        }
+      ]
+    },
+    {
+      "slug": "owasp-deserialization-cheat-sheet",
+      "wave": "m12.1",
+      "title": "OWASP Deserialization Cheat Sheet",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/Deserialization_Cheat_Sheet.html",
+      "resourceTypeKey": "official_documentation",
+      "description": "Language-agnostic security guidance on eliminating polymorphic object deserialization, restricting look-ahead `ObjectInputFilter` allowlists, and adopting safe JSON schemas.",
+      "publisher": "OWASP Foundation",
+      "author": null,
+      "difficulty": "intermediate",
+      "accessType": "free",
+      "language": "en",
+      "estimatedMinutes": 45,
+      "typeMetadata": {
+        "category": "Cheat Sheet"
+      },
+      "conceptLinks": [
+        {
+          "conceptSlug": "insecure-deserialization-risks",
+          "associationType": "primary_reference",
+          "relevanceDescription": "Authoritative defensive strategies against Java, Python pickle, PHP, and YAML gadget chains.",
+          "displayOrder": 0
+        }
+      ]
+    },
+    {
+      "slug": "owasp-file-upload-cheat-sheet",
+      "wave": "m12.1",
+      "title": "OWASP File Upload Cheat Sheet",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/File_Upload_Cheat_Sheet.html",
+      "resourceTypeKey": "official_documentation",
+      "description": "Defensive checklist for extension allowlists, generated UUID storage keys, magic-byte inspection, isolated download domains, and `Content-Disposition: attachment`.",
+      "publisher": "OWASP Foundation",
+      "author": null,
+      "difficulty": "beginner",
+      "accessType": "free",
+      "language": "en",
+      "estimatedMinutes": 35,
+      "typeMetadata": {
+        "category": "Cheat Sheet"
+      },
+      "conceptLinks": [
+        {
+          "conceptSlug": "unrestricted-file-upload-mitigations",
+          "associationType": "primary_reference",
+          "relevanceDescription": "Canonical checklist for hardening multipart upload parsing and static file serving.",
+          "displayOrder": 0
+        },
+        {
+          "conceptSlug": "file-upload-and-deserialization-security",
+          "associationType": "primary_reference",
+          "relevanceDescription": "Establishes structural defenses preventing uploaded scripts from executing on origin.",
+          "displayOrder": 1
+        }
+      ]
+    }
+  ]
+}

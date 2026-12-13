@@ -1,0 +1,717 @@
+{
+  "domainSlug": "threat-intelligence-and-osint",
+  "wave": "m12.2",
+  "concepts": [
+    {
+      "canonicalId": "CNX:TI:CTI-LIFECYCLE",
+      "slug": "cyber-threat-intelligence-lifecycle-and-levels",
+      "name": "Threat Intelligence Lifecycle & Strategic/Tactical Tiers",
+      "parentSlug": null,
+      "shortDescription": "Intelligence Cycle (Direction, Collection, Processing, Analysis, Dissemination, Feedback) cleanly across Strategic, Operational, Tactical, and Technical intelligence tiers.",
+      "secondaryDomainSlugs": [
+        "defensive-security-and-blue-teaming",
+        "governance-risk-and-compliance"
+      ],
+      "difficulty": "beginner",
+      "estimatedMinutes": 40,
+      "aliases": [
+        { "alias": "CTI", "aliasType": "acronym" },
+        { "alias": "Threat Intelligence", "aliasType": "common_term" }
+      ],
+      "revision": {
+        "title": "Threat Intelligence Lifecycle & Strategic/Tactical Tiers",
+        "summary": "CTI is decision-ready analyzed context (not raw unvetted IP blocklists!), flowing cleanly from Intelligence Requirements through collection, analytic validation, and SOC action.",
+        "bodyMarkdown": "Subscribing blindly to noisy free IOC blocklists floods firewalls cleanly without blocking resilient adversaries! Disciplined **CTI Lifecycle** begins strictly with stakeholder **Priority Intelligence Requirements (PIRs)**:\n- **Strategic:** Board investment & geopolitical sector risk\n- **Operational:** Active campaigns & adversary infrastructure\n- **Tactical:** Adversary TTPs (`MITRE ATT&CK` driving detections)\n- **Technical:** Timed hashes, domains, JA4/YARA indicators.",
+        "learningObjectives": [
+          "Formulate crisp Priority Intelligence Requirements (`PIRs`) anchored to real organizational technologies cleanly.",
+          "Distinguish raw unverified IOC feeds cleanly from structured finished Threat Intelligence products."
+        ],
+        "sections": [
+          {
+            "id": "four-tiers",
+            "heading": "Strategic vs Operational vs Tactical vs Technical",
+            "bodyMarkdown": "Strategic briefings guide CISO roadmaps cleanly; Tactical ATT&CK matrices empower SOC Detection Engineers; expiring Technical IOCs drive immediate firewall containment.",
+            "order": 0
+          },
+          {
+            "id": "false-attr",
+            "heading": "Resisting Speculative Attribution Traps",
+            "bodyMarkdown": "Avoid sensational geopolitical actor attribution guesses cleanly unless corroborated across Diamond Model infrastructure, capability, and victimology evidence.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:TI:PYRAMID-DIAMOND",
+      "slug": "pyramid-of-pain-and-diamond-model-analysis",
+      "name": "Pyramid of Pain & Diamond Model of Intrusion Analysis",
+      "parentSlug": "cyber-threat-intelligence-lifecycle-and-levels",
+      "shortDescription": "Shifting defense cleanly upward from ephemeral hashes/IPs onto Tools and TTPs (`Pyramid of Pain`) while clustering Adversary-Capability-Infrastructure-Victim via the Diamond Model cleanly.",
+      "secondaryDomainSlugs": ["defensive-security-and-blue-teaming"],
+      "difficulty": "beginner",
+      "estimatedMinutes": 35,
+      "aliases": [
+        { "alias": "Pyramid of Pain", "aliasType": "common_term" },
+        { "alias": "Diamond Model", "aliasType": "common_term" }
+      ],
+      "revision": {
+        "title": "Pyramid of Pain & Diamond Model of Intrusion Analysis",
+        "summary": "David Bianco's Pyramid of Pain proves blocking IPs/hashes inflicts zero cost cleanly, whereas detecting behavioral TTPs forces attackers to rebuild entire operational playbooks!",
+        "bodyMarkdown": "Changing a compiled payload padding byte swaps its SHA-256 hash cleanly in one millisecond (`Trivial`), and spinning up fresh cloud proxy IPs takes seconds (`Easy`). By focusing SIEM/EDR detections onto **Artifacts (`YARA`/Registry/Named Pipes)**, **Tools**, and **TTPs**, Blue Teams impose catastrophic operational cost while clustering recurring campaigns smoothly via **Diamond Model** pivoting (`Infrastructure <-> Capability <-> Victim <-> Adversary`).",
+        "learningObjectives": [
+          "Rank indicator durability systematically across Hash -> IP -> Domain -> Artifacts -> Tools -> TTPs.",
+          "Pivot across Diamond Model vertices cleanly from one compromised phishing email up to connected C2 clusters."
+        ],
+        "sections": [
+          {
+            "id": "ttp-vs-ioc",
+            "heading": "IOC Expiration & TTL Hygiene",
+            "bodyMarkdown": "Retire stale commodity C2 IP indicators automatically after 30–90 days cleanly so reassigned innocent cloud IPs never break corporate SaaS later!",
+            "order": 0
+          },
+          {
+            "id": "diamond-pivoting",
+            "heading": "Diamond Model Hypothesis Pivots",
+            "bodyMarkdown": "Sharing a unique custom TLS certificate thumbprint cleanly or registrar metadata connects ostensibly separate victim intrusions straight back cleanly into one coherent cluster.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:TI:STIX-TAXII-MISP",
+      "slug": "stix-2-1-taxii-tlp-and-misp-intelligence-sharing",
+      "name": "STIX 2.1, TAXII, MISP, and Traffic Light Protocol (TLP 2.0)",
+      "parentSlug": null,
+      "shortDescription": "Standardized JSON threat-graph representations (`STIX 2.1` SDO/SCO/SROs), automated `TAXII 2.1` collections, MISP threat communities, and FIRST `TLP:RED/AMBER+STRICT/GREEN/CLEAR` governance.",
+      "secondaryDomainSlugs": [
+        "defensive-security-and-blue-teaming",
+        "governance-risk-and-compliance"
+      ],
+      "difficulty": "beginner",
+      "estimatedMinutes": 35,
+      "aliases": [
+        { "alias": "STIX / TAXII", "aliasType": "acronym" },
+        { "alias": "TLP 2.0", "aliasType": "acronym" }
+      ],
+      "revision": {
+        "title": "STIX 2.1, TAXII, MISP, and Traffic Light Protocol (TLP 2.0)",
+        "summary": "STIX 2.1 models structured Threat Actors, Attack Patterns, Campaigns, and Observables cleanly while TLP 2.0 governs sharing boundaries cleanly across trust groups.",
+        "bodyMarkdown": "Plain CSV IOC spreads discard vital context cleanly (who is targeting what, at what confidence, and under what sharing secrecy!). **STIX 2.1** encodes rich JSON graphs linking `threat-actor -> uses -> attack-pattern -> indicated-by -> indicator`, transmitted over HTTPS **TAXII 2.1** servers cleanly respecting FIRST **TLP 2.0** (`TLP:CLEAR`, `TLP:GREEN`, `TLP:AMBER`, `TLP:AMBER+STRICT`, `TLP:RED`).",
+        "learningObjectives": [
+          "Differentiate STIX Domain Objects (Threat Actor, Malware, Campaign) cleanly from Cyber-observable Objects and Relationships.",
+          "Enforce FIRST TLP 2.0 distribution restrictions (`AMBER+STRICT` org-only vs `AMBER` client-inclusive vs `RED` direct recipients only)."
+        ],
+        "sections": [
+          {
+            "id": "tlp-rules",
+            "heading": "Mandatory TLP 2.0 Hygiene",
+            "bodyMarkdown": "Never upload unvetted internal breach artifacts (`TLP:RED` or `TLP:AMBER+STRICT`) cleanly onto public VirusTotal sandboxes where competitors/adversaries download them globally!",
+            "order": 0
+          },
+          {
+            "id": "misp-sync",
+            "heading": "Curating MISP Sightings & Decay",
+            "bodyMarkdown": "Track threat indicator decay curves and `Sightings` counts cleanly inside MISP/OpenCTI to prune noisy legacy indicators.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:TI:INFRA-TRACKING",
+      "slug": "passive-dns-certificate-pivoting-and-c2-hunting",
+      "name": "Infrastructure Pivoting: Passive DNS, TLS Certs, & JARM/JA4",
+      "parentSlug": null,
+      "shortDescription": "Correlating malicious infrastructure clusters safely via WHOIS/RDAP history, Passive DNS (`pDNS`), HTTP server banners, favicon hashes, X.509 serial/SAN overlaps, and Censys/Shodan.",
+      "secondaryDomainSlugs": [
+        "networking-and-network-security",
+        "offensive-security-and-red-teaming"
+      ],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 40,
+      "aliases": [{ "alias": "Infrastructure Tracking", "aliasType": "common_term" }],
+      "revision": {
+        "title": "Infrastructure Pivoting: Passive DNS, TLS Certs, & JARM/JA4",
+        "summary": "Adversaries rotate domains rapidly cleanly while leaving distinctive operational fingerprints across TLS JARM banners, favicon MurmurHash3 values, self-signed X.509 certs, and ASN blocks.",
+        "bodyMarkdown": "One confirmed C2 server IP regularly unlocks an entire campaign's dormant reserve fleet cleanly! By querying Censys/Shodan across **favicon MurmurHash3**, exact unique HTTP error page sizes/headers, **JARM TLS server fingerprints**, and shared **self-signed X.509 Issuer strings** alongside **Passive DNS**, CTI analysts pre-emptively sinkhole/monitor newly provisioned infrastructure.",
+        "learningObjectives": [
+          "Discover clustered adversary C2 servers using favicon hashes, JARM server fingerprints, and shared self-signed certificates safely.",
+          "Avoid pivoting recklessly on shared CDN/Let's Encrypt wildcards that produce massive cloud false positives cleanly."
+        ],
+        "sections": [
+          {
+            "id": "pivot-hygiene",
+            "heading": "Beware High-Cardinality Cloud Pivots",
+            "bodyMarkdown": "Never treat shared Cloudflare IPv4s, stock Let's Encrypt intermediates, or generic nginx 404 hashes as unique C2 links!",
+            "order": 0
+          },
+          {
+            "id": "pdns-history",
+            "heading": "Passive DNS & Fast-Flux Spotting",
+            "bodyMarkdown": "pDNS exposes domain-to-IP migration timelines, bulletproof hosting ASNs, and low-TTL rapid botnet fast-flux rotations.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:TI:OSINT-METHODOLOGY",
+      "slug": "ethical-osint-methodology-verification-and-opsec",
+      "name": "OSINT Frameworks, Source Verification, & Analyst OPSEC",
+      "parentSlug": null,
+      "shortDescription": "Applying Structured Analytic Techniques (`ACH`), geolocation/metadata verification, SOCK-safe non-attributed research containers, and strict passive legal boundaries.",
+      "secondaryDomainSlugs": ["governance-risk-and-compliance"],
+      "difficulty": "beginner",
+      "estimatedMinutes": 35,
+      "aliases": [{ "alias": "OSINT", "aliasType": "acronym" }],
+      "revision": {
+        "title": "OSINT Frameworks, Source Verification, & Analyst OPSEC",
+        "summary": "Rigorous Open-Source Intelligence applies transparent source verification, cognitive-bias countermeasures (`ACH`), strict legal boundaries, and safe isolated browser environments.",
+        "bodyMarkdown": "Collecting public leaks, darkweb forum claims, social media disclosures, and corporate registrations cleanly requires strict **Analyst OPSEC** AND **Source Credibility Verification** cleanly against disinformation/honeypots! Always use isolated non-corporate clean research browsers/VMs (`no personal cookies`, `no accidental active intrusive scanning of third-party assets`), verify metadata hashes independently, and avoid buying illicit stolen dumps.",
+        "learningObjectives": [
+          "Validate open-source claims against disinformation and circular reporting (`Admiralty/NATO 6x6 reliability & accuracy grading`).",
+          "Enforce legal boundaries clearly separating passive OSINT observation from unauthorized computer access."
+        ],
+        "sections": [
+          {
+            "id": "ach-bias",
+            "heading": "Analysis of Competing Hypotheses (ACH)",
+            "bodyMarkdown": "Counter confirmation bias by attempting actively to *disprove* candidate explanations across explicit evidence matrices rather than hunting supporting hints.",
+            "order": 0
+          },
+          {
+            "id": "opsec-sandbox",
+            "heading": "Isolated Investigation Workspaces",
+            "bodyMarkdown": "Inspect external phishing URLs, PDFs, or paste sites solely inside ephemeral VPN/sandbox containers without leaking corporate IPs cleanly.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:TI:TYPOSQUAT-BRAND",
+      "slug": "brand-impersonation-ct-monitoring-and-takedowns",
+      "name": "Brand Protection, Certificate Transparency Monitoring, & Takedowns",
+      "parentSlug": "passive-dns-certificate-pivoting-and-c2-hunting",
+      "shortDescription": "Monitoring live CT logs + ICANN zone files cleanly for lookalike corporate homoglyph domains (`c0mpany.com`), rogue mobile apps, and rapid registrar abuse takedowns cleanly.",
+      "secondaryDomainSlugs": ["defensive-security-and-blue-teaming", "web-and-api-security"],
+      "difficulty": "beginner",
+      "estimatedMinutes": 30,
+      "aliases": [{ "alias": "Domain Monitoring", "aliasType": "common_term" }],
+      "revision": {
+        "title": "Brand Protection, Certificate Transparency Monitoring, & Takedowns",
+        "summary": "Adversaries provision lookalike TLS certificates inside public CT streams minutes cleanly before launching spearphishing/AitM campaigns—giving defenders an early takedown headstart.",
+        "bodyMarkdown": "Listening cleanly to public **Certificate Transparency (`crt.sh`/CertStream)** + daily newly registered domain zone diffs alerts brand defense teams immediately whenever `mycorp-sso[.]com` or IDN Punycode spoofs mint Let's Encrypt certificates—allowing DNS/proxy preemptive blocking AND registrar abuse takedown requests *before* the phishing email arrives!",
+        "learningObjectives": [
+          "Detect punycode homoglyphs, vowel substitutions, and `-sso`/`-login`/`-auth` lookalikes automatically via CT streams.",
+          "Coordinate registrar, hosting CDN, and browser Safe Browsing (`Google`/`SmartScreen`) takedown evidence packets."
+        ],
+        "sections": [
+          {
+            "id": "punycode-risk",
+            "heading": "IDN Homoglyph (`xn--`) Spoofs",
+            "bodyMarkdown": "Unicode characters across Cyrillic/Greek scripts look identical visually (`а` vs ASCII `a`) inside `xn--` Punycode phishing registrations unless blocked proactively.",
+            "order": 0
+          },
+          {
+            "id": "safe-browsing",
+            "heading": "Immediate Defensive Sinkholing First",
+            "bodyMarkdown": "Push confirmed spoof domains straight into corporate DNS RPZ/secure web gateway blocks BEFORE waiting days for registrar takedowns!",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:TI:VULN-INTEL",
+      "slug": "vulnerability-intelligence-darkweb-poc-and-epss",
+      "name": "Vulnerability Intelligence: Zero-Day & N-Day Exploitation Monitoring",
+      "parentSlug": "cyber-threat-intelligence-lifecycle-and-levels",
+      "shortDescription": "Tracking weaponization speed across public GitHub PoCs, exploit broker chatter, Mass-Scan Shodan bursts, CISA KEV additions, and active honeypot telemetry cleanly.",
+      "secondaryDomainSlugs": ["defensive-security-and-blue-teaming", "vulnerability-research"],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 30,
+      "aliases": [{ "alias": "Vulnerability Intelligence", "aliasType": "common_term" }],
+      "revision": {
+        "title": "Vulnerability Intelligence: Zero-Day & N-Day Exploitation Monitoring",
+        "summary": "CTI teams monitor telemetry separating theoretical CVEs from active weaponization, alerting SecOps the instant reliable public exploits or KEV exploitation emerge cleanly.",
+        "bodyMarkdown": "Notice also **fake GitHub PoC malware scams**: attackers repeatedly post malicious trojan repos masquerading as early exploit PoCs for viral `CVE-2026-XXXX` advisories—infecting careless researchers who run uninspected scripts! CTI vets exploit code strictly in air-gapped viewers before advising defensive detection or patching shifts cleanly.",
+        "learningObjectives": [
+          "Measure mean Time-to-Exploit compression on edge VPN/API CVEs and triage KEV + EPSS velocity spikes.",
+          "Protect SOC/IR researchers against Trojanized fake CVE exploit PoC repositories cleanly."
+        ],
+        "sections": [
+          {
+            "id": "fake-poc-traps",
+            "heading": "Spotting Trojanized Fake Exploit Repos",
+            "bodyMarkdown": "Check commit accounts cleanly and inspect every Python/bash/binary dependency inside downloaded PoCs before running even in test labs!",
+            "order": 0
+          },
+          {
+            "id": "mass-scan-indicators",
+            "heading": "Edge Honeypot Scanning Surge Alerts",
+            "bodyMarkdown": "GreyNoise and edge WAF probes detect sudden global mass-scanning signatures hours before vendor advisories confirm active exploitation cleanly.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:TI:INFOSTEALER-ECO",
+      "slug": "infostealer-credential-leak-monitoring-and-response",
+      "name": "Infostealer Ecosystem & Compromised Credential Monitoring",
+      "parentSlug": "ethical-osint-methodology-verification-and-opsec",
+      "shortDescription": "Understanding RedLine/Lumma browser-cookie stealer supply chains (`Initial Access Brokers`), monitoring verified breach feeds ethically, and triggering automated session wipes cleanly.",
+      "secondaryDomainSlugs": [
+        "identity-and-access-security",
+        "digital-forensics-and-incident-response"
+      ],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 35,
+      "aliases": [{ "alias": "Infostealer Intelligence", "aliasType": "common_term" }],
+      "revision": {
+        "title": "Infostealer Ecosystem & Compromised Credential Monitoring",
+        "summary": "Most corporate ransomware intrusions start when an employee's BYOD home/dual-use browser leaks corporate VPN/SSO credentials cleanly into infostealer logs bought by Initial Access Brokers.",
+        "bodyMarkdown": "Unlike noisy phishing emails, **Infostealers** compromise personal PCs via pirated software, malicious cracked apps, or SEO adware cleanly—exfiltrating Chrome autofill passwords + active cookies straight into Telegram/RussianMarket broker logs! Reputable breach-intel feeds warn enterprises immediately (`user@company.com + login.company.com:port`) so IAM triggers full token revocations and hardware MFA enrollment cleanly.",
+        "learningObjectives": [
+          "Distinguish legacy static website database dumps vs rich device-bound Infostealer logs containing live cookies & endpoints.",
+          "Respond immediately cleanly via session/cookie invalidation + device containment—not password rotation alone!"
+        ],
+        "sections": [
+          {
+            "id": "byod-vector",
+            "heading": "Closing Personal BYOD Stealer Bridges",
+            "bodyMarkdown": "Blocking unmanaged personal browsers from synchronizing corporate Chrome/Edge Work profiles prevents home gaming malware from harvesting company SaaS logins cleanly!",
+            "order": 0
+          },
+          {
+            "id": "iab-timeline",
+            "heading": "Stopping Initial Access Brokers (IABs)",
+            "bodyMarkdown": "Detecting compromised corporate logins within hours cleanly kills broker resale days *before* ransomware operators connect over VPN cleanly.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:TI:ANALYTIC-BIAS",
+      "slug": "analytic-rigor-confidence-estimative-language",
+      "name": "Estimative Language, Confidence Calibration, & Cognitive Bias",
+      "parentSlug": "ethical-osint-methodology-verification-and-opsec",
+      "shortDescription": "Communicating analytical uncertainty cleanly using standardized ICD 203 estimative probability terms (`Almost Certainly`, `Likely`, `Roughly Even Chance`) and separating verified fact from judgment.",
+      "secondaryDomainSlugs": ["governance-risk-and-compliance"],
+      "difficulty": "beginner",
+      "estimatedMinutes": 25,
+      "aliases": [{ "alias": "ICD 203 Standards", "aliasType": "common_term" }],
+      "revision": {
+        "title": "Estimative Language, Confidence Calibration, & Cognitive Bias",
+        "summary": "Clear CTI reports rigorously distinguish observed primary telemetry facts from assessed hypotheses, stating explicit Confidence Levels and evidentiary assumptions transparently.",
+        "bodyMarkdown": "Overclaiming \"APT99 definitely attacked us\" from two shared Tor exit nodes destroys executive credibility cleanly! Standardized analytic rigor pairs calibrated **Likelihood (`Very Likely` 80–95%)** against **Confidence (`High/Moderate/Low` based on independent corroboration)** cleanly, listing exactly *what evidence would disprove* the assessment cleanly.",
+        "learningObjectives": [
+          "Separate verified facts (`observed telemetry`) unambiguously from analyst assessments inside intelligence reports.",
+          "Apply Low/Moderate/High analytic confidence standards consistently across noisy datasets cleanly."
+        ],
+        "sections": [
+          {
+            "id": "mirror-imaging",
+            "heading": "Mitigating Mirror-Imaging & Confirmation Bias",
+            "bodyMarkdown": "Never assume rational threat actors optimize costs identically to corporate engineers—test competing criminal vs espionage vs insider hypotheses symmetrically.",
+            "order": 0
+          },
+          {
+            "id": "source-triangulation",
+            "heading": "Multi-Source Corroboration Rule",
+            "bodyMarkdown": "Avoid circular citation chains where three secondary blogs quote the exact same unverified initial rumor cleanly!",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:TI:ATTACK-MAPPING",
+      "slug": "operationalizing-mitre-attack-navigator-heatmaps",
+      "name": "Operationalizing MITRE ATT&CK Heatmaps for Gap Closure",
+      "parentSlug": "pyramid-of-pain-and-diamond-model-analysis",
+      "shortDescription": "Overlaying sector-relevant threat group TTPs cleanly against verified SOC detection/prevention capability matrices inside ATT&CK Navigator cleanly to drive targeted engineering investment.",
+      "secondaryDomainSlugs": ["defensive-security-and-blue-teaming"],
+      "difficulty": "beginner",
+      "estimatedMinutes": 30,
+      "aliases": [{ "alias": "ATT&CK Heatmaps", "aliasType": "common_term" }],
+      "revision": {
+        "title": "Operationalizing MITRE ATT&CK Heatmaps for Gap Closure",
+        "summary": "Turning every green ATT&CK Navigator square into theater fails; prioritize strictly the top 20–30 TTPs actively leveraged against your vertical and cloud/OS stack cleanly.",
+        "bodyMarkdown": "Attempting 100% blanket coverage across all 600+ ATT&CK sub-techniques produces unmaintainable shelfware! Filter ATT&CK strictly onto threat groups targeting your industry & stack (e.g., AWS/Kubernetes + macOS + Okta vs ICS), score actual **Verified Log + Alert Coverage**, and invest sprints into red blind spots cleanly.",
+        "learningObjectives": [
+          "Build threat-informed defensive priority overlays rather than blindly attempting full ATT&CK green-washing.",
+          "Distinguish 'Raw Logs Collected' vs 'Tested High-Fidelity Alert Rule Deployed' in scoring cleanly."
+        ],
+        "sections": [
+          {
+            "id": "stack-filtering",
+            "heading": "Pruning Irrelevant Platform Noise",
+            "bodyMarkdown": "Exclude IBM mainframe or irrelevant OS techniques cleanly so engineering focus locks cleanly onto real attack paths in production.",
+            "order": 0
+          },
+          {
+            "id": "verified-coverage",
+            "heading": "Purple-Team Score Calibration",
+            "bodyMarkdown": "Downgrade theoretical rule coverage immediately whenever atomic simulation checks fail alert generation cleanly.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:TI:COLLECTION-PLANS",
+      "slug": "intelligence-collection-management-and-pips",
+      "name": "Intelligence Collection Plans & Internal Telemetry Mining",
+      "parentSlug": "cyber-threat-intelligence-lifecycle-and-levels",
+      "shortDescription": "Translating executive PIRs cleanly into prioritized internal (`honeypots`, `IR cases`, `phish inbox`) and external (`ISACs`, `CT logs`, `CTI feeds`) collection matrices avoiding expensive vendor feed duplication.",
+      "secondaryDomainSlugs": ["defensive-security-and-blue-teaming"],
+      "difficulty": "beginner",
+      "estimatedMinutes": 25,
+      "aliases": [{ "alias": "CTI Collection Planning", "aliasType": "common_term" }],
+      "revision": {
+        "title": "Intelligence Collection Plans & Internal Telemetry Mining",
+        "summary": "Your highest-value threat intelligence already lands inside your own spam filters, reported employee phishing mailboxes, WAF logs, and closed IR cases cleanly!",
+        "bodyMarkdown": "Before licensing expensive global darknet feeds, harvest **Internal Intelligence First**: cluster recurring spearphishing lures reported by employees, extract custom IOCs cleanly from blocked EDR payloads, and partner cleanly with peer sector **ISACs (`FS-ISAC`, `Health-ISAC`)** before layering selective external threat feeds targeting real gaps.",
+        "learningObjectives": [
+          "Audit redundant paid threat feeds to preserve unique high-signal sources mapped cleanly to PIRs.",
+          "Convert internal corporate email quarantine and EDR detonations automatically cleanly into living internal CTI feeds."
+        ],
+        "sections": [
+          {
+            "id": "internal-first",
+            "heading": "Mining Phish-Inbox & EDR First",
+            "bodyMarkdown": "Attacks actively targeting *your specific brand, CFO, and SaaS login* outrank generic headlines globally for predictive relevance cleanly!",
+            "order": 0
+          },
+          {
+            "id": "feed-overlap",
+            "heading": "Evaluating Commercial CTI Feed Value",
+            "bodyMarkdown": "Measure unique early warning velocity and precision—dropping vendors reselling repackaged free open feeds cleanly.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:TI:RDAP-WHOIS-ASN",
+      "slug": "rdap-whois-bgp-asn-and-registrar-intelligence",
+      "name": "RDAP, Historical WHOIS, & BGP ASN Infrastructure Mapping",
+      "parentSlug": "passive-dns-certificate-pivoting-and-c2-hunting",
+      "shortDescription": "Using modern JSON `RDAP` (replacing legacy port-43 WHOIS), reverse WHOIS/DNS histories, PeeringDB/BGP ASN topology, and identifying bulletproof vs hijacked cloud infrastructure cleanly.",
+      "secondaryDomainSlugs": ["networking-and-network-security"],
+      "difficulty": "beginner",
+      "estimatedMinutes": 30,
+      "aliases": [{ "alias": "RDAP and ASN Lookup", "aliasType": "common_term" }],
+      "revision": {
+        "title": "RDAP, Historical WHOIS, & BGP ASN Infrastructure Mapping",
+        "summary": "RDAP standardizes structured registrar & IP allocation queries over HTTPS, exposing newly created lookalike domains, hosting ASN reputation, and abuse contacts cleanly.",
+        "bodyMarkdown": "Legacy WHOIS free-text scraping breaks consistently across TLDs; **RDAP (`Registration Data Access Protocol`)** serves typed JSON registration timestamps cleanly (`events: registration / last changed`) even when GDPR privacy redacts individual registrant names—letting defenders flag domains created `< 14 days ago`, check upstream hosting ASN patterns cleanly, and route abuse complaints straight to valid registrar contacts!",
+        "learningObjectives": [
+          "Interpret RDAP domain creation timestamps, registrar statuses (`clientHold`/`serverHold`), and IP ARIN/RIPE ASN records.",
+          "Distinguish dedicated bulletproof hosting ASNs cleanly from compromised multi-tenant VPS/cloud instances before dropping whole ASNs."
+        ],
+        "sections": [
+          {
+            "id": "rdap-statuses",
+            "heading": "EPP Domain Status Flags (`serverHold` / `clientHold`)",
+            "bodyMarkdown": "Watching `serverHold`/`clientHold` flags confirms when a registrar successfully suspended a phishing domain cleanly!",
+            "order": 0
+          },
+          {
+            "id": "vps-vs-bulletproof",
+            "heading": "Never Block Whole Major Cloud/Residential ASNs Blindly",
+            "bodyMarkdown": "Blocking shared AWS/Hetzner/Residential proxy ranges causes instant self-outages—block specific verified IPs/prefixes cleanly paired with behavioral detections.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:TI:BOTNET-TDS-ECO",
+      "slug": "traffic-distribution-systems-tds-and-initial-access",
+      "name": "Malware Delivery Chains: Traffic Distribution (`TDS`) & Loaders",
+      "parentSlug": "infostealer-credential-leak-monitoring-and-response",
+      "shortDescription": "Mapping e-crime ecosystems: compromised WordPress blogs, Google SEO poisoning (`malvertising`), Keitaro/Cloaked Traffic Distribution Systems (`TDS`), and commodity Loader-as-a-Service (`MaaS`).",
+      "secondaryDomainSlugs": ["malware-analysis-and-reverse-engineering", "web-and-api-security"],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 30,
+      "aliases": [{ "alias": "Malvertising & TDS", "aliasType": "common_term" }],
+      "revision": {
+        "title": "Malware Delivery Chains: Traffic Distribution (`TDS`) & Loaders",
+        "summary": "Adversarial Traffic Distribution Systems filter out security researcher IPs/Linux User-Agents (`cloaking`), delivering malicious trojans cleanly solely to genuine enterprise Windows targets.",
+        "bodyMarkdown": "When SOC analysts curl a reported phishing/malvertising link from an AWS scanner IP cleanly and receive a harmless recipe blog (`200 OK`), **TDS Cloaking** tricked them! Commodity delivery layers hijack search-ad spots (`fake Teams/PuTTY/WinSCP SEO downloads`), filter geofencing + OS + WebGL/IP ASN cleanly at TDS hops, and redirect genuine users onto staged loaders.",
+        "learningObjectives": [
+          "Explain how TDS cloaking defeats naive headless Linux/cloud scanner links cleanly unless using residential/OS-authentic sandboxes.",
+          "Reduce employee malvertising exposure structurally via ad/tracker DNS blocking (`Pi-hole`/enterprise DNS RPZ) and IT-managed software stores!"
+        ],
+        "sections": [
+          {
+            "id": "cloaking-bypass",
+            "heading": "Bypassing Cloaking Safely During Investigation",
+            "bodyMarkdown": "Match realistic corporate OS User-Agents, referrers (`google.com`), and viewport metrics cautiously strictly inside isolated research proxies cleanly.",
+            "order": 0
+          },
+          {
+            "id": "managed-apps",
+            "heading": "Eliminating Ad-Supported Search Downloads",
+            "bodyMarkdown": "Deploying Intune/Jamf Company Portal software centers + enterprise ad-blocking stops users downloading Trojanized fake IT utilities off search ads!",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:TI:CLUSTERING-INTRUSION",
+      "slug": "intrusion-clustering-and-threat-actor-tracking",
+      "name": "Intrusion Set Clustering, Naming Taxonomies, & Campaign Tracking",
+      "parentSlug": "pyramid-of-pain-and-diamond-model-analysis",
+      "shortDescription": "Translating across vendor actor names (`APT`/`UNC`/`FIN`/`Storm`/`Bear`/`Typhoon`), avoiding premature public merges without infrastructure/TTPs/malware overlap, and maintaining neutral `UNC` clusters.",
+      "secondaryDomainSlugs": ["governance-risk-and-compliance"],
+      "difficulty": "beginner",
+      "estimatedMinutes": 25,
+      "aliases": [{ "alias": "Threat Group Taxonomies", "aliasType": "common_term" }],
+      "revision": {
+        "title": "Intrusion Set Clustering, Naming Taxonomies, & Campaign Tracking",
+        "summary": "Unattributed activity clusters (`UNC`/`TEMP`/`Storm`) remain analytically disciplined until persistent shared tooling, C2 infra, and victimology justify naming.",
+        "bodyMarkdown": "Different security vendors name overlapping threat clusters independently (`Microsoft Typhoon/Blizzard/Sleet`, `CrowdStrike Bear/Panda/Kitten/Spider`, `Mandiant APT/FIN/UNC`)! Resist assuming two intrusions share an actor simply because both ran open-source Cobalt Strike or Mimikatz—require genuine overlaps across custom malware configs, overlapping infrastructure, or unique operational tradecraft.",
+        "learningObjectives": [
+          "Navigate multi-vendor naming prefixes (`Storm`, `UNC`, `APT`, `FIN`, animal suffixes) accurately cleanly.",
+          "Require multi-vertex Diamond corroboration before merging unattributed `UNC` clusters."
+        ],
+        "sections": [
+          {
+            "id": "shared-commodity",
+            "heading": "Do Not Attribute Via Shared Public Tools",
+            "bodyMarkdown": "Relying purely on Cobalt Strike, Rubeus, or public GitHub PoCs clusters dozens of completely unrelated criminal and state actors wrongly cleanly!",
+            "order": 0
+          },
+          {
+            "id": "unc-graduation",
+            "heading": "Cluster Tracking (`UNC` -> Named Group)",
+            "bodyMarkdown": "Track newly observed intrusions cleanly under neutral campaign IDs until multi-month evidence establishes durable identity cleanly.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:TI:GEOLOCATION-MEDIA-OSINT",
+      "slug": "geolocation-exif-and-document-metadata-osint",
+      "name": "File Metadata (`EXIF` / PDF / Office), Media Verification, & Chronolocation",
+      "parentSlug": "ethical-osint-methodology-verification-and-opsec",
+      "shortDescription": "Inspecting embedded author usernames, internal file paths (`C:\\Users\\bob\\`), print timestamps, software builds inside public PDF/OOXML documents (`ExifTool`), and checking media manipulation cleanly.",
+      "secondaryDomainSlugs": [
+        "digital-forensics-and-incident-response",
+        "governance-risk-and-compliance"
+      ],
+      "difficulty": "beginner",
+      "estimatedMinutes": 30,
+      "aliases": [{ "alias": "Document Metadata OSINT", "aliasType": "common_term" }],
+      "revision": {
+        "title": "File Metadata (`EXIF` / PDF / Office), Media Verification, & Chronolocation",
+        "summary": "Publicly posted PDFs, images, and spreadsheets routinely leak internal corporate active-directory usernames, workstation paths, software versions, and GPS coordinates unless scrubbed automatically.",
+        "bodyMarkdown": "Every press release PDF or job-board attachment can disclose hidden internal `Creator`/`Producer` versions (`Acrobat 11`), internal network file server shares, and staff account formats (`first.last@corp`)! Run **`ExifTool`** both defensively during external exposure self-audits (scrubbing outbound corporate files cleanly!) and analytically when validating open-source digital media timestamps cleanly.",
+        "learningObjectives": [
+          "Audit corporate public websites cleanly for leaking internal PDF/Office metadata paths & usernames via `ExifTool`.",
+          "Scrub sensitive EXIF GPS, author usernames, and hidden change-tracking revisions automatically before external file publishing cleanly."
+        ],
+        "sections": [
+          {
+            "id": "outbound-scrub",
+            "heading": "Sanitizing Outbound Corporate Documents",
+            "bodyMarkdown": "Strip PDF comments, hidden Excel sheets, Word Tracked Changes, and camera EXIF GPS coordinates cleanly prior to public distribution.",
+            "order": 0
+          },
+          {
+            "id": "shadow-chronoloc",
+            "heading": "Verification Beyond Mutable File Dates",
+            "bodyMarkdown": "Corroborate visual landmarks, sun-angle chronolocation, and independent weather/archive snapshots rather than trusting easily edited EXIF clocks alone.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:TI:DARKWEB-PASTE-MONITOR",
+      "slug": "breach-paste-monitoring-and-darkweb-collection-safety",
+      "name": "Safe Breach, Paste, & Underground Source Monitoring",
+      "parentSlug": "ethical-osint-methodology-verification-and-opsec",
+      "shortDescription": "Operational precautions when tracking public paste sites, Telegram channels, and underground leak claims—never engaging directly in illegal transactions or executing unverified darkweb files cleanly.",
+      "secondaryDomainSlugs": ["governance-risk-and-compliance"],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 25,
+      "aliases": [{ "alias": "Darkweb OSINT OPSEC", "aliasType": "common_term" }],
+      "revision": {
+        "title": "Safe Breach, Paste, & Underground Source Monitoring",
+        "summary": "Verify extortion and database-sale claims skeptically—many public leak listings recycle old aggregated dumps (`combo lists`) purely as fake ransomware/extortion bluffs cleanly!",
+        "bodyMarkdown": "Underground threat posts demand strict verification and legal discipline: confirm claims cleanly by checking non-PII technical artifacts (`schema columns`, valid current timestamps, unique employee formatting rather than stale 2018 recycled dumps!) via vetted read-only CTI collectors cleanly—never downloading illicit stolen archives or engaging unapproved extortionists unilaterally cleanly.",
+        "learningObjectives": [
+          "Distinguish genuinely fresh breach disclosures cleanly from rebranded historical recycled combo dumps cleanly.",
+          "Preserve corporate/legal compliance boundaries avoiding illicit data acquisition or reckless actor interaction cleanly."
+        ],
+        "sections": [
+          {
+            "id": "recycled-dumps",
+            "heading": "Spotting Fake Recycled Leak Bluffs",
+            "bodyMarkdown": "Compare leaked record counts, deprecated password formats (`MD5` from 2012 vs modern Argon2id!), and old terminated staff IDs to gauge breach authenticity rapidly cleanly.",
+            "order": 0
+          },
+          {
+            "id": "non-attrib-vm",
+            "heading": "Zero-Trust Research Browsers",
+            "bodyMarkdown": "Use strictly non-attributable isolated cloud/VM environments with disabled JS/media downloads whenever inspecting untrusted text URLs cleanly.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:TI:JARM-FAVICON-HUNT",
+      "slug": "http-favicon-hashing-jarm-and-cobalt-watermarking",
+      "name": "Banner Hunting: Favicon Hashes, HTTP Skeletons, & JARM Signatures",
+      "parentSlug": "passive-dns-certificate-pivoting-and-c2-hunting",
+      "shortDescription": "Querying Shodan/Censys using standard `http.favicon.hash` (MurmurHash3), distinctive TLS JARM stack probe hashes, and unique server response header ordering cleanly to map C2 staging servers.",
+      "secondaryDomainSlugs": ["defensive-security-and-blue-teaming"],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 30,
+      "aliases": [{ "alias": "Censys / Shodan Hunting", "aliasType": "common_term" }],
+      "revision": {
+        "title": "Banner Hunting: Favicon Hashes, HTTP Skeletons, & JARM Signatures",
+        "summary": "Default server stacks (`Metasploit`, `Sliver`, `Mythic`, `Cobalt Strike` legacy headers) emit subtle TLS JARM cipher selections and HTTP favicon hashes spotable globally via internet censuses.",
+        "bodyMarkdown": "Operators frequently deploy C2 frameworks with default Go/Java TLS cipher suites (`JARM` probe hash) or expose admin panels carrying unique favicon hashes (`http.favicon.hash`)! Combining **TLS JARM + HTTP Status + Unexpected ASN/Self-Signed X.509 Issuer** locates live unindexed staging controllers cleanly before domains even enter spam/phish campaigns.",
+        "learningObjectives": [
+          "Compute MurmurHash3 favicon identifiers cleanly and pivot across Shodan/Censys indexes safely.",
+          "Layer multiple weak fingerprints (`JARM + Self-Signed CN + Cloud VPS`) cleanly to avoid single-signal false positives!"
+        ],
+        "sections": [
+          {
+            "id": "multi-pivot-conj",
+            "heading": "Conjunctive Multi-Signal Validation",
+            "bodyMarkdown": "A single JARM hash matches millions of shared Go servers globally cleanly—intersect `JARM + Custom Cert Subject + Missing Corporate PTR` for high fidelity!",
+            "order": 0
+          },
+          {
+            "id": "blue-hardening",
+            "heading": "Applying Insights Back to Red/Blue Tests",
+            "bodyMarkdown": "Assess your own external edge banners periodically (`is our internal dev Jenkins/Grafana icon showing globally cleanly on Shodan?`)!",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:TI:RANSOM-INTEL-ECON",
+      "slug": "ransomware-ecosystem-raas-affiliates-and-leak-sites",
+      "name": "Ransomware-as-a-Service (`RaaS`), Initial Access Brokers, & Tracking",
+      "parentSlug": "infostealer-credential-leak-monitoring-and-response",
+      "shortDescription": "Understanding separation between core malware devs (`RaaS`), independent extortion affiliates, Initial Access Brokers (`IABs` selling VPN/RDP access cleanly), and double/triple extortion pressure tactics cleanly.",
+      "secondaryDomainSlugs": [
+        "defensive-security-and-blue-teaming",
+        "governance-risk-and-compliance"
+      ],
+      "difficulty": "beginner",
+      "estimatedMinutes": 25,
+      "aliases": [{ "alias": "RaaS Ecosystem", "aliasType": "common_term" }],
+      "revision": {
+        "title": "Ransomware-as-a-Service (`RaaS`), Initial Access Brokers, & Tracking",
+        "summary": "Understanding RaaS division of labor proves why early Infostealer/VPN triage breaks attacks cleanly at the Initial Access Broker stage before any encryption affiliate logs in!",
+        "bodyMarkdown": "Modern extortion groups specialize: **Infostealers** scrape employee browser creds -> **Initial Access Brokers (`IABs`)** verify and auction VPN/Citrix/AD access cleanly -> **RaaS Affiliates** deploy AD reconnaissance, exfiltrate finance/legal stores (**Double Extortion**), wipe backups, and detonate shared ransomware payloads!",
+        "learningObjectives": [
+          "Break RaaS specialization chains proactively cleanly at earliest IAB/MFA/EDR footholds.",
+          "Explain why paying ransoms offers zero mathematical guarantee stolen data gets deleted cleanly."
+        ],
+        "sections": [
+          {
+            "id": "double-extortion",
+            "heading": "Exfiltration Before Encryption",
+            "bodyMarkdown": "Even organizations recovering 100% cleanly from offline immutable backups face leak-site extortion pressure unless exfiltration paths and endpoint access stayed locked down cleanly!",
+            "order": 0
+          },
+          {
+            "id": "law-enforcement",
+            "heading": "Coordinating Law Enforcement & Ransomware Decryption Checks",
+            "bodyMarkdown": "Report extortion attempts safely cleanly via FBI IC3 / local CERT / NoMoreRansom checks before making irreversible recovery choices.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:TI:MISP-AUTOMATION",
+      "slug": "misp-taxonomies-galaxies-and-threat-sharing-trust",
+      "name": "Threat Platforms (MISP / OpenCTI): Galaxies, Decay, & Community Trust",
+      "parentSlug": "stix-2-1-taxii-tlp-and-misp-intelligence-sharing",
+      "shortDescription": "Structuring intelligence inside MISP/OpenCTI cleanly using MITRE ATT&CK Galaxies, PAP/TLP markings, automated exponential indicator decay models, and bidirectional SOC sightings.",
+      "secondaryDomainSlugs": ["defensive-security-and-blue-teaming"],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 25,
+      "aliases": [{ "alias": "MISP & OpenCTI", "aliasType": "common_term" }],
+      "revision": {
+        "title": "Threat Platforms (MISP / OpenCTI): Galaxies, Decay, & Community Trust",
+        "summary": "Effective Threat Intelligence Platforms (`TIPs`) auto-expire stale IP/domain indicators cleanly using decay half-lives while flagging verified `Sightings` inside live SIEM telemetry.",
+        "bodyMarkdown": "Ingesting millions of eternal un-aged IOCs into SIEM brings searches to a halt cleanly! Configure **IOC Decay Curves** (`30-day expiry` on commodity dynamic IPs vs `365+` on unique file hashes & YARA rules), mark indicators clearly with `to_ids=true/false` (`avoid blocking google.com cleanly just because phishing hosted docs on Google Drive!`), and feed real SOC **Sightings** cleanly back into your TIP.",
+        "learningObjectives": [
+          "Set selective `to_ids=false` contextual exclusions protecting critical shared CDNs, mail hosts, and DNS resolvers from accidental IOC auto-blocking cleanly.",
+          "Implement half-life decay policies pruning expired IP/domain blocklists automatically cleanly."
+        ],
+        "sections": [
+          {
+            "id": "cdn-false-block",
+            "heading": "Never Auto-Block Legitimate CDN/Docs Infrastructure (`warninglists`)",
+            "bodyMarkdown": "Enforce strict MISP `warninglists` cleanly blocking any feed trying silently to add Cloudflare, GitHub, Microsoft 365, or `1.1.1.1` onto auto-block firewall pushes!",
+            "order": 0
+          },
+          {
+            "id": "pap-tlp",
+            "heading": "Permissible Actions Protocol (`PAP`) Beside TLP",
+            "bodyMarkdown": "TLP controls *who sees intel*; PAP controls *what defensive actions are permitted* (e.g. `PAP:AMBER` prohibits probing attacker servers directly cleanly so active IR stays stealthy!).",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    }
+  ]
+}

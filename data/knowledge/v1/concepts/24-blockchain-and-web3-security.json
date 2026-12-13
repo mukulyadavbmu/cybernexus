@@ -1,0 +1,2004 @@
+{
+  "domainSlug": "blockchain-and-web3-security",
+  "wave": "m12.3",
+  "concepts": [
+    {
+      "canonicalId": "CNX:WEB3:EVM-CONSENSUS-MODEL",
+      "slug": "blockchain-execution-vs-consensus-layer-architecture",
+      "name": "Blockchain Architecture: Consensus, Execution (`EVM`/`SVM`), & State Finality",
+      "parentSlug": null,
+      "shortDescription": "Deterministic replicated state machines, Byzantine Fault Tolerance (`PoS`/`Gasper`), transaction mempool visibility, and probabilistic vs deterministic finality.",
+      "secondaryDomainSlugs": [
+        "cryptography-and-post-quantum-cryptography",
+        "computer-science-fundamentals"
+      ],
+      "difficulty": "beginner",
+      "estimatedMinutes": 35,
+      "aliases": [
+        {
+          "alias": "Blockchain Execution Architecture",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "Blockchain Architecture: Consensus, Execution (`EVM`/`SVM`), & State Finality",
+        "summary": "Public blockchains enforce deterministic execution over globally observable transactions, creating unique threat models around transparent mempools and economic incentives.",
+        "bodyMarkdown": "Unlike private enterprise databases, public permissionless ledgers replicate open state across mutually distrusting validators via consensus (`Proof-of-Stake` / `BFT`). Smart contracts execute deterministically inside `EVM` or parallel `Solana VM` bytecodes, meaning every function call, slippage margin, and mempool state sits completely public ahead of block confirmation—demanding defensive invariance engineering.",
+        "learningObjectives": [
+          "Contrast consensus finality (`reorg`/`checkpoint` risks) against deterministic EVM contract execution semantics.",
+          "Explain why open mempools invalidate naive secret-on-chain or sequential-randomness contract designs."
+        ],
+        "sections": [
+          {
+            "id": "sec-mempool",
+            "heading": "Public Mempool Adversarial Model",
+            "bodyMarkdown": "Assume arbitrary searchers monitor pending unconfirmed transactions millisecond-by-millisecond for profitable arbitrage or front-running.",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Public blockchains enforce deterministic execution over globally observable transactions, creating unique threat models around transparent mempools and economic incentives.\n\n**Key engineering focus areas for Blockchain Architecture: Consensus, Execution (`EVM`/`SVM`), & State Finality:**\n- Contrast consensus finality (`reorg`/`checkpoint` risks) against deterministic EVM contract execution semantics.\n- Explain why open mempools invalidate naive secret-on-chain or sequential-randomness contract designs.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:WEB3:SMART-CONTRACT-REENTRANCY",
+      "slug": "smart-contract-reentrancy-checks-effects-interactions",
+      "name": "Reentrancy Attacks (`Single-Function`, `Cross-Function`, `Read-Only`) & CEI",
+      "parentSlug": null,
+      "shortDescription": "External `call` control transfer before updating state balances, read-only `view` reentrancy skewing shared oracles, and `ReentrancyGuard` mutexes.",
+      "secondaryDomainSlugs": [
+        "application-security-engineering",
+        "programming-and-software-engineering"
+      ],
+      "difficulty": "beginner",
+      "estimatedMinutes": 40,
+      "aliases": [
+        {
+          "alias": "Smart Contract Reentrancy",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "Reentrancy Attacks (`Single-Function`, `Cross-Function`, `Read-Only`) & CEI",
+        "summary": "Transferring ETH or calling untrusted tokens before updating storage balances enables recursive drain loops—even across `view` oracle getters (`Read-Only Reentrancy`).",
+        "bodyMarkdown": "In EVM execution, sending ETH (`msg.sender.call{value: bal}(\"\")`) or invoking ERC-777/ERC-721 callback hooks hands control to arbitrary fallback bytecode! Classic **`Single-Function`** and **`Cross-Function`** reentrancy re-enter contracts before state balances decrement (`defeated cleanly via Checks-Effects-Interactions CEI + nonReentrant locks`), while subtle **`Read-Only Reentrancy`** calls third-party `view` share-price getters mid-execution while invariant balances sit temporarily skewed.",
+        "learningObjectives": [
+          "Apply the `Checks-Effects-Interactions (CEI)` pattern strictly before any external call or callback-bearing token transfer.",
+          "Identify `Read-Only Reentrancy` vulnerabilities leaking stale collateral/LP share pricing into external lending protocols."
+        ],
+        "sections": [
+          {
+            "id": "sec-ro",
+            "heading": "Transient Storage Guards (EIP-1153)",
+            "bodyMarkdown": "Modern EVM contracts use cheap gas-efficient `TSTORE`/`TLOAD` transient storage (`nonReentrant` locks) scoping mutexes cleanly per transaction.",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Transferring ETH or calling untrusted tokens before updating storage balances enables recursive drain loops—even across `view` oracle getters (`Read-Only Reentrancy`).\n\n**Key engineering focus areas for Reentrancy Attacks (`Single-Function`, `Cross-Function`, `Read-Only`) & CEI:**\n- Apply the `Checks-Effects-Interactions (CEI)` pattern strictly before any external call or callback-bearing token transfer.\n- Identify `Read-Only Reentrancy` vulnerabilities leaking stale collateral/LP share pricing into external lending protocols.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:WEB3:ACCESS-CTRL-SIG-REPLAY",
+      "slug": "smart-contract-access-control-tx-origin-and-signature-replay",
+      "name": "Web3 Auth & Signatures (`tx.origin` Traps, `ECDSA` Malleability, & Replay)",
+      "parentSlug": null,
+      "shortDescription": "Missing role modifiers, `tx.origin` phishing traps, EIP-712 structured domain separation (`chainId`), zero-address `ecrecover`, and signature malleability.",
+      "secondaryDomainSlugs": [
+        "identity-and-access-security",
+        "cryptography-and-post-quantum-cryptography"
+      ],
+      "difficulty": "beginner",
+      "estimatedMinutes": 35,
+      "aliases": [
+        {
+          "alias": "Web3 Signature & Access Flaws",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "Web3 Auth & Signatures (`tx.origin` Traps, `ECDSA` Malleability, & Replay)",
+        "summary": "Secure EVM authorization relies strictly on `msg.sender` + OpenZeppelin `AccessControl`, strict `EIP-712` nonces/chainId domains, and non-zero `ecrecover` validation.",
+        "bodyMarkdown": "Broken Web3 authorization commonly stems from five bugs: omitting `onlyOwner`/`AccessControl` guards on initialize functions, trusting phishable `tx.origin` instead of direct `msg.sender`, returning `address(0)` silently on invalid `ecrecover()` inputs matching uninitialized storage slots, allowing `(v, r, n - s)` ECDSA signature malleability (`use OpenZeppelin ECDSA.recover!`), and omitting `chainId` + monotonic `nonce` inside off-chain `EIP-712` permits enabling cross-chain replay.",
+        "learningObjectives": [
+          "Explain `tx.origin == owner` phishing contracts alongside safe `msg.sender` and `EIP-712` structured signatures.",
+          "Inspect OpenZeppelin `ECDSA.recover` safeguards preventing `s`-value malleability and silent `address(0)` matches."
+        ],
+        "sections": [
+          {
+            "id": "sec-eip712",
+            "heading": "Mandatory EIP-712 Domain Fields",
+            "bodyMarkdown": "Include contract name, version, `block.chainid`, verifyingContract address, and per-signer incrementing nonce in every off-chain permit.",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Secure EVM authorization relies strictly on `msg.sender` + OpenZeppelin `AccessControl`, strict `EIP-712` nonces/chainId domains, and non-zero `ecrecover` validation.\n\n**Key engineering focus areas for Web3 Auth & Signatures (`tx.origin` Traps, `ECDSA` Malleability, & Replay):**\n- Explain `tx.origin == owner` phishing contracts alongside safe `msg.sender` and `EIP-712` structured signatures.\n- Inspect OpenZeppelin `ECDSA.recover` safeguards preventing `s`-value malleability and silent `address(0)` matches.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:WEB3:ARITHMETIC-PRECISION-EVM",
+      "slug": "solidity-rounding-errors-erc4626-inflation-and-overflow-risks",
+      "name": "DeFi Arithmetic Safety: Rounding Direction, `unchecked` Overflows, & `ERC-4626` Inflation",
+      "parentSlug": null,
+      "shortDescription": "First-depositor `ERC-4626` share-inflation attacks (`donation rounding`), Solidity `>=0.8` checked math vs `unchecked` precision truncation, and token decimal normalization.",
+      "secondaryDomainSlugs": ["mathematics-for-cybersecurity", "application-security-engineering"],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 35,
+      "aliases": [
+        {
+          "alias": "ERC-4626 Vault Inflation & Rounding",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "DeFi Arithmetic Safety: Rounding Direction, `unchecked` Overflows, & `ERC-4626` Inflation",
+        "summary": "Integer truncation bugs and unchecked vault share-ratio donations allow first-depositors to steal subsequent user liquidity cleanly unless vaults pad virtual shares.",
+        "bodyMarkdown": "While Solidity `>=0.8.0` reverts arithmetic overflow cleanly outside `unchecked` blocks, **integer truncation (`div before mul`)** and rounding asymmetry break financial invariants continuously: in `ERC-4626` tokenized vaults, an attacker deposits 1 wei (`1 share`), transfers 10,000 USDC directly into the vault, and causes subsequent users' `assets * totalShares / totalAssets` deposits to truncate cleanly to **`0 shares`** (`First Depositor Share Inflation`!)—defeated cleanly by OpenZeppelin virtual-decimal offset shares.",
+        "learningObjectives": [
+          "Ensure rounding ALWAYS favors protocol solvency cleanly (`round down` assets/shares minted to users, `round up` debts/burns owed by users).",
+          "Eliminate ERC-4626 first-depositor inflation attacks safely using decimal virtual offsets (`_decimalsOffset()`)."
+        ],
+        "sections": [
+          {
+            "id": "sec-dec",
+            "heading": "Weird ERC-20 Edge Cases",
+            "bodyMarkdown": "Handle 6-decimal USDC vs 18-decimal DAI, fee-on-transfer tokens (`check actual balance delta`), and rebasing tokens carefully.",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Integer truncation bugs and unchecked vault share-ratio donations allow first-depositors to steal subsequent user liquidity cleanly unless vaults pad virtual shares.\n\n**Key engineering focus areas for DeFi Arithmetic Safety: Rounding Direction, `unchecked` Overflows, & `ERC-4626` Inflation:**\n- Ensure rounding ALWAYS favors protocol solvency cleanly (`round down` assets/shares minted to users, `round up` debts/burns owed by users).\n- Eliminate ERC-4626 first-depositor inflation attacks safely using decimal virtual offsets (`_decimalsOffset()`).",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:WEB3:FLASH-LOAN-ORACLES",
+      "slug": "flash-loan-price-oracle-manipulation-and-twap-chainlink",
+      "name": "Flash Loans, Spot AMM Manipulation, & Oracle Security (`TWAP` vs `Chainlink` Checks)",
+      "parentSlug": null,
+      "shortDescription": "Why reading AMM spot reserve balances (`balanceOf`) lets attackers mint instant multi-billion uncollateralized flash loans cleanly vs TWAP and verified Chainlink stale/L2 checks.",
+      "secondaryDomainSlugs": ["application-security-engineering", "mathematics-for-cybersecurity"],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 40,
+      "aliases": [
+        {
+          "alias": "Oracle & Flash Loan Attacks",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "Flash Loans, Spot AMM Manipulation, & Oracle Security (`TWAP` vs `Chainlink` Checks)",
+        "summary": "Single-transaction uncollateralized flash loans drain lending markets cleanly whenever protocols price collateral from live AMM pool ratios instead of multi-block TWAP or Chainlink feeds.",
+        "bodyMarkdown": "Because `Flash Loans` lend millions in liquidity cleanly inside a single atomic transaction (reverting if unpaid at tx end), any DeFi lending pool valuing collateral via live spot AMM swaps (`getReserves()`) gets drained instantaneously by temporary swap price distortion! Resilient pricing aggregates multi-source time-weighted averages (`Uniswap v3 TWAP` across sustained blocks) alongside `Chainlink` feeds explicitly validating `answer > 0`, `updatedAt` staleness thresholds, and L2 Arbitrum/Optimism sequencer uptime feeds.",
+        "learningObjectives": [
+          "Explain why `balanceOf`-based spot AMM reserves offer zero protection inside atomic Flash Loan single-block windows.",
+          "Audit Chainlink integrations cleanly for stale-round gaps, min/max price circuit breakers, and L2 sequencer downtime checks."
+        ],
+        "sections": [
+          {
+            "id": "sec-twap",
+            "heading": "PoS Multi-Block TWAP Cost",
+            "bodyMarkdown": "Evaluating long-window geometric-mean TWAPs multiplies capital-lock costs significantly over single-block manipulation.",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Single-transaction uncollateralized flash loans drain lending markets cleanly whenever protocols price collateral from live AMM pool ratios instead of multi-block TWAP or Chainlink feeds.\n\n**Key engineering focus areas for Flash Loans, Spot AMM Manipulation, & Oracle Security (`TWAP` vs `Chainlink` Checks):**\n- Explain why `balanceOf`-based spot AMM reserves offer zero protection inside atomic Flash Loan single-block windows.\n- Audit Chainlink integrations cleanly for stale-round gaps, min/max price circuit breakers, and L2 sequencer downtime checks.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:WEB3:PROXY-UPGRADE-PATTERNS",
+      "slug": "upgradeable-proxies-delegatecall-storage-collisions-and-uups",
+      "name": "Upgradeable Contracts (`Transparent`, `UUPS`, `Diamond`): `delegatecall` & Storage Safety",
+      "parentSlug": null,
+      "shortDescription": "Preventing storage slot collisions (`ERC-1967`, `ERC-7201` namespaced storage), unprotected implementation `initialize()` bricking (`Parity`), and rogue `delegatecall`.",
+      "secondaryDomainSlugs": ["programming-and-software-engineering"],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 35,
+      "aliases": [
+        {
+          "alias": "EVM Proxy & Storage Collisions",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "Upgradeable Contracts (`Transparent`, `UUPS`, `Diamond`): `delegatecall` & Storage Safety",
+        "summary": "Executing `delegatecall` executes logic contract code directly inside caller storage—requiring strict `ERC-1967`/`ERC-7201` storage slots and `_disableInitializers()` locks.",
+        "bodyMarkdown": "Upgradeable EVM patterns (`Transparent`, `UUPS`, `EIP-2535 Diamond`) run implementation logic inside a proxy contract's storage context via `delegatecall`. Uncareful upgrades shift state slot indexes (`Storage Collision`), fail to invoke `_disableInitializers()` in constructors (letting attackers claim uninitialized UUPS implementations and `selfdestruct` / brick proxies!), or confuse `Transparent Proxy` admin routing (`defeated cleanly via EIP-1967 random hashes and ERC-7201 namespaces`).",
+        "learningObjectives": [
+          "Prevent direct uninitialized implementation takeover cleanly using `_disableInitializers()` inside logic constructors.",
+          "Isolate upgradeable contract layouts safely via `ERC-1967` proxy slots, OpenZeppelin `Upgrades` checker plugins, and `ERC-7201` namespaces."
+        ],
+        "sections": [
+          {
+            "id": "sec-selftest",
+            "heading": "Timelocks & Multisig Upgrades",
+            "bodyMarkdown": "Gating contract upgrades behind `M-of-N` Multisigs + public `48h Timelocks` prevents rogue admin keys from silently rugging user deposits cleanly.",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Executing `delegatecall` executes logic contract code directly inside caller storage—requiring strict `ERC-1967`/`ERC-7201` storage slots and `_disableInitializers()` locks.\n\n**Key engineering focus areas for Upgradeable Contracts (`Transparent`, `UUPS`, `Diamond`): `delegatecall` & Storage Safety:**\n- Prevent direct uninitialized implementation takeover cleanly using `_disableInitializers()` inside logic constructors.\n- Isolate upgradeable contract layouts safely via `ERC-1967` proxy slots, OpenZeppelin `Upgrades` checker plugins, and `ERC-7201` namespaces.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:WEB3:MEV-FRONT-SANDWICH",
+      "slug": "mev-frontrunning-sandwich-attacks-and-private-orderflow",
+      "name": "MEV (`Maximal Extractable Value`): Front-Running, Sandwiches, & Orderflow Privacy",
+      "parentSlug": null,
+      "shortDescription": "Validator/searcher transaction reordering inside public mempools (`sandwich attacks` extracting user slippage), flashbots private RPCs, and batch auctions.",
+      "secondaryDomainSlugs": ["networking-and-network-security"],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 30,
+      "aliases": [
+        {
+          "alias": "MEV & Sandwich Attacks",
+          "aliasType": "acronym"
+        }
+      ],
+      "revision": {
+        "title": "MEV (`Maximal Extractable Value`): Front-Running, Sandwiches, & Orderflow Privacy",
+        "summary": "Public pending transactions setting loose `amountOutMin = 0` slippage get wrapped cleanly in profitable front-run/back-run swap bundles unless protected via private RPCs & tight slippage.",
+        "bodyMarkdown": "Every swap sitting in public P2P mempools (`Ethereum`/`Arbitrum`/`Solana`) leaks exact trade price impact ahead of finality: searchers pay block builders (`PBS` Proposer-Builder Separation) to insert a buy ahead of a loose-slippage victim swap (`front-run`) and sell right after (`back-run Sandwich`), extracting 100% of allowed slippage cleanly! Applications enforce strict non-zero user-calculated **`amountOutMin` slippage + `deadline` timestamps**, route through private RPCs (`MEV-Share`), or settle via intent batch auctions.",
+        "learningObjectives": [
+          "Identify catastrophic `amountOutMin = 0` or infinite `deadline = type(uint256).max` parameters inviting effortless sandwich theft.",
+          "Evaluate private mempool orderflow (`Flashbots Protect`/`MEV-Share`) and solver batch-auction designs (`CoW Swap`)."
+        ],
+        "sections": [
+          {
+            "id": "sec-slip",
+            "heading": "Never Compute Slippage On-Chain from Spot",
+            "bodyMarkdown": "Fetching `amountOutMin` inside the exact execution transaction calculates manipulated spot pools—always pass off-chain quoted limits strictly!",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Public pending transactions setting loose `amountOutMin = 0` slippage get wrapped cleanly in profitable front-run/back-run swap bundles unless protected via private RPCs & tight slippage.\n\n**Key engineering focus areas for MEV (`Maximal Extractable Value`): Front-Running, Sandwiches, & Orderflow Privacy:**\n- Identify catastrophic `amountOutMin = 0` or infinite `deadline = type(uint256).max` parameters inviting effortless sandwich theft.\n- Evaluate private mempool orderflow (`Flashbots Protect`/`MEV-Share`) and solver batch-auction designs (`CoW Swap`).",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:WEB3:CROSS-CHAIN-BRIDGES",
+      "slug": "cross-chain-bridge-security-validator-quorums-and-proof-verification",
+      "name": "Cross-Chain Bridge Security (`Multisig` vs Light-Client ZK Verification & Replay)",
+      "parentSlug": null,
+      "shortDescription": "Why bridges represent Web3's single largest losses (`Ronin`, `Wormhole`, `Nomad`): broken root-state initialization (`0x00`), spoofed Solana sysvars, and multisig key compromises.",
+      "secondaryDomainSlugs": ["cryptography-and-post-quantum-cryptography"],
+      "difficulty": "advanced",
+      "estimatedMinutes": 35,
+      "aliases": [
+        {
+          "alias": "Cross-Chain Bridge Security",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "Cross-Chain Bridge Security (`Multisig` vs Light-Client ZK Verification & Replay)",
+        "summary": "Bridge lock-and-mint contracts concentrate massive TVL behind verification logic where small validator key breaches or initialized `0x00` zero-hashes unlock entire treasuries.",
+        "bodyMarkdown": "Lock-and-mint bridges concentrate billion-dollar reserves on source chains guarded purely by message verification on destination chains (`Ronin` leaked 5-of-9 multisig keys via social engineering; **`Nomad`** initialized `0x00` valid message roots silently allowing zero-proof `prove()` replays by copycat bots; **`Wormhole`** skipped Solana `Instructions` sysvar address checks)! Secure bridges limit rate/liquidity per hour cleanly, migrate toward trust-minimized **ZK Light-Client state proofs**, and enforce circuit-breaker pause monitors.",
+        "learningObjectives": [
+          "Trace `Nomad` default zero-hash `confirmAt[0x00]` Merkle-root bug and `Wormhole` Solana sysvar spoofing failure.",
+          "Contrast centralized trusted `M-of-N` bridge committees cleanly against ZK/optimistic light-client verification with hourly withdrawal rate caps."
+        ],
+        "sections": [
+          {
+            "id": "sec-ratecap",
+            "heading": "Circuit-Breaker Liquidity Caps",
+            "bodyMarkdown": "Imposing rolling hourly/daily bridge Mint ceilings gives security responders time cleanly to pause before full pool depletion.",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Bridge lock-and-mint contracts concentrate massive TVL behind verification logic where small validator key breaches or initialized `0x00` zero-hashes unlock entire treasuries.\n\n**Key engineering focus areas for Cross-Chain Bridge Security (`Multisig` vs Light-Client ZK Verification & Replay):**\n- Trace `Nomad` default zero-hash `confirmAt[0x00]` Merkle-root bug and `Wormhole` Solana sysvar spoofing failure.\n- Contrast centralized trusted `M-of-N` bridge committees cleanly against ZK/optimistic light-client verification with hourly withdrawal rate caps.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:WEB3:WALLET-CUSTODY-MPC",
+      "slug": "web3-key-management-hardware-wallets-mpc-tss-and-clear-signing",
+      "name": "Crypto Key Custody (`HD Wallets`, Hardware Signing, `MPC-TSS`, & Blind Signing)",
+      "parentSlug": null,
+      "shortDescription": "Eliminating `'Blind Signing'` EIP-712 `Permit` phishing traps, institutional `MPC-TSS` threshold custody vs Gnosis `Safe` multisigs, and BIP-39 physical backups.",
+      "secondaryDomainSlugs": ["hardware-and-silicon-security", "identity-and-access-security"],
+      "difficulty": "beginner",
+      "estimatedMinutes": 35,
+      "aliases": [
+        {
+          "alias": "Web3 Key Custody & MPC-TSS",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "Crypto Key Custody (`HD Wallets`, Hardware Signing, `MPC-TSS`, & Blind Signing)",
+        "summary": "Most user/treasury Web3 drains target phishing `Permit`/`setApprovalForAll` signatures or hijacked UI frontend transactions (`Bybit` Safe JS injection)—demanding clear hardware verification.",
+        "bodyMarkdown": "Even unhackable smart contracts lose $1B+ instantly when users/signers authorize blind hex hashes on compromised laptop browsers (`Bybit Safe UI tampering`, `Inferno Drainer EIP-2612 Permit`)! Institutional and individual custody pairs **Air-Gapped Hardware Wallets / `MPC-TSS` threshold schemes** (splitting ECDSA/EdDSA signing shards cleanly across distinct policy-enforcing enclaves without reconstructing single master keys!) with **Clear Signing** (`EIP-7730` displaying exact recipient + spender + value strictly on hardware screens) + on-chain `Gnosis Safe` policies.",
+        "learningObjectives": [
+          "Compare on-chain transparent `M-of-N Safe` smart-contract multisigs cleanly against off-chain `MPC-TSS` multi-chain threshold shards.",
+          "Prevent silent `Permit`/`setApprovalForAll` phishing drains using human-readable Clear Signing + simulation checks (`never approve blind opaque hex hashes!`)."
+        ],
+        "sections": [
+          {
+            "id": "sec-bip39",
+            "heading": "BIP-39 Passphrase Hygiene",
+            "bodyMarkdown": "Never enter or snapshot `BIP-39` 12/24-word seed phrases on internet-connected keyboards, cloud drives, or password managers lacking hardware custody.",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Most user/treasury Web3 drains target phishing `Permit`/`setApprovalForAll` signatures or hijacked UI frontend transactions (`Bybit` Safe JS injection)—demanding clear hardware verification.\n\n**Key engineering focus areas for Crypto Key Custody (`HD Wallets`, Hardware Signing, `MPC-TSS`, & Blind Signing):**\n- Compare on-chain transparent `M-of-N Safe` smart-contract multisigs cleanly against off-chain `MPC-TSS` multi-chain threshold shards.\n- Prevent silent `Permit`/`setApprovalForAll` phishing drains using human-readable Clear Signing + simulation checks (`never approve blind opaque hex hashes!`).",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:WEB3:WEB3-TESTING-FORMAL",
+      "slug": "web3-security-tooling-foundry-fuzzing-invariant-echidna-halmos",
+      "name": "Web3 Security Verification: `Foundry` Invariants, `Echidna` Fuzzing, `Slither`, & Symbolic (`Halmos`)",
+      "parentSlug": null,
+      "shortDescription": "Property-based stateful Foundry fuzzing (`invariant_solvency`), `Slither` AST detectors, symbolic verification (`Certora`/`Halmos`), and mainnet fork PoC simulation.",
+      "secondaryDomainSlugs": ["vulnerability-research", "application-security-engineering"],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 35,
+      "aliases": [
+        {
+          "alias": "Foundry Invariants & Web3 Audits",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "Web3 Security Verification: `Foundry` Invariants, `Echidna` Fuzzing, `Slither`, & Symbolic (`Halmos`)",
+        "summary": "Modern Web3 audits verify protocol solvency mathematically across random call sequences using Foundry stateful invariants, Echidna coverage fuzzing, and Halmos/Certora proofs.",
+        "bodyMarkdown": "Simple unit tests passing happy inputs completely miss complex multi-step DeFi arbitrage loops! Rigorous protocol security embeds static AST analyzers (**`Slither`**, **`Aderyn`**) in CI, writes **Stateful Handler Invariant Fuzz Suites (`Foundry` / `Echidna` / `Medusa`)** hammering random deposit/borrow/liquidate orderings across thousands of blocks to prove `'sum(userShares) <= vaultTotalAssets'` always holds, and executes unbounded symbolic proofs (`Certora` / `Halmos`) plus local `Anvil` mainnet-fork PoCs.",
+        "learningObjectives": [
+          "Build bounded actor/action Handler contracts cleanly in Foundry to execute meaningful multi-tx stateful invariant fuzzing.",
+          "Reproduce complex multi-protocol economic edge cases safely offline against deterministic pinned mainnet block forks (`anvil --fork-url`)."
+        ],
+        "sections": [
+          {
+            "id": "sec-forktest",
+            "heading": "Safe Mainnet Fork Simulation",
+            "bodyMarkdown": "Running exploits strictly against isolated local `Anvil` / `Hardhat` state snapshots enables full PoC verification cleanly with zero impact on public networks.",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Modern Web3 audits verify protocol solvency mathematically across random call sequences using Foundry stateful invariants, Echidna coverage fuzzing, and Halmos/Certora proofs.\n\n**Key engineering focus areas for Web3 Security Verification: `Foundry` Invariants, `Echidna` Fuzzing, `Slither`, & Symbolic (`Halmos`):**\n- Build bounded actor/action Handler contracts cleanly in Foundry to execute meaningful multi-tx stateful invariant fuzzing.\n- Reproduce complex multi-protocol economic edge cases safely offline against deterministic pinned mainnet block forks (`anvil --fork-url`).",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:WEB3:SOLANA-RUST-ANCHOR",
+      "slug": "solana-sealevel-security-missing-signer-pda-and-anchor-checks",
+      "name": "Solana (`Sealevel`/`Anchor`) Vulnerabilities: Signer/Owner Checks, `PDA` Bumps, & CPIs",
+      "parentSlug": null,
+      "shortDescription": "How passing arbitrary unchecked `AccountInfo` payloads exploits Solana Rust programs (`Missing Signer`, `Arbitrary CPI`, `Owner Spoofing`) and why `Anchor` typed constraints block them.",
+      "secondaryDomainSlugs": ["programming-and-software-engineering", "vulnerability-research"],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 35,
+      "aliases": [
+        {
+          "alias": "Solana & Anchor Security",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "Solana (`Sealevel`/`Anchor`) Vulnerabilities: Signer/Owner Checks, `PDA` Bumps, & CPIs",
+        "summary": "Because Solana separates program logic strictly from caller-supplied Account arrays, omitting `is_signer`, `owner == program_id`, or canonical `PDA` checks lets callers inject fake accounts trivially.",
+        "bodyMarkdown": "While Rust memory safety eliminates buffer overflows on Solana, Solana passes ALL persistent state cleanly as an array of caller-chosen `AccountInfo` structs! Omitting explicit **`is_signer` verification**, skipping **`account.owner == expected_program_id`** (`Account Data Confusion`), passing unchecked **`CPI program_id`** targets (`Arbitrary Cross-Program Invocation`), or failing canonical **`find_program_address` bump checks** allows attackers cleanly to forge fake token accounts! `Anchor` eliminates whole flaw classes via declarative `Signer<'info>`, `Account<'info, T>`, and `seeds + bump` macros.",
+        "learningObjectives": [
+          "Identify missing `is_signer`, missing `owner` checks, Account Type Cosplay discriminators, and unchecked CPI program vulnerabilities in native Solana Rust.",
+          "Enforce Anchor `Account<'info, T>` 8-byte discriminators, canonical `bump`, and `close = dest` zeroing properly cleanly."
+        ],
+        "sections": [
+          {
+            "id": "sec-revival",
+            "heading": "Account Closing Revival Attacks",
+            "bodyMarkdown": "Manually draining account lamports without zeroing data and flipping a `CLOSED` discriminator lets callers resurrect closed accounts cleanly inside the same tx (`use Anchor close constraint!`).",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Because Solana separates program logic strictly from caller-supplied Account arrays, omitting `is_signer`, `owner == program_id`, or canonical `PDA` checks lets callers inject fake accounts trivially.\n\n**Key engineering focus areas for Solana (`Sealevel`/`Anchor`) Vulnerabilities: Signer/Owner Checks, `PDA` Bumps, & CPIs:**\n- Identify missing `is_signer`, missing `owner` checks, Account Type Cosplay discriminators, and unchecked CPI program vulnerabilities in native Solana Rust.\n- Enforce Anchor `Account<'info, T>` 8-byte discriminators, canonical `bump`, and `close = dest` zeroing properly cleanly.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:WEB3:ZK-CIRCUIT-SOUNDNESS",
+      "slug": "zero-knowledge-zk-snark-circuit-underconstrained-and-soundness-bugs",
+      "name": "Zero-Knowledge (`ZK-SNARK`/`STARK`) Security: Under-Constrained Circuits & Alias Bugs",
+      "parentSlug": null,
+      "shortDescription": "Why witness computation (`<--`) without R1CS quadratic constraints (`===`) breaks ZK soundness silently (`Tornado/Circom under-constrained signals`) plus finite-field overflow (`p`).",
+      "secondaryDomainSlugs": [
+        "cryptography-and-post-quantum-cryptography",
+        "mathematics-for-cybersecurity"
+      ],
+      "difficulty": "research",
+      "estimatedMinutes": 40,
+      "aliases": [
+        {
+          "alias": "ZK Circuit Soundness Bugs",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "Zero-Knowledge (`ZK-SNARK`/`STARK`) Security: Under-Constrained Circuits & Alias Bugs",
+        "summary": "Zero-Knowledge proofs rely completely on polynomial arithmetic constraints (`===`) matching witness assignments (`<--`)—omitting one constraint lets dishonest provers forge valid proofs for false spends.",
+        "bodyMarkdown": "Zero-Knowledge smart contracts (`Groth16`, `Plonk`, `Halo2`, `Circom`) guarantee zero soundness if underlying arithmetic circuits leave intermediate signals unconstrained! Classic **`Under-Constrained Witness Bugs`** (`Circom` using `<--` assignment without `===` / `<==` R1CS constraint!) or omitting `Num2Bits` binary range checks (`allowing native prime-field wraparound past 2^254!`) let malicious provers mint invalid proofs verified completely by on-chain verifiers! Auditing pairs **`ZKuzz`/`Picus`** formal determinism solvers with trusted-setup ceremony verification.",
+        "learningObjectives": [
+          "Contrast Circom witness generation (`<--`) vs binding polynomial constraints (`===` / `<==`) and spot non-deterministic prover leaks.",
+          "Detect missing range checks (`LessThan`/`Num2Bits`) permitting `mod p` finite-field aliasing and non-canonical proof double-spends."
+        ],
+        "sections": [
+          {
+            "id": "sec-nullifier",
+            "heading": "Nullifier Front-Running & Malleability",
+            "bodyMarkdown": "Compute nullifier hashes uniquely over deterministic private secrets inside circuits so attackers cannot craft equivalent valid proofs sharing distinct raw group elements.",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Zero-Knowledge proofs rely completely on polynomial arithmetic constraints (`===`) matching witness assignments (`<--`)—omitting one constraint lets dishonest provers forge valid proofs for false spends.\n\n**Key engineering focus areas for Zero-Knowledge (`ZK-SNARK`/`STARK`) Security: Under-Constrained Circuits & Alias Bugs:**\n- Contrast Circom witness generation (`<--`) vs binding polynomial constraints (`===` / `<==`) and spot non-deterministic prover leaks.\n- Detect missing range checks (`LessThan`/`Num2Bits`) permitting `mod p` finite-field aliasing and non-canonical proof double-spends.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:WEB3:WEB3-GOVERNANCE-DAO",
+      "slug": "on-chain-governance-dao-flash-loan-quorum-and-timelock-attacks",
+      "name": "DAO Governance Security (`Beanstalk` Flash-Loan Votes, Timelocks, & Proposal Hijacks)",
+      "parentSlug": null,
+      "shortDescription": "Securing token-weighted voting strictly via past-block snapshots (`ERC20Votes getPastVotes`), `Emergency Guardian` pause vetos, and mandatory timelock delays cleanly.",
+      "secondaryDomainSlugs": [
+        "governance-risk-and-compliance",
+        "application-security-engineering"
+      ],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 25,
+      "aliases": [
+        {
+          "alias": "DAO Governance Attacks",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "DAO Governance Security (`Beanstalk` Flash-Loan Votes, Timelocks, & Proposal Hijacks)",
+        "summary": "Token governance reading live spot balances instead of historical checkpoint snapshots (`getPastVotes`) can be hijacked atomically inside a single Flash Loan (`Beanstalk`).",
+        "bodyMarkdown": "Decentralized treasury governance collapses instantly if voting checks current live `balanceOf(voter)` (`allowing flash-borrowing >50% token supply for one block to pass `emergencyCommit` and drain $180M cleanly—as happened to Beanstalk!`), or hides silent proposal payloads inside low-quorum holidays! Compliant Governor designs (`OpenZeppelin Governor + ERC20Votes`) mandate strict **`block.number - 1` checkpoint snapshots (`getPastVotes`)**, multi-day execution **`Timelocks`**, high realistic quorums, and automated proposal alerts.",
+        "learningObjectives": [
+          "Verify mandatory checkpoint snapshot enforcement (`ERC20Votes` / `IVotes`) stopping atomic flash-loan governance capture completely.",
+          "Audit governance `TimelockController` delay bounds cleanly against covert low-turnout treasury transfer proposals."
+        ],
+        "sections": [
+          {
+            "id": "sec-veto",
+            "heading": "Monitoring Governance Calldata",
+            "bodyMarkdown": "Automated watcher bots decode EVERY newly queued `Timelock` governance payload immediately so users can exit safely before malicious upgrades activate.",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Token governance reading live spot balances instead of historical checkpoint snapshots (`getPastVotes`) can be hijacked atomically inside a single Flash Loan (`Beanstalk`).\n\n**Key engineering focus areas for DAO Governance Security (`Beanstalk` Flash-Loan Votes, Timelocks, & Proposal Hijacks):**\n- Verify mandatory checkpoint snapshot enforcement (`ERC20Votes` / `IVotes`) stopping atomic flash-loan governance capture completely.\n- Audit governance `TimelockController` delay bounds cleanly against covert low-turnout treasury transfer proposals.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:WEB3:L2-ROLLUP-SEQUENCERS",
+      "slug": "layer2-rollup-security-optimistic-vs-zk-sequencers-and-escape-hatches",
+      "name": "Layer-2 Rollup Architecture (`Optimistic` Fraud Proofs vs `ZK-Rollups` & Force-Exit)",
+      "parentSlug": null,
+      "shortDescription": "Sequencer censorship resistance (`L1 force-inclusion`), challenge-window fraud proof bounds (`7-day` disputes), upgrading Stage-0 admin multisigs toward permissionless proofs.",
+      "secondaryDomainSlugs": [
+        "cryptography-and-post-quantum-cryptography",
+        "networking-and-network-security"
+      ],
+      "difficulty": "advanced",
+      "estimatedMinutes": 30,
+      "aliases": [
+        {
+          "alias": "Layer-2 Rollup Security",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "Layer-2 Rollup Architecture (`Optimistic` Fraud Proofs vs `ZK-Rollups` & Force-Exit)",
+        "summary": "Rollup security spans L1 state-root verification (`Validity Proofs vs Interactive Fraud Challenges`), non-censorable L1 force-inclusion queues, and upgrade-key decentralization stages.",
+        "bodyMarkdown": "While L2 Rollups anchor state commitments back onto Ethereum L1 (`EIP-4844 blobs`), L2 trust assumptions (`L2BEAT Stages`) hinge cleanly on whether **Permissionless Proofs** work today (Optimistic interactive fault proofs over a 7-day challenge window vs ZK validity proofs verified directly in math!), whether **`Escape Hatches` (`Forced Inclusion via L1 Inbox`)** let users withdraw safely if a centralized L2 Sequencer goes offline/censors them, and whether instant-upgrade `Security Councils` can steal deposits bypassing delays.",
+        "learningObjectives": [
+          "Assess L2 trust maturity cleanly across `Stage 0 -> Stage 1 -> Stage 2` decentralization milestones (`upgrade keys`, `proofs`, `exit hatches`).",
+          "Distinguish L1 `Blob` Data Availability guarantees cleanly from centralized off-chain Validium DAC risks."
+        ],
+        "sections": [
+          {
+            "id": "sec-l2seq",
+            "heading": "L2 Chainlink Sequencer Guard",
+            "bodyMarkdown": "Smart contracts ported cleanly from L1 onto L2 rollups MUST query the L2 Sequencer Uptime Feed so paused sequencers don't trigger mass stale-price liquidations upon restart!",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Rollup security spans L1 state-root verification (`Validity Proofs vs Interactive Fraud Challenges`), non-censorable L1 force-inclusion queues, and upgrade-key decentralization stages.\n\n**Key engineering focus areas for Layer-2 Rollup Architecture (`Optimistic` Fraud Proofs vs `ZK-Rollups` & Force-Exit):**\n- Assess L2 trust maturity cleanly across `Stage 0 -> Stage 1 -> Stage 2` decentralization milestones (`upgrade keys`, `proofs`, `exit hatches`).\n- Distinguish L1 `Blob` Data Availability guarantees cleanly from centralized off-chain Validium DAC risks.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:WEB3:FRONTEND-PHISHING-SUPPLY",
+      "slug": "web3-dapp-frontend-compromise-dns-bg-drainers-and-ipns",
+      "name": "Web3 dApp Frontend Risks (`DNS/CDN Hijacks`, Drainer Scripts, & `Safe` UI Spoofing)",
+      "parentSlug": null,
+      "shortDescription": "Neutralizing malicious injected UI transaction prompts (`BadgerDAO`, `Ledger ConnectKit CDN hack`), SRI integrity pinning, and verifiable IPFS/ENS frontends.",
+      "secondaryDomainSlugs": ["web-and-api-security", "offensive-security-and-red-teaming"],
+      "difficulty": "beginner",
+      "estimatedMinutes": 25,
+      "aliases": [
+        {
+          "alias": "Web3 Frontend & Drainer Security",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "Web3 dApp Frontend Risks (`DNS/CDN Hijacks`, Drainer Scripts, & `Safe` UI Spoofing)",
+        "summary": "Even formally verified smart contracts lose funds instantly when adversaries compromise Cloudflare DNS, npm dependencies (`Ledger ConnectKit`), or wallet signing payloads cleanly.",
+        "bodyMarkdown": "Over half of recent Web3 compromises leave backend smart contracts completely untouched while hitting the web frontend instead: hijacked DNS/Cloudflare accounts (`Curve`), compromised npm Web3 library releases injecting silent `approve()` drainers straight across downstream dApps (`Ledger Connect Kit`), or tampered multisig payload previews (`Bybit` `$1.4B`)! Hardened dApp releases pin immutable npm lockfiles + SRI hashes, publish reproducible IPFS static UI builds, and enforce hardware clear-signing checks cleanly.",
+        "learningObjectives": [
+          "Secure Web3 static React UI builds via reproducible builds, Subresource Integrity (`SRI`), immutable npm dependency lockfiles, and strict DNSSEC/2FA registrar locks.",
+          "Require transaction simulation + clear recipient/calldata hardware verification before approving ANY multisig/treasury spend."
+        ],
+        "sections": [
+          {
+            "id": "sec-txsim",
+            "heading": "Pre-Sign State Simulation Limits",
+            "bodyMarkdown": "Remember attackers can write `if (msg.sender == real) drain();` or timestamp checks making UI simulators (`Tenderly`/`Blowfish`) appear benign ahead of hardware signing!",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Even formally verified smart contracts lose funds instantly when adversaries compromise Cloudflare DNS, npm dependencies (`Ledger ConnectKit`), or wallet signing payloads cleanly.\n\n**Key engineering focus areas for Web3 dApp Frontend Risks (`DNS/CDN Hijacks`, Drainer Scripts, & `Safe` UI Spoofing):**\n- Secure Web3 static React UI builds via reproducible builds, Subresource Integrity (`SRI`), immutable npm dependency lockfiles, and strict DNSSEC/2FA registrar locks.\n- Require transaction simulation + clear recipient/calldata hardware verification before approving ANY multisig/treasury spend.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:WEB3:SUB-WEB3-REENT-READONLY",
+      "slug": "read-only-reentrancy-across-defi-lp-oracles-curve-balancer",
+      "name": "Cross-Contract `Read-Only Reentrancy` Over Shared DeFi `view` Pricing State",
+      "parentSlug": "smart-contract-reentrancy-checks-effects-interactions",
+      "shortDescription": "Why nonReentrant modifiers on Curve/Balancer pools never stopped third-party lending protocols reading skewed `get_virtual_price()` views during ETH withdraw callbacks.",
+      "secondaryDomainSlugs": ["application-security-engineering"],
+      "difficulty": "advanced",
+      "estimatedMinutes": 30,
+      "aliases": [
+        {
+          "alias": "Read-Only Reentrancy",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "Cross-Contract `Read-Only Reentrancy` Over Shared DeFi `view` Pricing State",
+        "summary": "Read-Only Reentrancy occurs when a protocol holding a valid `nonReentrant` write lock sends ETH mid-burn—temporarily inflating external `view` share prices queried by third-party lending markets.",
+        "bodyMarkdown": "Even when a major AMM vault applies strict `nonReentrant` on ALL state-changing external functions, sending native ETH cleanly during `remove_liquidity()` triggers the caller's `receive()` fallback *after* subtracting ETH reserves yet *before* updating LP `totalSupply`—meaning an external unrelated lending protocol calling a read-only `view get_virtual_price()` inside that exact reentrant frame receives a massively inflated price! Defenses expose explicit cross-contract `isLocked()` getters (`reentrancy lock checks`) or trigger state zeroing BEFORE sending ETH (`CEI`).",
+        "learningObjectives": [
+          "Trace cross-protocol `Read-Only Reentrancy` cleanly even where `view` getters write zero storage!",
+          "Verify external DeFi dependencies strictly invoke `ReentrancyGuard` lock-status view checks or adhere strictly to CEI prior to ETH transfers cleanly."
+        ],
+        "sections": [
+          {
+            "id": "sec-cei-eth",
+            "heading": "CEI Beats Naive nonReentrant Alone",
+            "bodyMarkdown": "Zeroing LP balances and burning supply strictly ahead of any `transfer`/`send`/`call` prevents temporary accounting skew completely.",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Read-Only Reentrancy occurs when a protocol holding a valid `nonReentrant` write lock sends ETH mid-burn—temporarily inflating external `view` share prices queried by third-party lending markets.\n\n**Key engineering focus areas for Cross-Contract `Read-Only Reentrancy` Over Shared DeFi `view` Pricing State:**\n- Trace cross-protocol `Read-Only Reentrancy` cleanly even where `view` getters write zero storage!\n- Verify external DeFi dependencies strictly invoke `ReentrancyGuard` lock-status view checks or adhere strictly to CEI prior to ETH transfers cleanly.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:WEB3:SUB-WEB3-ERC20-WEIRD",
+      "slug": "erc20-erc721-erc1155-token-integration-edge-cases",
+      "name": "Non-Standard ERC Token Edge Cases (`Fee-on-Transfer`, `USDT` Approval Race, `ERC-777` Hooks)",
+      "parentSlug": "solidity-rounding-errors-erc4626-inflation-and-overflow-risks",
+      "shortDescription": "Handling `bool`-missing `USDT` transfers (`SafeERC20`), fee-on-transfer balance discrepancies, revert-on-zero tokens, and callback hooks inside `ERC-721`/`1155`/`777`.",
+      "secondaryDomainSlugs": ["programming-and-software-engineering"],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 25,
+      "aliases": [
+        {
+          "alias": "Weird ERC-20 Integration Traps",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "Non-Standard ERC Token Edge Cases (`Fee-on-Transfer`, `USDT` Approval Race, `ERC-777` Hooks)",
+        "summary": "Naive ERC-20 adapters fail silently or allow balance-sheet insolvencies across real tokens (`USDT`, `BNB`, `stETH`, `PAXG`) unless `SafeERC20` + actual balance deltas are verified cleanly.",
+        "bodyMarkdown": "Popular mainnet tokens frequently break textbook `IERC20` assumptions: `USDT` returns NO `boolean` on `transfer()` (reverting standard Solidity interfaces unless wrapped in OpenZeppelin **`SafeERC20.safeTransfer`**!) and reverts `approve()` if existing allowance `!= 0` (`use forceApprove`); `Fee-on-Transfer` tokens deliver *fewer* tokens than passed (`measure balanceAfter - balanceBefore!`); rebasing `stETH` shifts held vault balances automatically; and `ERC-721 safeTransferFrom` / `ERC-1155` / `ERC-777` invoke reentrant receiver hooks cleanly!",
+        "learningObjectives": [
+          "Wrap EVERY external token interaction strictly with OpenZeppelin `SafeERC20` (`safeTransfer`, `safeTransferFrom`, `forceApprove`).",
+          "Calculate received vault/escrow amounts strictly via pre/post `balanceOf(address(this))` diffs or ban fee/rebasing assets explicitly."
+        ],
+        "sections": [
+          {
+            "id": "sec-bl",
+            "heading": "Blacklistable Tokens (USDC/USDT)",
+            "bodyMarkdown": "Avoid single push-distribution loops over multiple recipients—one blacklisted USDC address reverting can block withdrawals cleanly for every peer (`use pull-payments!`).",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Naive ERC-20 adapters fail silently or allow balance-sheet insolvencies across real tokens (`USDT`, `BNB`, `stETH`, `PAXG`) unless `SafeERC20` + actual balance deltas are verified cleanly.\n\n**Key engineering focus areas for Non-Standard ERC Token Edge Cases (`Fee-on-Transfer`, `USDT` Approval Race, `ERC-777` Hooks):**\n- Wrap EVERY external token interaction strictly with OpenZeppelin `SafeERC20` (`safeTransfer`, `safeTransferFrom`, `forceApprove`).\n- Calculate received vault/escrow amounts strictly via pre/post `balanceOf(address(this))` diffs or ban fee/rebasing assets explicitly.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:WEB3:SUB-WEB3-EIP4337-AA",
+      "slug": "account-abstraction-eip-4337-eip-7702-security-and-paymasters",
+      "name": "Account Abstraction (`ERC-4337` & `EIP-7702`) EntryPoint Validation & Bundler DoS",
+      "parentSlug": "smart-contract-access-control-tx-origin-and-signature-replay",
+      "shortDescription": "Securing Smart Accounts, Paymaster gas-sponsorship drains, strict validation-vs-execution opcode limits (`ERC-7562`), and `EIP-7702` cross-chain delegation replays.",
+      "secondaryDomainSlugs": ["identity-and-access-security"],
+      "difficulty": "advanced",
+      "estimatedMinutes": 30,
+      "aliases": [
+        {
+          "alias": "ERC-4337 Account Abstraction Security",
+          "aliasType": "acronym"
+        }
+      ],
+      "revision": {
+        "title": "Account Abstraction (`ERC-4337` & `EIP-7702`) EntryPoint Validation & Bundler DoS",
+        "summary": "Smart contract wallets unlock Passkey signers and sponsored gas cleanly only when Paymasters validate `UserOp` limits and `EIP-7702` delegation chains verify `chainId` strictly.",
+        "bodyMarkdown": "`ERC-4337` & `EIP-7702` move accounts cleanly from raw single-seed ECDSA EOAs to programmable Smart Accounts enabling P-256 Passkeys (`RIP-7212`), session keys, and social recovery! New threat surfaces emerge cleanly: un-throttled **`Paymasters`** tricked into sponsoring endless reverts or unverified calldata; violating `ERC-7562` simulation rules (`using TIMESTAMP/BLOCKHASH inside validateUserOp` to DoS honest P2P Bundlers cleanly!); and **`EIP-7702` `chainId=0` signatures** leaving delegations valid across unrelated testnets/sidechains.",
+        "learningObjectives": [
+          "Separate `validateUserOp` / `validatePaymasterUserOp` strictly from execution calldata so Bundler simulation invariance (`ERC-7562`) cannot fail post-bundle.",
+          "Guard `EIP-7702` smart delegations strictly with strict nonce resets, non-zero `chainId`, and OpenZeppelin `AccessControl` initializers."
+        ],
+        "sections": [
+          {
+            "id": "sec-seskey",
+            "heading": "Session-Key Scope Discipline",
+            "bodyMarkdown": "Limit AI/dApp ephemeral Account Abstraction session keys strictly by target contract, selector, spend limit, and expiration timestamp.",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Smart contract wallets unlock Passkey signers and sponsored gas cleanly only when Paymasters validate `UserOp` limits and `EIP-7702` delegation chains verify `chainId` strictly.\n\n**Key engineering focus areas for Account Abstraction (`ERC-4337` & `EIP-7702`) EntryPoint Validation & Bundler DoS:**\n- Separate `validateUserOp` / `validatePaymasterUserOp` strictly from execution calldata so Bundler simulation invariance (`ERC-7562`) cannot fail post-bundle.\n- Guard `EIP-7702` smart delegations strictly with strict nonce resets, non-zero `chainId`, and OpenZeppelin `AccessControl` initializers.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:WEB3:SUB-WEB3-DELEGATECALL-SLOT",
+      "slug": "proxy-storage-collisions-erc1967-eip7201-and-metamorphic-create2",
+      "name": "Storage Slot Layouts (`ERC-1967`, `ERC-7201`), `CREATE2` Metamorphic Traps, & Proxy Bugs",
+      "parentSlug": "upgradeable-proxies-delegatecall-storage-collisions-and-uups",
+      "shortDescription": "Why sequential slot 0 clashes overwrite `admin` cleanly in naive proxies, `ERC-7201` Diamond/Namespaced storage, and legacy `SELFDESTRUCT` + `CREATE2` metamorphic code swaps.",
+      "secondaryDomainSlugs": ["vulnerability-research"],
+      "difficulty": "advanced",
+      "estimatedMinutes": 30,
+      "aliases": [
+        {
+          "alias": "ERC-1967 & CREATE2 Security",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "Storage Slot Layouts (`ERC-1967`, `ERC-7201`), `CREATE2` Metamorphic Traps, & Proxy Bugs",
+        "summary": "EVM `ERC-1967` pseudo-random slots isolate admin/implementation pointers cleanly away from slot 0 while `EIP-6780` neuters cross-tx metamorphic `CREATE2` contract swaps.",
+        "bodyMarkdown": "In naive proxies storing `address implementation` at Slot 0 alongside an implementation storing `uint256 count` at Slot 0, modifying `count` corrupts the proxy implementation address directly! Standardized **`ERC-1967`** parks admin/beacon/impl addresses safely at `keccak256(\"eip1967.proxy.implementation\") - 1`, **`ERC-7201`** isolates modular library structs safely across upgrades, and post-Cancun **`EIP-6780`** strips legacy `SELFDESTRUCT` deletion across previous transactions so verified `CREATE2` audit approvals stay trustworthy.",
+        "learningObjectives": [
+          "Audit upgradeable inheritance trees strictly with OpenZeppelin `upgrades-core` storage layout validators (`no reordering or removing variables!`).",
+          "Explain legacy `CREATE2` + `SELFDESTRUCT` metamorphic rug-pulls and why `EIP-6780` constrains `SELFDESTRUCT` exclusively to same-tx creation."
+        ],
+        "sections": [
+          {
+            "id": "sec-selcl",
+            "heading": "Function Selector Clashes",
+            "bodyMarkdown": "Checking selector 4-byte collisions inside proxies (`TransparentUpgradeableProxy` separating admin vs fallback routing cleanly) avoids shadow privilege calls cleanly.",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "EVM `ERC-1967` pseudo-random slots isolate admin/implementation pointers cleanly away from slot 0 while `EIP-6780` neuters cross-tx metamorphic `CREATE2` contract swaps.\n\n**Key engineering focus areas for Storage Slot Layouts (`ERC-1967`, `ERC-7201`), `CREATE2` Metamorphic Traps, & Proxy Bugs:**\n- Audit upgradeable inheritance trees strictly with OpenZeppelin `upgrades-core` storage layout validators (`no reordering or removing variables!`).\n- Explain legacy `CREATE2` + `SELFDESTRUCT` metamorphic rug-pulls and why `EIP-6780` constrains `SELFDESTRUCT` exclusively to same-tx creation.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:WEB3:SUB-WEB3-SOLANA-CPI-PDA",
+      "slug": "solana-arbitrary-cpi-pda-bump-seeds-and-type-cosplay",
+      "name": "Solana `PDA` Canonical Bump Risks, Account Type Cosplay, & Arbitrary `CPI`",
+      "parentSlug": "solana-sealevel-security-missing-signer-pda-and-anchor-checks",
+      "shortDescription": "Stopping caller-supplied non-canonical PDA bump manipulation, missing account-type discriminators (`Type Cosplay`), and malicious CPI privilege escalation.",
+      "secondaryDomainSlugs": ["programming-and-software-engineering"],
+      "difficulty": "advanced",
+      "estimatedMinutes": 30,
+      "aliases": [
+        {
+          "alias": "Solana Arbitrary CPI & Type Cosplay",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "Solana `PDA` Canonical Bump Risks, Account Type Cosplay, & Arbitrary `CPI`",
+        "summary": "Because attackers pass arbitrary `program_id` and raw account bytes into native Solana contracts, unchecked CPI targets leak signer privileges cleanly unless Anchor accounts & CPIs are typed strictly.",
+        "bodyMarkdown": "When a Solana contract authorizes an admin PDA and calls `invoke_signed(..., token_program)` using an unchecked `AccountInfo` passed by the user, the attacker swaps in a custom evil program receiving full `signed` PDA authority! Equally, calling `create_program_address` with caller-supplied non-canonical bump `< 255` spawns alternative shadow PDAs, while missing 8-byte struct discriminators permits passing `UserConfig` bytes identically into `AdminVault` reads (`Type Cosplay`)—all prevented natively via Anchor typed `Program<'info, Token>`, canonical `bump`, and `Account<'info, T>`!",
+        "learningObjectives": [
+          "Replace unvalidated `AccountInfo` CPI targets strictly with Anchor `Program<'info, TargetProgram>` validation cleanly.",
+          "Enforce canonical bump verification (`seeds + bump`) and strict 8-byte Anchor discriminators cleanly across every instruction account."
+        ],
+        "sections": [
+          {
+            "id": "sec-dupacc",
+            "heading": "Duplicate Mutable Account Bug",
+            "bodyMarkdown": "Verify distinct pubkeys (`ctx.accounts.a.key() != ctx.accounts.b.key()`) cleanly when transferring or mutating two identically typed Solana accounts!",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Because attackers pass arbitrary `program_id` and raw account bytes into native Solana contracts, unchecked CPI targets leak signer privileges cleanly unless Anchor accounts & CPIs are typed strictly.\n\n**Key engineering focus areas for Solana `PDA` Canonical Bump Risks, Account Type Cosplay, & Arbitrary `CPI`:**\n- Replace unvalidated `AccountInfo` CPI targets strictly with Anchor `Program<'info, TargetProgram>` validation cleanly.\n- Enforce canonical bump verification (`seeds + bump`) and strict 8-byte Anchor discriminators cleanly across every instruction account.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:WEB3:SUB-WEB3-ORACLE-TWAP-CHAIN",
+      "slug": "chainlink-stale-price-l2-sequencer-and-uniswap-v3-twap-math",
+      "name": "Auditing `Chainlink` Stale-Round Guards, L2 Sequencer Checks, & `Uniswap v3 TWAP`",
+      "parentSlug": "flash-loan-price-oracle-manipulation-and-twap-chainlink",
+      "shortDescription": "Mandatory `latestRoundData()` assertions (`updatedAt`, `answer > 0`, heartbeat thresholds, L2 Uptime grace delays) cleanly protecting lending liquidations.",
+      "secondaryDomainSlugs": ["application-security-engineering"],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 25,
+      "aliases": [
+        {
+          "alias": "Chainlink & Uniswap v3 TWAP Audits",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "Auditing `Chainlink` Stale-Round Guards, L2 Sequencer Checks, & `Uniswap v3 TWAP`",
+        "summary": "Calling Chainlink's deprecated `latestAnswer()` or omitting `updatedAt` heartbeat/sequencer checks exposes lending markets to frozen crashes (`LUNA`/`depeg` exploits).",
+        "bodyMarkdown": "Integrations querying `latestRoundData()` blindly fail dangerously when Chainlink aggregators stall on extreme volatility or hit hardcoded min/max answers (e.g., `LUNA` price flooring at `minAnswer` `$0.10` while real price collapsed to `$0.0001` cleanly!). Proper oracle adapters verify: `answer > 0 && answer < maxExpected`, `block.timestamp - updatedAt <= heartbeat`, L2 `SequencerUptimeFeed` online + grace-period cooldown, and dual fallback checks (`Uniswap v3 TWAP`).",
+        "learningObjectives": [
+          "Write completely hardened Chainlink `latestRoundData()` Solidity checks verifying heartbeat staleness, min/max clamping, and L2 sequencer grace windows.",
+          "Explain geometric-mean tick accumulation inside `Uniswap v3` `observe()` vs vulnerable single-slot balances."
+        ],
+        "sections": [
+          {
+            "id": "sec-minans",
+            "heading": "Aggregator Min/Max Floor Trap",
+            "bodyMarkdown": "During extreme token crashes (`LUNA`), Chainlink circuit limits held floor prices artificially high—letting attackers borrow infinite USDC against worthless collateral!",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Calling Chainlink's deprecated `latestAnswer()` or omitting `updatedAt` heartbeat/sequencer checks exposes lending markets to frozen crashes (`LUNA`/`depeg` exploits).\n\n**Key engineering focus areas for Auditing `Chainlink` Stale-Round Guards, L2 Sequencer Checks, & `Uniswap v3 TWAP`:**\n- Write completely hardened Chainlink `latestRoundData()` Solidity checks verifying heartbeat staleness, min/max clamping, and L2 sequencer grace windows.\n- Explain geometric-mean tick accumulation inside `Uniswap v3` `observe()` vs vulnerable single-slot balances.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:WEB3:SUB-WEB3-SIG-EIP712-PERMIT",
+      "slug": "eip-2612-permit-phishing-replay-and-multicall-msgvalue-reuse",
+      "name": "Signature Phishing (`EIP-2612 Permit`), `Permit2` Expiration, & `Multicall` `msg.value` Traps",
+      "parentSlug": "smart-contract-access-control-tx-origin-and-signature-replay",
+      "shortDescription": "How gasless `EIP-2612` off-chain approvals defeat naive wallet spend-monitors cleanly alongside fatal `payable` `delegatecall(multicall)` `msg.value` reuse bugs!",
+      "secondaryDomainSlugs": ["application-security-engineering"],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 30,
+      "aliases": [
+        {
+          "alias": "EIP-2612 Permit & Multicall msg.value",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "Signature Phishing (`EIP-2612 Permit`), `Permit2` Expiration, & `Multicall` `msg.value` Traps",
+        "summary": "Combining `payable` `Multicall` batching with `msg.value` checks lets attackers spend one ETH payment across 10 internal sub-calls cleanly (`msg.value` reuse!) while blind `Permit` signs drain tokens silently.",
+        "bodyMarkdown": "Two pervasive Solidity patterns burn apps repeatedly: **1) `Multicall msg.value` Reuse**: if a `payable` `multicall` loops `address(this).delegatecall(data[i])`, `msg.value` preserves the exact initial ETH amount across *every* sub-iteration—letting 1 ETH credit 10 ETH inside batch deposit loops (`forbid payable multicall` unless explicitly tracking residual budgets via `msg.value` splits or disabling `payable`); **2) Gasless `Permit` Phishing**: users signing zero-gas `EIP-2612`/`Permit2` messages accidentally empower drainers with `0 gas fee` stealth `transferFrom` rights!",
+        "learningObjectives": [
+          "Demonstrate `payable delegatecall multicall` double-counting exploits cleanly (`1 ETH -> N deposits`) and enforce strict non-payable/tracked patterns cleanly.",
+          "Audit `Permit` griefing vectors (`attacker front-runs your permit() tx using identical calldata -> failing your subsequent contract call if reverting on permit failure!` Use `try/catch permit`)."
+        ],
+        "sections": [
+          {
+            "id": "sec-griefpermit",
+            "heading": "Permit Front-Running Grief",
+            "bodyMarkdown": "Wrap user `token.permit(...)` calls safely in `try/catch` or verify `allowance >= amount` cleanly before consuming permits so third-party replay doesn't revert swaps!",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Combining `payable` `Multicall` batching with `msg.value` checks lets attackers spend one ETH payment across 10 internal sub-calls cleanly (`msg.value` reuse!) while blind `Permit` signs drain tokens silently.\n\n**Key engineering focus areas for Signature Phishing (`EIP-2612 Permit`), `Permit2` Expiration, & `Multicall` `msg.value` Traps:**\n- Demonstrate `payable delegatecall multicall` double-counting exploits cleanly (`1 ETH -> N deposits`) and enforce strict non-payable/tracked patterns cleanly.\n- Audit `Permit` griefing vectors (`attacker front-runs your permit() tx using identical calldata -> failing your subsequent contract call if reverting on permit failure!` Use `try/catch permit`).",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:WEB3:SUB-WEB3-FOUNDRY-INVARIANT",
+      "slug": "writing-stateful-invariant-and-differential-fuzz-tests-in-foundry",
+      "name": "Authoring Stateful Foundry `Invariant` Handlers & Differential Fuzz Tests",
+      "parentSlug": "web3-security-tooling-foundry-fuzzing-invariant-echidna-halmos",
+      "shortDescription": "Constraining random fuzzer calldata smoothly with bounded Actor Handlers (`bound()`, `ghost variables`) so fuzzing penetrates deep multi-block DeFi state machines.",
+      "secondaryDomainSlugs": ["programming-and-software-engineering"],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 25,
+      "aliases": [
+        {
+          "alias": "Foundry Stateful Fuzzing",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "Authoring Stateful Foundry `Invariant` Handlers & Differential Fuzz Tests",
+        "summary": "Target-unbounded fuzzers stall on reverted transfers—wrapping protocols behind bounded Foundry Handler contracts reveals subtle invariant leaks cleanly across multi-tx sequences.",
+        "bodyMarkdown": "Pointing `Foundry invariant_*` fuzzing directly at a complex lending vault yields 99.9% reverted calls (`insufficient balance`, `wrong token`) that miss real economic exploits! Authoring structured **Handler Contracts** wrapping `deposit`/`borrow`/`liquidate`/`timeWarp` with bounded valid actors (`targetContract(handler)`), tracking expected math cleanly via **`ghost` accounting variables**, and checking `invariant_solvency` + differential math implementations exposes exact corner-case rounding drains instantaneously.",
+        "learningObjectives": [
+          "Design bounded Foundry `Handler` suites + ghost accounting invariants proving solvency across randomized multi-actor sequences.",
+          "Use Foundry differential tests (`ffi` Python fixed-point reference math vs Solidity assembly) to verify complex AMM curve accuracy cleanly."
+        ],
+        "sections": [
+          {
+            "id": "sec-shrinking",
+            "heading": "Trace Shrinking & Replay",
+            "bodyMarkdown": "Foundry minimizes failing 256-step sequences automatically down to concise 3-step PoC call sequences cleanly for bug reports.",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Target-unbounded fuzzers stall on reverted transfers—wrapping protocols behind bounded Foundry Handler contracts reveals subtle invariant leaks cleanly across multi-tx sequences.\n\n**Key engineering focus areas for Authoring Stateful Foundry `Invariant` Handlers & Differential Fuzz Tests:**\n- Design bounded Foundry `Handler` suites + ghost accounting invariants proving solvency across randomized multi-actor sequences.\n- Use Foundry differential tests (`ffi` Python fixed-point reference math vs Solidity assembly) to verify complex AMM curve accuracy cleanly.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:WEB3:SUB-WEB3-NODE-CONSENSUS",
+      "slug": "p2p-gossip-eclipse-attacks-and-consensus-slashing-risks",
+      "name": "Validator & Node Security: P2P `Eclipse` Attacks, `Slashing` Prevention, & Key Custody",
+      "parentSlug": "blockchain-execution-vs-consensus-layer-architecture",
+      "shortDescription": "Protecting PoS validator nodes against double-signing `slashing` bugs (`Web3Signer` slashing DB), P2P `Eclipse` isolation, and MEV-Boost relay trust.",
+      "secondaryDomainSlugs": ["networking-and-network-security"],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 25,
+      "aliases": [
+        {
+          "alias": "Validator & P2P Eclipse Security",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "Validator & Node Security: P2P `Eclipse` Attacks, `Slashing` Prevention, & Key Custody",
+        "summary": "Validator operations isolate signing keys inside `Web3Signer` slashing-protection enclaves (`never run identical keys in two HA failovers!`) and harden P2P routing cleanly against Eclipse traps.",
+        "bodyMarkdown": "Unlike passive wallet keys, running active Proof-of-Stake validators (`Ethereum`, `Cosmos`, `Solana`) introduces irreversible **`Slashing` losses**: misconfigured active-active HA clusters signing two competing blocks/attestations for the same slot burn validator stake immediately (`always isolate BLS keys strictly behind single-writer Web3Signer + EIP-3076 slashing protection DBs!`), while diverse P2P seed peers + QUIC/TCP peer-scoring guard against P2P `Eclipse` view isolation.",
+        "learningObjectives": [
+          "Configure `Web3Signer` remote BLS signers with strict monotonic `EIP-3076` slashing databases (`zero dual-signing failovers!`).",
+          "Enforce P2P peer-table diversity, static bootnodes, and firewall separation between Validator consensus clients and public RPC gateways."
+        ],
+        "sections": [
+          {
+            "id": "sec-rpc-sep",
+            "heading": "Isolating Public JSON-RPC Ports",
+            "bodyMarkdown": "Never bind Validator `Engine API` (`8551` JWT-auth) or internal Beacon Admin APIs directly to public IP addresses!",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Validator operations isolate signing keys inside `Web3Signer` slashing-protection enclaves (`never run identical keys in two HA failovers!`) and harden P2P routing cleanly against Eclipse traps.\n\n**Key engineering focus areas for Validator & Node Security: P2P `Eclipse` Attacks, `Slashing` Prevention, & Key Custody:**\n- Configure `Web3Signer` remote BLS signers with strict monotonic `EIP-3076` slashing databases (`zero dual-signing failovers!`).\n- Enforce P2P peer-table diversity, static bootnodes, and firewall separation between Validator consensus clients and public RPC gateways.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:WEB3:SUB-WEB3-CROSS-CHAIN-REPLAY",
+      "slug": "bridge-merkle-proof-malleability-and-cross-chain-tx-replay",
+      "name": "Bridge Merkle Inclusion Verification, `domainId` Replay, & Native ETH Reentrancy",
+      "parentSlug": "cross-chain-bridge-security-validator-quorums-and-proof-verification",
+      "shortDescription": "Preventing cross-chain message replay across chains (`destinationChainId` binding), leaf-node collision prefixes (`0x00` vs `0x01`), and `safeTransfer` ETH lock traps.",
+      "secondaryDomainSlugs": ["cryptography-and-post-quantum-cryptography"],
+      "difficulty": "advanced",
+      "estimatedMinutes": 25,
+      "aliases": [
+        {
+          "alias": "Bridge Merkle & Domain Replay",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "Bridge Merkle Inclusion Verification, `domainId` Replay, & Native ETH Reentrancy",
+        "summary": "Every cross-chain message MUST bind source/destination `chainId`, verifying contract address, unique `nonce`, and second-preimage-resistant Merkle leaves strictly.",
+        "bodyMarkdown": "Multi-chain protocols routinely suffer cross-network replays cleanly when bridge packets omit `destinationChainId` OR `targetContract` addresses inside signed hashes (`replay Polygon lock payloads seamlessly onto Optimism/Arbitrum forks!`), use raw un-prefixed Merkle hashes susceptible to `64-byte leaf == internal branch` second-preimage collisions (`prefix leaves with 0x00 vs internal branches with 0x01!`), or forget native gas handling on failed message retries cleanly.",
+        "learningObjectives": [
+          "Require immutable `{ srcChainId, srcAddress, dstChainId, dstAddress, nonce, payload }` tuples cleanly inside every cross-chain message digest.",
+          "Eliminate Merkle second-preimage tree collisions reliably via domain-separated leaf vs node byte prefixes (`RFC 6962`)."
+        ],
+        "sections": [
+          {
+            "id": "sec-retry",
+            "heading": "Safe Stored-Failed-Message Retries",
+            "bodyMarkdown": "Failed destination contract calls must NEVER drop locked user funds cleanly—record explicit recoverable failure hashes safely for non-blocking retries.",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Every cross-chain message MUST bind source/destination `chainId`, verifying contract address, unique `nonce`, and second-preimage-resistant Merkle leaves strictly.\n\n**Key engineering focus areas for Bridge Merkle Inclusion Verification, `domainId` Replay, & Native ETH Reentrancy:**\n- Require immutable `{ srcChainId, srcAddress, dstChainId, dstAddress, nonce, payload }` tuples cleanly inside every cross-chain message digest.\n- Eliminate Merkle second-preimage tree collisions reliably via domain-separated leaf vs node byte prefixes (`RFC 6962`).",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:WEB3:SUB-WEB3-LOW-LEVEL-YUL",
+      "slug": "evm-inline-assembly-yul-dirty-bits-and-free-memory-pointer",
+      "name": "EVM `Yul` Assembly Hazards: Dirty Upper Bits, `0x40` Free Memory Pointer, & `returndatacopy` Bombs",
+      "parentSlug": "solidity-rounding-errors-erc4626-inflation-and-overflow-risks",
+      "shortDescription": "Uncleaned dirty high bits inside `uint160`/`bool` assembly returns, clobbering scratch space beyond `0x40`, and Gas Griefing via massive `returndatacopy` return bombs.",
+      "secondaryDomainSlugs": ["computer-architecture", "programming-and-software-engineering"],
+      "difficulty": "research",
+      "estimatedMinutes": 30,
+      "aliases": [
+        {
+          "alias": "EVM Yul Assembly Hazards",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "EVM `Yul` Assembly Hazards: Dirty Upper Bits, `0x40` Free Memory Pointer, & `returndatacopy` Bombs",
+        "summary": "Low-level `Yul` assembly bypasses Solidity's type masks and 63/64ths gas bounds safely only if upper word bits stay cleanly scrubbed and `returndatasize` limits prevent memory expansion OOG bombs.",
+        "bodyMarkdown": "Solidity gas optimizations rely heavily on inline `assembly { ... }`, introducing three subtle low-level traps: **1) Dirty Upper Bits**: Solidity stores narrow types (`address`, `bool`, `uint8`) inside 256-bit EVM words whose unclean upper bits remain invisible in naive `iszero`/`hash` operations cleanly until masked strictly; **2) Clobbered `0x40` Free Memory Pointer** corrupting downstream dynamic arrays; and **3) Return-Data Bombs** where untrusted contracts return megabytes triggering quadratic EVM memory OOG charges during automatic `returndatacopy` unless strictly capped (`ExcessivelySafeCall`!).",
+        "learningObjectives": [
+          "Enforce strict bit masking cleanly (`shr`, `and(val, 0xffffffffffffffffffffffffffffffffffffffff)`) over address/small-int returns inside `Yul`.",
+          "Guard external untrusted contract callbacks cleanly against Return-Data memory expansion DoS (`ExcessivelySafeCall`)."
+        ],
+        "sections": [
+          {
+            "id": "sec-calldata",
+            "heading": "63/64ths Gas Griefing",
+            "bodyMarkdown": "Forwarding exact minimal gas (`63/64`) allows relayers/callers to fail subcalls intentionally while passing outer execution—always assert explicit pre-call gas bounds (`gasleft()`) cleanly!",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Low-level `Yul` assembly bypasses Solidity's type masks and 63/64ths gas bounds safely only if upper word bits stay cleanly scrubbed and `returndatasize` limits prevent memory expansion OOG bombs.\n\n**Key engineering focus areas for EVM `Yul` Assembly Hazards: Dirty Upper Bits, `0x40` Free Memory Pointer, & `returndatacopy` Bombs:**\n- Enforce strict bit masking cleanly (`shr`, `and(val, 0xffffffffffffffffffffffffffffffffffffffff)`) over address/small-int returns inside `Yul`.\n- Guard external untrusted contract callbacks cleanly against Return-Data memory expansion DoS (`ExcessivelySafeCall`).",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:WEB3:SUB-WEB3-MOVE-SUI-APTOS",
+      "slug": "move-language-resource-safety-aptos-sui-and-ownership-models",
+      "name": "`Move` Smart Contract Security (`Aptos`/`Sui`): Linear Assets & Capability Hygiene",
+      "parentSlug": "blockchain-execution-vs-consensus-layer-architecture",
+      "shortDescription": "How `Move` bytecode eliminates reentrancy and duplicate assets via `ability` restrictions (`copy/drop/store/key`) plus remaining Sui/Aptos logic pitfalls (`Hot Potato`, `Signer`, `Shared Object`).",
+      "secondaryDomainSlugs": ["programming-and-software-engineering"],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 25,
+      "aliases": [
+        {
+          "alias": "Move Language Security (Sui/Aptos)",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "`Move` Smart Contract Security (`Aptos`/`Sui`): Linear Assets & Capability Hygiene",
+        "summary": "Move enforces static linear asset conservation natively (`no dynamic dispatch reentrancy or accidental asset duplication`) while requiring disciplined capability & generic checks.",
+        "bodyMarkdown": "Created specifically for safe digital asset execution (`Aptos`, `Sui`), **`Move`** eliminates classic EVM dynamic dispatch reentrancy completely and protects coins strictly via linear struct `Abilities` (`no copy`, `no drop` preventing accidental minting or deletion!). Remaining Move audit classes center strictly on: checking exact Generic Type Arguments (`Coin<T>` phantom spoofing), protecting `Capability` / `AdminCap` objects from accidental `public transfer`, enforcing **`Hot Potato`** flash-loan receipt linear structs (`0 abilities` compelling repayment!), and integer bit-shift overflows.",
+        "learningObjectives": [
+          "Design non-bypassable `Hot Potato` flash-loan receipt patterns leveraging zero-ability Move structs cleanly.",
+          "Audit generic type-parameter spoofing (`Coin<FakeToken>`) and capability leakage inside Aptos/Sui Move modules cleanly."
+        ],
+        "sections": [
+          {
+            "id": "sec-prover",
+            "heading": "Move Prover Formal Specs",
+            "bodyMarkdown": "Move's built-in formal verifier (`Move Prover`) proves numeric conservation and capability invariants statically ahead of mainnet publication.",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Move enforces static linear asset conservation natively (`no dynamic dispatch reentrancy or accidental asset duplication`) while requiring disciplined capability & generic checks.\n\n**Key engineering focus areas for `Move` Smart Contract Security (`Aptos`/`Sui`): Linear Assets & Capability Hygiene:**\n- Design non-bypassable `Hot Potato` flash-loan receipt patterns leveraging zero-ability Move structs cleanly.\n- Audit generic type-parameter spoofing (`Coin<FakeToken>`) and capability leakage inside Aptos/Sui Move modules cleanly.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:WEB3:SUB-WEB3-ZK-TRST-SETUP",
+      "slug": "trusted-setup-mpc-ceremonies-powers-of-tau-and-toxic-waste",
+      "name": "ZK Trusted Setups (`Powers of Tau` MPC Ceremonies) & `Toxic Waste` Destruction vs Transparent Proofs",
+      "parentSlug": "zero-knowledge-zk-snark-circuit-underconstrained-and-soundness-bugs",
+      "shortDescription": "How `1-of-N` honest participants inside `Groth16`/`KZG` Powers-of-Tau ceremonies eliminate secret `tau` forgery risks alongside transparent setup-free STARKs/FRI.",
+      "secondaryDomainSlugs": ["cryptography-and-post-quantum-cryptography"],
+      "difficulty": "advanced",
+      "estimatedMinutes": 25,
+      "aliases": [
+        {
+          "alias": "ZK Powers of Tau Ceremony",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "ZK Trusted Setups (`Powers of Tau` MPC Ceremonies) & `Toxic Waste` Destruction vs Transparent Proofs",
+        "summary": "Compromising every contributor's secret randomness inside a Groth16/KZG trusted setup allows forging arbitrary invalid ZK proofs silently—whereas transparent STARKs/Halo2 omit ceremonies completely.",
+        "bodyMarkdown": "Compact constant-size `Groth16` SNARKs and `KZG` polynomial commitments (`EIP-4844 blobs`) rely on structured Common Reference Strings generated with secret toxic randomness (`tau`): if **even ONE** honest participant among thousands contributes fresh randomness safely and destroys their intermediate state (`1-of-N trust`), forging fake proofs remains impossible! Meanwhile transparent **`ZK-STARKs`**, `FRI`, and IPA **`Halo2`** eliminate trusted ceremonies and bilinear pairing quantum-broken curves completely cleanly.",
+        "learningObjectives": [
+          "Explain the exact `1-of-N` trust guarantee inside `Powers of Tau` multi-party Phase-1 vs circuit-specific Phase-2 ceremonies.",
+          "Contrast succinct `Groth16` pairing SNARKs cleanly against transparent post-quantum hash-backed `ZK-STARKs`."
+        ],
+        "sections": [
+          {
+            "id": "sec-phase2",
+            "heading": "Circuit-Specific Phase-2 Updates",
+            "bodyMarkdown": "Using universal updatable setups (`Plonk`/`KZG`) or transparent proofs eliminates risky single-circuit ceremony reruns per contract upgrade cleanly.",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Compromising every contributor's secret randomness inside a Groth16/KZG trusted setup allows forging arbitrary invalid ZK proofs silently—whereas transparent STARKs/Halo2 omit ceremonies completely.\n\n**Key engineering focus areas for ZK Trusted Setups (`Powers of Tau` MPC Ceremonies) & `Toxic Waste` Destruction vs Transparent Proofs:**\n- Explain the exact `1-of-N` trust guarantee inside `Powers of Tau` multi-party Phase-1 vs circuit-specific Phase-2 ceremonies.\n- Contrast succinct `Groth16` pairing SNARKs cleanly against transparent post-quantum hash-backed `ZK-STARKs`.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:WEB3:SUB-WEB3-FLASH-LIQ",
+      "slug": "defi-liquidation-dos-bad-debt-and-stale-rewards-accounting",
+      "name": "DeFi Lending Invariants: Bad-Debt Contagion, Self-Liquidation, & Reward `Index` Dilution",
+      "parentSlug": "flash-loan-price-oracle-manipulation-and-twap-chainlink",
+      "shortDescription": "Ensuring liquidators remain profitable cleanly past gas spikes (`dust position floors`), preventing zero-duration staking reward siphons, and bounding collateral LTVs.",
+      "secondaryDomainSlugs": ["mathematics-for-cybersecurity"],
+      "difficulty": "advanced",
+      "estimatedMinutes": 25,
+      "aliases": [
+        {
+          "alias": "DeFi Lending & Reward Security",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "DeFi Lending Invariants: Bad-Debt Contagion, Self-Liquidation, & Reward `Index` Dilution",
+        "summary": "DeFi lending protocols accumulate fatal bad debt or get drained via JIT staking attacks whenever `minBorrow` dust caps, liquidation bonuses, and checkpoint reward timing fail cleanly.",
+        "bodyMarkdown": "Beyond price oracles, lending/staking contracts break cleanly along three financial invariants: **1) Unprofitable Dust Debt**: allowing tiny `$5` collateral borrows prevents bots cleanly from paying `$20` L1 gas to liquidate underwater loans (`enforce strict minimum debt floors!`); **2) JIT Reward Sniping**: dropping `reward` transfers directly into pools lets flash-stakers capture entire reward epochs cleanly unless distributed monotonically over continuous time-weighted `Synthetix` accumulator streams; and **3) Isolated Market Caps** limiting risky long-tail tokens safely.",
+        "learningObjectives": [
+          "Audit staking contracts cleanly against atomic deposit-claim-withdraw reward sniping (`require Synthetix-style continuous rewardPerTokenStored`).",
+          "Enforce minimum position dust limits, supply/borrow caps, and isolated collateral pools limiting bad-debt propagation."
+        ],
+        "sections": [
+          {
+            "id": "sec-baddebt",
+            "heading": "Bad Debt Socialization Hygiene",
+            "bodyMarkdown": "Track bad debt cleanly across reserves so last-out withdrawals do not trap depositors unfairly behind unbacked IOUs.",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "DeFi lending protocols accumulate fatal bad debt or get drained via JIT staking attacks whenever `minBorrow` dust caps, liquidation bonuses, and checkpoint reward timing fail cleanly.\n\n**Key engineering focus areas for DeFi Lending Invariants: Bad-Debt Contagion, Self-Liquidation, & Reward `Index` Dilution:**\n- Audit staking contracts cleanly against atomic deposit-claim-withdraw reward sniping (`require Synthetix-style continuous rewardPerTokenStored`).\n- Enforce minimum position dust limits, supply/borrow caps, and isolated collateral pools limiting bad-debt propagation.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:WEB3:SUB-WEB3-PRIVACY-UTXO",
+      "slug": "utxo-vs-account-models-privacy-mixers-and-sanctions-compliance",
+      "name": "Ledger Privacy & Tracing Models (`UTXO` Heuristics, Stealth Addresses, & `ZK Privacy Pools`)",
+      "parentSlug": "zero-knowledge-zk-snark-circuit-underconstrained-and-soundness-bugs",
+      "shortDescription": "Graph clustering heuristics across Bitcoin `UTXO` change outputs, `ERC-5564` Stealth Addresses, and selective compliance `Association Set` ZK Privacy Pools.",
+      "secondaryDomainSlugs": ["threat-intelligence-and-osint", "governance-risk-and-compliance"],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 25,
+      "aliases": [
+        {
+          "alias": "Blockchain Tracing & Privacy Pools",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "Ledger Privacy & Tracing Models (`UTXO` Heuristics, Stealth Addresses, & `ZK Privacy Pools`)",
+        "summary": "Public `UTXO` and `Account` chains leak full financial graphs permanently unless protected cleanly via `ERC-5564` Stealth Addresses or compliant `ZK Privacy Pools`.",
+        "bodyMarkdown": "On-chain forensic investigators cluster anonymous pseudonymous wallets reliably via Common-Input-Ownership (`co-spent UTXOs`), deterministic `change` output leaks, and centralized exchange off-ramp KYC junctions! Meanwhile legitimate privacy architectures balance confidentiality against AML compliance via **`ERC-5564` Dual-Key ECDH Stealth Addresses** (`non-linkable single-use EVM addresses`) and Vitalik/Buterin's **`ZK Privacy Pools`**, proving mathematically via zero-knowledge proofs cleanly that your withdrawal originates strictly inside an approved clean Association Set without exposing WHICH specific deposit was yours.",
+        "learningObjectives": [
+          "Apply Common-Input-Ownership and change-address heuristics responsibly during Web3 hack-tracing DFIR investigations cleanly.",
+          "Explain how ZK Association Sets (`Privacy Pools`) reconcile transaction privacy cleanly with verifiable illicit-fund exclusion!"
+        ],
+        "sections": [
+          {
+            "id": "sec-rpcip",
+            "heading": "RPC Metadata IP Leaks",
+            "bodyMarkdown": "Remember querying public wallet RPC gateways (`MetaMask Infura`) logs sender IP addresses correlated straight against queried wallet public keys unless routed cleanly over privacy-preserving relays.",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Public `UTXO` and `Account` chains leak full financial graphs permanently unless protected cleanly via `ERC-5564` Stealth Addresses or compliant `ZK Privacy Pools`.\n\n**Key engineering focus areas for Ledger Privacy & Tracing Models (`UTXO` Heuristics, Stealth Addresses, & `ZK Privacy Pools`):**\n- Apply Common-Input-Ownership and change-address heuristics responsibly during Web3 hack-tracing DFIR investigations cleanly.\n- Explain how ZK Association Sets (`Privacy Pools`) reconcile transaction privacy cleanly with verifiable illicit-fund exclusion!",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:WEB3:SUB-WEB3-INCIDENT-PAUSE",
+      "slug": "on-chain-incident-response-pausability-hypernative-and-war-rooms",
+      "name": "On-Chain Incident Response (`Automated Threat Monitors`, Circuit Breakers, & Whitehat War Rooms)",
+      "parentSlug": "on-chain-governance-dao-flash-loan-quorum-and-timelock-attacks",
+      "shortDescription": "Sub-second mempool front-running rescue bots (`SEAL Safe Harbor`), immutable guardian `Pause()` vs non-custodial user withdrawal survival, and forensic trace replay (`Phalcon`).",
+      "secondaryDomainSlugs": [
+        "digital-forensics-and-incident-response",
+        "defensive-security-and-blue-teaming"
+      ],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 25,
+      "aliases": [
+        {
+          "alias": "Web3 War Rooms & Circuit Breakers",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "On-Chain Incident Response (`Automated Threat Monitors`, Circuit Breakers, & Whitehat War Rooms)",
+        "summary": "Immutable DeFi protocols deploy automatic circuit breakers (`pause deposits/borrows ONLY — leave repayments/safe exits open!`) paired with `SEAL 911` response playbooks.",
+        "bodyMarkdown": "When live DeFi protocols suffer active zero-day exploits, losses drain completely within minutes (`2–4 blocks`) rather than days! Mature teams establish pre-authorized **`Pause()` Circuit Breakers** wired into automated invariant/mempool anomaly monitors (`stopping new borrows/mints in seconds while preserving user non-custodial exit paths cleanly!`), adopt **`SEAL Safe Harbor`** legal agreements pre-empowering authorized whitehat rescuers, and trace attacker fund-flows immediately across `Phalcon`/`Blocksec` call traces.",
+        "learningObjectives": [
+          "Design granular protocol `Circuit Breakers` pausing risky borrows/bridges automatically upon anomalous TVL outflow without seizing user control.",
+          "Coordinate rapid Web3 War Room containment (`tx replay`, `protocol pause`, `SEAL Safe Harbor` / CEX freeze notifications) cleanly."
+        ],
+        "sections": [
+          {
+            "id": "sec-guardian",
+            "heading": "Guardian Separation Rule",
+            "bodyMarkdown": "Restrict Pause Guardians strictly to `pause()` ONLY (`never allow guardians to upgrade contracts or withdraw treasury funds!`).",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Immutable DeFi protocols deploy automatic circuit breakers (`pause deposits/borrows ONLY — leave repayments/safe exits open!`) paired with `SEAL 911` response playbooks.\n\n**Key engineering focus areas for On-Chain Incident Response (`Automated Threat Monitors`, Circuit Breakers, & Whitehat War Rooms):**\n- Design granular protocol `Circuit Breakers` pausing risky borrows/bridges automatically upon anomalous TVL outflow without seizing user control.\n- Coordinate rapid Web3 War Room containment (`tx replay`, `protocol pause`, `SEAL Safe Harbor` / CEX freeze notifications) cleanly.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:WEB3:SUB-WEB3-ERC721-REENTRANT",
+      "slug": "nft-erc721-erc1155-mint-limits-safetransfer-reentrancy-and-royalties",
+      "name": "NFT Security (`ERC-721`/`1155`): `onERC721Received` Reentrancy & Mint Allowlist Bypasses",
+      "parentSlug": "smart-contract-reentrancy-checks-effects-interactions",
+      "shortDescription": "Circumventing single-wallet max-mint limits cleanly via `onERC721Received` loops + burner contracts alongside Merkle whitelist proofs cleanly.",
+      "secondaryDomainSlugs": ["application-security-engineering"],
+      "difficulty": "beginner",
+      "estimatedMinutes": 20,
+      "aliases": [
+        {
+          "alias": "NFT Reentrancy & Mint Bypasses",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "NFT Security (`ERC-721`/`1155`): `onERC721Received` Reentrancy & Mint Allowlist Bypasses",
+        "summary": "Invoking OpenZeppelin `_safeMint` before updating `mintedCount[msg.sender]` triggers `onERC721Received` callbacks—bypassing per-wallet mint caps cleanly inside a single contract tx!",
+        "bodyMarkdown": "Developers frequently underestimate `ERC-721` and `ERC-1155` callbacks cleanly because tokens look benign compared to ETH calls! Yet `_safeMint()` and `safeTransferFrom()` automatically call `onERC721Received()` / `onERC1155Received()` directly on contract recipients—letting attackers loop mints recursively before `minted[user]++` updates (`bypassing caps cleanly unless state updates first OR nonReentrant guards _safeMint`), or spawn `CREATE` burner child contracts transferring NFTs out to bypass wallet limits!",
+        "learningObjectives": [
+          "Enforce `Checks-Effects-Interactions` cleanly *prior* to `_safeMint()` / `safeTransferFrom()` + attach `nonReentrant` guards.",
+          "Bind allowlist mint Merkle leaves cleanly against `msg.sender` rather than arbitrary transferable signatures."
+        ],
+        "sections": [
+          {
+            "id": "sec-reveal",
+            "heading": "Fair NFT Metadata Reveal",
+            "bodyMarkdown": "Never publish sequential unrevealed metadata (`1..10000`) allowing mempool rarity sniping—commit shuffled `Chainlink VRF` offset seeds strictly after mint sell-out.",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Invoking OpenZeppelin `_safeMint` before updating `mintedCount[msg.sender]` triggers `onERC721Received` callbacks—bypassing per-wallet mint caps cleanly inside a single contract tx!\n\n**Key engineering focus areas for NFT Security (`ERC-721`/`1155`): `onERC721Received` Reentrancy & Mint Allowlist Bypasses:**\n- Enforce `Checks-Effects-Interactions` cleanly *prior* to `_safeMint()` / `safeTransferFrom()` + attach `nonReentrant` guards.\n- Bind allowlist mint Merkle leaves cleanly against `msg.sender` rather than arbitrary transferable signatures.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:WEB3:SUB-WEB3-PRNG-ENTROPY",
+      "slug": "on-chain-randomness-hazards-blockhash-prevrandao-and-chainlink-vrf",
+      "name": "Insecure On-Chain Randomness (`block.timestamp`, `prevrandao`) vs `Chainlink VRF` / Commit-Reveal",
+      "parentSlug": "blockchain-execution-vs-consensus-layer-architecture",
+      "shortDescription": "Why deterministic EVM chain variables (`blockhash`, `block.prevrandao`, `timestamp`) leak or get biased by proposers cleanly—making `VRF` cryptographic proofs + Commit-Reveal essential.",
+      "secondaryDomainSlugs": ["cryptography-and-post-quantum-cryptography"],
+      "difficulty": "beginner",
+      "estimatedMinutes": 25,
+      "aliases": [
+        {
+          "alias": "Blockchain PRNG & VRF",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "Insecure On-Chain Randomness (`block.timestamp`, `prevrandao`) vs `Chainlink VRF` / Commit-Reveal",
+        "summary": "Every EVM block variable (`prevrandao`, `timestamp`) is deterministic or partially proposer-biasable inside tx execution—requiring asynchronous cryptographic `VRF` or strict `Commit-Reveal` randomness.",
+        "bodyMarkdown": "Because Ethereum/Solana smart contracts execute inside the exact same block they observe, calling `keccak256(abi.encode(block.timestamp, block.prevrandao, msg.sender))` lets ANY smart-contract caller compute that exact `'random'` number upfront cleanly inside a contract call and **`revert` any losing roll (`paying tiny gas only until winning!`)**—and even multi-block `block.prevrandao` offers 1-bit validator proposer veto bias unless paired cleanly with verifiable cryptographic **`Chainlink VRF v2.5`** or multi-party **`Commit-Reveal`**!",
+        "learningObjectives": [
+          "Prove why synchronous contract randomness (`block.timestamp`/`prevrandao`/`blockhash`) gets trivially gamed cleanly via revert-on-loss attacker contracts.",
+          "Configure two-step asynchronous `Chainlink VRF` or `Commit-Reveal` with fixed penalty slashing against reveal-abandonment griefing."
+        ],
+        "sections": [
+          {
+            "id": "sec-abandoment",
+            "heading": "Commit-Reveal Last-Actor Griefing",
+            "bodyMarkdown": "In multi-player Commit-Reveal lotteries, require forfeited security deposits cleanly whenever any participant refuses to reveal losing commitments!",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Every EVM block variable (`prevrandao`, `timestamp`) is deterministic or partially proposer-biasable inside tx execution—requiring asynchronous cryptographic `VRF` or strict `Commit-Reveal` randomness.\n\n**Key engineering focus areas for Insecure On-Chain Randomness (`block.timestamp`, `prevrandao`) vs `Chainlink VRF` / Commit-Reveal:**\n- Prove why synchronous contract randomness (`block.timestamp`/`prevrandao`/`blockhash`) gets trivially gamed cleanly via revert-on-loss attacker contracts.\n- Configure two-step asynchronous `Chainlink VRF` or `Commit-Reveal` with fixed penalty slashing against reveal-abandonment griefing.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:WEB3:SUB-WEB3-CUSTODY-SEEDS",
+      "slug": "bip32-bip39-bip44-hierarchical-deterministic-wallets-and-shamir",
+      "name": "`BIP-32`/`39`/`44` Hierarchical Deterministic Derivation, Passphrases, & `SLIP-39` Sharing",
+      "parentSlug": "web3-key-management-hardware-wallets-mpc-tss-and-clear-signing",
+      "shortDescription": "Entropy (`256-bit` PBKDF2-HMAC-SHA512), hardened derivation (`m/44'/60'/0'/0/0`) preventing non-hardened xpub leakage, optional 25th BIP-39 passphrase, and SLIP-39 Shamir splits.",
+      "secondaryDomainSlugs": ["cryptography-and-post-quantum-cryptography"],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 25,
+      "aliases": [
+        {
+          "alias": "HD Wallets (BIP-32/39)",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "`BIP-32`/`39`/`44` Hierarchical Deterministic Derivation, Passphrases, & `SLIP-39` Sharing",
+        "summary": "Exposing a single non-hardened child private key + parent `xpub` allows arithmetic recovery of sibling/parent ECDSA keys cleanly—requiring strict hardened `BIP-32` paths for privileged accounts.",
+        "bodyMarkdown": "`BIP-39` maps `128–256` bits of hardware TRNG entropy into mnemonic phrases expanded via 2048 rounds of PBKDF2-HMAC-SHA512 (plus optional secret `\"passphrase\"`) into `BIP-32` hierarchical key trees (`m/44'/60'/0'/0/x`). Crucially, non-hardened derivation combines parent public keys linearly with HMAC chain codes—meaning leaking ONE non-hardened child private key + parent `xpub` recovers the **parent master extended private key (`xprv`)** cleanly! Always use hardened `'` branches between isolated tenants/vaults and prefer `SLIP-39` Shamir backup shares over raw naive seed-splitting!",
+        "learningObjectives": [
+          "Explain why naive `'12-words split 6+6 across two safes'` destroys entropy (`each half brute-forced quickly`), favoring cryptographic `SLIP-39` Shamir `M-of-N` shares cleanly.",
+          "Separate accounts cleanly across hardened BIP-32 paths (`account'`) so leaking one child key + extended pubkey compromises zero sibling accounts cleanly."
+        ],
+        "sections": [
+          {
+            "id": "sec-split-trap",
+            "heading": "Never Manually Split Mnemonic Words!",
+            "bodyMarkdown": "Giving an attacker 12 of 24 words shrinks entropy cleanly down toward crackable thresholds; use proper Shamir `SLIP-39` or multisigs exclusively!",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Exposing a single non-hardened child private key + parent `xpub` allows arithmetic recovery of sibling/parent ECDSA keys cleanly—requiring strict hardened `BIP-32` paths for privileged accounts.\n\n**Key engineering focus areas for `BIP-32`/`39`/`44` Hierarchical Deterministic Derivation, Passphrases, & `SLIP-39` Sharing:**\n- Explain why naive `'12-words split 6+6 across two safes'` destroys entropy (`each half brute-forced quickly`), favoring cryptographic `SLIP-39` Shamir `M-of-N` shares cleanly.\n- Separate accounts cleanly across hardened BIP-32 paths (`account'`) so leaking one child key + extended pubkey compromises zero sibling accounts cleanly.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:WEB3:SUB-WEB3-MEV-SEARCH-INTENT",
+      "slug": "intent-based-settlement-erc7683-flashbots-protect-and-commitments",
+      "name": "Intent Architectures (`CoW`/`UniswapX`/`ERC-7683`), Private Orderflow, & Replay Hygiene",
+      "parentSlug": "mev-frontrunning-sandwich-attacks-and-private-orderflow",
+      "shortDescription": "Shifting from raw public AMM transactions toward signed user Intents fulfilled by competing off-chain Solvers guarded by strict `Permit2` nonces and output checks.",
+      "secondaryDomainSlugs": ["application-security-engineering"],
+      "difficulty": "advanced",
+      "estimatedMinutes": 25,
+      "aliases": [
+        {
+          "alias": "Intent-Based DeFi Settlement",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "Intent Architectures (`CoW`/`UniswapX`/`ERC-7683`), Private Orderflow, & Replay Hygiene",
+        "summary": "Intent protocols let users sign exact guaranteed outcome constraints (`I pay X, guarantee >= Y received`) leaving competitive Solvers to fight MEV away from user losses.",
+        "bodyMarkdown": "Rather than broadcasting predictable AMM routing paths straight onto public block-building queues, `Intent` designs (`CoW Protocol`, `UniswapX`, `ERC-7683` cross-chain intents) let wallets sign constrained off-chain `EIP-712` **Outcome Guarantees** (`exact minReceive`, `deadline`, `Permit2 nonce`, exclusive early-fill decay windows) settled competitively by bonded off-chain Solvers! Audits scrutinize intent settlement contracts rigorously for partial-fill rounding drains, unchecked solver `callbacks`, and cross-order nonce replay cleanly.",
+        "learningObjectives": [
+          "Contrast transaction-path execution risk (`AMM routers`) cleanly against outcome-enforced `Intent` verification contracts.",
+          "Audit Dutch-auction decay curves and multi-order Solver balance-sheet net-settlement contracts against arbitrage drains."
+        ],
+        "sections": [
+          {
+            "id": "sec-exclusivity",
+            "heading": "Intent Exclusivity Integrity",
+            "bodyMarkdown": "Prevent non-bonded external MEV hijackers cleanly from front-running valid winning solver batches by enforcing strict exclusive solver filler signatures!",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Intent protocols let users sign exact guaranteed outcome constraints (`I pay X, guarantee >= Y received`) leaving competitive Solvers to fight MEV away from user losses.\n\n**Key engineering focus areas for Intent Architectures (`CoW`/`UniswapX`/`ERC-7683`), Private Orderflow, & Replay Hygiene:**\n- Contrast transaction-path execution risk (`AMM routers`) cleanly against outcome-enforced `Intent` verification contracts.\n- Audit Dutch-auction decay curves and multi-order Solver balance-sheet net-settlement contracts against arbitrage drains.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:WEB3:SUB-WEB3-AUDIT-METHODOLOGY",
+      "slug": "conducting-manual-smart-contract-security-audits-and-invariants",
+      "name": "Manual Smart Contract Audit Workflow: Trust Assumptions, Attack Matrices, & PoCs",
+      "parentSlug": "web3-security-tooling-foundry-fuzzing-invariant-echidna-halmos",
+      "shortDescription": "Scoping code freezes, mapping external actors/assets (`Threat Model`), testing privileged admin vs trustless bounds, reading EVM assembly paths, and crisp Fix Reviews.",
+      "secondaryDomainSlugs": ["governance-risk-and-compliance"],
+      "difficulty": "beginner",
+      "estimatedMinutes": 25,
+      "aliases": [
+        {
+          "alias": "Smart Contract Audit Workflow",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "Manual Smart Contract Audit Workflow: Trust Assumptions, Attack Matrices, & PoCs",
+        "summary": "Automated scanners catch syntax lint—true Web3 security auditing maps protocol accounting invariants, external oracle/token assumptions, and cross-function state transitions manually.",
+        "bodyMarkdown": "Professional Web3 security reviews pair automated tools (`Slither`/`Foundry`) cleanly beneath deep manual architecture analysis: **1)** Freeze commit hash + verify full test/spec scope; **2)** Map Trust Model explicitly (`can Multisig rug? are all ERC-20s trusted? what if an oracle pauses?`); **3)** Trace state invariants line-by-line across every deposit/withdraw/liquidation entry and exit edge case (`0`, `1 wei`, `MAX_UINT`); and **4)** Deliver runnable local-fork Foundry PoCs + verified Fix Reviews.",
+        "learningObjectives": [
+          "Build an explicit Protocol Trust-Assumption Matrix before reading Solidity/Rust lines blindly.",
+          "Avoid common `'Centralization Risk'` vs subtle `'Cross-Function Accounting Bug'` audit blindspots cleanly via systematic state-transition mapping."
+        ],
+        "sections": [
+          {
+            "id": "sec-fixrev",
+            "heading": "Mandatory Post-Fix Re-Verification",
+            "bodyMarkdown": "Audit teams MUST re-audit every remediation commit—historically, rushed `'fix patches'` regularly introduced subtle new bugs (`untested regression traps`)!",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Automated scanners catch syntax lint—true Web3 security auditing maps protocol accounting invariants, external oracle/token assumptions, and cross-function state transitions manually.\n\n**Key engineering focus areas for Manual Smart Contract Audit Workflow: Trust Assumptions, Attack Matrices, & PoCs:**\n- Build an explicit Protocol Trust-Assumption Matrix before reading Solidity/Rust lines blindly.\n- Avoid common `'Centralization Risk'` vs subtle `'Cross-Function Accounting Bug'` audit blindspots cleanly via systematic state-transition mapping.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:WEB3:SUB-WEB3-SLITHER-STATIC",
+      "slug": "static-analysis-for-solidity-slither-aderyn-and-custom-detectors",
+      "name": "Static Analysis Pipelines (`Slither`, `Aderyn`): Custom Detectors & False-Positive Triage",
+      "parentSlug": "web3-security-tooling-foundry-fuzzing-invariant-echidna-halmos",
+      "shortDescription": "Running CI `Slither` printers (`inheritance-graph`, `storage-layout`, `call-graph`), writing Python SlithIR custom project invariant detectors, and suppressing noise cleanly.",
+      "secondaryDomainSlugs": [
+        "application-security-engineering",
+        "programming-and-software-engineering"
+      ],
+      "difficulty": "beginner",
+      "estimatedMinutes": 20,
+      "aliases": [
+        {
+          "alias": "Slither & Aderyn Static Checks",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "Static Analysis Pipelines (`Slither`, `Aderyn`): Custom Detectors & False-Positive Triage",
+        "summary": "Beyond flagging basic `reentrancy-eth` & `arbitrary-send`, Slither's IR printers and custom Python rules map storage slots, function visibility, and upgrade safety automatically across CI.",
+        "bodyMarkdown": "Wait until security engineers run `slither . --print contract-summary,human-summary,inheritance-graph` cleanly: within 5 seconds, static IR passes (`SlithIR` / SSA) reveal missing `lock`/`onlyOwner` modifiers, unused return booleans, shadowed state variables, strict timestamp comparisons, AND dangerous proxy storage shifts (`--check-upgradeability`). Pairing CI gates (`Aderyn` + `Slither`) alongside custom project rules guarantees clean baseline hygiene before expensive manual audits.",
+        "learningObjectives": [
+          "Extract contract inheritance hierarchies, payable attack surfaces, and variable write matrices rapidly using `Slither` printers.",
+          "Integrate `slither-check-upgradeability` cleanly into proxy-upgrade CI pipelines blocking accidental slot shifts automatically."
+        ],
+        "sections": [
+          {
+            "id": "sec-slither-no",
+            "heading": "Scanners Never Replace Logic Audits",
+            "bodyMarkdown": "Static AST analyzers rarely understand multi-step DeFi tokenomics (`ERC-4626 inflation`, `read-only reentrancy`), making manual invariants indispensable.",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Beyond flagging basic `reentrancy-eth` & `arbitrary-send`, Slither's IR printers and custom Python rules map storage slots, function visibility, and upgrade safety automatically across CI.\n\n**Key engineering focus areas for Static Analysis Pipelines (`Slither`, `Aderyn`): Custom Detectors & False-Positive Triage:**\n- Extract contract inheritance hierarchies, payable attack surfaces, and variable write matrices rapidly using `Slither` printers.\n- Integrate `slither-check-upgradeability` cleanly into proxy-upgrade CI pipelines blocking accidental slot shifts automatically.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:WEB3:SUB-WEB3-TIMELOCK-MULTISIG",
+      "slug": "multisig-treasuries-safe-modules-zodiac-guards-and-signer-hygiene",
+      "name": "Securing DAO/Protocol Multisigs (`Safe{Wallet}`, Hardware Quorums, & Guards)",
+      "parentSlug": "on-chain-governance-dao-flash-loan-quorum-and-timelock-attacks",
+      "shortDescription": "Hardening `Safe` threshold governance against leaked `DelegateCall` module backdoors, mismatched RPC signatures, `3-of-5+` geographic hardware diversity, and `Transaction Guards`.",
+      "secondaryDomainSlugs": ["identity-and-access-security"],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 25,
+      "aliases": [
+        {
+          "alias": "Gnosis Safe Multisig Security",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "Securing DAO/Protocol Multisigs (`Safe{Wallet}`, Hardware Quorums, & Guards)",
+        "summary": "Treasury multisigs enforce independent hardware devices, independent frontend verification (`Tenderly`/CLI hash checks), disabled arbitrary `delegatecall`, and on-chain `Transaction Guards`.",
+        "bodyMarkdown": "Because `Safe{Wallet}` owners sign `safeTxHash` EIP-712 payloads rendered inside browser web apps, compromised CDN scripts or phishing pages trick signers into approving `OPERATION=1 (DELEGATECALL)` draining the entire treasury in one quorum! Defenses require **>= 3-of-5 geographically distributed signers** using distinct hardware brands, strict on-chain **Zodiac / Safe Transaction Guards** forbidding arbitrary unknown `DELEGATECALL`s and daily caps, plus independent non-browser calldata verification (`safe-tx-hashes`) ahead of hardware clicks.",
+        "learningObjectives": [
+          "Explain catastrophic `Safe Operation = 1 (DELEGATECALL)` risks where a single malicious target writes arbitrary Safe storage (`owners`/`threshold`).",
+          "Enforce independent hardware hash verification (`CLI` / independent decoder) decoupling signer verification strictly from a single web UI."
+        ],
+        "sections": [
+          {
+            "id": "sec-op1",
+            "heading": "Ban Blind DelegateCalls on Multisigs",
+            "bodyMarkdown": "Safe Guards checking `operation == Enum.Operation.Call` block silent storage-takeover delegatecalls even if browser UIs lie cleanly!",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Treasury multisigs enforce independent hardware devices, independent frontend verification (`Tenderly`/CLI hash checks), disabled arbitrary `delegatecall`, and on-chain `Transaction Guards`.\n\n**Key engineering focus areas for Securing DAO/Protocol Multisigs (`Safe{Wallet}`, Hardware Quorums, & Guards):**\n- Explain catastrophic `Safe Operation = 1 (DELEGATECALL)` risks where a single malicious target writes arbitrary Safe storage (`owners`/`threshold`).\n- Enforce independent hardware hash verification (`CLI` / independent decoder) decoupling signer verification strictly from a single web UI.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:WEB3:SUB-WEB3-AMM-CFMM-SLIP",
+      "slug": "automated-market-maker-cfmm-invariants-and-lp-loss-vectors",
+      "name": "Automated Market Makers (`CPMM`/`CLMM` Curves) & Concentrated Liquidity Precision Bounds",
+      "parentSlug": "solidity-rounding-errors-erc4626-inflation-and-overflow-risks",
+      "shortDescription": "Validating `x * y >= k` constant-product invariants across tick crossings, concentrated liquidity precision loss, and JIT liquidity flash additions cleanly.",
+      "secondaryDomainSlugs": ["mathematics-for-cybersecurity"],
+      "difficulty": "advanced",
+      "estimatedMinutes": 25,
+      "aliases": [
+        {
+          "alias": "AMM CFMM Curve Security",
+          "aliasType": "acronym"
+        }
+      ],
+      "revision": {
+        "title": "Automated Market Makers (`CPMM`/`CLMM` Curves) & Concentrated Liquidity Precision Bounds",
+        "summary": "Concentrated liquidity AMMs (`Uniswap v3`/`v4`) demand strict tick-math rounding checks (`mulDivRoundingUp`), fee growth checkpoints, and `flashCallback` invariants.",
+        "bodyMarkdown": "Constant-function market makers (`x * y >= k`, StableSwap, Concentrated Tick Liquidity) manage billions safely only when invariant math handles edge tick crossings accurately: always round protocol pool balances upward (`>= k_before`), enforce single-direction swap rounding (`mulDivRoundingUp`), prevent flash-swap callbacks from re-entering active pool ticks, and restrict fee growth subtraction overflows.",
+        "learningObjectives": [
+          "Audit AMM swap/mint/burn equations proving `k_after >= k_before` holds under tiny `1-wei` inputs.",
+          "Contrast classic continuous `x * y = k` against multi-tick discrete fixed-point `Q64.96` square-root price precision limits."
+        ],
+        "sections": [
+          {
+            "id": "sec-clmm",
+            "heading": "Hook Reentrancy in AMM v4",
+            "bodyMarkdown": "Modern modular pool architectures integrating external Swap Hooks require strict transient storage locks preventing hook-triggered pool re-entry cleanly.",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Concentrated liquidity AMMs (`Uniswap v3`/`v4`) demand strict tick-math rounding checks (`mulDivRoundingUp`), fee growth checkpoints, and `flashCallback` invariants.\n\n**Key engineering focus areas for Automated Market Makers (`CPMM`/`CLMM` Curves) & Concentrated Liquidity Precision Bounds:**\n- Audit AMM swap/mint/burn equations proving `k_after >= k_before` holds under tiny `1-wei` inputs.\n- Contrast classic continuous `x * y = k` against multi-tick discrete fixed-point `Q64.96` square-root price precision limits.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:WEB3:SUB-WEB3-BRIDGE-ZK-CLIENT",
+      "slug": "zk-light-client-bridges-consensus-verification-and-snark-costs",
+      "name": "Trust-Minimized Bridges via Consensus Light-Client `ZK Proofs` (`Sync Committees`)",
+      "parentSlug": "cross-chain-bridge-security-validator-quorums-and-proof-verification",
+      "shortDescription": "Replacing trusted bridge multisig committees cleanly by verifying source-chain Proof-of-Stake `Sync Committee` BLS consensus directly inside destination on-chain ZK SNARK verifiers.",
+      "secondaryDomainSlugs": ["cryptography-and-post-quantum-cryptography"],
+      "difficulty": "research",
+      "estimatedMinutes": 30,
+      "aliases": [
+        {
+          "alias": "ZK Light-Client Bridges",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "Trust-Minimized Bridges via Consensus Light-Client `ZK Proofs` (`Sync Committees`)",
+        "summary": "On-chain SNARK verification of source consensus signatures + storage Merkle Patricia proofs removes centralized bridge validator multisig keys completely.",
+        "bodyMarkdown": "Rather than trusting `5-of-9` bridge operator keys to report source chain deposits honestly, **ZK Light-Client Bridges** verify a concise SNARK proving `>= 2/3` of the source chain's attested Validator/Sync-Committee signed a finalized state root—and then check a cryptographic Merkle Patricia storage proof against that verified root! Residual audit targets shift purely toward circuit soundness, BLS rogue-key proofs, and consensus validator slashing economics.",
+        "learningObjectives": [
+          "Compare trusted `M-of-N` bridge validator attestations cleanly against mathematical consensus state-proof bridges (`Succinct`/`IBC`).",
+          "Explain why source-chain validator finality timing (`~13 min Ethereum vs optimistic lags`) bounds safe cross-chain settlement guarantees."
+        ],
+        "sections": [
+          {
+            "id": "sec-mpt",
+            "heading": "Storage Merkle Proof Integrity",
+            "bodyMarkdown": "Checking exact RLP state slot encoding inside Merkle Patricia proofs prevents forged non-inclusion or storage slot aliasing across chains.",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "On-chain SNARK verification of source consensus signatures + storage Merkle Patricia proofs removes centralized bridge validator multisig keys completely.\n\n**Key engineering focus areas for Trust-Minimized Bridges via Consensus Light-Client `ZK Proofs` (`Sync Committees`):**\n- Compare trusted `M-of-N` bridge validator attestations cleanly against mathematical consensus state-proof bridges (`Succinct`/`IBC`).\n- Explain why source-chain validator finality timing (`~13 min Ethereum vs optimistic lags`) bounds safe cross-chain settlement guarantees.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:WEB3:SUB-WEB3-OPTIMISTIC-FRAUD",
+      "slug": "optimistic-rollup-interactive-fault-proofs-and-challenge-delays",
+      "name": "Interactive Fault Proofs (`Bisection Games`) in Optimistic Rollups & L1 Force-Exit",
+      "parentSlug": "layer2-rollup-security-optimistic-vs-zk-sequencers-and-escape-hatches",
+      "shortDescription": "How bisection disputes narrow billions of rollup instructions down to one single deterministic MIPS/RISC-V step verified on Ethereum L1—plus guarding L1 challenge windows against L1 censorship DoS.",
+      "secondaryDomainSlugs": ["computer-architecture", "mathematics-for-cybersecurity"],
+      "difficulty": "advanced",
+      "estimatedMinutes": 25,
+      "aliases": [
+        {
+          "alias": "Optimistic Fault Proofs & Bisection",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "Interactive Fault Proofs (`Bisection Games`) in Optimistic Rollups & L1 Force-Exit",
+        "summary": "Permissionless Optimistic Fraud Proofs settle disputes cleanly by bisecting execution down to ONE MIPS/Wasm/RISC-V opcode executed directly inside L1 EVM verification.",
+        "bodyMarkdown": "Executing a full 2-second L2 batch inside expensive Ethereum L1 gas breaks EVM limits—so Optimistic Rollups (`Arbitrum NITRO`, `OP Fault Proofs`) use interactive **Bisection Games**: proposer and challenger split state trace roots in half logarithmically (`log2(N)` rounds) until pinpointing the exact single disputed instruction executed via an on-chain L1 `MIPS`/`Wasm`/`RISC-V` step verifier! Security designs ensure generous `7-day` challenge windows + permissionless challenger bonds resisting Sybil L1 block-stuffing censorship.",
+        "learningObjectives": [
+          "Trace logarithmic bisection rounds narrowing millions of L2 VM cycles cleanly down to a single deterministic L1 VM instruction proof.",
+          "Evaluate Defender Challenge Bond sizing (`making spam invalid proposals expensive while rewarding honest challengers`)."
+        ],
+        "sections": [
+          {
+            "id": "sec-forceinc",
+            "heading": "L1 Force-Inclusion Censorship Escape",
+            "bodyMarkdown": "Verified L2 users queue withdrawals directly inside an L1 Delayed Inbox bypassing rogue offline or censoring L2 Sequencers automatically after configurable L1 delays.",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Permissionless Optimistic Fraud Proofs settle disputes cleanly by bisecting execution down to ONE MIPS/Wasm/RISC-V opcode executed directly inside L1 EVM verification.\n\n**Key engineering focus areas for Interactive Fault Proofs (`Bisection Games`) in Optimistic Rollups & L1 Force-Exit:**\n- Trace logarithmic bisection rounds narrowing millions of L2 VM cycles cleanly down to a single deterministic L1 VM instruction proof.\n- Evaluate Defender Challenge Bond sizing (`making spam invalid proposals expensive while rewarding honest challengers`).",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:WEB3:SUB-WEB3-SOLANA-TOKEN22",
+      "slug": "solana-token-2022-extensions-transfer-hooks-and-math-rounding",
+      "name": "Solana `Token-2022` Security (`Transfer Fees`, `Permanent Delegate`, & `Transfer Hooks`)",
+      "parentSlug": "solana-sealevel-security-missing-signer-pda-and-anchor-checks",
+      "shortDescription": "Auditing Solana DeFi integrators handling `Token-2022` extensions (`Permanent Delegate` seizing balances cleanly!, `Non-Transferable`, and reentrant-style `TransferHook` CPIs).",
+      "secondaryDomainSlugs": ["application-security-engineering"],
+      "difficulty": "advanced",
+      "estimatedMinutes": 25,
+      "aliases": [
+        {
+          "alias": "Solana Token-2022 Extensions",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "Solana `Token-2022` Security (`Transfer Fees`, `Permanent Delegate`, & `Transfer Hooks`)",
+        "summary": "Integrating `SPL Token-2022` blindly exposes Solana vaults identically to EVM weird-ERC20 bugs—transfer fees lower received sums and `Permanent Delegate` lets issuers drain pools unless restricted.",
+        "bodyMarkdown": "Solana's **`Token-2022`** standard adds powerful protocol extensions requiring defensive integrator allowlisting: **`TransferFeeConfig`** skims percentages dynamically on transfers (`must compute post-transfer actual token delta!`), **`PermanentDelegate`** authorizes the token creator to burn or drain *any user/vault balance* cleanly anytime (`forbid PermanentDelegate mints inside permissionless lending collateral!` cleanly!), and **`TransferHook`** invokes arbitrary third-party programs mid-transfer needing strict extra-account validation.",
+        "learningObjectives": [
+          "Inspect `Mint` TLV extensions explicitly inside DeFi lending/DEX onboarding rejecting unsafe `PermanentDelegate` / `Pausable` collateral assets cleanly.",
+          "Adjust Solana transfer accounting cleanly for `TransferFeeConfig` withheld fees (`calculate gross vs net amounts via official spl_token_2022 helpers!`)."
+        ],
+        "sections": [
+          {
+            "id": "sec-pausetok",
+            "heading": "CloseAuthority & Mint Freeze Hazards",
+            "bodyMarkdown": "Always check `freeze_authority` and `close_authority` extension configs cleanly before listing third-party tokens as protocol collateral.",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Integrating `SPL Token-2022` blindly exposes Solana vaults identically to EVM weird-ERC20 bugs—transfer fees lower received sums and `Permanent Delegate` lets issuers drain pools unless restricted.\n\n**Key engineering focus areas for Solana `Token-2022` Security (`Transfer Fees`, `Permanent Delegate`, & `Transfer Hooks`):**\n- Inspect `Mint` TLV extensions explicitly inside DeFi lending/DEX onboarding rejecting unsafe `PermanentDelegate` / `Pausable` collateral assets cleanly.\n- Adjust Solana transfer accounting cleanly for `TransferFeeConfig` withheld fees (`calculate gross vs net amounts via official spl_token_2022 helpers!`).",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:WEB3:SUB-WEB3-WALLET-SESSION-DAPP",
+      "slug": "dapp-wallet-connectivity-eip6963-walletconnect-and-rpc-spoofing",
+      "name": "dApp Wallet Connections (`EIP-6963`, `WalletConnect` Relay Trust, & `eth_sign` Deprecation)",
+      "parentSlug": "web3-dapp-frontend-compromise-dns-bg-drainers-and-ipns",
+      "shortDescription": "Eliminating dangerous legacy raw-hash `eth_sign` phishing cleanly via `EIP-712` + `SIWE` domain verification (`EIP-4361`) and `EIP-6963` multi-provider collision safety.",
+      "secondaryDomainSlugs": ["web-and-api-security", "identity-and-access-security"],
+      "difficulty": "beginner",
+      "estimatedMinutes": 25,
+      "aliases": [
+        {
+          "alias": "SIWE & Wallet Connection Security",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "dApp Wallet Connections (`EIP-6963`, `WalletConnect` Relay Trust, & `eth_sign` Deprecation)",
+        "summary": "Secure dApp onboarding enforces domain-bound `SIWE` (`EIP-4361`) nonces cleanly, disables hazardous blind `eth_sign` hashes permanently, and uses `EIP-6963` explicit provider discovery.",
+        "bodyMarkdown": "Classic Web3 browsers fought over injecting global `window.ethereum` objects cleanly solved via **`EIP-6963`** explicit provider events! For authentication, **`EIP-4361 Sign-In with Ethereum (SIWE)`** binds user login text cleanly to exact `domain`, `uri`, `chainId`, random server-issued `nonce`, and `expiration-time` (`preventing cross-site SIWE phishing reuse!`); simultaneously modern wallets block or prominently alarm on raw 32-byte **`eth_sign`** blind calls that trick users directly into signing arbitrary transactions!",
+        "learningObjectives": [
+          "Validate `EIP-4361 SIWE` messages strictly server-side checking domain binding, single-use random nonces (`no client timestamps only!`), and EIP-1271 smart-account signatures.",
+          "Eliminate legacy `eth_sign` calls cleanly strictly favoring `personal_sign` (`EIP-191`) for text or typed `EIP-712` data."
+        ],
+        "sections": [
+          {
+            "id": "sec-1271",
+            "heading": "EIP-1271 Smart Account Auth",
+            "bodyMarkdown": "Use libraries (`viem`/`ethers` verification helpers) calling `isValidSignature` so Passkey/Safe Smart Accounts log into `SIWE` backends seamlessly cleanly alongside EOAs!",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Secure dApp onboarding enforces domain-bound `SIWE` (`EIP-4361`) nonces cleanly, disables hazardous blind `eth_sign` hashes permanently, and uses `EIP-6963` explicit provider discovery.\n\n**Key engineering focus areas for dApp Wallet Connections (`EIP-6963`, `WalletConnect` Relay Trust, & `eth_sign` Deprecation):**\n- Validate `EIP-4361 SIWE` messages strictly server-side checking domain binding, single-use random nonces (`no client timestamps only!`), and EIP-1271 smart-account signatures.\n- Eliminate legacy `eth_sign` calls cleanly strictly favoring `personal_sign` (`EIP-191`) for text or typed `EIP-712` data.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:WEB3:SUB-WEB3-EIP7702-DELEGATE",
+      "slug": "eip-7702-eoa-delegation-storage-cleanup-and-phishing-risks",
+      "name": "`EIP-7702` EOA Smart Delegation Security (Re-Delegation Storage Clashes & Batching)",
+      "parentSlug": "account-abstraction-eip-4337-eip-7702-security-and-paymasters",
+      "shortDescription": "Understanding `0xef0100 + address` EOA pointer delegation indicators, dirty persistent EOA storage when users switch delegated wallets cleanly (`ERC-7201`), and off-chain phishing.",
+      "secondaryDomainSlugs": ["application-security-engineering"],
+      "difficulty": "advanced",
+      "estimatedMinutes": 25,
+      "aliases": [
+        {
+          "alias": "EIP-7702 Delegation Security",
+          "aliasType": "acronym"
+        }
+      ],
+      "revision": {
+        "title": "`EIP-7702` EOA Smart Delegation Security (Re-Delegation Storage Clashes & Batching)",
+        "summary": "EIP-7702 lets regular EOAs point temporarily toward smart contract implementations—requiring strict namespaced storage (`ERC-7201`) and extreme protection against malicious off-chain delegation signs.",
+        "bodyMarkdown": "`EIP-7702` adds smart-account batching and sponsored gas straight onto existing EOAs via signed authorization tuples stamping `0xef0100 || contract_address` into EOA code! Critical audit invariants arise immediately: **1) Re-Delegation Storage Collision**: switching an EOA cleanly from Wallet Implementation A -> Wallet B shares the SAME persistent EOA storage trie (`demanding strict ERC-7201 namespaced storage + nonce verification!`); **2) `chainId=0` Replay** & **Sweeper Phishing** (`signing one rogue EIP-7702 authorization delegates full account sweep control forever!`).",
+        "learningObjectives": [
+          "Isolate EIP-7702 smart implementation storage cleanly inside `ERC-7201` hashed namespaces avoiding storage corruption on re-delegation cleanly.",
+          "Require `init` atomicity (`or signed EOA address verification via address(this)`) inside EIP-7702 initializers blocking front-run initialization hijacks!"
+        ],
+        "sections": [
+          {
+            "id": "sec-7702init",
+            "heading": "Front-Running EIP-7702 Init",
+            "bodyMarkdown": "Never allow anonymous outsiders to invoke `initialize()` first on a freshly delegated EIP-7702 EOA—require EOA self-signature proofs (`ecrecover` against `address(this)`).",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "EIP-7702 lets regular EOAs point temporarily toward smart contract implementations—requiring strict namespaced storage (`ERC-7201`) and extreme protection against malicious off-chain delegation signs.\n\n**Key engineering focus areas for `EIP-7702` EOA Smart Delegation Security (Re-Delegation Storage Clashes & Batching):**\n- Isolate EIP-7702 smart implementation storage cleanly inside `ERC-7201` hashed namespaces avoiding storage corruption on re-delegation cleanly.\n- Require `init` atomicity (`or signed EOA address verification via address(this)`) inside EIP-7702 initializers blocking front-run initialization hijacks!",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:WEB3:SUB-WEB3-DAO-TIMELOCK-DELAY",
+      "slug": "governance-bribery-vote-buying-and-short-quorum-defenses",
+      "name": "Countering Governance Capture: `Veto Guardians`, Optimistic Delays, & Sybil Quorums",
+      "parentSlug": "on-chain-governance-dao-flash-loan-quorum-and-timelock-attacks",
+      "shortDescription": "Analyzing `Tornado/Compound`-style silent governance pass risks (`stealth low-turnout holidays`), dynamic quorum thresholds, and dual-chamber token+council vetoes cleanly.",
+      "secondaryDomainSlugs": ["governance-risk-and-compliance"],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 25,
+      "aliases": [
+        {
+          "alias": "Governance Capture Defenses",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "Countering Governance Capture: `Veto Guardians`, Optimistic Delays, & Sybil Quorums",
+        "summary": "Beyond flash loans, wealthy/bribing adversaries buy cheap quorum votes on inactive treasuries unless proposals face minimum quorum floors, long notice periods, and Security Council vetoes.",
+        "bodyMarkdown": "Whenever a DAO's liquid treasury value (`$50M ETH`) exceeds the cost to accumulate/rent token voting quorum (`$5M` via lending pools like Aave!), an attacker passes valid governance transfers cleanly over long holiday weekends (`Tornado Cash` malicious-proposal hijack!) unless architectural checks bind governance: **1)** Separate `Execution` privileges cleanly or shrink treasury spend scopes; **2)** Enforce long immutable Voting Delays (`>= 3 days notice` + `7-day Timelock`); and **3)** Elect an audited **Veto-Only Security Council** (`can cancel ONLY pending hostile proposals cleanly, cannot spend!`).",
+        "learningObjectives": [
+          "Audit DAO `Treasury Value vs Quorum Market-Cap Cost` economic stability margins quantitatively cleanly.",
+          "Verify whether borrowed lending-market tokens (`e.g. wrapped collateral tokens`) allow non-economic vote capture cleanly."
+        ],
+        "sections": [
+          {
+            "id": "sec-optgov",
+            "heading": "Proposal Simulator Alarms",
+            "bodyMarkdown": "Integrate OpenZeppelin Defender / Tenderly alerts firing immediately on `ProposalCreated` calldata upgrades ahead of voting starts.",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Beyond flash loans, wealthy/bribing adversaries buy cheap quorum votes on inactive treasuries unless proposals face minimum quorum floors, long notice periods, and Security Council vetoes.\n\n**Key engineering focus areas for Countering Governance Capture: `Veto Guardians`, Optimistic Delays, & Sybil Quorums:**\n- Audit DAO `Treasury Value vs Quorum Market-Cap Cost` economic stability margins quantitatively cleanly.\n- Verify whether borrowed lending-market tokens (`e.g. wrapped collateral tokens`) allow non-economic vote capture cleanly.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:WEB3:SUB-WEB3-SYMBOLIC-HALMOS",
+      "slug": "symbolic-execution-smart-contracts-halmos-certora-and-hevm",
+      "name": "Formal & Symbolic EVM Verification (`Certora Prover`, `Halmos`, & `KEVM`)",
+      "parentSlug": "web3-security-tooling-foundry-fuzzing-invariant-echidna-halmos",
+      "shortDescription": "Moving beyond randomized fuzz sampling to exhaustive `SMT` mathematical proofs covering ALL `2^256` possible calldata inputs across loops and state balances.",
+      "secondaryDomainSlugs": [
+        "mathematics-for-cybersecurity",
+        "programming-and-software-engineering"
+      ],
+      "difficulty": "research",
+      "estimatedMinutes": 30,
+      "aliases": [
+        {
+          "alias": "Symbolic EVM Proofs (Halmos/Certora)",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "Formal & Symbolic EVM Verification (`Certora Prover`, `Halmos`, & `KEVM`)",
+        "summary": "Foundry-compatible `Halmos` symbolic tests and `Certora CVL` specs solve exact SMT boundary conditions covering `2^256` edge values impossible for brute-force random fuzzers to guess.",
+        "bodyMarkdown": "Randomized fuzzing rarely guesses a single magic equality trigger (`if (amount == 0x1337BEEF...)`) inside `2^256` ranges! Symbolic execution (**`Halmos`** executing standard Foundry `check_*` tests symbolically via `Z3/Bitwuzla`) and Deductive Formal Verification (**`Certora Prover` CVL** proving invariant induction across arbitrary storage layouts) explore EVERY feasible execution path algebraically—catching hidden overflow edge points and unreachable arithmetic gaps cleanly when bounds (`<= MAX_ITER`) keep state explosion tractable cleanly.",
+        "learningObjectives": [
+          "Write clean Foundry-style `check_*` symbolic properties runnable natively inside `Halmos` verifying exact equality invariants across `2^256` inputs.",
+          "Identify `False Assurance` pitfalls in formal specs (`proving vacuous invariants where preconditions evaluate FALSE!`)."
+        ],
+        "sections": [
+          {
+            "id": "sec-vacuous",
+            "heading": "Beware Vacuous Formal Proofs!",
+            "bodyMarkdown": "Always run sanity reachability tests confirming rules actually fail intentionally (`assert(false)`) cleanly if bugs get injected!",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Foundry-compatible `Halmos` symbolic tests and `Certora CVL` specs solve exact SMT boundary conditions covering `2^256` edge values impossible for brute-force random fuzzers to guess.\n\n**Key engineering focus areas for Formal & Symbolic EVM Verification (`Certora Prover`, `Halmos`, & `KEVM`):**\n- Write clean Foundry-style `check_*` symbolic properties runnable natively inside `Halmos` verifying exact equality invariants across `2^256` inputs.\n- Identify `False Assurance` pitfalls in formal specs (`proving vacuous invariants where preconditions evaluate FALSE!`).",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:WEB3:SUB-WEB3-DOS-GAS-UNBOUND",
+      "slug": "blockchain-denial-of-service-unbounded-loops-and-block-gas-limits",
+      "name": "Smart Contract DoS: Unbounded Loops, Push-vs-Pull Withdrawals, & Block Gas Limits",
+      "parentSlug": "smart-contract-reentrancy-checks-effects-interactions",
+      "shortDescription": "Preventing stuck payouts (`King of the Ether`), attacker array-padding exceeding `30M` block gas limits, and external revert-griefing across batch loops via Pull-Payments.",
+      "secondaryDomainSlugs": ["application-security-engineering"],
+      "difficulty": "beginner",
+      "estimatedMinutes": 20,
+      "aliases": [
+        {
+          "alias": "Pull-over-Push & Gas DoS",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "Smart Contract DoS: Unbounded Loops, Push-vs-Pull Withdrawals, & Block Gas Limits",
+        "summary": "Looping dynamically over user-growable arrays or sending ETH inline across recipient lists locks funds permanently once one smart-contract recipient reverts or gas exceeds block limits.",
+        "bodyMarkdown": "Pushing payouts directly inside loops (`for (i < users.length) payable(users[i]).transfer(...)`) hands ANY single malicious contract participant permanent griefing power: deploying a contract rejecting ETH (`revert()`) freezes payouts for every innocent peer forever! Even non-reverting unbounded dynamic loops (`rewardHolders[]`) fail permanently once Sybil zero-dust wallets push loop gas cleanly above Ethereum's `30M` block limit—always apply **Pull-Over-Push Withdrawals** cleanly with `O(1)` claim math (`accumulator index`)!",
+        "learningObjectives": [
+          "Refactor push payout loops strictly into isolated per-user Pull-to-Withdraw balances (`withdraw()` claiming `pending[msg.sender]`).",
+          "Eliminate `O(N)` loops over unbounded user-controlled arrays cleanly via constant `O(1)` global accumulator indexes."
+        ],
+        "sections": [
+          {
+            "id": "sec-transfer2300",
+            "heading": "Deprecation of .transfer() / .send()",
+            "bodyMarkdown": "Never use hardcoded `2300 gas` `.transfer()` cleanly (`breaks smart contract wallets & future gas repricings`); rely on CEI + `.call{value: x}(\"\")` + `nonReentrant`.",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Looping dynamically over user-growable arrays or sending ETH inline across recipient lists locks funds permanently once one smart-contract recipient reverts or gas exceeds block limits.\n\n**Key engineering focus areas for Smart Contract DoS: Unbounded Loops, Push-vs-Pull Withdrawals, & Block Gas Limits:**\n- Refactor push payout loops strictly into isolated per-user Pull-to-Withdraw balances (`withdraw()` claiming `pending[msg.sender]`).\n- Eliminate `O(N)` loops over unbounded user-controlled arrays cleanly via constant `O(1)` global accumulator indexes.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:WEB3:SUB-WEB3-CUSTODY-INCIDENT",
+      "slug": "web3-treasury-key-compromise-containment-and-revoke-cash",
+      "name": "Wallet Hygiene: Revoking Unlimited Token Approvals, `Create2` Sweeper Defense, & Quarantine",
+      "parentSlug": "web3-key-management-hardware-wallets-mpc-tss-and-clear-signing",
+      "shortDescription": "Scoping minimal exact token `approve()` allowances (`no infinite type(uint256).max`), inspecting lingering spender permissions (`Revoke`), and atomic rescue bundles cleanly.",
+      "secondaryDomainSlugs": [
+        "defensive-security-and-blue-teaming",
+        "digital-forensics-and-incident-response"
+      ],
+      "difficulty": "beginner",
+      "estimatedMinutes": 20,
+      "aliases": [
+        {
+          "alias": "Token Approval & Wallet Revocation",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "Wallet Hygiene: Revoking Unlimited Token Approvals, `Create2` Sweeper Defense, & Quarantine",
+        "summary": "Granting `type(uint256).max` unlimited token approvals leaves past dApp users vulnerable years later if legacy router contracts suffer upgrades or exploits cleanly.",
+        "bodyMarkdown": "Whenever users approve a DeFi router with **`MAX_UINT256`** convenience approvals rather than exact trade amounts (`amountIn`), a vulnerability discovered years later inside that old un-used router drains ALL tokens sitting safely inside user wallets today without requiring a single fresh user click! Defensive hygiene limits token allowances cleanly to exact amounts (or expiring **`Permit2`** permissions), isolates high-value holdings strictly in non-interacting hardware vaults cleanly, and audits/revokes stale approvals continuously.",
+        "learningObjectives": [
+          "Audit ERC-20 / ERC-721 `allowance` & `isApprovedForAll` states regularly revoking obsolete protocol approvals cleanly.",
+          "Separate `'Hot Interactive Degen'` signing wallets strictly away from cold storage vaults holding zero dApp approvals cleanly."
+        ],
+        "sections": [
+          {
+            "id": "sec-sweeper",
+            "heading": "Leaked Seed Quarantine",
+            "bodyMarkdown": "Once a mnemonic private key touches compromised memory, treat that ENTIRE EOA cleanly as permanently burned (`migrate immediately — automated gas sweeper bots watch leaked keys continuously!`).",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Granting `type(uint256).max` unlimited token approvals leaves past dApp users vulnerable years later if legacy router contracts suffer upgrades or exploits cleanly.\n\n**Key engineering focus areas for Wallet Hygiene: Revoking Unlimited Token Approvals, `Create2` Sweeper Defense, & Quarantine:**\n- Audit ERC-20 / ERC-721 `allowance` & `isApprovedForAll` states regularly revoking obsolete protocol approvals cleanly.\n- Separate `'Hot Interactive Degen'` signing wallets strictly away from cold storage vaults holding zero dApp approvals cleanly.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    }
+  ]
+}

@@ -1,0 +1,1397 @@
+{
+  "domainSlug": "application-security-engineering",
+  "wave": "m12.2",
+  "concepts": [
+    {
+      "canonicalId": "CNX:APP:THREAT-MODELING",
+      "slug": "application-threat-modeling-and-stride",
+      "name": "Application Threat Modeling and STRIDE",
+      "parentSlug": null,
+      "shortDescription": "Systematic architectural analysis decomposing trust boundaries, data flows, and STRIDE threat categories before implementation.",
+      "secondaryDomainSlugs": [
+        "programming-and-software-engineering",
+        "governance-risk-and-compliance"
+      ],
+      "difficulty": "beginner",
+      "estimatedMinutes": 45,
+      "aliases": [
+        { "alias": "STRIDE", "aliasType": "acronym" },
+        { "alias": "Threat Modeling", "aliasType": "common_term" }
+      ],
+      "revision": {
+        "title": "Application Threat Modeling and STRIDE",
+        "summary": "Threat modeling asks four questions—what are we building, what can go wrong, what will we do about it, and did we do a good enough job—systematically using Data Flow Diagrams and STRIDE.",
+        "bodyMarkdown": "Finding authorization flaws or cryptographic architecture bugs in design review costs a fraction of post-breach remediation. Engineers map processes, external entities, data stores, data flows, and **trust boundaries**, then evaluate every boundary against **STRIDE** (`Spoofing`, `Tampering`, `Repudiation`, `Information Disclosure`, `Denial of Service`, `Elevation of Privilege`).",
+        "learningObjectives": [
+          "Construct Data Flow Diagrams explicitly annotating every trust boundary crossing.",
+          "Map each STRIDE category to concrete security invariants and engineering mitigations."
+        ],
+        "sections": [
+          {
+            "id": "trust-boundaries",
+            "heading": "Identifying Real Trust Boundaries",
+            "bodyMarkdown": "A trust boundary occurs wherever privilege or provenance changes: browser-to-API, gateway-to-microservice, parser-to-database, or CI-runner-to-registry.",
+            "order": 0
+          },
+          {
+            "id": "stride-per-element",
+            "heading": "Mapping STRIDE to Mitigations",
+            "bodyMarkdown": "Spoofing maps to strong AuthN; Tampering to integrity/HMAC/parameterization; Repudiation to append-only signed/immutable audit trails; Elevation to RBAC/RLS/capability separation.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:APP:DATA-FLOW-BOUNDARIES",
+      "slug": "trust-boundaries-and-data-flow-analysis",
+      "name": "Trust Boundaries and Taint Data Flow Analysis",
+      "parentSlug": "application-threat-modeling-and-stride",
+      "shortDescription": "Tracing untrusted user sources through application transformations to privileged sinks to prove validation invariants.",
+      "secondaryDomainSlugs": ["programming-and-software-engineering", "vulnerability-research"],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 35,
+      "aliases": [{ "alias": "Source-to-Sink Analysis", "aliasType": "common_term" }],
+      "revision": {
+        "title": "Trust Boundaries and Taint Data Flow Analysis",
+        "summary": "Taint analysis tracks data flowing from external sources (`req.body`, env vars, uploaded files, external APIs) into security-sensitive sinks.",
+        "bodyMarkdown": "Every injection or SSRF flaw reduces to an unsanitized path linking a **Source** (untrusted input) cleanly to a **Sink** (SQL query, OS `exec`, template renderer, `fetch()` URL, or HTML DOM write) without passing a context-valid **Sanitizer/Validator**.",
+        "learningObjectives": [
+          "Catalog external sources including headers, webhooks, database exports, and uploaded files.",
+          "Verify type-safe boundary parsing (`parse, don't validate`) at ingress boundaries."
+        ],
+        "sections": [
+          {
+            "id": "second-order-taint",
+            "heading": "Second-Order Taint Flows",
+            "bodyMarkdown": "Data written into SQL safely using parameters can still become a second-order source triggering XSS or SSTI when rendered raw later by an internal report engine.",
+            "order": 0
+          },
+          {
+            "id": "parse-dont-validate",
+            "heading": "Parse Into Strong Domain Types",
+            "bodyMarkdown": "Validating strings in place still permits later code to misuse unbranded `string` variables; Zod or branded NewType parsers convert raw text into strongly invariant objects once.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:APP:SSDLC-GATES",
+      "slug": "secure-sdlc-and-verification-standards",
+      "name": "Secure SDLC and Verification Standards (ASVS / SAMM)",
+      "parentSlug": null,
+      "shortDescription": "Embedding security gates—threat modeling, static analysis, dependency checks, ASVS levels, and security sign-off—across software delivery.",
+      "secondaryDomainSlugs": [
+        "governance-risk-and-compliance",
+        "programming-and-software-engineering"
+      ],
+      "difficulty": "beginner",
+      "estimatedMinutes": 40,
+      "aliases": [
+        { "alias": "SSDLC", "aliasType": "acronym" },
+        { "alias": "OWASP SAMM", "aliasType": "common_term" }
+      ],
+      "revision": {
+        "title": "Secure SDLC and Verification Standards (ASVS / SAMM)",
+        "summary": "Modern SSDLC integrates preventative verification standards like OWASP ASVS directly into planning, PR automation, and release sign-off.",
+        "bodyMarkdown": "Aligned with NIST SSDF (SP 800-218) and OWASP ASVS (Levels 1, 2, 3), Secure SDLC shifts verification left into IDE checks, security-champion design reviews, automated regression tests for authorization boundaries, and reproducible build signing.",
+        "learningObjectives": [
+          "Apply OWASP ASVS verification levels appropriately by application risk tier.",
+          "Enforce automated security regression tests for critical authorization and validation rules."
+        ],
+        "sections": [
+          {
+            "id": "asvs-levels",
+            "heading": "Selecting ASVS L1, L2, and L3",
+            "bodyMarkdown": "Level 1 establishes baseline hygiene for all apps; Level 2 fits SaaS/business data; Level 3 applies to high-value infrastructure, health, finance, and identity planes.",
+            "order": 0
+          },
+          {
+            "id": "security-regressions",
+            "heading": "Testing Security Invariants Continuously",
+            "bodyMarkdown": "Write positive and negative unit/integration tests directly guarding RBAC boundaries and SSRF filters in CI pipelines.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:APP:SAST-DAST-IAST",
+      "slug": "static-dynamic-and-interactive-security-testing",
+      "name": "SAST, DAST, IAST, and Secret Scanning in CI/CD",
+      "parentSlug": "secure-sdlc-and-verification-standards",
+      "shortDescription": "Complementary code-scanning engines comparing AST/taint SAST, live black-box DAST, runtime-instrumented IAST, and high-entropy secret detectors.",
+      "secondaryDomainSlugs": [
+        "programming-and-software-engineering",
+        "cloud-and-container-security"
+      ],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 40,
+      "aliases": [
+        { "alias": "SAST and DAST", "aliasType": "common_term" },
+        { "alias": "DevSecOps Scanning", "aliasType": "common_term" }
+      ],
+      "revision": {
+        "title": "SAST, DAST, IAST, and Secret Scanning in CI/CD",
+        "summary": "SAST examines source ASTs and taint graphs pre-merge, while DAST probes deployed HTTP/API interfaces and IAST instruments runtime tests.",
+        "bodyMarkdown": "No single scanner discovers all flaw classes. **SAST** (Semgrep, CodeQL) catches coding anti-patterns early per PR; **DAST** exposes runtime TLS/header/CORS/routing misconfigurations; **IAST** observes taint inside live runtime test suites cleanly; **Secret Scanning** prevents credentials from reaching git history.",
+        "learningObjectives": [
+          "Select high-signal custom SAST rules to avoid developer alert fatigue.",
+          "Combine push-protection secret scanning with CI artifact gates cleanly."
+        ],
+        "sections": [
+          {
+            "id": "custom-semgrep",
+            "heading": "Paved-Road Guardrail Rules",
+            "bodyMarkdown": "Custom AST rules flagging insecure escape hatches (`dangerouslySetInnerHTML`, raw SQL strings, unsafe `Math.random` tokens) maintain near-zero false positives.",
+            "order": 0
+          },
+          {
+            "id": "secret-hygiene",
+            "heading": "Pre-Receive Secret Push Protection",
+            "bodyMarkdown": "Preventing committed API tokens via pre-commit hooks + server push protection stops secret leaks before git clone distribution.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:APP:SCA-SUPPLY",
+      "slug": "software-supply-chain-and-sca-security",
+      "name": "Software Composition Analysis (SCA), SBOM, and Supply Chain",
+      "parentSlug": null,
+      "shortDescription": "Transitive dependency risk, lockfile integrity, SBOMs (CycloneDX/SPDX), SLSA provenance, and dependency confusion defenses.",
+      "secondaryDomainSlugs": [
+        "cloud-and-container-security",
+        "programming-and-software-engineering"
+      ],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 45,
+      "aliases": [
+        { "alias": "SCA", "aliasType": "acronym" },
+        { "alias": "SBOM", "aliasType": "acronym" },
+        { "alias": "SLSA Framework", "aliasType": "common_term" }
+      ],
+      "revision": {
+        "title": "Software Composition Analysis (SCA), SBOM, and Supply Chain",
+        "summary": "Modern apps consist predominantly of third-party packages; lockfile pinning, reachability analysis, SBOMs, and SLSA build attestations guard supply chains.",
+        "bodyMarkdown": "Direct dependencies drag hundreds of transitive packages running lifecycle install hooks (`postinstall`) in developer shells and CI runners. Defending the build pipeline combines deterministic lockfile hashes (`npm ci --ignore-scripts` where feasible), scoped private registries preventing dependency confusion, CycloneDX/SPDX SBOM generation, and SLSA verifiable provenance signatures (`Sigstore`).",
+        "learningObjectives": [
+          "Mitigate dependency confusion, typosquatting, and malicious `postinstall` hooks cleanly.",
+          "Differentiate simple vulnerable dependency versions from exploit-reachable calls in your codebase."
+        ],
+        "sections": [
+          {
+            "id": "lockfile-pinning",
+            "heading": "Deterministic Installs and Registry Scoping",
+            "bodyMarkdown": "Configure `.npmrc`/artifact registry upstreams so internal `@company/*` packages never fall back to public PyPI/npm lookups.",
+            "order": 0
+          },
+          {
+            "id": "slsa-sbom",
+            "heading": "SLSA Provenance and SBOMs",
+            "bodyMarkdown": "Signed provenance attestations bind deployed container digests verifiably back to exact reviewed git commits and isolated hosted builders.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:APP:DEP-CONFUSION",
+      "slug": "dependency-confusion-and-typosquatting-defenses",
+      "name": "Dependency Confusion, Typosquatting, and Registry Poisoning",
+      "parentSlug": "software-supply-chain-and-sca-security",
+      "shortDescription": "Package-manager resolution hijacks exploiting higher version numbers across unreserved public registries and build defenses.",
+      "secondaryDomainSlugs": ["offensive-security-and-red-teaming"],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 30,
+      "aliases": [{ "alias": "Dependency Confusion", "aliasType": "common_term" }],
+      "revision": {
+        "title": "Dependency Confusion, Typosquatting, and Registry Poisoning",
+        "summary": "Unscoped internal package names can be squatted on public npm/PyPI indexes with higher semantic versions unless registries enforce namespace isolation.",
+        "bodyMarkdown": "When package resolvers query both private internal artifacts and public upstream registries simultaneously, publishing `99.9.9` of an un-namespaced internal package publicly tricks misconfigured CI builders into executing attacker code cleanly.",
+        "learningObjectives": [
+          "Eliminate mixed-registry resolution leaks across npm, pip, Maven, and NuGet.",
+          "Audit CI install flags such as `pip --extra-index-url`."
+        ],
+        "sections": [
+          {
+            "id": "scope-namespaces",
+            "heading": "Scoped Organization Namespaces",
+            "bodyMarkdown": "Reserve internal package scopes (`@org/pkg`) publicly and disable fallback lookups to public registries for private package namespaces.",
+            "order": 0
+          },
+          {
+            "id": "immutable-hashes",
+            "heading": "Checksums and Frozen Lockfiles",
+            "bodyMarkdown": "Check `package-lock.json` integrity hashes inside `npm ci` and `--require-hashes` in Python deployments.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:APP:CICD-SECURITY",
+      "slug": "cicd-pipeline-hardening-and-oidc-federation",
+      "name": "CI/CD Pipeline Hardening and Ephemeral OIDC Federation",
+      "parentSlug": "software-supply-chain-and-sca-security",
+      "shortDescription": "Preventing pull_request_target code execution, GitHub Action SHA pinning, runner isolation, and short-lived OIDC cloud tokens.",
+      "secondaryDomainSlugs": ["cloud-and-container-security", "identity-and-access-security"],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 40,
+      "aliases": [{ "alias": "GitHub Actions Security", "aliasType": "common_term" }],
+      "revision": {
+        "title": "CI/CD Pipeline Hardening and Ephemeral OIDC Federation",
+        "summary": "Securing CI workflows requires pinned action commit SHAs, least-privilege GITHUB_TOKEN scopes, OIDC federation over static secrets, and safe fork triggers.",
+        "bodyMarkdown": "Checking out untrusted fork PR code inside privileged workflows (`pull_request_target`) or interpolating `${{ github.event.pull_request.title }}` directly inside `run:` shell commands allows trivial secret exfiltration and repository takeover (`Pwn Request`).\n\nHarden runners by pinning third-party actions to full 40-char commit SHAs, setting top-level `permissions: read-all`, restricting environment approvals, and adopting OIDC federation instead of long-lived static deploy keys.",
+        "learningObjectives": [
+          "Identify `pull_request_target` and expression-injection vulnerabilities in workflow YAML.",
+          "Replace static cloud access keys with workload OIDC claims pinned to protected branches."
+        ],
+        "sections": [
+          {
+            "id": "yaml-injection",
+            "heading": "Neutralizing Workflow Expression Injection",
+            "bodyMarkdown": "Pass untrusted event strings through explicit `env:` environment variables quoted properly in shell scripts instead of inline `${{ ... }}` interpolation.",
+            "order": 0
+          },
+          {
+            "id": "sha-pinning",
+            "heading": "Action SHA Pinning & Ephemeral Runners",
+            "bodyMarkdown": "Moving mutable `@v3` tags can silently swap upstream action code; commit SHAs prevent tag rewriting.",
+            "order": 1
+          }
+        ],
+        "examples": [
+          {
+            "title": "Safe workflow expression binding",
+            "description": "Bind PR titles via environment variable rather than inline interpolation.",
+            "code": "env:\n  PR_TITLE: ${{ github.event.pull_request.title }}\nrun: |\n  printf '%s\\n' \"$PR_TITLE\"",
+            "language": "yaml"
+          }
+        ],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:APP:PATH-TRAVERSAL",
+      "slug": "path-traversal-and-canonical-filesystem-bounds",
+      "name": "Path Traversal and Archive Slip (Zip Slip) Defenses",
+      "parentSlug": null,
+      "shortDescription": "Preventing dot-dot-slash escapes, URL-encoded path confusion, Windows ADS/UNC tricks, and Zip Slip arbitrary writes.",
+      "secondaryDomainSlugs": ["web-and-api-security", "vulnerability-research"],
+      "difficulty": "beginner",
+      "estimatedMinutes": 35,
+      "aliases": [
+        { "alias": "Directory Traversal", "aliasType": "synonym" },
+        { "alias": "Zip Slip", "aliasType": "common_term" }
+      ],
+      "revision": {
+        "title": "Path Traversal and Archive Slip (Zip Slip) Defenses",
+        "summary": "Naive string strip sanitizers (`replace('../', '')`) fail catastrophically; safe file access resolves canonical realpaths and verifies prefix boundaries against OS path separators.",
+        "bodyMarkdown": "User-controlled file paths (`../`, `..\\`, `%2e%2e%2f`, `....//`) escape intended asset folders to overwrite SSH keys, `.env` configs, or read `/etc/passwd`. **Zip Slip** exploits identical unvalidated `entry.name` paths when extracting `.zip`/`.tar` archives.\n\nAlways resolve canonical filesystem realpaths (`path.resolve` + `fs.realpathSync`), verify trailing directory separators (`resolved.startsWith(baseDir + path.sep)`), or map opaque UUID database keys rather than passing user filenames directly.",
+        "learningObjectives": [
+          "Write canonical realpath prefix verification checking trailing directory separators.",
+          "Inspect zip/tar extraction routines cleanly for Zip Slip and symlink escapes."
+        ],
+        "sections": [
+          {
+            "id": "realpath-check",
+            "heading": "Avoiding Partial Prefix Bypass",
+            "bodyMarkdown": "Checking `resolved.startsWith('/srv/data')` without appending `path.sep` permits `/srv/data-secret/key`! Enforce `resolved.startsWith(baseWithSep)`.",
+            "order": 0
+          },
+          {
+            "id": "archive-symlinks",
+            "heading": "Symlink Extraction Inside Archives",
+            "bodyMarkdown": "Archives containing a symlink followed by a write entry redirect extracted targets outside extraction directories unless symlinks are rejected before writes.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:APP:MEMORY-SAFETY",
+      "slug": "spatial-and-temporal-memory-safety",
+      "name": "Spatial and Temporal Memory Safety Engineering",
+      "parentSlug": null,
+      "shortDescription": "Out-of-bounds reads/writes (spatial) vs Use-After-Free/double-free (temporal) flaws, sanitizers (ASan/UBSan), and safe language boundaries.",
+      "secondaryDomainSlugs": ["exploit-development", "programming-and-software-engineering"],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 45,
+      "aliases": [
+        { "alias": "Memory Safety", "aliasType": "common_term" },
+        { "alias": "Use-After-Free", "aliasType": "common_term" }
+      ],
+      "revision": {
+        "title": "Spatial and Temporal Memory Safety Engineering",
+        "summary": "Spatial memory safety bounds every access inside valid allocation limits, while temporal safety ensures pointers are never dereferenced after object deallocation.",
+        "bodyMarkdown": "Industry vulnerability data (Google Project Zero, MSRC) shows ~65–70% of critical CVEs in C/C++ codebases root in memory safety: **spatial bugs** (stack/heap buffer overflows, out-of-bounds indexing) and **temporal bugs** (Use-After-Free, double-free, dangling iterator access).\n\nHigh-assurance teams adopt memory-safe languages (Rust, Go, Swift) for untrusted parser surfaces while hard-testing remaining C/C++ code with AddressSanitizer (`-fsanitize=address,undefined`), Hardened Allocators, and Control Flow Integrity.",
+        "learningObjectives": [
+          "Distinguish spatial out-of-bounds errors from temporal Use-After-Free lifetime bugs.",
+          "Integrate ASan/UBSan cleanly into CI fuzzing and C++ test matrices."
+        ],
+        "sections": [
+          {
+            "id": "spatial-temporal",
+            "heading": "Spatial vs Temporal Classification",
+            "bodyMarkdown": "Bounds checks solve spatial bugs (`span`, `.at()`), whereas ownership lifetimes or garbage collection solve temporal UAF hazards cleanly.",
+            "order": 0
+          },
+          {
+            "id": "ffi-safety",
+            "heading": "Auditing Foreign Function Interfaces (FFI)",
+            "bodyMarkdown": "Mixing safe Rust/Python layers with unsafe C parsers introduces FFI slice-length and null-pointer boundary bugs requiring rigorous auditing.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:APP:REGEX-REDOS",
+      "slug": "catastrophic-backtracking-and-redos-prevention",
+      "name": "Catastrophic Backtracking and ReDoS Prevention",
+      "parentSlug": "trust-boundaries-and-data-flow-analysis",
+      "shortDescription": "Exponential NFA backtracking complexity in regular expressions and linear-time DFA engines (RE2) remediation.",
+      "secondaryDomainSlugs": ["computer-science-fundamentals", "web-and-api-security"],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 30,
+      "aliases": [{ "alias": "ReDoS", "aliasType": "acronym" }],
+      "revision": {
+        "title": "Catastrophic Backtracking and ReDoS Prevention",
+        "summary": "Nested quantifiers in backtracking NFA regex engines cause exponential CPU stalls on malicious inputs (`ReDoS`), solvable via unambiguous grammars or RE2.",
+        "bodyMarkdown": "Patterns containing ambiguous nested repetition such as `(a+)+$` or `([a-zA-Z0-9]+)*@` trigger catastrophic exponential backtracking when failing near the end of an adversarial string.\n\nPrevent ReDoS by enforcing strict string length caps prior to regex matching, eliminating overlapping/nested quantifiers, using atomic groups / possessive quantifiers, or adopting guaranteed linear-time DFA engines (**RE2** / Rust `regex`).",
+        "learningObjectives": [
+          "Spot nested/ambiguous quantifiers susceptible to catastrophic NFA backtracking.",
+          "Eliminate ReDoS via length limits, safe linear regex engines, or explicit string parsing."
+        ],
+        "sections": [
+          {
+            "id": "nfa-vs-dfa",
+            "heading": "Backtracking NFA vs Linear-Time RE2",
+            "bodyMarkdown": "Default JS/Python/PCRE engines run backtracking NFAs (`O(2^n)` worst case); Thompson-NFA/DFA engines like Google `re2` guarantee `O(n)` evaluation in exchange for omitting lookaround/backreferences.",
+            "order": 0
+          },
+          {
+            "id": "length-caps",
+            "heading": "Fail-Fast Pre-Checks",
+            "bodyMarkdown": "Reject overly long input fields cleanly (`max(2048)`) inside Zod/schema validators prior to running regular expressions.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:APP:SECRETS-MGM",
+      "slug": "application-secrets-management-and-rotation",
+      "name": "Application Secrets Management, KMS, and Rotation",
+      "parentSlug": null,
+      "shortDescription": "Zero-secret codebases using Vault/KMS dynamic leases, envelope encryption, memory zeroing, and dual-key grace-period rotation.",
+      "secondaryDomainSlugs": [
+        "cloud-and-container-security",
+        "cryptography-and-post-quantum-cryptography"
+      ],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 40,
+      "aliases": [{ "alias": "Secrets Management", "aliasType": "common_term" }],
+      "revision": {
+        "title": "Application Secrets Management, KMS, and Rotation",
+        "summary": "Centralized secret managers and short-lived dynamic database credentials eliminate hardcoded `.env` secrets and enable graceful zero-downtime rotation.",
+        "bodyMarkdown": "Embedding database passwords or webhook signing secrets inside source code, Docker layers (`ENV` / build-args), or client `VITE_*` bundles turns routine repo access into total compromise.\n\nAdopt dynamic short-TTL credentials (Vault leases / IAM RDS tokens), dual-active signing key rotation windows (`kid` header lookup), strict env validation at boot, and redaction filters in error telemetry.",
+        "learningObjectives": [
+          "Design zero-downtime secret rotation supporting concurrent active/previous keys.",
+          "Keep client build variables (`VITE_*`) strictly separated from server-only credentials."
+        ],
+        "sections": [
+          {
+            "id": "dynamic-leases",
+            "heading": "Static Secrets vs Dynamic Ephemeral Leases",
+            "bodyMarkdown": "Dynamic leases issue per-instance DB credentials expiring within hours cleanly via Vault/Cloud IAM rather than shared multi-year passwords.",
+            "order": 0
+          },
+          {
+            "id": "telemetry-redaction",
+            "heading": "Preventing Secret Leaks in Crash Logs",
+            "bodyMarkdown": "Structured loggers must strip `Authorization`, `Cookie`, API keys, and DSN query parameters prior to serialization.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:APP:PROTOBUF-GRPC",
+      "slug": "grpc-protobuf-and-microservice-security",
+      "name": "gRPC, Protobuf, and Internal Microservice Security",
+      "parentSlug": null,
+      "shortDescription": "Binary HTTP/2 RPC security: mTLS workload identity, per-message authz interceptors, Protobuf depth limits, and reflection lock-down.",
+      "secondaryDomainSlugs": ["web-and-api-security", "cloud-and-container-security"],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 35,
+      "aliases": [{ "alias": "gRPC Security", "aliasType": "common_term" }],
+      "revision": {
+        "title": "gRPC, Protobuf, and Internal Microservice Security",
+        "summary": "Internal gRPC services must enforce mTLS peer authentication, explicit per-RPC authorization interceptors, and strict payload bounds rather than trusting perimeter networks.",
+        "bodyMarkdown": "Zero-trust microservice architectures never rely solely on internal cluster reachability. Enforce **mTLS (SPIFFE/SPIRE identities)** on every service mesh hop AND propagate cryptographically verified end-user claims to server interceptors enforcing fine-grained RBAC/ownership cleanly per RPC method.",
+        "learningObjectives": [
+          "Configure gRPC unary and streaming auth/authz interceptors without identity spoofing.",
+          "Disable gRPC server reflection in production and cap maximum inbound message byte lengths."
+        ],
+        "sections": [
+          {
+            "id": "grpc-interceptors",
+            "heading": "Mandatory Per-Method Authorization",
+            "bodyMarkdown": "gRPC treats every service/method uniformly as HTTP/2 POST paths; central server interceptors ensure no method silently skips access checks.",
+            "order": 0
+          },
+          {
+            "id": "protobuf-bounds",
+            "heading": "Message Size & Recursion Limits",
+            "bodyMarkdown": "Cap `max_receive_message_length` and nesting recursion depth cleanly to neutralize binary decompression or allocation DoS.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:APP:WEBHOOKS-MSG",
+      "slug": "webhooks-hmac-signatures-and-replay-protection",
+      "name": "Webhooks, HMAC Signing, and Replay Prevention",
+      "parentSlug": null,
+      "shortDescription": "Securing asynchronous webhook receivers with raw-body constant-time HMAC-SHA256 verification, timestamp tolerance windows, and SSRF outbound guards.",
+      "secondaryDomainSlugs": [
+        "web-and-api-security",
+        "cryptography-and-post-quantum-cryptography"
+      ],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 35,
+      "aliases": [{ "alias": "Webhook Security", "aliasType": "common_term" }],
+      "revision": {
+        "title": "Webhooks, HMAC Signing, and Replay Prevention",
+        "summary": "Webhook consumers must authenticate raw payload HMAC signatures with timing-safe equality and bounded timestamp windows before parsing business state.",
+        "bodyMarkdown": "Unsigned webhooks allow anyone on the Internet to forge fake payment-settled or subscription-upgraded events. Verifiers compute HMAC-SHA256 strictly over the **exact unparsed raw HTTP body + timestamp header** (avoiding JSON re-serialization drift), compare digests via `crypto.timingSafeEqual`, and reject timestamps older than 5 minutes.",
+        "learningObjectives": [
+          "Verify signed webhooks cleanly over raw bytes with constant-time digest comparison.",
+          "Prevent replay attacks cleanly via signed timestamp checks and idempotency keys."
+        ],
+        "sections": [
+          {
+            "id": "raw-body",
+            "heading": "Raw Bytes vs Re-Serialized JSON",
+            "bodyMarkdown": "Whitespace, key reordering, and floating-point formatting change parsed JSON hashes; middleware must retain raw request buffers prior to verification.",
+            "order": 0
+          },
+          {
+            "id": "outbound-ssrf",
+            "heading": "Guarding User-Configured Outbound Webhooks",
+            "bodyMarkdown": "Allowing tenants to register arbitrary callback URLs creates SSRF unless egress uses proxy DNS allowlisting and blocks RFC 1918/link-local destinations.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:APP:HTML-SANITIZATION",
+      "slug": "rich-text-sanitization-and-svg-safety",
+      "name": "Rich Text Sanitization, SVG, and Markdown Security",
+      "parentSlug": null,
+      "shortDescription": "Defending untrusted Markdown, HTML, and uploaded SVG vector graphics against mXSS mutation bypasses and javascript: URI injection.",
+      "secondaryDomainSlugs": ["web-and-api-security"],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 35,
+      "aliases": [{ "alias": "mXSS", "aliasType": "common_term" }],
+      "revision": {
+        "title": "Rich Text Sanitization, SVG, and Markdown Security",
+        "summary": "Safe rich content requires strict allowlist DOM sanitization (DOMPurify), protocol validation on links, and SVG sandbox isolation.",
+        "bodyMarkdown": "Custom regex tag strippers (`strip <script>`) fail immediately against nested `<scr<script>ipt>`, event handlers (`<img onerror=...>`), `javascript:` links in Markdown, and **mutation XSS (mXSS)** parser differentials between sanitization and DOM insertion.\n\nServe user-uploaded SVGs inside sandboxed isolated origins or as `Content-Disposition: attachment` cleanly because inline SVGs execute embedded JavaScript!",
+        "learningObjectives": [
+          "Explain why naive HTML regex blocklists fail against DOM mutation XSS (mXSS).",
+          "Enforce strict `https:`/`mailto:` URL allowlists in Markdown renderers cleanly."
+        ],
+        "sections": [
+          {
+            "id": "mxss-mechanics",
+            "heading": "HTML Namespace Confusion (mXSS)",
+            "bodyMarkdown": "Foreign content tags (`<svg>`, `<math>`) invert HTML parser state inside browsers, turning seemingly harmless fragments into live scripts once parsed twice.",
+            "order": 0
+          },
+          {
+            "id": "svg-scripts",
+            "heading": "Why Untrusted SVG = Active HTML",
+            "bodyMarkdown": "SVGs support `<script>` tags and `onload` attributes natively; validate MIME boundaries and serve user uploads from isolated cookie-less domains.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:APP:MULTI-TENANCY",
+      "slug": "multi-tenant-isolation-and-rls-architecture",
+      "name": "Multi-Tenant Isolation and Row-Level Security (RLS)",
+      "parentSlug": null,
+      "shortDescription": "Enforcing strict tenant/user data boundaries inside database query planes (`RLS`), session claims, and cache keys rather than app `if` checks alone.",
+      "secondaryDomainSlugs": ["web-and-api-security", "cloud-and-container-security"],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 40,
+      "aliases": [{ "alias": "Row-Level Security", "aliasType": "common_term" }],
+      "revision": {
+        "title": "Multi-Tenant Isolation and Row-Level Security (RLS)",
+        "summary": "Database-enforced Row-Level Security (RLS) ties tenant isolation directly to verified JWT claims inside Postgres rather than trusting repetitive handler WHERE clauses.",
+        "bodyMarkdown": "A single forgotten `WHERE tenant_id = ?` clause in an ORM controller leaks entire customer databases (`CWE-639`). Pushing tenant isolation into **PostgreSQL Row-Level Security (`USING` / `WITH CHECK`)** guarantees every `SELECT`/`INSERT`/`UPDATE`/`DELETE` checks verified `auth.uid()` or tenant claims cleanly at the database boundary.\n\nAlways complement RLS with explicit cache-key tenant prefixes (`tenant:<id>:...`) and `SECURITY DEFINER` function hardening (`SET search_path = ''`).",
+        "learningObjectives": [
+          "Design PostgreSQL RLS `USING` and `WITH CHECK` policies without infinite recursion or bypasses.",
+          "Eliminate cross-tenant cache poisoning and search-index data leakage cleanly."
+        ],
+        "sections": [
+          {
+            "id": "security-definer",
+            "heading": "Safe SECURITY DEFINER Helper Functions",
+            "bodyMarkdown": "Helper predicates called inside RLS policies must isolate in private schemas, pin `SET search_path = ''`, and check permissions explicitly.",
+            "order": 0
+          },
+          {
+            "id": "cache-isolation",
+            "heading": "Shared Cache & File Storage Tenants",
+            "bodyMarkdown": "Prefix Redis keys, CDN surrogate keys, and S3 object paths with immutable internal UUID tenant IDs never editable by callers.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:APP:THREAT-DFD",
+      "slug": "data-flow-diagrams-and-trust-assumptions",
+      "name": "Data Flow Diagrams and Implicit Trust Assumptions",
+      "parentSlug": "application-threat-modeling-and-stride",
+      "shortDescription": "Decomposing processes, data stores, external callers, and trust boundaries visually to uncover hidden attack assumptions during design review.",
+      "secondaryDomainSlugs": ["programming-and-software-engineering"],
+      "difficulty": "beginner",
+      "estimatedMinutes": 30,
+      "aliases": [{ "alias": "DFD", "aliasType": "acronym" }],
+      "revision": {
+        "title": "Data Flow Diagrams and Implicit Trust Assumptions",
+        "summary": "Effective DFDs isolate every external data boundary and ask what stops tampering, spoofing, or privilege bypass when callers bypass client UI checks.",
+        "bodyMarkdown": "Security bugs breed where diagrams imply \"internal network\", \"only our mobile app calls this endpoint\", or \"the form dropdown limits options\". Every HTTP, RPC, webhook, queue, and database boundary must validate schema, authentication, and authorization independently.",
+        "learningObjectives": [
+          "Diagram Level-0 and Level-1 application architectures with explicit trust boundaries.",
+          "Challenge brittle assumptions like client-side hiding or perimeter IP trust cleanly."
+        ],
+        "sections": [
+          {
+            "id": "boundary-elements",
+            "heading": "Core Elements of Security DFDs",
+            "bodyMarkdown": "Use external interactors, process circles, data store parallel lines, directional flow arrows, and dashed boundary lines strictly where privilege shifts.",
+            "order": 0
+          },
+          {
+            "id": "mitigation-tracking",
+            "heading": "Traceable Threat Mitigations",
+            "bodyMarkdown": "Link every identified threat row directly to an issue ticket, validation test, or explicit owner-signed risk acceptance.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:APP:ATTACK-TREES",
+      "slug": "attack-trees-and-abuse-case-engineering",
+      "name": "Attack Trees and Abuse Case Modeling",
+      "parentSlug": "application-threat-modeling-and-stride",
+      "shortDescription": "AND/OR goal decomposition trees modeling attacker cost/feasibility alongside negative abuse-case user stories for critical workflows.",
+      "secondaryDomainSlugs": [
+        "offensive-security-and-red-teaming",
+        "governance-risk-and-compliance"
+      ],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 30,
+      "aliases": [{ "alias": "Attack Trees", "aliasType": "common_term" }],
+      "revision": {
+        "title": "Attack Trees and Abuse Case Modeling",
+        "summary": "Attack trees break top-level attacker goals (AND/OR sub-steps) down into concrete technical paths, highlighting where single choke-point controls break entire chains.",
+        "bodyMarkdown": "Combining feature user stories (\"As a user, I reset my password\") cleanly with **abuse cases** (\"As an attacker, I enumerate accounts or exhaust rate limits during recovery\") turns threat modeling directly into actionable backlog acceptance criteria.",
+        "learningObjectives": [
+          "Distinguish AND-nodes vs OR-nodes inside security attack trees.",
+          "Convert high-value abuse cases into negative automated integration tests."
+        ],
+        "sections": [
+          {
+            "id": "choke-points",
+            "heading": "Identifying High-Leverage Choke Points",
+            "bodyMarkdown": "Interrupting any mandatory leg of an AND-branch neutralizes an attack tree cost-effectively without chasing every leaf vector.",
+            "order": 0
+          },
+          {
+            "id": "ci-mapping",
+            "heading": "Linking Abuse Cases to Regression Suites",
+            "bodyMarkdown": "Negative tests confirming failed MFA/JWT/IDOR paths stay unauthorized ensure future refactors never silently regress controls.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:APP:INPUT-ALLOWLIST",
+      "slug": "schema-driven-input-validation-and-allowlisting",
+      "name": "Schema-Driven Input Validation and Canonicalization",
+      "parentSlug": "trust-boundaries-and-data-flow-analysis",
+      "shortDescription": "Rejecting unexpected extra fields, validating normalized canonical forms, checking UTF-8/numeric ranges cleanly via Zod/Pydantic/JSON Schema.",
+      "secondaryDomainSlugs": ["web-and-api-security", "programming-and-software-engineering"],
+      "difficulty": "beginner",
+      "estimatedMinutes": 35,
+      "aliases": [{ "alias": "Allowlist Validation", "aliasType": "common_term" }],
+      "revision": {
+        "title": "Schema-Driven Input Validation and Canonicalization",
+        "summary": "Enforce strict type, length, range, format, and `.strict()` unknown-key allowlisting *after* canonicalizing input strings exactly once.",
+        "bodyMarkdown": "Validating prior to URL-decoding or Unicode NFKC normalization leaves TOCTOU mismatches (`%3Cscript%3E` passes check, then gets decoded cleanly afterward!). Canonicalize inputs exactly once at the boundary, enforce `.strict()` schema parsing (`Zod`/JSON Schema), and never trust client-supplied hidden business totals or privilege flags.",
+        "learningObjectives": [
+          "Explain why canonicalization must always precede validation checks.",
+          "Use strict object schemas cleanly to defeat mass assignment and unexpected property injection."
+        ],
+        "sections": [
+          {
+            "id": "canon-first",
+            "heading": "Canonicalize Once, Validate Strict",
+            "bodyMarkdown": "Normalize Unicode, strip BOM/null bytes, resolve path segments cleanly before running allowlist matches—never decode again downstream.",
+            "order": 0
+          },
+          {
+            "id": "type-coercion",
+            "heading": "Preventing Dynamic Type Confusion",
+            "bodyMarkdown": "Express/PHP query parsers auto-convert `?user[]=1` arrays or objects unless strict scalar runtime validation enforces primitive strings cleanly.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:APP:SEC-LOGGING",
+      "slug": "security-logging-and-log-injection-defense",
+      "name": "Security Event Logging and CRLF Log Injection Prevention",
+      "parentSlug": "trust-boundaries-and-data-flow-analysis",
+      "shortDescription": "Neutralizing newline/ANSI log forging (`CWE-117`), capturing auth/authz failures reliably, and protecting logs against sensitive token leaks.",
+      "secondaryDomainSlugs": ["defensive-security-and-blue-teaming"],
+      "difficulty": "beginner",
+      "estimatedMinutes": 30,
+      "aliases": [{ "alias": "Log Injection", "aliasType": "common_term" }],
+      "revision": {
+        "title": "Security Event Logging and CRLF Log Injection Prevention",
+        "summary": "Structured JSON logging neutralizes CRLF line-forging cleanly while strict log redaction prevents leaking bearer tokens, passwords, and secrets.",
+        "bodyMarkdown": "Concatenating raw usernames or HTTP `User-Agent` strings into flat plain-text log lines lets attackers inject fake `\r\nINFO Auth succeeded for admin` entries or ANSI terminal escape sequences (`CWE-117`). Write structured JSON events escaping control chars while stripping PII/secrets (`Authorization`, `password`, JWTs, API keys).",
+        "learningObjectives": [
+          "Prevent CRLF and terminal escape sequence injection across application loggers.",
+          "Instrument security-relevant events (`auth`, `rbac deny`, `password reset`, `admin changes`) without leaking credentials."
+        ],
+        "sections": [
+          {
+            "id": "structured-json",
+            "heading": "Structured Logging Over Flat Strings",
+            "bodyMarkdown": "Serializing `{ timestamp, actorId, action, outcome }` as JSON escapes embedded newlines unambiguously for downstream SIEM parsers.",
+            "order": 0
+          },
+          {
+            "id": "secret-scrub",
+            "heading": "Mandatory Field Scrubbing",
+            "bodyMarkdown": "Enforce global redaction middleware stripping Bearer tokens, cookies, credit cards, and DB passwords before emitting telemetry.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:APP:OWASP-ASVS-IMPL",
+      "slug": "owasp-asvs-controls-and-verification",
+      "name": "Implementing OWASP ASVS Control Categories",
+      "parentSlug": "secure-sdlc-and-verification-standards",
+      "shortDescription": "Translating ASVS chapters (Architecture V1, Authentication V2, Sessions V3, Access Control V4, Validation V5, Crypto V6) into engineering checklists.",
+      "secondaryDomainSlugs": ["governance-risk-and-compliance"],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 35,
+      "aliases": [{ "alias": "OWASP ASVS", "aliasType": "common_term" }],
+      "revision": {
+        "title": "Implementing OWASP ASVS Control Categories",
+        "summary": "ASVS provides concrete, testable security engineering requirements covering authentication, session isolation, input handling, and cryptography.",
+        "bodyMarkdown": "Unlike abstract compliance guidelines, OWASP ASVS defines verifiable statements such as password length >=12 (no forced periodic composition rules), constant-time verification, server-side RBAC/object ownership checks, strict CORS allowlists, and pinned Argon2id/AEAD cryptography.",
+        "learningObjectives": [
+          "Audit a web architecture against ASVS Level 2 authentication, session, and access control chapters.",
+          "Convert relevant ASVS controls directly into automated PR checks and QA sign-offs."
+        ],
+        "sections": [
+          {
+            "id": "asvs-chapters",
+            "heading": "High-Impact ASVS Controls",
+            "bodyMarkdown": "Chapters V2–V6 cover >70% of recurring web incidents cleanly when paired with V14 Configuration hygiene.",
+            "order": 0
+          },
+          {
+            "id": "security-champions",
+            "heading": "Developer-Led Verification",
+            "bodyMarkdown": "Treat ASVS assertions like normal feature acceptance criteria inside design templates and PR reviews.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:APP:NIST-SSDF",
+      "slug": "nist-ssdf-sp-800-218-practices",
+      "name": "NIST SSDF (SP 800-218) Secure Software Practices",
+      "parentSlug": "secure-sdlc-and-verification-standards",
+      "shortDescription": "Federal/enterprise software producer baseline grouping practices across Prepare (`PO`), Protect (`PS`), Produce (`PW`), and Respond (`RV`).",
+      "secondaryDomainSlugs": ["governance-risk-and-compliance"],
+      "difficulty": "beginner",
+      "estimatedMinutes": 30,
+      "aliases": [{ "alias": "NIST SSDF", "aliasType": "acronym" }],
+      "revision": {
+        "title": "NIST SSDF (SP 800-218) Secure Software Practices",
+        "summary": "NIST SP 800-218 formalizes verifiable build integrity, role separation, dependency governance, and vulnerability disclosure workflows.",
+        "bodyMarkdown": "Required cleanly across regulated software vendors, NIST SSDF establishes four practice pillars: Prepare the Organization (`PO`), Protect Software from tampering (`PS`), Produce Well-Secured Software (`PW`), and Respond to Vulnerabilities (`RV`) with timely advisories and root-cause remediation.",
+        "learningObjectives": [
+          "Map organizational CI/CD and release pipelines cleanly onto NIST SSDF PO/PS/PW/RV.",
+          "Produce auditable build artifacts, vulnerability scans, and SBOM attestations per release."
+        ],
+        "sections": [
+          {
+            "id": "ps-integrity",
+            "heading": "Protecting Source & Release Channels (`PS`)",
+            "bodyMarkdown": "Mandate signed commits/artifacts, protected branches with dual reviewer approvals, and segregated build credentials.",
+            "order": 0
+          },
+          {
+            "id": "rv-response",
+            "heading": "Continuous CVE Triage (`RV`)",
+            "bodyMarkdown": "Monitor disclosed advisories against archived release SBOMs to patch actively impacted deployments reliably.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:APP:CODEQL-SEMGREP",
+      "slug": "semantic-code-analysis-codeql-and-semgrep",
+      "name": "AST and Semantic Dataflow Analysis (Semgrep & CodeQL)",
+      "parentSlug": "static-dynamic-and-interactive-security-testing",
+      "shortDescription": "Writing fast AST structural linters (Semgrep) vs inter-procedural whole-program taint queries (CodeQL) to crush bug classes cleanly.",
+      "secondaryDomainSlugs": ["vulnerability-research"],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 35,
+      "aliases": [{ "alias": "Variant Analysis", "aliasType": "common_term" }],
+      "revision": {
+        "title": "AST and Semantic Dataflow Analysis (Semgrep & CodeQL)",
+        "summary": "Modern semantic SAST inspects AST syntax and inter-procedural taint graphs cleanly across files to catch entire vulnerability classes per PR.",
+        "bodyMarkdown": "Once an organization finds a subtle authorization bypass or SQL raw-escape bug once, writing a **variant analysis rule** ensures that exact unsafe coding pattern can never be reintroduced anywhere in the codebase.",
+        "learningObjectives": [
+          "Write lightweight Semgrep patterns flagging banned unsafe framework APIs per pull request.",
+          "Use inter-procedural dataflow queries (CodeQL) to trace multi-file source-to-sink propagation."
+        ],
+        "sections": [
+          {
+            "id": "paved-road-apis",
+            "heading": "Banning Insecure Sinks Over Hunting Bad Inputs",
+            "bodyMarkdown": "Banning raw string SQL concatenation (`$queryRawUnsafe`, `dangerouslySetInnerHTML`) cleanly eliminates bug classes deterministically.",
+            "order": 0
+          },
+          {
+            "id": "triage-slas",
+            "heading": "Keeping Signal-to-Noise High",
+            "bodyMarkdown": "Only enforce merge-blocking PR gates on high-confidence audited rules; run exploratory heuristic rules in async audit mode.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:APP:FUZZ-TEST-APP",
+      "slug": "continuous-coverage-guided-fuzzing-oss-fuzz",
+      "name": "Continuous Fuzzing Integration (libFuzzer, AFL++, OSS-Fuzz)",
+      "parentSlug": "static-dynamic-and-interactive-security-testing",
+      "shortDescription": "Mutating structured inputs continuously with edge-coverage feedback + ASan/UBSan to uncover parser panics, OOMs, and memory bugs pre-release.",
+      "secondaryDomainSlugs": ["vulnerability-research"],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 35,
+      "aliases": [{ "alias": "Continuous Fuzzing", "aliasType": "common_term" }],
+      "revision": {
+        "title": "Continuous Fuzzing Integration (libFuzzer, AFL++, OSS-Fuzz)",
+        "summary": "Coverage-guided fuzzers mutate seed corpora dynamically along new branch paths cleanly paired with ASan/UBSan crash detection.",
+        "bodyMarkdown": "Unit tests only check examples developers already anticipated. Fuzzing feeds millions of malformed encodings, truncated headers, zip anomalies, and huge integer fields directly into parsing routines (`LLVMFuzzerTestOneInput` / Go `go test -fuzz` / `cargo-fuzz`) cleanly finding zero-day crashes overnight.",
+        "learningObjectives": [
+          "Write deterministic fast fuzz harnesses wrapping protocol/format parsers cleanly.",
+          "Minimize failing crash inputs cleanly into permanent unit regression tests."
+        ],
+        "sections": [
+          {
+            "id": "corpus-mgmt",
+            "heading": "Seed Corpora and Dictionaries",
+            "bodyMarkdown": "Providing realistic protocol seeds + token dictionaries dramatically accelerates coverage exploration across JSON, TLS, and image parsers.",
+            "order": 0
+          },
+          {
+            "id": "sanitizer-pair",
+            "heading": "Always Fuzz With Sanitizers Enabled",
+            "bodyMarkdown": "Small 1-byte out-of-bounds heap reads often avoid crashes until paired with ASan redzones that trap immediately.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:APP:SECRET-SCANNING",
+      "slug": "secret-scanning-entropy-and-git-remediation",
+      "name": "Secret Scanning, Pre-Receive Hooks, and Leak Remediation",
+      "parentSlug": "static-dynamic-and-interactive-security-testing",
+      "shortDescription": "Combining provider prefix patterns + Shannon entropy detection (Gitleaks/TruffleHog), push protection, and mandatory key revocation on leaks.",
+      "secondaryDomainSlugs": ["cloud-and-container-security"],
+      "difficulty": "beginner",
+      "estimatedMinutes": 25,
+      "aliases": [{ "alias": "Git Secret Scanning", "aliasType": "common_term" }],
+      "revision": {
+        "title": "Secret Scanning, Pre-Receive Hooks, and Leak Remediation",
+        "summary": "Scrubbing secrets from git history (`git filter-repo`) never counts as remediation alone—assume any pushed secret was scraped immediately and revoke it first!",
+        "bodyMarkdown": "Automated bots scrape public GitHub commits for `AKIA...`, `ghp_...`, `sk_live_...`, and high-entropy credentials within seconds of `git push`. Always **rotate/revoke exposed credentials FIRST** before rewriting git history (`git filter-repo`), and enable server-side pre-receive push protection.",
+        "learningObjectives": [
+          "Execute the proper incident sequence upon credential exposure: Revoke -> Audit -> Scrub History.",
+          "Tune entropy and regex exclusions safely so test fixtures don't trigger false emergencies."
+        ],
+        "sections": [
+          {
+            "id": "revoke-first",
+            "heading": "Revocation Is Mandatory Before History Cleanup",
+            "bodyMarkdown": "Forks, CI caches, pull request refs, and third-party scrapers retain commits even after `push --force`; key rotation is non-negotiable.",
+            "order": 0
+          },
+          {
+            "id": "push-prot",
+            "heading": "Pre-Receive Push Blocking",
+            "bodyMarkdown": "Intercepting secrets at `git receive-pack` keeps credentials out of permanent reflogs completely.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:APP:SBOM-STANDARDS",
+      "slug": "sbom-formats-cyclonedx-spdx-and-vex",
+      "name": "SBOM Specifications: CycloneDX, SPDX, and VEX",
+      "parentSlug": "software-supply-chain-and-sca-security",
+      "shortDescription": "Machine-readable dependency inventory formats (`CycloneDX`, `SPDX`) paired cleanly with Vulnerability Exploitability eXchange (`VEX`) impact triage.",
+      "secondaryDomainSlugs": ["governance-risk-and-compliance"],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 30,
+      "aliases": [{ "alias": "CycloneDX and SPDX", "aliasType": "common_term" }],
+      "revision": {
+        "title": "SBOM Specifications: CycloneDX, SPDX, and VEX",
+        "summary": "SBOMs record exact PURL identifiers and dependency trees cleanly; VEX documents communicate when reported transitive CVEs are genuinely unreachable.",
+        "bodyMarkdown": "Package URLs (`pkg:npm/zod@4.0.0`) enable fast cross-ecosystem lookup during outbreaks like Log4Shell (`CVE-2021-44228`). Generating signed SBOMs directly inside CI build jobs plus **VEX (`not_affected` / `affected`)** cuts downstream security questionnaire noise cleanly.",
+        "learningObjectives": [
+          "Compare CycloneDX security-first SBOM schemas vs SPDX licensing/provenance specs.",
+          "Issue traceable VEX justifications distinguishing dead code paths from vulnerable runtime configurations."
+        ],
+        "sections": [
+          {
+            "id": "purl-std",
+            "heading": "Canonical PURL Identification",
+            "bodyMarkdown": "Package URLs (`pkg:<type>/<namespace>/<name>@<version>`) replace brittle fuzzy CPE matching cleanly across npm, PyPI, Cargo, and OCI.",
+            "order": 0
+          },
+          {
+            "id": "vex-triage",
+            "heading": "Stopping Alert Fatigue With VEX",
+            "bodyMarkdown": "Vendors publish signed VEX statements explaining why a vulnerable parser isn't compiled/called inside shipped binaries.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:APP:SLSA-SIGSTORE",
+      "slug": "slsa-provenance-and-sigstore-signing",
+      "name": "SLSA Build Provenance and Sigstore Verification",
+      "parentSlug": "software-supply-chain-and-sca-security",
+      "shortDescription": "Guaranteeing build integrity against tampered artifacts via isolated ephemeral builders, signed provenance attestations, Rekor logs, and Fulcio OIDC.",
+      "secondaryDomainSlugs": [
+        "cloud-and-container-security",
+        "cryptography-and-post-quantum-cryptography"
+      ],
+      "difficulty": "advanced",
+      "estimatedMinutes": 35,
+      "aliases": [{ "alias": "Sigstore", "aliasType": "common_term" }],
+      "revision": {
+        "title": "SLSA Build Provenance and Sigstore Verification",
+        "summary": "SLSA Build Levels 1–3 enforce tamper-resistant isolated build workers producing signed provenance verified against transparent Rekor logs.",
+        "bodyMarkdown": "Even if a developer's laptop compiles malicious code or hijacks CI credentials, **SLSA Level 3** prevents build script tampering across runs cleanly using isolated hosted runners signing immutable digest-to-source provenance via OIDC (`Fulcio` + append-only `Rekor`).",
+        "learningObjectives": [
+          "Compare SLSA Build Levels 1, 2, and 3 provenance guarantees cleanly.",
+          "Explain how Sigstore replaces fragile manually-rotated PGP release keys cleanly with ephemeral OIDC signing."
+        ],
+        "sections": [
+          {
+            "id": "isolated-builders",
+            "heading": "Heremetic & Non-Falsifiable Builders",
+            "bodyMarkdown": "Provenance must be emitted cleanly by trusted CI control planes (`GitHub hosted builders`), never generated arbitrarily inside user-controlled build scripts.",
+            "order": 0
+          },
+          {
+            "id": "rekor-log",
+            "heading": "Transparency Log Auditing",
+            "bodyMarkdown": "Every Fulcio short-lived code signature embeds timestamped entries cleanly into Rekor's Merkle tree so rogue signing leaves permanent public evidence.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:APP:ZIP-SLIP-ARCHIVES",
+      "slug": "archive-extraction-and-compression-bomb-defenses",
+      "name": "Zip Bombs, Symlink Extraction, and Safe Archive Unpacking",
+      "parentSlug": "path-traversal-and-canonical-filesystem-bounds",
+      "shortDescription": "Bounding decompressed byte quotas (decompression bombs), rejecting symlinks/special files, and enforcing canonical path checks across tar/zip.",
+      "secondaryDomainSlugs": ["web-and-api-security"],
+      "difficulty": "beginner",
+      "estimatedMinutes": 25,
+      "aliases": [{ "alias": "Compression Bomb", "aliasType": "common_term" }],
+      "revision": {
+        "title": "Zip Bombs, Symlink Extraction, and Safe Archive Unpacking",
+        "summary": "Tiny megabyte `.zip`/`.tar.gz` archives can expand to gigabytes (`42.zip`) or extract arbitrary symlinks unless decompression enforces hard byte/count limits.",
+        "bodyMarkdown": "Always check *actual streamed uncompressed bytes read* (never trust the unverified `uncompressedSize` integer header stored inside zip records!), cap total entry count cleanly, prohibit symlinks/FIFOs/device nodes, and canonicalize every destination path relative to the staging root.",
+        "learningObjectives": [
+          "Defend compression unpackers cleanly against forged zip size headers.",
+          "Reject `../` paths and symlink extraction entries cleanly prior to creating output files."
+        ],
+        "sections": [
+          {
+            "id": "stream-cap",
+            "heading": "Counting Streamed Decompressed Bytes",
+            "bodyMarkdown": "Attackers forge archive headers claiming a 1KB payload while expanding to 10GB cleanly during `zlib` inflation; count decompressed output bytes live in stream loops.",
+            "order": 0
+          },
+          {
+            "id": "no-symlinks",
+            "heading": "Blocking Tar Symlink Chaining",
+            "bodyMarkdown": "A tar entry mapping `./sub` -> `/etc` followed cleanly by `./sub/cron.d/evil` writes outside extraction dirs even if `..` never appears in strings.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:APP:ASAN-UBSAN-SANITIZERS",
+      "slug": "runtime-memory-sanitizers-asan-ubsan-msan",
+      "name": "Compiler Sanitizers: ASan, UBSan, MSan, and TSan",
+      "parentSlug": "spatial-and-temporal-memory-safety",
+      "shortDescription": "Compile-time instrumentation tools detecting buffer overflows, use-after-free, undefined integer overflows, uninitialized reads, and data races during CI.",
+      "secondaryDomainSlugs": ["programming-and-software-engineering"],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 35,
+      "aliases": [{ "alias": "ASan and UBSan", "aliasType": "common_term" }],
+      "revision": {
+        "title": "Compiler Sanitizers: ASan, UBSan, MSan, and TSan",
+        "summary": "Sanitizers turn silent C/C++ memory corruption and undefined behavior cleanly into deterministic, symbolicated test failures during CI and fuzzing.",
+        "bodyMarkdown": "Deploying `-fsanitize=address,undefined` catches out-of-bounds heap/stack/global access and dangling UAF pointers with crisp allocation/free backtraces (`AddressSanitizer`), while **ThreadSanitizer (`TSan`)** spots unsynchronized concurrent mutations and **MemorySanitizer (`MSan`)** detects reads of uninitialized stack/heap bytes.",
+        "learningObjectives": [
+          "Enable `ASan` and `UBSan` cleanly across C/C++ test and fuzz CI jobs.",
+          "Explain why ASan catches development bugs without serving safely as an unhardened production sandbox."
+        ],
+        "sections": [
+          {
+            "id": "shadow-mem",
+            "heading": "ASan Shadow Memory & Redzones",
+            "bodyMarkdown": "ASan maps 1 shadow byte per 8 application bytes, poisoning redzones around stack frames, heap chunks, and quarantined freed blocks.",
+            "order": 0
+          },
+          {
+            "id": "prod-caveat",
+            "heading": "Do Not Ship ASan Binaries in Production",
+            "bodyMarkdown": "ASan increases memory footprint significantly and weakens runtime security hooks; ship production builds hardened with FORTIFY/Safe-Allocators/CFI while keeping Sanitizers in CI/fuzzing.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:APP:RUST-FFI-SAFETY",
+      "slug": "memory-safe-languages-and-unsafe-ffi-auditing",
+      "name": "Memory-Safe Languages (`Rust`/`Go`) and Unsafe FFI Boundaries",
+      "parentSlug": "spatial-and-temporal-memory-safety",
+      "shortDescription": "Eliminating spatial/temporal bugs via ownership/borrowing or GC while rigorously bounding `unsafe` FFI bridges to legacy C libraries.",
+      "secondaryDomainSlugs": ["programming-and-software-engineering"],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 35,
+      "aliases": [{ "alias": "FFI Security", "aliasType": "common_term" }],
+      "revision": {
+        "title": "Memory-Safe Languages (`Rust`/`Go`) and Unsafe FFI Boundaries",
+        "summary": "Adopting Rust/Go removes entire bug classes cleanly—except wherever explicit `unsafe {}`, CGo, or JNI boundaries cross unverified C/C++ pointers.",
+        "bodyMarkdown": "Gradually rewriting untrusted parser modules (DNS, TLS, image/media decoding, HTTP/2) in memory-safe languages delivers dramatic CVE reductions. When interoperating over FFI (`extern \"C\"`, CGo, WebAssembly C modules), treat raw pointer length conversion, `NULL` checks, string null-termination, and lifetime pinning with explicit formal assertions.",
+        "learningObjectives": [
+          "Target memory-safe migrations strategically toward externally-reachable untrusted input parsers.",
+          "Review `unsafe` / FFI boundary modules cleanly for lifetime, alignment, and null-pointer invariants."
+        ],
+        "sections": [
+          {
+            "id": "borrow-checker",
+            "heading": "Compile-Time Ownership Guarantees",
+            "bodyMarkdown": "Rust prevents data races and Use-After-Free at compile time cleanly by forbidding aliased mutable borrows (`&mut T`).",
+            "order": 0
+          },
+          {
+            "id": "sandbox-c-libs",
+            "heading": "Sandboxing Legacy C Libraries (RLBox / Wasm)",
+            "bodyMarkdown": "Firefox's RLBox compiles legacy C decoders safely into WebAssembly C modules so memory bugs stay confined cleanly without host memory impact.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:APP:ENVELOPE-KMS",
+      "slug": "envelope-encryption-dek-and-kek-architecture",
+      "name": "Envelope Encryption (DEK/KEK) and KMS Integration",
+      "parentSlug": "application-secrets-management-and-rotation",
+      "shortDescription": "Encrypting application payloads locally with unique per-record Data Encryption Keys wrapped cleanly under remote HSM/KMS Key Encryption Keys.",
+      "secondaryDomainSlugs": [
+        "cryptography-and-post-quantum-cryptography",
+        "cloud-and-container-security"
+      ],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 35,
+      "aliases": [{ "alias": "Envelope Encryption", "aliasType": "common_term" }],
+      "revision": {
+        "title": "Envelope Encryption (DEK/KEK) and KMS Integration",
+        "summary": "Envelope encryption scales effortlessly cleanly without streaming multi-megabyte data to HSM APIs, binding ciphertext context safely via KMS Encryption Context AAD.",
+        "bodyMarkdown": "Generating a random 256-bit **DEK** locally per record/file, encrypting data with AES-GCM/XChaCha20-Poly1305 locally, and asking Cloud KMS (`GenerateDataKey`) to wrap ONLY that 32-byte DEK using an HSM-backed **KEK** prevents KMS rate-limit bottlenecks while letting administrators rotate master KEKs transparently.\n\nAlways supply **Encryption Context (AAD)** such as `{\"tenant_id\": \"...\"}` cleanly to neutralize ciphertext swapping across records!",
+        "learningObjectives": [
+          "Explain the performance and blast-radius advantages of DEK/KEK envelope encryption.",
+          "Bind non-secret record/tenant identifiers cleanly into KMS Encryption Context AAD."
+        ],
+        "sections": [
+          {
+            "id": "aad-context",
+            "heading": "Stopping Confused-Deputy Ciphertext Swaps",
+            "bodyMarkdown": "Without AAD binding (`tenant_id` / `record_id`), an attacker with write access to Row A can copy Row B's encrypted blob and force decryption silently cleanly under their context.",
+            "order": 0
+          },
+          {
+            "id": "dek-zeroing",
+            "heading": "Bounded Ephemeral DEK Caching",
+            "bodyMarkdown": "Zero ephemeral plaintext DEKs immediately after use or restrict KMS data-key caches carefully by age and encryption-count caps.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:APP:KEY-ROTATION",
+      "slug": "zero-downtime-key-and-secret-rotation-patterns",
+      "name": "Zero-Downtime Secret and Signing Key Rotation",
+      "parentSlug": "application-secrets-management-and-rotation",
+      "shortDescription": "Multi-version secret keysets (`kid` / active+previous ring arrays), grace-period verification windows, and instant emergency compromised-key revocation.",
+      "secondaryDomainSlugs": ["cloud-and-container-security"],
+      "difficulty": "beginner",
+      "estimatedMinutes": 30,
+      "aliases": [{ "alias": "Key Rotation Patterns", "aliasType": "common_term" }],
+      "revision": {
+        "title": "Zero-Downtime Secret and Signing Key Rotation",
+        "summary": "Safe rotation publishes new keys into an array (`verify_keys: [new, old]`) first, switches `sign_key: new`, and drops `old` strictly after session TTL elapses.",
+        "bodyMarkdown": "Rotating a live cookie secret or JWKS RSA key with single-slot strings invalidates every active user session instantaneously—discouraging teams from ever rotating! Supporting an ordered **active signing key ID (`kid`) plus gracefully retained previous verification keys** enables routine automated rotation cleanly without disruption.",
+        "learningObjectives": [
+          "Execute safe multi-stage signing key rotation without invalidating legitimate in-flight sessions.",
+          "Include emergency instant `kid` eviction paths cleanly in case of private-key compromise."
+        ],
+        "sections": [
+          {
+            "id": "four-step",
+            "heading": "Expand -> Switch -> Drain -> Drop Rotation",
+            "bodyMarkdown": "Always distribute the new verifier first across distributed nodes cleanly before cutting over any signer.",
+            "order": 0
+          },
+          {
+            "id": "incident-purge",
+            "heading": "Immediate Emergency Compromise Bypass",
+            "bodyMarkdown": "Provide a kill-switch removing leaked `kid` entries instantly without waiting for normal TTL expiration.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:APP:SPIFFE-MTLS",
+      "slug": "workload-identity-spiffe-spire-and-mtls",
+      "name": "Workload Identity, SPIFFE/SPIRE, and Service-to-Service mTLS",
+      "parentSlug": "grpc-protobuf-and-microservice-security",
+      "shortDescription": "Issuing short-lived cryptographic X.509/JWT workload SVIDs dynamically (`spiffe://domain/ns/service`) cleanly without static service passwords.",
+      "secondaryDomainSlugs": ["identity-and-access-security", "cloud-and-container-security"],
+      "difficulty": "advanced",
+      "estimatedMinutes": 35,
+      "aliases": [
+        { "alias": "SPIFFE", "aliasType": "acronym" },
+        { "alias": "SPIRE", "aliasType": "acronym" }
+      ],
+      "revision": {
+        "title": "Workload Identity, SPIFFE/SPIRE, and Service-to-Service mTLS",
+        "summary": "SPIFFE assigns every microservice an attested cryptographic identity URI inside auto-rotated X.509 SVIDs enabling zero-trust mTLS across heterogeneous clouds.",
+        "bodyMarkdown": "Hardcoded API keys and IP allowlists fail cleanly across dynamic auto-scaled containers. **SPIRE** attests host kernel/Kubernetes pod properties directly and mints ephemeral short-TTL X.509 SVIDs (`spiffe://prod.example/ns/payments/sa/checkout`) rotated automatically every few minutes cleanly over local Unix Workload APIs.",
+        "learningObjectives": [
+          "Explain how node + workload attestation replaces shared static microservices API secrets.",
+          "Authorize RPC endpoints based cleanly on verified SAN SPIFFE URIs."
+        ],
+        "sections": [
+          {
+            "id": "node-workload-attest",
+            "heading": "Dual Node + Workload Attestation",
+            "bodyMarkdown": "SPIRE verifies cloud/TPM node identity first, then checks cgroup/UID/Kubernetes pod selectors before handing SVID certs to a container.",
+            "order": 0
+          },
+          {
+            "id": "user-plus-workload",
+            "heading": "Workload Identity != User Identity",
+            "bodyMarkdown": "mTLS proves *which service* called (`billing -> ledger`); always transmit end-user authorization tokens separately so confused-deputy services cannot elevate user privileges cleanly.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:APP:MESSAGE-QUEUES",
+      "slug": "async-message-queues-kafka-sqs-and-idempotency",
+      "name": "Async Message Brokers, Schema Validation, and Idempotency",
+      "parentSlug": "webhooks-hmac-signatures-and-replay-protection",
+      "shortDescription": "Preventing poison-pill queue DoS, validating Kafka/RabbitMQ schemas cleanly, authenticating broker ACLs, and enforcing deduplicating idempotency keys.",
+      "secondaryDomainSlugs": [
+        "cloud-and-container-security",
+        "programming-and-software-engineering"
+      ],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 35,
+      "aliases": [{ "alias": "Queue Security", "aliasType": "common_term" }],
+      "revision": {
+        "title": "Async Message Brokers, Schema Validation, and Idempotency",
+        "summary": "Distributed queues decouple producers from consumers cleanly yet invite poison-pill retry loops, unauthorized topic publishes, and duplicate execution races.",
+        "bodyMarkdown": "If a producer slips an unparsed malformed event into Kafka or SQS that crashes consumers cleanly before committing offset/ACK, the message triggers an infinite restart loop (**poison-pill DoS**)! Validate producer schemas strictly (`Protobuf/Avro/Zod`), route fatal parse failures cleanly to Dead-Letter Queues (`DLQ`) after capped retries, and enforce idempotency keys cleanly.",
+        "learningObjectives": [
+          "Prevent infinite poison-pill crash loops using strict schema rejection + bounded Dead-Letter Queues.",
+          "Design atomic idempotency keys preventing double-processing during at-least-once broker delivery."
+        ],
+        "sections": [
+          {
+            "id": "topic-acls",
+            "heading": "Least-Privilege Topic ACLs & TLS",
+            "bodyMarkdown": "Restrict worker credentials so read-only consumers cannot publish forged privileged commands onto administrative event topics cleanly.",
+            "order": 0
+          },
+          {
+            "id": "idempotency",
+            "heading": "Atomic Idempotency Constraints",
+            "bodyMarkdown": "Track processed `event_id` keys inside unique DB constraints within the exact same database transaction performing business side-effects.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:APP:DOMPURIFY-DOM",
+      "slug": "strict-dompurify-and-trusted-types",
+      "name": "Allowlist HTML Sanitization and W3C Trusted Types",
+      "parentSlug": "rich-text-sanitization-and-svg-safety",
+      "shortDescription": "Mitigating DOM XSS structurally across rich-text editors by combining DOMPurify with browser-enforced `Trusted Types` CSP.",
+      "secondaryDomainSlugs": ["web-and-api-security"],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 30,
+      "aliases": [{ "alias": "Trusted Types", "aliasType": "common_term" }],
+      "revision": {
+        "title": "Allowlist HTML Sanitization and W3C Trusted Types",
+        "summary": "W3C Trusted Types enforces at browser runtime that dangerous DOM injection sinks (`innerHTML`, `eval`, `document.write`) reject raw un-typed strings completely.",
+        "bodyMarkdown": "Deploying **`require-trusted-types-for 'script'`** via CSP shifts DOM XSS defense from brittle code audits onto strict browser runtime type enforcement! Applications route all unavoidable HTML insertion strictly through one audited `TrustedTypes` policy calling `DOMPurify.sanitize()`.",
+        "learningObjectives": [
+          "Configure `require-trusted-types-for 'script'` CSP policies cleanly alongside React/TypeScript.",
+          "Avoid unsafe `DOMPurify` options like allowing arbitrary `style`/`data-*`/`iframe` or mutation gadgets."
+        ],
+        "sections": [
+          {
+            "id": "tt-sinks",
+            "heading": "Guarding Legacy `innerHTML` Sinks",
+            "bodyMarkdown": "Browser DevTools rejects plain string assignments into `el.innerHTML` natively whenever Trusted Types CSP is active.",
+            "order": 0
+          },
+          {
+            "id": "clobbering",
+            "heading": "Stopping DOM Clobbering Over Globals",
+            "bodyMarkdown": "Strip or namespace untrusted `id` and `name` attributes inside sanitized HTML (`SANITIZE_DOM: true`) so attackers cannot shadow `window.config` cleanly via `<form id=config>`.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:APP:PDF-OFFICE-GEN",
+      "slug": "server-side-pdf-and-document-generation-risks",
+      "name": "Server-Side PDF/HTML Rendering and Formula Injection",
+      "parentSlug": "rich-text-sanitization-and-svg-safety",
+      "shortDescription": "Neutralizing SSRF/LFI inside headless Chromium/wkhtmltopdf PDF exporters alongside CSV Excel formula injection (`=`, `+`, `-`, `@`).",
+      "secondaryDomainSlugs": ["web-and-api-security"],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 30,
+      "aliases": [{ "alias": "CSV Formula Injection", "aliasType": "common_term" }],
+      "revision": {
+        "title": "Server-Side PDF/HTML Rendering and Formula Injection",
+        "summary": "Headless browser PDF generators execute embedded HTML tags inside privileged backend VPCs (SSRF/local file reads), while unescaped CSV cells trigger Excel formula payloads.",
+        "bodyMarkdown": "Passing raw user HTML into server-side PDF renderers (`Puppeteer`, `wkhtmltopdf`, `WeasyPrint`) converts trivial HTML `<iframe src=http://169.254.169.254/>` or `<script>` payloads directly into server-side cloud credential exfiltration or `/etc/passwd` disclosure! Meanwhile, CSV exports starting with `=`, `+`, `-`, `@`, `\\t`, or `\\r` must neutralize formula evaluation cleanly on export.",
+        "learningObjectives": [
+          "Isolate HTML-to-PDF renderers strictly inside egress-blocked sandboxed workers after sanitizing HTML.",
+          "Prevent spreadsheet formula injection cleanly in CSV/XLSX data exports."
+        ],
+        "sections": [
+          {
+            "id": "headless-ssrf",
+            "heading": "Sandboxing Server HTML Renderers",
+            "bodyMarkdown": "Disable `file://` fetches, strip `<iframe>/<script>`, lock headless Chromium inside egress-isolated network namespaces.",
+            "order": 0
+          },
+          {
+            "id": "csv-prefix",
+            "heading": "Escaping CSV Formula Metacharacters",
+            "bodyMarkdown": "Prefix leading `=`, `+`, `-`, `@`, tab, or carriage-return characters defensively or emit explicit native XLSX string cells.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:APP:RLS-POLICY-DESIGN",
+      "slug": "postgresql-rls-patterns-and-pitfalls",
+      "name": "PostgreSQL Row-Level Security Patterns and Pitfalls",
+      "parentSlug": "multi-tenant-isolation-and-rls-architecture",
+      "shortDescription": "Designing `USING` vs `WITH CHECK`, avoiding infinite-recursion policy lookups cleanly via `SECURITY DEFINER`, and enforcing `FORCE ROW LEVEL SECURITY`.",
+      "secondaryDomainSlugs": ["cloud-and-container-security"],
+      "difficulty": "advanced",
+      "estimatedMinutes": 35,
+      "aliases": [{ "alias": "Postgres RLS", "aliasType": "common_term" }],
+      "revision": {
+        "title": "PostgreSQL Row-Level Security Patterns and Pitfalls",
+        "summary": "PostgreSQL RLS is powerful yet subtle—recursive helper policies cause stack faults, omitting `WITH CHECK` allows tenant hijacks on `UPDATE`, and missing indexes degrade scans.",
+        "bodyMarkdown": "By default, enabling `ENABLE ROW LEVEL SECURITY` alone denies ALL non-owner queries cleanly until explicit policies allow access. Always provide both `USING` (read/target row visibility) AND `WITH CHECK` (new inserted/updated column invariant checks!), index policy columns cleanly (`(SELECT auth.uid())` scalar initPlan wrapper!), and audit `SECURITY DEFINER` helpers strictly (`SET search_path = ''`).",
+        "learningObjectives": [
+          "Write high-performance RLS policies avoiding per-row `auth.uid()` function re-evaluation overhead.",
+          "Verify negative cross-tenant isolation systematically via pgTAP role/JWT switching."
+        ],
+        "sections": [
+          {
+            "id": "with-check",
+            "heading": "Why `USING` Alone Is Dangerous on UPDATE",
+            "bodyMarkdown": "Without `WITH CHECK`, a caller updating their own row could rewrite `owner_id` to point cleanly into another tenant's workspace!",
+            "order": 0
+          },
+          {
+            "id": "pgtap-isolation",
+            "heading": "Automated pgTAP Boundary Verification",
+            "bodyMarkdown": "Every RLS policy demands explicit positive AND negative multi-role tests executed against clean PostgreSQL instances.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:APP:CONCURRENCY-RACE",
+      "slug": "business-logic-race-conditions-and-limit-overruns",
+      "name": "Web Race Conditions and Limit-Overrun Exploitation",
+      "parentSlug": "multi-tenant-isolation-and-rls-architecture",
+      "shortDescription": "Single-packet HTTP/2 race attacks exploiting read-check-modify timing windows on coupon redemptions, withdrawals, and quota counters.",
+      "secondaryDomainSlugs": ["web-and-api-security", "computer-science-fundamentals"],
+      "difficulty": "advanced",
+      "estimatedMinutes": 35,
+      "aliases": [{ "alias": "Limit Overrun Races", "aliasType": "common_term" }],
+      "revision": {
+        "title": "Web Race Conditions and Limit-Overrun Exploitation",
+        "summary": "Check-then-act handler sequences fail under concurrent HTTP/2 single-packet arrival unless enforced atomically inside database constraints or serializable locks.",
+        "bodyMarkdown": "Reading `balance >= amount` in app code cleanly before issuing `UPDATE balance = balance - amount` permits ten concurrent requests packed into one TCP packet (`PortSwigger single-packet attack`) all to pass validation simultaneously! Enforce invariants **atomically inside single SQL statements** (`UPDATE ... WHERE balance >= $1 RETURNING *` + `CHECK (balance >= 0)`) or unique constraints.",
+        "learningObjectives": [
+          "Spot non-atomic check-then-act database races cleanly in billing, invite, and coupon APIs.",
+          "Eliminate financial/quota race conditions using atomic conditional SQL updates and DB constraints."
+        ],
+        "sections": [
+          {
+            "id": "single-packet",
+            "heading": "Single-Packet Concurrency Precision",
+            "bodyMarkdown": "HTTP/2 frame batching eliminates internet jitter completely, synchronizing 20+ server handlers within microseconds.",
+            "order": 0
+          },
+          {
+            "id": "db-constraints",
+            "heading": "Atomic DB Guardrails Over App Locks",
+            "bodyMarkdown": "Database `CHECK` constraints, `SELECT ... FOR UPDATE`, or conditional `UPDATE ... WHERE` remain reliable across multi-container deployments.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    }
+  ]
+}

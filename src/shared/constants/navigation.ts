@@ -1,0 +1,176 @@
+import {
+  BookOpen,
+  Compass,
+  FolderKanban,
+  GraduationCap,
+  LayoutDashboard,
+  LogIn,
+  Search,
+  ShieldCheck,
+  Wrench,
+} from "lucide-react";
+import type { NavItemConfig } from "@/shared/types/navigation";
+
+export const ROUTES = {
+  HOME: "/",
+  EXPLORE: "/explore",
+  DOMAIN_PATTERN: "/domains/:domainSlug",
+  DOMAIN_DETAIL: (domainSlug: string) => `/domains/${domainSlug}`,
+  CONCEPT_PATTERN: "/concepts/:conceptSlug",
+  CONCEPT_DETAIL: (conceptSlug: string) => `/concepts/${conceptSlug}`,
+  SEARCH: "/search",
+  RESOURCES: "/resources",
+  RESOURCE_PATTERN: "/resources/:resourceSlug",
+  RESOURCE_DETAIL: (resourceSlug: string) => `/resources/${resourceSlug}`,
+  TOOLS: "/tools",
+  TOOL_UTILITY_PATTERN: "/tools/utilities/:utilitySlug",
+  TOOL_UTILITY_DETAIL: (utilitySlug: string) => `/tools/utilities/${utilitySlug}`,
+  TOOL_DIRECTORY_PATTERN: "/tools/directory/:toolSlug",
+  TOOL_DIRECTORY_DETAIL: (toolSlug: string) => `/tools/directory/${toolSlug}`,
+  LEARNING: "/learning",
+  LEARNING_PLANS: "/learning/plans",
+  LEARNING_PLAN_PATTERN: "/learning/plans/:planId",
+  LEARNING_PLAN_DETAIL: (planId: string) => `/learning/plans/${planId}`,
+  LEARNING_SESSIONS: "/learning/sessions",
+  LEARNING_GOALS: "/learning/goals",
+  LEARNING_NOTES: "/learning/notes",
+  LEARNING_BOOKMARKS: "/learning/bookmarks",
+  LOGIN: "/login",
+  REGISTER: "/register",
+  FORGOT_PASSWORD: "/forgot-password",
+  RESET_PASSWORD: "/reset-password",
+  OFFLINE: "/offline",
+  ADMIN: "/admin",
+} as const;
+
+export const AUTH_ROUTE_TITLES: Record<string, string> = {
+  [ROUTES.REGISTER]: "Create Account",
+  [ROUTES.FORGOT_PASSWORD]: "Forgot Password",
+  [ROUTES.RESET_PASSWORD]: "Reset Password",
+};
+
+export type AppRoutePath = (typeof ROUTES)[keyof typeof ROUTES];
+
+export const NAV_ITEMS: readonly NavItemConfig[] = [
+  {
+    id: "overview",
+    label: "Overview",
+    path: ROUTES.HOME,
+    section: "platform",
+    description: "Platform foundation status, module boundaries, and navigation entry points.",
+    plannedPhase: "Phase 4.1",
+    stage: "foundation",
+    icon: LayoutDashboard,
+  },
+  {
+    id: "explore",
+    label: "Explore",
+    path: ROUTES.EXPLORE,
+    section: "platform",
+    description: "Recursive cybersecurity & technology domains, concepts, and prerequisites.",
+    plannedPhase: "Phase 4.3",
+    stage: "foundation",
+    icon: Compass,
+  },
+  {
+    id: "search",
+    label: "Search",
+    path: ROUTES.SEARCH,
+    section: "platform",
+    description:
+      "Full-text and trigram discovery across domains, concepts, aliases, and verified resources.",
+    plannedPhase: "Phase 4.5",
+    stage: "foundation",
+    icon: Search,
+  },
+  {
+    id: "resources",
+    label: "Resources",
+    path: ROUTES.RESOURCES,
+    section: "platform",
+    description: "Verified documentation, papers, courses, labs, and external references.",
+    plannedPhase: "Phase 4.4",
+    stage: "foundation",
+    icon: BookOpen,
+  },
+  {
+    id: "tools",
+    label: "Toolkit",
+    path: ROUTES.TOOLS,
+    section: "platform",
+    description: "Browser-local cybersecurity utilities and curated external tool directory.",
+    plannedPhase: "Phase 9",
+    stage: "foundation",
+    icon: Wrench,
+  },
+  {
+    id: "learning",
+    label: "Learning",
+    path: ROUTES.LEARNING,
+    section: "platform",
+    description: "Study plans, weekly/monthly targets, session logs, notes, and forecasts.",
+    plannedPhase: "Phase 4.6",
+    stage: "foundation",
+    icon: GraduationCap,
+  },
+  {
+    id: "login",
+    label: "Sign In",
+    path: ROUTES.LOGIN,
+    section: "governance",
+    description: "Supabase email/password authentication and session management.",
+    plannedPhase: "Phase 4.2",
+    stage: "foundation",
+    icon: LogIn,
+  },
+  {
+    id: "admin",
+    label: "Admin",
+    path: ROUTES.ADMIN,
+    section: "governance",
+    description: "Domains, recursive concepts, revision reviews, rollbacks, and audit logs.",
+    plannedPhase: "Phase 4.3",
+    stage: "foundation",
+    icon: ShieldCheck,
+  },
+] as const;
+
+export const PLATFORM_MODULES = [
+  { name: "auth", phase: "4.2", summary: "Authentication, session state, and user profile." },
+  {
+    name: "knowledge",
+    phase: "4.3",
+    summary: "Domains, recursive concept tree, and relationships.",
+  },
+  { name: "content", phase: "4.3", summary: "Immutable revisions, diffs, and human publication." },
+  { name: "resources", phase: "4.4", summary: "Canonical resources, metadata, and verification." },
+  {
+    name: "ingestion",
+    phase: "Phase 8",
+    summary: "Validated JSON/CSV/URL/AI-compatible imports, provenance, and duplicate review.",
+  },
+  {
+    name: "search",
+    phase: "4.5",
+    summary: "SearchProvider abstraction and PostgreSQL FTS + pg_trgm.",
+  },
+  { name: "learning", phase: "4.6", summary: "Plans, targets, sessions, notes, and forecasting." },
+  {
+    name: "toolkit",
+    phase: "Phase 9",
+    summary: "20 browser-local security utilities and 26 curated external tool references.",
+  },
+  {
+    name: "ai",
+    phase: "Phase 10 (Deferred)",
+    summary: "Optional AIProvider adapters with draft-only outputs (deferred).",
+  },
+  {
+    name: "offline",
+    phase: "Phase 11",
+    summary: "PWA shell, Service Worker, and IndexedDB selective offline knowledge library.",
+  },
+  { name: "admin", phase: "4.2+", summary: "Role administration, review queues, and audit logs." },
+] as const;
+
+export const MODULE_STATUS_ICON = FolderKanban;

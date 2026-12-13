@@ -1,0 +1,2054 @@
+{
+  "domainSlug": "wireless-and-rf-security",
+  "wave": "m12.3",
+  "concepts": [
+    {
+      "canonicalId": "CNX:RF:RF-FUNDAMENTALS-SDR",
+      "slug": "rf-spectrum-modulation-and-software-defined-radio-fundamentals",
+      "name": "RF Spectrum Physics, Digital Modulation (`ASK`/`FSK`/`QAM`/`OFDM`), & SDR",
+      "parentSlug": null,
+      "shortDescription": "IQ quadrature sampling, Nyquist bandwidth, link budgets, superheterodyne frontends, and inspecting/replaying physical RF signals with SDR (`HackRF`, `USRP`, `RTL-SDR`).",
+      "secondaryDomainSlugs": [
+        "electronics-and-electrical-engineering",
+        "networking-and-network-security"
+      ],
+      "difficulty": "beginner",
+      "estimatedMinutes": 35,
+      "aliases": [
+        {
+          "alias": "SDR & RF Modulation",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "RF Spectrum Physics, Digital Modulation (`ASK`/`FSK`/`QAM`/`OFDM`), & SDR",
+        "summary": "Quadrature In-phase/Quadrature (`I/Q`) RF sampling unlocks amplitude, frequency, and phase modulation decoding dynamically across GNU Radio and SDR hardware.",
+        "bodyMarkdown": "Radio security starts cleanly at the physical baseband: Software-Defined Radios (`RTL-SDR`, `HackRF One`, `BladeRF`, `Ettus USRP`) mix RF carriers directly onto synchronized In-phase (`I`) and Quadrature (`Q`) channels, letting analysts visualize constellations (`OOK`/`ASK`, `2-FSK`, `PSK`, `OFDM`), extract symbol timings inside `GNU Radio` / `Inspectrum` / `URH`, and verify whether protocols use static codes or robust cryptography.",
+        "learningObjectives": [
+          "Explain complex `I/Q` sampling and why quadrature representation preserves carrier phase and frequency asymmetry.",
+          "Decode simple Sub-1GHz `OOK`/`FSK` keyfob or telemetry packets inside `Inspectrum` and `GNU Radio` flowgraphs safely."
+        ],
+        "sections": [
+          {
+            "id": "sec-legal",
+            "heading": "Licensed Spectrum & Faraday Hygiene",
+            "bodyMarkdown": "Active RF transmission tests MUST execute exclusively inside shielded RF bags/Faraday cages or authorized ISM test bands cleanly within legal EIRP caps.",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Quadrature In-phase/Quadrature (`I/Q`) RF sampling unlocks amplitude, frequency, and phase modulation decoding dynamically across GNU Radio and SDR hardware.\n\n**Key engineering focus areas for RF Spectrum Physics, Digital Modulation (`ASK`/`FSK`/`QAM`/`OFDM`), & SDR:**\n- Explain complex `I/Q` sampling and why quadrature representation preserves carrier phase and frequency asymmetry.\n- Decode simple Sub-1GHz `OOK`/`FSK` keyfob or telemetry packets inside `Inspectrum` and `GNU Radio` flowgraphs safely.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:RF:WIFI-80211-WPA3",
+      "slug": "wi-fi-ieee-802-11-security-wpa2-pmkid-wpa3-sae-and-8021x",
+      "name": "Wi-Fi Security (`802.11`): WPA2-PSK/PMKID, `WPA3-SAE` Dragonfly, & `802.1X`",
+      "parentSlug": null,
+      "shortDescription": "4-Way EAPOL handshakes, PMKID caching, Dragonblood timing leaks vs patched `WPA3-SAE` H2E, Protected Management Frames (`802.11w`), and EAP-TLS.",
+      "secondaryDomainSlugs": ["networking-and-network-security", "identity-and-access-security"],
+      "difficulty": "beginner",
+      "estimatedMinutes": 40,
+      "aliases": [
+        {
+          "alias": "Wi-Fi WPA2 / WPA3 Security",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "Wi-Fi Security (`802.11`): WPA2-PSK/PMKID, `WPA3-SAE` Dragonfly, & `802.1X`",
+        "summary": "WPA3 Simultaneous Authentication of Equals (`SAE`) replaces offline dictionary-crackable WPA2 4-way handshakes with forward-secret Dragonfly PAKE and mandatory PMF.",
+        "bodyMarkdown": "Classic `WPA2-PSK` derives Pairwise Master Keys via static PBKDF2-HMAC-SHA1 (`4096` passes), letting passive observers capture a single 4-Way Handshake or `PMKID` frame cleanly for fast offline GPU dictionary cracking! Modern `WPA3-Personal` mandates `SAE` (`Simultaneous Authentication of Equals` using `Hash-to-Element` constant-time PAKE defeating `Dragonblood` timing leaks) plus Protected Management Frames (`802.11w PMF`) stopping spoofed deauthentication storms, while `WPA3-Enterprise` requires strict `EAP-TLS` server-certificate pinning.",
+        "learningObjectives": [
+          "Trace exact `ANonce`, `SNonce`, and `MIC` computations in the 4-Way EAPOL handshake vs offline cracking limits.",
+          "Configure `WPA3-SAE` (Hash-to-Element) + `802.11w PMF` or `EAP-TLS` with locked RADIUS CA pinning on enterprise WLANs."
+        ],
+        "sections": [
+          {
+            "id": "sec-frag",
+            "heading": "802.11 Framing Pitfalls (FragAttacks)",
+            "bodyMarkdown": "Unauthenticated A-MSDU aggregation flags and per-fragment mixed keys (`FragAttacks`) highlight why firmware patching matters even under WPA3.",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "WPA3 Simultaneous Authentication of Equals (`SAE`) replaces offline dictionary-crackable WPA2 4-way handshakes with forward-secret Dragonfly PAKE and mandatory PMF.\n\n**Key engineering focus areas for Wi-Fi Security (`802.11`): WPA2-PSK/PMKID, `WPA3-SAE` Dragonfly, & `802.1X`:**\n- Trace exact `ANonce`, `SNonce`, and `MIC` computations in the 4-Way EAPOL handshake vs offline cracking limits.\n- Configure `WPA3-SAE` (Hash-to-Element) + `802.11w PMF` or `EAP-TLS` with locked RADIUS CA pinning on enterprise WLANs.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:RF:BLE-BLUETOOTH-SEC",
+      "slug": "bluetooth-and-ble-security-le-secure-connections-pairing-and-gatt",
+      "name": "Bluetooth Classic & BLE Security (`LE Legacy`, `LE Secure Connections`, `GATT`)",
+      "parentSlug": null,
+      "shortDescription": "Why BLE Legacy `Just Works`/6-digit-PIN leaks TK keys passively vs ECDH P-256 `LE Secure Connections`, MAC rotation tracking, and GATT auth.",
+      "secondaryDomainSlugs": ["iot-and-embedded-systems-security", "mobile-security"],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 40,
+      "aliases": [
+        {
+          "alias": "Bluetooth LE Security",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "Bluetooth Classic & BLE Security (`LE Legacy`, `LE Secure Connections`, `GATT`)",
+        "summary": "LE Legacy BLE pairing uses minuscule 20-bit temporary keys cracked instantaneously offline, making ECDH `LE Secure Connections` + Numeric Comparison mandatory.",
+        "bodyMarkdown": "Bluetooth Low Energy (`BLE`) splits pairing cleanly between weak `LE Legacy` (encrypted solely with a Temporary Key derived from a 6-digit `000000–999999` passkey—crackable in milliseconds from captured handshakes!) and strong `LE Secure Connections` using FIPS P-256 ECDH (`Numeric Comparison` / `OOB`). Beyond pairing flaws, deployed IoT devices frequently leave `GATT` write/notify characteristics open unauthenticated or suffer `KNOB`/key-entropy negotiation downgrades (`BIKE`/`BLESA` spoofed reconnects).",
+        "learningObjectives": [
+          "Explain why `LE Legacy` 6-digit passkeys grant virtually zero passive eavesdropping protection (`20 bits`).",
+          "Enforce `Security Mode 1 Level 4` (ECDH LE Secure Connections + MITM Numeric Comparison + encryption key size `== 16` bytes)."
+        ],
+        "sections": [
+          {
+            "id": "sec-blerpa",
+            "heading": "Resolvable Private Addresses (RPA)",
+            "bodyMarkdown": "Periodic random BLE MAC rotation keyed by Identity Resolving Keys (`IRK`) prevents passive physical stalking across public spaces.",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "LE Legacy BLE pairing uses minuscule 20-bit temporary keys cracked instantaneously offline, making ECDH `LE Secure Connections` + Numeric Comparison mandatory.\n\n**Key engineering focus areas for Bluetooth Classic & BLE Security (`LE Legacy`, `LE Secure Connections`, `GATT`):**\n- Explain why `LE Legacy` 6-digit passkeys grant virtually zero passive eavesdropping protection (`20 bits`).\n- Enforce `Security Mode 1 Level 4` (ECDH LE Secure Connections + MITM Numeric Comparison + encryption key size `== 16` bytes).",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:RF:CELLULAR-4G-5G-NR",
+      "slug": "cellular-network-security-4g-lte-imsi-catchers-and-5g-suci",
+      "name": "Cellular Security (`2G/3G/4G/5G`): IMSI Catchers, SS7/Diameter, & `5G SUCI` Privacy",
+      "parentSlug": null,
+      "shortDescription": "Eliminating cleartext IMSI Stingrays via `5G SUPI/SUCI` ECIES home-network encryption, bidding-down 2G/3G defenses, and SBA mTLS.",
+      "secondaryDomainSlugs": [
+        "networking-and-network-security",
+        "iot-and-embedded-systems-security"
+      ],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 40,
+      "aliases": [
+        {
+          "alias": "5G Cellular & IMSI Privacy",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "Cellular Security (`2G/3G/4G/5G`): IMSI Catchers, SS7/Diameter, & `5G SUCI` Privacy",
+        "summary": "5G replaces exposed 4G plaintext IMSI identities with encrypted SUCI ephemeral ECIES handshakes and Mutual Home-Network SEAF verification.",
+        "bodyMarkdown": "Legacy 2G GSM lacked mutual authentication cleanly—allowing rogue fake base stations (`IMSI Catchers` / `Stingrays`) forcing devices down from 4G into unencrypted `A5/0` 2G calls! Even `4G LTE` still transmitted persistent `IMSI` strings cleartext on initial attaches (`5G NR` resolves this by encrypting the `SUPI` into randomized `SUCI` identities directly inside SIM/USIM using the Home Operator's ECIES Curve25519/P-256 public key!), while carrier interconnect planes shift legacy `SS7`/`Diameter` toward `5G SBA` OAuth2+mTLS.",
+        "learningObjectives": [
+          "Explain how fake LTE/2G base stations exploit unencrypted initial IMSI attaches and legacy 2G bidding-down.",
+          "Describe `5G SUPI` -> `SUCI` subscriber concealment plus user-side `'Disable 2G'` baseband hardening policies."
+        ],
+        "sections": [
+          {
+            "id": "sec-sba",
+            "heading": "Roaming Core Security (SEPP)",
+            "bodyMarkdown": "`5G SEPP` (Security Edge Protection Proxy) enforces application-layer JOSE/JSON integrity between visited and home roaming carriers cleanly.",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "5G replaces exposed 4G plaintext IMSI identities with encrypted SUCI ephemeral ECIES handshakes and Mutual Home-Network SEAF verification.\n\n**Key engineering focus areas for Cellular Security (`2G/3G/4G/5G`): IMSI Catchers, SS7/Diameter, & `5G SUCI` Privacy:**\n- Explain how fake LTE/2G base stations exploit unencrypted initial IMSI attaches and legacy 2G bidding-down.\n- Describe `5G SUPI` -> `SUCI` subscriber concealment plus user-side `'Disable 2G'` baseband hardening policies.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:RF:SUB1GHZ-KEYFOBS-RKE",
+      "slug": "sub-1ghz-rke-fixed-vs-rolling-codes-keeloq-and-rolljam",
+      "name": "Sub-1GHz Telemetry (`315`/`433`/`868`/`915 MHz`), Rolling Codes, & `RollJam`",
+      "parentSlug": null,
+      "shortDescription": "Fixed OOK codes, Keeloq symmetric cryptosystems, rolling counter desynchronization (`RollJam` capture+jam combos), and challenge-response UWB.",
+      "secondaryDomainSlugs": ["automotive-security", "iot-and-embedded-systems-security"],
+      "difficulty": "beginner",
+      "estimatedMinutes": 35,
+      "aliases": [
+        {
+          "alias": "Rolling Code & RollJam",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "Sub-1GHz Telemetry (`315`/`433`/`868`/`915 MHz`), Rolling Codes, & `RollJam`",
+        "summary": "Unidirectional rolling keyfob counters defeat naive replays yet fail cleanly against dual-SDR `RollJam` simultaneous narrowband jam-and-capture loops.",
+        "bodyMarkdown": "Garage doors and older vehicle Keyfobs (`315/433/868 MHz`) transmit uni-directional KeeLoq/AES hopping codes checked sequentially within forward receiver lookahead windows. Because receivers cannot prove arrival time over unidirectional OOK/FSK links, `RollJam` jams the exact signal frequency cleanly on button Press #1 while capturing valid code #1 quietly, captures Press #2 while transmitting #1 safely to unlock, leaving valid #2 stored silently for future use—solved only via bidirectional **Challenge-Response** + UWB time-of-flight!",
+        "learningObjectives": [
+          "Compare trivial static OOK replay against synchronized uni-directional hopping counters and `RollJam` capture+desync attacks.",
+          "Explain why modern automotive/access entry replaces one-way RF buttons strictly with bidirectional challenge-response + UWB ToF."
+        ],
+        "sections": [
+          {
+            "id": "sec-desync",
+            "heading": "Rollback Window Hygiene (RollBack)",
+            "bodyMarkdown": "Receivers must expire ANY previous hopping sequence strictly upon valid sequential progression cleanly (`RollBack` prevention).",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Unidirectional rolling keyfob counters defeat naive replays yet fail cleanly against dual-SDR `RollJam` simultaneous narrowband jam-and-capture loops.\n\n**Key engineering focus areas for Sub-1GHz Telemetry (`315`/`433`/`868`/`915 MHz`), Rolling Codes, & `RollJam`:**\n- Compare trivial static OOK replay against synchronized uni-directional hopping counters and `RollJam` capture+desync attacks.\n- Explain why modern automotive/access entry replaces one-way RF buttons strictly with bidirectional challenge-response + UWB ToF.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:RF:RFID-NFC-PROXMARK",
+      "slug": "rfid-and-nfc-security-em4100-mifare-classic-desfire-and-relay",
+      "name": "RFID & NFC Security (`LF EM4100`, `MIFARE Classic`, `DESFire EV3`, Proxmark3)",
+      "parentSlug": null,
+      "shortDescription": "Low-frequency 125kHz static UIDs, broken Crypto-1 (`Nested`/`Darkside`) cloning vs AES-128 mutual auth `MIFARE DESFire EV2/EV3`, and NFC proxy relays.",
+      "secondaryDomainSlugs": [
+        "hardware-and-silicon-security",
+        "offensive-security-and-red-teaming"
+      ],
+      "difficulty": "beginner",
+      "estimatedMinutes": 35,
+      "aliases": [
+        {
+          "alias": "RFID & MIFARE Security",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "RFID & NFC Security (`LF EM4100`, `MIFARE Classic`, `DESFire EV3`, Proxmark3)",
+        "summary": "125kHz Prox badges and CRYPTO-1 MIFARE Classic cards clone instantaneously via Proxmark3, forcing physical access systems onto AES-protected `DESFire EV2/EV3`.",
+        "bodyMarkdown": "Legacy 125kHz physical-access badges (`EM410x`, `HID Prox`) broadcast static unencrypted serial UIDs freely upon coil energizing—cloneable in seconds from inches away! Early 13.56MHz `MIFARE Classic` (`CRYPTO-1` 48-bit stream cipher with broken PRNG) falls completely under `Darkside`/`Nested` offline/card-only key extraction! High-assurance enterprise access control mandates mutual-authenticated **AES-128 `MIFARE DESFire EV2/EV3`** or `HID Seos`/`Apple Wallet PKI` paired with random diversified UIDs.",
+        "learningObjectives": [
+          "Classify 125kHz Prox, MIFARE Classic Crypto-1, Ultralight, and modern AES-backed DESFire EV3 cards cleanly.",
+          "Explain why reading *only* an unencrypted `CSN` serial UID cleanly on an AES card still leaves buildings vulnerable to trivial UID clones!"
+        ],
+        "sections": [
+          {
+            "id": "sec-uidtrap",
+            "heading": "The UID-Only Misconfiguration Trap",
+            "bodyMarkdown": "Organizations buying modern DESFire EV3 cards yet leaving readers configured in `CSN UID` read mode inherit zero cryptographic card security.",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "125kHz Prox badges and CRYPTO-1 MIFARE Classic cards clone instantaneously via Proxmark3, forcing physical access systems onto AES-protected `DESFire EV2/EV3`.\n\n**Key engineering focus areas for RFID & NFC Security (`LF EM4100`, `MIFARE Classic`, `DESFire EV3`, Proxmark3):**\n- Classify 125kHz Prox, MIFARE Classic Crypto-1, Ultralight, and modern AES-backed DESFire EV3 cards cleanly.\n- Explain why reading *only* an unencrypted `CSN` serial UID cleanly on an AES card still leaves buildings vulnerable to trivial UID clones!",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:RF:GNSS-GPS-SPOOF-JAM",
+      "slug": "gnss-gps-galileo-spoofing-jamming-and-osnma-authentication",
+      "name": "GNSS (`GPS`/`Galileo`) Interference, Time-Shift Spoofing, & `OSNMA` Auth",
+      "parentSlug": null,
+      "shortDescription": "Overpowering faint `-130dBm` satellite civil signals (`L1 C/A`) to shift drones, marine vessels, or datacenter PTP/NTP clocks, plus Galileo `OSNMA` navigation auth.",
+      "secondaryDomainSlugs": ["automotive-security", "industrial-and-ot-security"],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 30,
+      "aliases": [
+        {
+          "alias": "GPS Spoofing & Galileo OSNMA",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "GNSS (`GPS`/`Galileo`) Interference, Time-Shift Spoofing, & `OSNMA` Auth",
+        "summary": "Unauthenticated civilian GNSS signals arrive so weakly at `-130dBm` that cheap SDR transmitters can steer receivers cleanly unless cryptographic `OSNMA` + multi-constellation sanity checks validate navigation.",
+        "bodyMarkdown": "Civil GPS L1 C/A messages lack cryptographic signatures and reach Earth's surface around `-130 dBm` (`20 dB below ambient thermal noise` prior to despreading), letting local SDR transmitters ramp power gradually smoothly off locked trajectories to inject false coordinates (`meaconing`/spoofing) or jump precision telecom/substation `PTP` clocks! Defenses integrate `Galileo OSNMA` (`TESLA` ECDSA-authenticated ephemeris), multi-band (`L1+L5`) cross-constellation checks, AGC noise-floor monitoring, and dead-reckoning IMUs.",
+        "learningObjectives": [
+          "Describe civil GNSS signal power budgets and smooth lock-then-drift capture vs abrupt spoofing.",
+          "Explain `Galileo OSNMA` (`Open Service Navigation Message Authentication`) TESLA key-chain validation."
+        ],
+        "sections": [
+          {
+            "id": "sec-agc",
+            "heading": "C/N0 & AGC Spoof Indicators",
+            "bodyMarkdown": "Sudden simultaneous jumps across Automatic Gain Control (`AGC`) or identical signal-strength shifts across satellites flag local single-antenna spoofers immediately.",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Unauthenticated civilian GNSS signals arrive so weakly at `-130dBm` that cheap SDR transmitters can steer receivers cleanly unless cryptographic `OSNMA` + multi-constellation sanity checks validate navigation.\n\n**Key engineering focus areas for GNSS (`GPS`/`Galileo`) Interference, Time-Shift Spoofing, & `OSNMA` Auth:**\n- Describe civil GNSS signal power budgets and smooth lock-then-drift capture vs abrupt spoofing.\n- Explain `Galileo OSNMA` (`Open Service Navigation Message Authentication`) TESLA key-chain validation.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:RF:LPWAN-LORA-ZIGBEE",
+      "slug": "lpwan-and-mesh-radio-security-lorawan-zigbee-and-uwb",
+      "name": "LPWAN & Mesh Radio Security (`LoRaWAN 1.1`, `Zigbee 3.0`, & `IEEE 802.15.4z UWB`)",
+      "parentSlug": null,
+      "shortDescription": "LoRaWAN `AppKey`/`NwkKey` separation + DevNonce replay prevention, Zigbee Trust-Center link key exposure, and `802.15.4z` STS secure UWB ranging.",
+      "secondaryDomainSlugs": ["iot-and-embedded-systems-security", "automotive-security"],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 35,
+      "aliases": [
+        {
+          "alias": "LoRaWAN & UWB Security",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "LPWAN & Mesh Radio Security (`LoRaWAN 1.1`, `Zigbee 3.0`, & `IEEE 802.15.4z UWB`)",
+        "summary": "LoRaWAN 1.1 isolates network-server routing keys cleanly from end-to-end application keys, while `IEEE 802.15.4z` UWB prevents physical relay attacks via encrypted Scrambled Timestamp Sequences.",
+        "bodyMarkdown": "Long-range IoT protocols balance extreme battery conservation with RF security carefully: `LoRaWAN 1.1` solves 1.0's shared root key flaw by isolating `NwkKey` (gateway/network MIC) cleanly from `AppKey` (`AES-128` payload secrecy) with monotonic `JoinNonce`/`DevNonce` enforcement; `Zigbee 3.0` moves beyond well-known `ZigBeeAlliance09` fallback keys via `Install Codes`; and **UWB `802.15.4z`** replaces vulnerable RSSI/analog relay proximity with encrypted nanosecond `Scrambled Timestamp Sequences (STS)` bounding physical distance strictly via speed-of-light (`30cm/ns`).",
+        "learningObjectives": [
+          "Contrast LoRaWAN 1.0 single-key exposure against LoRaWAN 1.1 dual-root `AppKey`/`NwkKey` + Join Server trust boundaries.",
+          "Explain why `IEEE 802.15.4z` UWB `STS` ranging thwarts car-key and smart-lock RF signal amplification relay attacks (`2.4GHz`/`125kHz`)."
+        ],
+        "sections": [
+          {
+            "id": "sec-uwb",
+            "heading": "Physics-Backed Proximity",
+            "bodyMarkdown": "Speed-of-light Time-of-Flight measurement using cryptographically unpredictable `STS` pulses stops attackers from simply forwarding RF waves over long cables/radios.",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "LoRaWAN 1.1 isolates network-server routing keys cleanly from end-to-end application keys, while `IEEE 802.15.4z` UWB prevents physical relay attacks via encrypted Scrambled Timestamp Sequences.\n\n**Key engineering focus areas for LPWAN & Mesh Radio Security (`LoRaWAN 1.1`, `Zigbee 3.0`, & `IEEE 802.15.4z UWB`):**\n- Contrast LoRaWAN 1.0 single-key exposure against LoRaWAN 1.1 dual-root `AppKey`/`NwkKey` + Join Server trust boundaries.\n- Explain why `IEEE 802.15.4z` UWB `STS` ranging thwarts car-key and smart-lock RF signal amplification relay attacks (`2.4GHz`/`125kHz`).",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:RF:AVIATION-MARITIME-RF",
+      "slug": "unencrypted-telemetry-rf-ads-b-ais-acars-and-lora-mesh",
+      "name": "Critical Unauthenticated RF Telemetry (`ADS-B`, `AIS`, `ACARS`, `POCSAG`)",
+      "parentSlug": null,
+      "shortDescription": "Open 1090MHz aviation ADS-B and VHF maritime AIS protocols designed purely for safety interoperability—requiring multi-sensor cross-validation against ghost-plane/ship spoofing.",
+      "secondaryDomainSlugs": ["industrial-and-ot-security", "threat-intelligence-and-osint"],
+      "difficulty": "beginner",
+      "estimatedMinutes": 25,
+      "aliases": [
+        {
+          "alias": "ADS-B & AIS Security",
+          "aliasType": "acronym"
+        }
+      ],
+      "revision": {
+        "title": "Critical Unauthenticated RF Telemetry (`ADS-B`, `AIS`, `ACARS`, `POCSAG`)",
+        "summary": "Public safety beacons (`1090MHz ADS-B`, `162MHz AIS`) broadcast coordinates unencrypted without authentication—mandating primary radar & TDoA multilateration fusion.",
+        "bodyMarkdown": "International aviation (`ADS-B` at 1090MHz / 978MHz UAT) and maritime (`AIS` VHF) prioritize universal clear-text interoperability globally—carrying zero built-in packet signatures! Local SDRs can inject phantom transponder tracks effortlessly onto naïve display receivers unless ATC/maritime systems fuse secondary ADS-B broadcasts strictly with physical primary surveillance radar, satellite TDoA (`Multilateration`), and kinematic trajectory sanity filters.",
+        "learningObjectives": [
+          "Explain interoperability reasons precluding universal retrofitted crypto on legacy international `ADS-B` / `AIS` safety broadcasts.",
+          "Apply Time-Difference-of-Arrival (`MLAT`/`TDoA`) multi-receiver corroboration against spoofed transponder transmitters."
+        ],
+        "sections": [
+          {
+            "id": "sec-mlat",
+            "heading": "Multilateration Physics",
+            "bodyMarkdown": "Even spoofed RF packets originate from real physical locations triangulable cleanly via nanosecond arrival timestamps across distributed ground receivers.",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Public safety beacons (`1090MHz ADS-B`, `162MHz AIS`) broadcast coordinates unencrypted without authentication—mandating primary radar & TDoA multilateration fusion.\n\n**Key engineering focus areas for Critical Unauthenticated RF Telemetry (`ADS-B`, `AIS`, `ACARS`, `POCSAG`):**\n- Explain interoperability reasons precluding universal retrofitted crypto on legacy international `ADS-B` / `AIS` safety broadcasts.\n- Apply Time-Difference-of-Arrival (`MLAT`/`TDoA`) multi-receiver corroboration against spoofed transponder transmitters.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:RF:SATELLITE-RF-SEC",
+      "slug": "satellite-and-non-terrestrial-ntn-link-security-telecommand-auth",
+      "name": "Satellite RF Link Security (`DVB-S2`, `CCSDS SDLS`, Telemetry/Telecommand Auth)",
+      "parentSlug": null,
+      "shortDescription": "Protecting Ground-to-Spacecraft RF links cleanly via `CCSDS Space Data Link Security (SDLS)`, countering Ku/Ka-band jamming and legacy VSAT unencrypted TCP spoofing.",
+      "secondaryDomainSlugs": [
+        "cryptography-and-post-quantum-cryptography",
+        "networking-and-network-security"
+      ],
+      "difficulty": "advanced",
+      "estimatedMinutes": 35,
+      "aliases": [
+        {
+          "alias": "Satellite & CCSDS SDLS",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "Satellite RF Link Security (`DVB-S2`, `CCSDS SDLS`, Telemetry/Telecommand Auth)",
+        "summary": "Spacecraft missions safeguard Ground-to-LEO/GEO RF commands strictly under `CCSDS SDLS` AES-GCM link frames while securing wide-beam VSAT forward links.",
+        "bodyMarkdown": "Historic scientific CubeSats and commercial VSAT downlinks skipped link-layer authentication—leaving broad Ku/C-band satellite downlinks easily sniffed via commodity DVB-S2 dishes (`GSAT` eavesdropping) and exposing raw amateur RF `Telecommand (TC)` frames to unauthorized hijacking! Modern flight stacks mandate `CCSDS Space Data Link Security (SDLS)` (`AES-256-GCM` authenticated TC/TM frames) plus IPsec/TRANSEC spread-spectrum modulations.",
+        "learningObjectives": [
+          "Describe why standard TLS/IPsec sits too high above raw spacecraft framing—requiring `CCSDS SDLS` AES-GCM at Layer 2.",
+          "Explain physical VSAT forward-channel unencrypted eavesdropping vs asymmetric terrestrial satellite uplink spoofing."
+        ],
+        "sections": [
+          {
+            "id": "sec-transec",
+            "heading": "Anti-Jamming Spread Spectrum",
+            "bodyMarkdown": "Direct-sequence (`DSSS`) and frequency-hopping (`FHSS`) PRNG waveforms coupled cleanly to TRANSEC keys resist narrowband satellite uplink jamming.",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Spacecraft missions safeguard Ground-to-LEO/GEO RF commands strictly under `CCSDS SDLS` AES-GCM link frames while securing wide-beam VSAT forward links.\n\n**Key engineering focus areas for Satellite RF Link Security (`DVB-S2`, `CCSDS SDLS`, Telemetry/Telecommand Auth):**\n- Describe why standard TLS/IPsec sits too high above raw spacecraft framing—requiring `CCSDS SDLS` AES-GCM at Layer 2.\n- Explain physical VSAT forward-channel unencrypted eavesdropping vs asymmetric terrestrial satellite uplink spoofing.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:RF:WIRELESS-PENTEST-DEF",
+      "slug": "wireless-intrusion-detection-wids-rf-fingerprinting-and-enterprise-wlan",
+      "name": "Enterprise WLAN Defense (`WIDS/WIPS`, Evil Twin Detection, & RF Fingerprinting)",
+      "parentSlug": null,
+      "shortDescription": "Validating enterprise 802.1X RADIUS CA identities, catching Evil Twin Karma/BSSID spoofs via dedicated WIPS sensors, and physical CFO RF fingerprinting.",
+      "secondaryDomainSlugs": [
+        "defensive-security-and-blue-teaming",
+        "identity-and-access-security"
+      ],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 30,
+      "aliases": [
+        {
+          "alias": "WIDS / WIPS & Evil Twin Defense",
+          "aliasType": "acronym"
+        }
+      ],
+      "revision": {
+        "title": "Enterprise WLAN Defense (`WIDS/WIPS`, Evil Twin Detection, & RF Fingerprinting)",
+        "summary": "Stopping Evil Twin Wi-Fi attacks completely relies on endpoint MDM `EAP-TLS` RADIUS CA verification rather than risky active containment deauth frames.",
+        "bodyMarkdown": "Even if an adversary broadcasts identical corporate `SSID` beacons (`Evil Twin`) right outside an office parking lot—or replays `Probe Request` traps (`Karma`/`Mana`)—client endpoints configured properly via MDM with strict `EAP-TLS` client certificates + **pinned RADIUS Server CA Certificate Subject/SAN names** abort connections instantaneously before exposing credentials! Dedicated `WIDS` sensors log spoofed BSSIDs and unapproved rogue APs cleanly inside SIEM alerts.",
+        "learningObjectives": [
+          "Configure Windows/macOS/iOS MDM Wi-Fi profiles requiring strict `Trusted Server Certificate Names` on `PEAP`/`EAP-TLS`.",
+          "Explain legal FCC/regulatory prohibitions against uncoordinated active rogue-AP deauth suppression outside controlled enterprise property."
+        ],
+        "sections": [
+          {
+            "id": "sec-eaptls",
+            "heading": "Zero-Password Enterprise Wi-Fi",
+            "bodyMarkdown": "Eliminating MSCHAPv2/PEAP passwords cleanly in favor of `EAP-TLS` device certs ends relayable NetNTLMv2 Wi-Fi Evil-Twin harvesting permanently.",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Stopping Evil Twin Wi-Fi attacks completely relies on endpoint MDM `EAP-TLS` RADIUS CA verification rather than risky active containment deauth frames.\n\n**Key engineering focus areas for Enterprise WLAN Defense (`WIDS/WIPS`, Evil Twin Detection, & RF Fingerprinting):**\n- Configure Windows/macOS/iOS MDM Wi-Fi profiles requiring strict `Trusted Server Certificate Names` on `PEAP`/`EAP-TLS`.\n- Explain legal FCC/regulatory prohibitions against uncoordinated active rogue-AP deauth suppression outside controlled enterprise property.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:RF:ANTI-JAM-SPREAD-SPEC",
+      "slug": "spread-spectrum-resilience-fhss-dsss-and-rf-jamming-detection",
+      "name": "Spread Spectrum Physics (`FHSS`, `DSSS`), Jamming Modes, & Receiver Resilience",
+      "parentSlug": null,
+      "shortDescription": "Broadband noise, swept/reactive spot jamming, processing gain (`Gp`), Adaptive Nulling antennas (`CRPA`), and jam-tolerant fallback protocols.",
+      "secondaryDomainSlugs": ["electronics-and-electrical-engineering"],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 30,
+      "aliases": [
+        {
+          "alias": "FHSS & Anti-Jam RF",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "Spread Spectrum Physics (`FHSS`, `DSSS`), Jamming Modes, & Receiver Resilience",
+        "summary": "Cryptographic Frequency Hopping and Direct Sequence Spreading raise jamming power requirements by spreading narrowband energy across wide MHz bands.",
+        "bodyMarkdown": "Narrowband unspread links collapse under modest continuous-wave tone jammers (`J/S` ratio exhaustion), whereas `FHSS` switches across channels pseudo-randomly (`cryptographic hop PRNG` defeating follower jammers) and `DSSS` multiplies signals across wide MHz chip rates granting mathematical `Processing Gain` against interferers—complemented in critical assets by phased-array Controlled Reception Pattern Antennas (`CRPA`) steering spatial nulls directly toward interferer bearings.",
+        "learningObjectives": [
+          "Calculate `DSSS` Processing Gain (`Gp = 10 log10(W_spread / R_bit)`) against narrowband interference.",
+          "Distinguish broadband barrage jamming vs swept jamming vs protocol-aware reactive preamble jamming."
+        ],
+        "sections": [
+          {
+            "id": "sec-react",
+            "heading": "Reactive Security Alarms",
+            "bodyMarkdown": "Alarm panels and critical telemetry detect sustained RF noise-floor elevation (`RSSI`/`AGC` anomaly triggers) immediately instead of assuming clean disconnection.",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Cryptographic Frequency Hopping and Direct Sequence Spreading raise jamming power requirements by spreading narrowband energy across wide MHz bands.\n\n**Key engineering focus areas for Spread Spectrum Physics (`FHSS`, `DSSS`), Jamming Modes, & Receiver Resilience:**\n- Calculate `DSSS` Processing Gain (`Gp = 10 log10(W_spread / R_bit)`) against narrowband interference.\n- Distinguish broadband barrage jamming vs swept jamming vs protocol-aware reactive preamble jamming.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:RF:NFC-EMV-RELAY-TECH",
+      "slug": "nfcs-relay-attacks-distance-bounding-and-payment-emulation",
+      "name": "Active NFC/RF Relay Attacks (`NFCGate`), Timing Checks, & Distance Bounding",
+      "parentSlug": "rfid-and-nfc-security-em4100-mifare-classic-desfire-and-relay",
+      "shortDescription": "Forwarding ISO 14443/EMV APDUs instantaneously over Wi-Fi/LTE tunnels bypassing raw cryptographic security—and defending via UWB/round-trip time bounds.",
+      "secondaryDomainSlugs": ["automotive-security", "hardware-and-silicon-security"],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 30,
+      "aliases": [
+        {
+          "alias": "RF Relay / Distance Bounding",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "Active NFC/RF Relay Attacks (`NFCGate`), Timing Checks, & Distance Bounding",
+        "summary": "Pure cryptographic handshakes cannot prevent real-time wormhole relays (`NFCGate`) unless protocols measure nanosecond RTT speed-of-light distance bounds.",
+        "bodyMarkdown": "Because passive RF cards answer cryptographically valid `CHALLENGE -> SIGNATURE` requests honestly even when bridged between two paired smartphones kilometers apart (`NFCGate`), encryption alone never proves physical proximity! Modern protocols counter relay bridges via **Rapid-Exchange Distance Bounding** (Mastercard/PayWave RRP strict sub-millisecond APDU RTT budgets, `UWB 802.15.4z` speed-of-light ToF, or on-device biometric user-presence confirmation).",
+        "learningObjectives": [
+          "Explain why zero cryptography breaks an ideal instantaneous bidirectional physical relay tunnel (`Mafia Fraud`).",
+          "Combine biometric unlock confirmation (`Apple Pay`/`Google Wallet`) with tight `RRP`/UWB physical RTT distance limits."
+        ],
+        "sections": [
+          {
+            "id": "sec-wallet",
+            "heading": "CDCVM Token Protection",
+            "bodyMarkdown": "Mobile NFC wallets require local FaceID/biometric CDCVM confirmation strictly ahead of enabling contactless card-emulation payloads.",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Pure cryptographic handshakes cannot prevent real-time wormhole relays (`NFCGate`) unless protocols measure nanosecond RTT speed-of-light distance bounds.\n\n**Key engineering focus areas for Active NFC/RF Relay Attacks (`NFCGate`), Timing Checks, & Distance Bounding:**\n- Explain why zero cryptography breaks an ideal instantaneous bidirectional physical relay tunnel (`Mafia Fraud`).\n- Combine biometric unlock confirmation (`Apple Pay`/`Google Wallet`) with tight `RRP`/UWB physical RTT distance limits.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:RF:SUB-RF-WIFI-WPA3-DOWN",
+      "slug": "wpa3-dragonblood-timing-side-channels-and-transition-downgrades",
+      "name": "`WPA3-SAE` Dragonblood Timing Channels & Transition-Mode Downgrades",
+      "parentSlug": "wi-fi-ieee-802-11-security-wpa2-pmkid-wpa3-sae-and-8021x",
+      "shortDescription": "Side-channel leaks in legacy `hunting-and-pecking` loop iterations (`Dragonblood`) cured by `Hash-to-Element (H2E)` + risks of `WPA2/WPA3 Mixed` downgrade traps.",
+      "secondaryDomainSlugs": ["cryptography-and-post-quantum-cryptography"],
+      "difficulty": "advanced",
+      "estimatedMinutes": 30,
+      "aliases": [
+        {
+          "alias": "Dragonblood & WPA3 H2E",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "`WPA3-SAE` Dragonblood Timing Channels & Transition-Mode Downgrades",
+        "summary": "Configuring WPA2/WPA3 Mixed Mode allows attackers to spoof rogue WPA2-only SSIDs to downgrade dual-capable stations cleanly onto crackable 4-way handshakes.",
+        "bodyMarkdown": "Early `WPA3-SAE` mapped passwords to elliptic curve points via iterative `hunting-and-pecking` loops whose variable loop timings leaked password-byte subsets (`Dragonblood`); `WPA3 R3` mandates constant-time **`Hash-to-Element (H2E)`** using `SAE-PK` AP identity proofs against rogue clones! Crucially, running `WPA2/WPA3 Transition Mode` lets an Evil Twin advertise WPA2-only—forcing vulnerable stations back into offline crackable 4-way captures unless pure `WPA3-only` + `802.11w` runs separately.",
+        "learningObjectives": [
+          "Contrast leaky hunting-and-pecking point mapping vs constant-time `Hash-to-Element (H2E)` in WPA3 R3.",
+          "Eliminate mixed `WPA2/WPA3` transition downgrade vectors on high-sensitivity corporate/home SSIDs."
+        ],
+        "sections": [
+          {
+            "id": "sec-saepk",
+            "heading": "SAE-PK Identity Proofs",
+            "bodyMarkdown": "`SAE-PK` encodes a public-key fingerprint right inside the Wi-Fi passphrase, stopping Evil Twin access points even when attackers share the password.",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Configuring WPA2/WPA3 Mixed Mode allows attackers to spoof rogue WPA2-only SSIDs to downgrade dual-capable stations cleanly onto crackable 4-way handshakes.\n\n**Key engineering focus areas for `WPA3-SAE` Dragonblood Timing Channels & Transition-Mode Downgrades:**\n- Contrast leaky hunting-and-pecking point mapping vs constant-time `Hash-to-Element (H2E)` in WPA3 R3.\n- Eliminate mixed `WPA2/WPA3` transition downgrade vectors on high-sensitivity corporate/home SSIDs.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:RF:SUB-RF-WIFI-80211W-KRACK",
+      "slug": "wi-fi-key-reinstallation-krack-and-protected-management-frames",
+      "name": "Key Reinstallation (`KRACK`), Packet-Number Reuse, & `802.11w` PMF Protection",
+      "parentSlug": "wi-fi-ieee-802-11-security-wpa2-pmkid-wpa3-sae-and-8021x",
+      "shortDescription": "Forcing client nonces cleanly back to zero by withholding EAPOL Message 4 acks (`KRACK`) alongside unprotected deauth vs `802.11w` PMF.",
+      "secondaryDomainSlugs": ["cryptography-and-post-quantum-cryptography"],
+      "difficulty": "advanced",
+      "estimatedMinutes": 30,
+      "aliases": [
+        {
+          "alias": "KRACK & 802.11w PMF",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "Key Reinstallation (`KRACK`), Packet-Number Reuse, & `802.11w` PMF Protection",
+        "summary": "KRACK tricked unpatched Wi-Fi clients into reinstalling identical PTKs with reset nonce counters—and only mandatory `802.11w` stops forged deauth floods.",
+        "bodyMarkdown": "When the `KRACK` exploit dropped EAPOL Message 4 cleanly via a MitM channel-clone, stations accepted retransmitted `Message 3` triggers—reinstalling the exact same AES key cleanly and **resetting CCMP/GCMP transmit nonces back to 1** (enabling keystream XOR packet decryption and injection)! Alongside patched client state machines resetting zero-reinstall guards, mandatory `IEEE 802.11w` signs/encrypts unicast and broadcast (`BIP`) deauth/disassoc management frames.",
+        "learningObjectives": [
+          "Explain catastrophic AES-CCMP nonce reuse inside the 4-way handshake Message-3 state machine (`KRACK`).",
+          "Verify unicast vs `BIP` group Broadcast Integrity Protocol (`MMIC`) coverage under `802.11w` Protected Management Frames."
+        ],
+        "sections": [
+          {
+            "id": "sec-owe",
+            "heading": "Opportunistic Wireless Encryption (OWE)",
+            "bodyMarkdown": "Replace open unencrypted guest airport/cafe Wi-Fi cleanly with `OWE` (`Enhanced Open` Diffie-Hellman encryption per client).",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "KRACK tricked unpatched Wi-Fi clients into reinstalling identical PTKs with reset nonce counters—and only mandatory `802.11w` stops forged deauth floods.\n\n**Key engineering focus areas for Key Reinstallation (`KRACK`), Packet-Number Reuse, & `802.11w` PMF Protection:**\n- Explain catastrophic AES-CCMP nonce reuse inside the 4-way handshake Message-3 state machine (`KRACK`).\n- Verify unicast vs `BIP` group Broadcast Integrity Protocol (`MMIC`) coverage under `802.11w` Protected Management Frames.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:RF:SUB-RF-WIFI-FRAG-EAP",
+      "slug": "enterprise-eap-methods-eap-tls-peap-and-cert-pinning",
+      "name": "Enterprise `802.1X` (`EAP-TLS` vs `PEAP-MSCHAPv2`) & Rogue RADIUS Traps",
+      "parentSlug": "wi-fi-ieee-802-11-security-wpa2-pmkid-wpa3-sae-and-8021x",
+      "shortDescription": "Why misconfigured Windows/Linux clients skipping `'Validate Server Certificate'` leak inner MSCHAPv2 challenge-responses cleanly to rogue RADIUS Evil Twins.",
+      "secondaryDomainSlugs": ["identity-and-access-security", "networking-and-network-security"],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 25,
+      "aliases": [
+        {
+          "alias": "Enterprise EAP-TLS Security",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "Enterprise `802.1X` (`EAP-TLS` vs `PEAP-MSCHAPv2`) & Rogue RADIUS Traps",
+        "summary": "PEAP networks failing strict endpoint RADIUS server CA pinning surrender inner NetNTLMv2/MSCHAPv2 domain challenges straight to parking-lot rogue APs.",
+        "bodyMarkdown": "Many corporate WPA2/WPA3-Enterprise `PEAP` deployments rely on password inner tunnels over TLS. If BYOD users tap `'Trust Certificate'` blindly—or missing MDM policies omit strict server CN + Root CA pinning—a rogue RADIUS AP (`hostapd-wpe`) completes outer TLS cleanly with its self-signed cert and captures `MSCHAPv2` domain hashes immediately (`crackable offline` since DES-backed MSCHAPv2 has `56-bit` components)! Always prefer mutual **`EAP-TLS` device/user certificates** + MDM server pinning.",
+        "learningObjectives": [
+          "Audit BYOD/MDM supplicant configurations against rogue RADIUS (`PEAP`/`TTLS`) impersonation traps.",
+          "Explain mutual `EAP-TLS` elimination of password/MSCHAPv2 surfaces across corporate Wi-Fi and wired `802.1X`."
+        ],
+        "sections": [
+          {
+            "id": "sec-eapouter",
+            "heading": "Anonymous Outer Identity Hygiene",
+            "bodyMarkdown": "Configure `anonymous@realm.example` as the cleartext outer EAP identity (`Phase 1`) so passive monitors never log user usernames before TLS.",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "PEAP networks failing strict endpoint RADIUS server CA pinning surrender inner NetNTLMv2/MSCHAPv2 domain challenges straight to parking-lot rogue APs.\n\n**Key engineering focus areas for Enterprise `802.1X` (`EAP-TLS` vs `PEAP-MSCHAPv2`) & Rogue RADIUS Traps:**\n- Audit BYOD/MDM supplicant configurations against rogue RADIUS (`PEAP`/`TTLS`) impersonation traps.\n- Explain mutual `EAP-TLS` elimination of password/MSCHAPv2 surfaces across corporate Wi-Fi and wired `802.1X`.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:RF:SUB-RF-BLE-KNOB-BIAS",
+      "slug": "bluetooth-key-entropy-downgrades-knob-bias-and-blesa",
+      "name": "Bluetooth Protocol Attacks (`KNOB` Entropy Downgrade, `BIAS`, & `BLESA`)",
+      "parentSlug": "bluetooth-and-ble-security-le-secure-connections-pairing-and-gatt",
+      "shortDescription": "Forcing link encryption down to `1-byte` (`8-bit`) keys (`KNOB`), skipping unilateral Master/Slave role-switch authentication (`BIAS`), and reconnect spoofing (`BLESA`).",
+      "secondaryDomainSlugs": ["vulnerability-research"],
+      "difficulty": "advanced",
+      "estimatedMinutes": 30,
+      "aliases": [
+        {
+          "alias": "Bluetooth KNOB & BIAS",
+          "aliasType": "acronym"
+        }
+      ],
+      "revision": {
+        "title": "Bluetooth Protocol Attacks (`KNOB` Entropy Downgrade, `BIAS`, & `BLESA`)",
+        "summary": "Key-Negotiation-of-Bluetooth (`KNOB`) slashed encryption key length down to 1 byte trivially until Bluetooth stacks mandated minimum 7–16 byte key floors.",
+        "bodyMarkdown": "Bluetooth specification flaws allowed active MitMs to intercept link setup packets (`LMP`) and negotiate a `1-byte (8-bit)` encryption key size without notifying users (`KNOB`), trivially cracked in real time! Similarly, `BIAS` impersonated previously paired Classic devices across master/slave role switches bypassing authentication, while `BLESA` replayed spoofed GATT reconnect updates on non-re-encrypted BLE reconnects.",
+        "learningObjectives": [
+          "Verify host Bluetooth stack patches enforcing `>= 16-byte` (128-bit) LE encryption key negotiation rejections.",
+          "Enforce encryption re-establishment prior to trusting cached or newly notified GATT characteristic reads (`BLESA` fix)."
+        ],
+        "sections": [
+          {
+            "id": "sec-blescan",
+            "heading": "Enforcing Minimum Key Bits",
+            "bodyMarkdown": "Host HCI security filters drop any controller link key under 7/16 bytes (`Bluetooth Core 5.1+` mandatory minimums).",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Key-Negotiation-of-Bluetooth (`KNOB`) slashed encryption key length down to 1 byte trivially until Bluetooth stacks mandated minimum 7–16 byte key floors.\n\n**Key engineering focus areas for Bluetooth Protocol Attacks (`KNOB` Entropy Downgrade, `BIAS`, & `BLESA`):**\n- Verify host Bluetooth stack patches enforcing `>= 16-byte` (128-bit) LE encryption key negotiation rejections.\n- Enforce encryption re-establishment prior to trusting cached or newly notified GATT characteristic reads (`BLESA` fix).",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:RF:SUB-RF-BLE-GATT-HARD",
+      "slug": "ble-gatt-characteristics-sniffing-mitm-and-bonded-privacy",
+      "name": "BLE `GATT` Penetration Testing (`BtleJack`/`nRF Sniffer`), Relay/MitM, & Auth Rules",
+      "parentSlug": "bluetooth-and-ble-security-le-secure-connections-pairing-and-gatt",
+      "shortDescription": "Sniffing BLE channel-hopping maps (`CSA#2`), cloning GATT services (`Gattacker`/`Mirage`) to intercept plaintext writes, and enforcing bonded characteristic permissions.",
+      "secondaryDomainSlugs": ["iot-and-embedded-systems-security", "mobile-security"],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 25,
+      "aliases": [
+        {
+          "alias": "BLE GATT Auditing",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "BLE `GATT` Penetration Testing (`BtleJack`/`nRF Sniffer`), Relay/MitM, & Auth Rules",
+        "summary": "Custom IoT devices pairing cleanly over BLE STILL expose open characteristics unless firmware sets explicit authenticated-encrypted GATT permissions on every sensitive handle.",
+        "bodyMarkdown": "Many smart locks and medical wearables negotiate encrypted BLE links cleanly yet forget marking `unlock` / `firmware_write` `GATT Characteristics` with **`MITM-Authenticated Encryption Required`** (`BLE_GAP_CONN_SEC_MODE_SET_ENC_WITH_MITM`)—letting any unauthenticated scanner read/write handles directly! Analysts sniff hopping channels via `nRF52840` + Wireshark or clone GATT profiles dynamically with `Mirage`/`BtleJuice`.",
+        "learningObjectives": [
+          "Audit every read/write/notify GATT characteristic handle explicitly using `nRF Connect` cleanly.",
+          "Configure NimBLE/Zephyr/BlueZ GATT attribute flags enforcing Authenticated MITM Pairing per sensitive handle."
+        ],
+        "sections": [
+          {
+            "id": "sec-gatt-app",
+            "heading": "Application-Layer Tokens",
+            "bodyMarkdown": "Ultra-sensitive actuators (`locks`, `insulin pumps`) layer app-level Ed25519/AES-GCM challenges cleanly *inside* BLE GATT payloads beyond OS link pairing.",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Custom IoT devices pairing cleanly over BLE STILL expose open characteristics unless firmware sets explicit authenticated-encrypted GATT permissions on every sensitive handle.\n\n**Key engineering focus areas for BLE `GATT` Penetration Testing (`BtleJack`/`nRF Sniffer`), Relay/MitM, & Auth Rules:**\n- Audit every read/write/notify GATT characteristic handle explicitly using `nRF Connect` cleanly.\n- Configure NimBLE/Zephyr/BlueZ GATT attribute flags enforcing Authenticated MITM Pairing per sensitive handle.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:RF:SUB-RF-4G5G-BASEBAND",
+      "slug": "cellular-2g-downgrade-a5-1-breaking-and-5g-roaming-sepp",
+      "name": "2G `A5/1` Rainbow-Table Cracking, LTE Downgrades, & Baseband Hardening",
+      "parentSlug": "cellular-network-security-4g-lte-imsi-catchers-and-5g-suci",
+      "shortDescription": "Precomputed rainbow-table decryption of 64-bit `A5/1` GSM streams, unauthenticated `TAU Reject` LTE downgrade traps, and OS `'Allow 2G'` toggles.",
+      "secondaryDomainSlugs": ["mobile-security", "cryptography-and-post-quantum-cryptography"],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 25,
+      "aliases": [
+        {
+          "alias": "2G A5/1 & Baseband Hardening",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "2G `A5/1` Rainbow-Table Cracking, LTE Downgrades, & Baseband Hardening",
+        "summary": "Rogue cells spoof unauthenticated `Attach/TAU Reject` LTE packets forcing victim handsets down onto ancient crackable 2G `A5/1` or null-encrypted `A5/0` links.",
+        "bodyMarkdown": "Because pre-Attach/Tracking Area Update rejections (`Cause #15` / `#7`) arrive before LTE security context activation, fake cellular base stations (`IMSI Catchers`) easily kick phones down cleanly onto unauthenticated 2G GSM (`A5/0` cleartext or broken `A5/1` broken offline via `Kraken` TMTO tables) to intercept SMS OTPs (`SS7`/local SDR)! Android (`Disable 2G`), iOS (`Lockdown Mode` 2G-block), and MDM profiles disable 2G baseband fallback cleanly.",
+        "learningObjectives": [
+          "Trace unauthenticated NAS `TAU Reject` silent downgrade attacks from LTE/5G down to 2G.",
+          "Enforce OS/MDM baseband policies disabling 2G cellular radios permanently except emergency E911 fallback."
+        ],
+        "sections": [
+          {
+            "id": "sec-smsotp",
+            "heading": "Why SMS MFA Must Be Retired",
+            "bodyMarkdown": "Trivial local IMSI-catcher 2G downgrades paired with global SS7/SIM-swap attacks prove SMS OTP is unsuited for privileged accounts.",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Rogue cells spoof unauthenticated `Attach/TAU Reject` LTE packets forcing victim handsets down onto ancient crackable 2G `A5/1` or null-encrypted `A5/0` links.\n\n**Key engineering focus areas for 2G `A5/1` Rainbow-Table Cracking, LTE Downgrades, & Baseband Hardening:**\n- Trace unauthenticated NAS `TAU Reject` silent downgrade attacks from LTE/5G down to 2G.\n- Enforce OS/MDM baseband policies disabling 2G cellular radios permanently except emergency E911 fallback.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:RF:SUB-RF-SDR-CAPTURE",
+      "slug": "sdr-iq-capture-reversing-universal-radio-hacker-and-ook-fsk",
+      "name": "Protocol Reverse Engineering from Raw `I/Q` Captures (`Inspectrum` & `URH`)",
+      "parentSlug": "rf-spectrum-modulation-and-software-defined-radio-fundamentals",
+      "shortDescription": "Measuring baud rates visually from spectrograms, slicing amplitude/FM demodulated OOK/2-FSK bits, finding Manchester/PWM sync words, and CRC checks.",
+      "secondaryDomainSlugs": [
+        "iot-and-embedded-systems-security",
+        "electronics-and-electrical-engineering"
+      ],
+      "difficulty": "beginner",
+      "estimatedMinutes": 30,
+      "aliases": [
+        {
+          "alias": "RF Protocol Reversing (URH)",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "Protocol Reverse Engineering from Raw `I/Q` Captures (`Inspectrum` & `URH`)",
+        "summary": "Unknown proprietary ISM radio packets decompose systematically via spectral centering, quadrature FM demodulation, symbol clock recovery, and preamble slicing.",
+        "bodyMarkdown": "When reverse-engineering undocumented 433/915MHz weather sensors, alarms, or paging devices (`FCC ID` datasheet cross-checks!), analysts record oversampled baseband `I/Q` streams cleanly without DC-spike clipping, apply amplitude (`ASK/OOK`) or instantaneous-frequency derivative (`FSK`) demodulators in `Inspectrum` and `Universal Radio Hacker (URH)`, determine bit duration (`1/baud`), undo Manchester/whitening, and validate checksums/CRCs.",
+        "learningObjectives": [
+          "Inspect `DC Offset` and gain saturation (`clipping`) traps during SDR `I/Q` recording cleanly.",
+          "Demodulate `OOK`, `2-FSK`, `PWM`, and `Manchester` line-encoded RF frames cleanly into hexadecimal packets inside URH."
+        ],
+        "sections": [
+          {
+            "id": "sec-fccid",
+            "heading": "FCC ID Teardown Reconnaissance",
+            "bodyMarkdown": "Looking up device `FCC ID` regulatory filings legitimately surfaces internal RF board photos, antenna specs, center frequencies, and chip datasheets fast.",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Unknown proprietary ISM radio packets decompose systematically via spectral centering, quadrature FM demodulation, symbol clock recovery, and preamble slicing.\n\n**Key engineering focus areas for Protocol Reverse Engineering from Raw `I/Q` Captures (`Inspectrum` & `URH`):**\n- Inspect `DC Offset` and gain saturation (`clipping`) traps during SDR `I/Q` recording cleanly.\n- Demodulate `OOK`, `2-FSK`, `PWM`, and `Manchester` line-encoded RF frames cleanly into hexadecimal packets inside URH.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:RF:SUB-RF-UWB-CAR-KEY",
+      "slug": "uwb-ieee-802-15-4z-time-of-flight-and-sts-ghost-peak-risks",
+      "name": "`UWB 802.15.4z` Ranging (`CCC` Digital Key) & Physical-Layer Ghost-Peak Risks",
+      "parentSlug": "lpwan-and-mesh-radio-security-lorawan-zigbee-and-uwb",
+      "shortDescription": "Car Connectivity Consortium (`CCC`) UWB digital keys defeating relay boxes plus physical-layer Pulse-Reordering / `Ghost Peak` leading-edge detection research.",
+      "secondaryDomainSlugs": ["automotive-security"],
+      "difficulty": "research",
+      "estimatedMinutes": 30,
+      "aliases": [
+        {
+          "alias": "UWB 802.15.4z Digital Key",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "`UWB 802.15.4z` Ranging (`CCC` Digital Key) & Physical-Layer Ghost-Peak Risks",
+        "summary": "High-bandwidth UWB ToF defeated naive passive keyless RF amplifiers cleanly yet still requires strict STS channel-impulse thresholding against Ghost-Peak injection.",
+        "bodyMarkdown": "Legacy 125kHz + 433MHz Passive Keyless Entry (`PKES`) cars succumbed globally to simple two-antenna radio relay boxes bridging driveways safely over 100 meters! Modern `CCC Digital Key` pairs BLE setup cleanly with **`IEEE 802.15.4z` Ultra-Wideband (UWB)** physical Time-of-Flight bounded via cryptographic `STS` pulses—though researchers proved receivers lowering multipath leading-edge thresholds too far remain exposed to `Ghost Peak` timing-skew injection unless `BPRF`/`HPRF` PHY detectors guard leading SNR tightly.",
+        "learningObjectives": [
+          "Contrast 125kHz/433MHz `PKES` two-box car relay attacks cleanly against UWB Time-of-Flight speed-of-light bounds.",
+          "Explain why physical-layer multipath thresholding (`Ghost Peak` / early-arrival spoofing) matters in UWB STS receiver chips."
+        ],
+        "sections": [
+          {
+            "id": "sec-ccc",
+            "heading": "Multi-Factor Mobile Entry",
+            "bodyMarkdown": "Combining BLE Secure Connections, NFC Secure Element fallback, UWB `STS` distance, and optional biometric confirmation hardens smart mobility thoroughly.",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "High-bandwidth UWB ToF defeated naive passive keyless RF amplifiers cleanly yet still requires strict STS channel-impulse thresholding against Ghost-Peak injection.\n\n**Key engineering focus areas for `UWB 802.15.4z` Ranging (`CCC` Digital Key) & Physical-Layer Ghost-Peak Risks:**\n- Contrast 125kHz/433MHz `PKES` two-box car relay attacks cleanly against UWB Time-of-Flight speed-of-light bounds.\n- Explain why physical-layer multipath thresholding (`Ghost Peak` / early-arrival spoofing) matters in UWB STS receiver chips.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:RF:SUB-RF-ZIGBEE-MATTER",
+      "slug": "zigbee-link-keys-touchlink-and-coordinator-hijacking",
+      "name": "Zigbee Security (`Trust Center Link Key`, `Install Codes`, `Touchlink` Risks)",
+      "parentSlug": "lpwan-and-mesh-radio-security-lorawan-zigbee-and-uwb",
+      "shortDescription": "Sniffing over-the-air Network Key provisioning encrypted only with standard default `ZigBeeAlliance09` vs `Install Code` ECDH joining and rogue Touchlink steals.",
+      "secondaryDomainSlugs": ["iot-and-embedded-systems-security"],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 25,
+      "aliases": [
+        {
+          "alias": "Zigbee Security Flaws",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "Zigbee Security (`Trust Center Link Key`, `Install Codes`, `Touchlink` Risks)",
+        "summary": "Legacy Zigbee 1.x/HA sniffers captured Network Keys over the air effortlessly using public default `ZigBeeAlliance09` keys unless unique QR Install Codes encrypt joins.",
+        "bodyMarkdown": "Because older Zigbee Smart Home / Light Link networks transmitted the shared 128-bit `Network Key` over the air during device joining wrapped merely with the globally published public string **`ZigBeeAlliance09`** (`5A 69 67 42 ...`), any nearby passive SDR sniffer captured the entire network key instantly! Zigbee 3.0 locks joins strictly via per-unit QR `Install Codes` and disables unsecured `Touchlink` factory-reset steals (`Phillips Hue`-era flaws).",
+        "learningObjectives": [
+          "Explain how passive Zigbee sniffers recover global Network Keys during unguarded device joining (`ZigBeeAlliance09`).",
+          "Enforce per-device `Zigbee 3.0 Install Codes` and disable silent `ZLL Touchlink` proximity steals in lighting/building meshes."
+        ],
+        "sections": [
+          {
+            "id": "sec-z3",
+            "heading": "Migrating Toward Thread/Matter",
+            "bodyMarkdown": "New home/building low-power 802.15.4 meshes adopt IPv6-native `Thread` + `Matter` eliminating single shared legacy network keys cleanly.",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Legacy Zigbee 1.x/HA sniffers captured Network Keys over the air effortlessly using public default `ZigBeeAlliance09` keys unless unique QR Install Codes encrypt joins.\n\n**Key engineering focus areas for Zigbee Security (`Trust Center Link Key`, `Install Codes`, `Touchlink` Risks):**\n- Explain how passive Zigbee sniffers recover global Network Keys during unguarded device joining (`ZigBeeAlliance09`).\n- Enforce per-device `Zigbee 3.0 Install Codes` and disable silent `ZLL Touchlink` proximity steals in lighting/building meshes.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:RF:SUB-RF-LORA-ATTACKS",
+      "slug": "lorawan-otpp-vs-abp-devnonce-replay-and-mic-integrity",
+      "name": "LoRaWAN `OTAA` vs `ABP` Pitfalls, Frame-Counter Resets, & `Bit-Flipping` Traps",
+      "parentSlug": "lpwan-and-mesh-radio-security-lorawan-zigbee-and-uwb",
+      "shortDescription": "Why hardcoding static `ABP` session keys risks devastating AES-CTR bit-flipping on frame-counter resets vs `LoRaWAN 1.1` `OTAA` monotonic `DevNonce`.",
+      "secondaryDomainSlugs": [
+        "cryptography-and-post-quantum-cryptography",
+        "iot-and-embedded-systems-security"
+      ],
+      "difficulty": "advanced",
+      "estimatedMinutes": 25,
+      "aliases": [
+        {
+          "alias": "LoRaWAN OTAA / ABP Security",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "LoRaWAN `OTAA` vs `ABP` Pitfalls, Frame-Counter Resets, & `Bit-Flipping` Traps",
+        "summary": "Static `ABP` LoRa devices resetting uplink `FCnt` back to zero after battery replacements reuse identical AES-CTR keystreams permanently unless `OTAA 1.1` rotates sessions.",
+        "bodyMarkdown": "Although LoRaWAN payloads encrypt with AES-128-CTR and sign with AES-CMAC `MIC`, choosing static `Activation by Personalization (ABP)` hardcodes keys permanently—meaning battery swaps resetting `FCnt` back to `0` trigger fatal AES-CTR two-time-pad reuse! Always provision **`LoRaWAN 1.1 OTAA`** storing strictly incrementing non-volatile `DevNonce` + `JoinNonce` counters in flash.",
+        "learningObjectives": [
+          "Show why LoRaWAN payload encryption still allows replay/reuse crashes whenever frame counter persistence fails under `ABP`.",
+          "Verify non-volatile flash `DevNonce` persistence across power cycles cleanly on OTAA field nodes."
+        ],
+        "sections": [
+          {
+            "id": "sec-loragw",
+            "heading": "Backhaul Gateway Packet Forwarder Security",
+            "bodyMarkdown": "Never run legacy unauthenticated UDP Semtech `Packet Forwarder` protocols over public WAN links without WireGuard/TLS gateway tunnels.",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Static `ABP` LoRa devices resetting uplink `FCnt` back to zero after battery replacements reuse identical AES-CTR keystreams permanently unless `OTAA 1.1` rotates sessions.\n\n**Key engineering focus areas for LoRaWAN `OTAA` vs `ABP` Pitfalls, Frame-Counter Resets, & `Bit-Flipping` Traps:**\n- Show why LoRaWAN payload encryption still allows replay/reuse crashes whenever frame counter persistence fails under `ABP`.\n- Verify non-volatile flash `DevNonce` persistence across power cycles cleanly on OTAA field nodes.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:RF:SUB-RF-RFID-CLASSIC-CRACK",
+      "slug": "mifare-classic-crypto1-nested-darkside-and-lf-cloning",
+      "name": "Reverse Engineering `CRYPTO-1` Leaks (`Nested`, `Hardnested`) & 125kHz Prox Cloning",
+      "parentSlug": "rfid-and-nfc-security-em4100-mifare-classic-desfire-and-relay",
+      "shortDescription": "Understanding PRNG state recovery and LFSR parity leaks inside MIFARE Classic plus multi-frequency `T5577` LF/Magic-UID badge auditing.",
+      "secondaryDomainSlugs": ["cryptography-and-post-quantum-cryptography"],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 25,
+      "aliases": [
+        {
+          "alias": "MIFARE Crypto-1 Cracking",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "Reverse Engineering `CRYPTO-1` Leaks (`Nested`, `Hardnested`) & 125kHz Prox Cloning",
+        "summary": "Predictable 32-bit LFSR PRNG nonces and parity leaks recover every sector key of `MIFARE Classic` in seconds directly from physical cards (`Proxmark3`).",
+        "bodyMarkdown": "Proprietary obfuscation doomed NXP `MIFARE Classic`'s 48-bit `CRYPTO-1` LFSR: predictable timing-based nonces allowed single-sector recovery (`Nested`) if any default sector key (`FFFFFF` / MAD `A0A1A2...`) existed, while encrypted parity leaks (`Darkside` + `Hardnested` bit-flip cryptanalysis) recovered unknown sector keys directly even on hardened `EV1` PRNG cards using only a Proxmark3—confirming why physical keys MUST migrate off Crypto-1 completely.",
+        "learningObjectives": [
+          "Contrast unauthenticated 125kHz `T5577` emulation against `CRYPTO-1` `Hardnested` bit-leakage cracking.",
+          "Inventory legacy corporate badge readers cleanly to phase out 125kHz Prox + MIFARE Classic cards completely."
+        ],
+        "sections": [
+          {
+            "id": "sec-magic",
+            "heading": "Detecting Cloned Magic Cards",
+            "bodyMarkdown": "Readers should always cryptographically verify AES signatures inside `DESFire` files rather than accepting static UIDs vulnerable to `Magic Gen1/Gen2` cards.",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Predictable 32-bit LFSR PRNG nonces and parity leaks recover every sector key of `MIFARE Classic` in seconds directly from physical cards (`Proxmark3`).\n\n**Key engineering focus areas for Reverse Engineering `CRYPTO-1` Leaks (`Nested`, `Hardnested`) & 125kHz Prox Cloning:**\n- Contrast unauthenticated 125kHz `T5577` emulation against `CRYPTO-1` `Hardnested` bit-leakage cracking.\n- Inventory legacy corporate badge readers cleanly to phase out 125kHz Prox + MIFARE Classic cards completely.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:RF:SUB-RF-GNSS-MULTI-ANTENNA",
+      "slug": "gnss-crpa-nulling-anti-spoofing-and-inertial-sensor-fusion",
+      "name": "Anti-Spoof GNSS Receivers: Multi-Antenna Angle-of-Arrival (`CRPA`) & `INS` Fusion",
+      "parentSlug": "gnss-gps-galileo-spoofing-jamming-and-osnma-authentication",
+      "shortDescription": "Distinguishing true multi-satellite sky azimuths from single-source ground spoofers cleanly via antenna-array phase diffs and MEMS IMU dead-reckoning.",
+      "secondaryDomainSlugs": ["automotive-security", "iot-and-embedded-systems-security"],
+      "difficulty": "advanced",
+      "estimatedMinutes": 25,
+      "aliases": [
+        {
+          "alias": "CRPA Anti-Spoof",
+          "aliasType": "acronym"
+        }
+      ],
+      "revision": {
+        "title": "Anti-Spoof GNSS Receivers: Multi-Antenna Angle-of-Arrival (`CRPA`) & `INS` Fusion",
+        "summary": "Real satellites transmit across widely dispersed sky angles whereas terrestrial spoofers radiate all PRNs identically from one point source.",
+        "bodyMarkdown": "Unless an attacker deploys synchronized multi-drone transmitter arrays around a vehicle, every fake PRN satellite stream originates from **one physical direction**! Multi-element `CRPA` phased antenna arrays compute carrier phase differences across PRNs—immediately flagging identical angles of arrival (`AOA`) while steering deep null patterns cleanly toward the terrestrial spoofer and leaning on high-rate `Kalman IMU` fusion during signal denial.",
+        "learningObjectives": [
+          "Explain single-emitter phase coherence (`identical AOA across PRNs`) cleanly spotting naive GNSS spoofers.",
+          "Combine `Galileo OSNMA` cryptographic ephemeris checks smoothly with `IMU`/wheel-odometry plausibility bounds."
+        ],
+        "sections": [
+          {
+            "id": "sec-meacon",
+            "heading": "Defeating Meaconing Replays",
+            "bodyMarkdown": "Even valid signed `OSNMA` broadcasts cannot resist delayed rebroadcasting (`meaconing`) unless fused tightly with local stable atomic/CSAC holdover clocks.",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Real satellites transmit across widely dispersed sky angles whereas terrestrial spoofers radiate all PRNs identically from one point source.\n\n**Key engineering focus areas for Anti-Spoof GNSS Receivers: Multi-Antenna Angle-of-Arrival (`CRPA`) & `INS` Fusion:**\n- Explain single-emitter phase coherence (`identical AOA across PRNs`) cleanly spotting naive GNSS spoofers.\n- Combine `Galileo OSNMA` cryptographic ephemeris checks smoothly with `IMU`/wheel-odometry plausibility bounds.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:RF:SUB-RF-SDR-IMSI-DETECT",
+      "slug": "detecting-rogue-cellular-base-stations-and-rf-spectrum-monitoring",
+      "name": "Continuous Spectrum Monitoring & Rogue Cellular Base Station Indicators (`SIB`/`ARFCN`)",
+      "parentSlug": "cellular-network-security-4g-lte-imsi-catchers-and-5g-suci",
+      "shortDescription": "Spotting suspicious high-power un-routed `PCI`/`EARFCN` beacons, missing neighbor-cell lists (`SIB4/5`), sudden cipher changes (`A5/0`), and SDR probes.",
+      "secondaryDomainSlugs": ["defensive-security-and-blue-teaming"],
+      "difficulty": "advanced",
+      "estimatedMinutes": 30,
+      "aliases": [
+        {
+          "alias": "IMSI Catcher Detection",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "Continuous Spectrum Monitoring & Rogue Cellular Base Station Indicators (`SIB`/`ARFCN`)",
+        "summary": "Stationary RF probes flag rogue base stations by monitoring abnormal `PCI`/`TAC` identity shifts, missing neighbor-cell lists, and forced `2G` fallback bursts.",
+        "bodyMarkdown": "While single-phone heuristic apps struggle against full baseband isolation, dedicated stationary cellular sensors (`Crocodile Hunter`, `Rayhunter` Qualcomm diag monitors, continuous SDR sweeps) inspect `SIB` system information frames across local towers—alerting instantly on anomalous transmit power overrides, bizarre `Tracking Area Code (TAC)` changes, empty `SIB` neighbor lists, or silent `A5/0` cipher drops.",
+        "learningObjectives": [
+          "List technical cellular `SIB`/`RRC` indicators separating legitimate operator macrocells from portable fake base stations.",
+          "Deploy privacy-first baseband telemetry checks (`Rayhunter`/diag sensors) across high-risk executive sites cleanly."
+        ],
+        "sections": [
+          {
+            "id": "sec-carrier-verif",
+            "heading": "Verifying Local RF Baselines",
+            "bodyMarkdown": "Baselining legitimate regional eNodeB/gNodeB PCI/EARFCN pairs makes unauthorized portable cell deployments stand out rapidly.",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Stationary RF probes flag rogue base stations by monitoring abnormal `PCI`/`TAC` identity shifts, missing neighbor-cell lists, and forced `2G` fallback bursts.\n\n**Key engineering focus areas for Continuous Spectrum Monitoring & Rogue Cellular Base Station Indicators (`SIB`/`ARFCN`):**\n- List technical cellular `SIB`/`RRC` indicators separating legitimate operator macrocells from portable fake base stations.\n- Deploy privacy-first baseband telemetry checks (`Rayhunter`/diag sensors) across high-risk executive sites cleanly.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:RF:SUB-RF-SAT-VSAT-SPOOF",
+      "slug": "vsat-dvb-s2-eavesdropping-and-gps-sdr-navigation-replay",
+      "name": "Broadband `DVB-S2` Unencrypted Eavesdropping & Transponder Interference Risks",
+      "parentSlug": "satellite-and-non-terrestrial-ntn-link-security-telecommand-auth",
+      "shortDescription": "Why maritime/aviation broadband satellite terminals historically transmitted unencrypted forward-link IP across entire continental footprints.",
+      "secondaryDomainSlugs": ["networking-and-network-security"],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 25,
+      "aliases": [
+        {
+          "alias": "VSAT RF Eavesdropping",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "Broadband `DVB-S2` Unencrypted Eavesdropping & Transponder Interference Risks",
+        "summary": "Geostationary broad-beam VSAT forward links splash traffic simultaneously across millions of km^2—making end-to-end TLS/WireGuard mandatory over satellite WANs.",
+        "bodyMarkdown": "Historically, commercial `DVB-S2`/`GSE` VSAT downlinks omitted Layer-2 `GSE` encryption cleanly—meaning anyone pointing a cheap consumer LNB dish (`TBS` tuner card) inside an entire continental beam footprint sniffed cleartext ship/aviation corporate mail and unencrypted control packets cleanly (`DVB-S` eavesdropping)! End-to-end IPsec/WireGuard + TLS 1.3 must always wrap traffic traversing non-terrestrial satellite backhauls regardless of link-layer claims.",
+        "learningObjectives": [
+          "Explain continental wide-beam VSAT passive eavesdropping risks compared against directional terrestrial fiber.",
+          "Configure latency-resilient QUIC/TLS 1.3 or WireGuard MTU/window tuning cleanly across high-RTT GEO/LEO backhauls."
+        ],
+        "sections": [
+          {
+            "id": "sec-leo",
+            "heading": "5G NTN Security Convergence",
+            "bodyMarkdown": "Emerging 3GPP `5G Non-Terrestrial Networks (NTN)` extend `5G SUCI` + AES/SNOW-3G mutual links consistently straight to LEO satellites.",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Geostationary broad-beam VSAT forward links splash traffic simultaneously across millions of km^2—making end-to-end TLS/WireGuard mandatory over satellite WANs.\n\n**Key engineering focus areas for Broadband `DVB-S2` Unencrypted Eavesdropping & Transponder Interference Risks:**\n- Explain continental wide-beam VSAT passive eavesdropping risks compared against directional terrestrial fiber.\n- Configure latency-resilient QUIC/TLS 1.3 or WireGuard MTU/window tuning cleanly across high-RTT GEO/LEO backhauls.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:RF:SUB-RF-FINGERPRINT-CFO",
+      "slug": "physical-layer-rf-fingerprinting-cfo-iq-imbalance-defenses",
+      "name": "Physical-Layer RF Fingerprinting (`CFO`, I/Q Skew) & Hardware Tracking Risks",
+      "parentSlug": "wireless-intrusion-detection-wids-rf-fingerprinting-and-enterprise-wlan",
+      "shortDescription": "Identifying physical Wi-Fi/BLE transmitters purely from manufacturing analog crystal `Carrier Frequency Offset` and DAC distortion past randomized MAC addresses.",
+      "secondaryDomainSlugs": ["governance-risk-and-compliance"],
+      "difficulty": "advanced",
+      "estimatedMinutes": 25,
+      "aliases": [
+        {
+          "alias": "RF Hardware Fingerprinting",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "Physical-Layer RF Fingerprinting (`CFO`, I/Q Skew) & Hardware Tracking Risks",
+        "summary": "Tiny manufacturing analog quirks (`Carrier Frequency Offset`, phase noise) let wideband receivers fingerprint specific devices even when Wi-Fi/BLE MACs rotate randomly.",
+        "bodyMarkdown": "Modern OSes rotate Wi-Fi and BLE MAC addresses cleanly (`MAC Randomization`) to frustrate retail stalking—yet crystal quartz imperfections produce unique device-specific parts-per-million `Carrier Frequency Offset (CFO)`, `I/Q` phase imbalance, and power-amplifier transient shapes inside PHY preambles! Defenders detect hardware spoofing (`Evil Twin` impersonating exact fixed APs) with RF fingerprinting while privacy designers counter tracking via randomized power/timing modulation or RF silence modes.",
+        "learningObjectives": [
+          "Explain how analog RF manufacturing tolerances (`CFO`, `PA nonlinearity`) survive MAC address randomization.",
+          "Evaluate practical RF fingerprinting range/multipath limits versus WIDS rogue-BSSID verification."
+        ],
+        "sections": [
+          {
+            "id": "sec-rfpriv",
+            "heading": "Privacy-Enhancing RF Settings",
+            "bodyMarkdown": "Disabling automatic background `Wi-Fi` probe bursts (`hidden networks` disabled) cuts passive physical tracking vectors cleanly.",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Tiny manufacturing analog quirks (`Carrier Frequency Offset`, phase noise) let wideband receivers fingerprint specific devices even when Wi-Fi/BLE MACs rotate randomly.\n\n**Key engineering focus areas for Physical-Layer RF Fingerprinting (`CFO`, I/Q Skew) & Hardware Tracking Risks:**\n- Explain how analog RF manufacturing tolerances (`CFO`, `PA nonlinearity`) survive MAC address randomization.\n- Evaluate practical RF fingerprinting range/multipath limits versus WIDS rogue-BSSID verification.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:RF:SUB-RF-KEYFOB-CHALL-RESP",
+      "slug": "automotive-pkes-passive-keyless-entry-challenges-and-rolljam-mitigation",
+      "name": "Bidirectional Rolling-Challenge Keyless Entry vs Unidirectional Hopping Codes",
+      "parentSlug": "sub-1ghz-rke-fixed-vs-rolling-codes-keeloq-and-rolljam",
+      "shortDescription": "Why bidirectional time-bound challenge-response (`LF + UHF`) eliminates `RollJam` captured-code stockpiling where unidirectional keyfobs remain vulnerable.",
+      "secondaryDomainSlugs": ["automotive-security"],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 25,
+      "aliases": [
+        {
+          "alias": "Bidirectional Keyless RF",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "Bidirectional Rolling-Challenge Keyless Entry vs Unidirectional Hopping Codes",
+        "summary": "Two-way cryptographic challenge-response keyfobs reject stockpiled codes cleanly yet still need UWB Speed-of-Light ranging against live signal-relay boxes.",
+        "bodyMarkdown": "Replacing unidirectional 433MHz RKE broadcasts cleanly with two-way bidirectional exchanges (`Car sends fresh random 128-bit nonce -> Fob signs/AES-encrypts nonce immediately inside a 50ms window`) kills static `RollJam` saved-packet attacks cleanly because pre-captured codes never match next-session nonces! Still, true proximity safety additionally mandates `UWB 802.15.4z` ToF against zero-delay wire/RF live relays.",
+        "learningObjectives": [
+          "Prove why fresh verifier nonces + short challenge windows defeat captured-code stockpiling (`RollJam`) completely.",
+          "Explain the remaining gap between cryptographic challenge-response (`broken by live relay`) and physics-backed UWB ToF."
+        ],
+        "sections": [
+          {
+            "id": "sec-uwb2",
+            "heading": "Layering Crypto + Physics",
+            "bodyMarkdown": "Authenticating identity via AES/ECDSA while proving physical meter range via UWB `STS` closes both classic keyless theft methods.",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Two-way cryptographic challenge-response keyfobs reject stockpiled codes cleanly yet still need UWB Speed-of-Light ranging against live signal-relay boxes.\n\n**Key engineering focus areas for Bidirectional Rolling-Challenge Keyless Entry vs Unidirectional Hopping Codes:**\n- Prove why fresh verifier nonces + short challenge windows defeat captured-code stockpiling (`RollJam`) completely.\n- Explain the remaining gap between cryptographic challenge-response (`broken by live relay`) and physics-backed UWB ToF.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:RF:SUB-RF-MESH-ZIGBEE-REPLAY",
+      "slug": "sub1ghz-ism-interference-and-preamble-collision-timing",
+      "name": "Synchronized RF Collision / Reactive Jamming (`RollJam` Narrowband Notch Timing)",
+      "parentSlug": "spread-spectrum-resilience-fhss-dsss-and-rf-jamming-detection",
+      "shortDescription": "Positioning a slightly offset narrowband jammer tone cleanly over the target CRC/sync tail while keeping adjacent SDR channels open to demodulate valid bits.",
+      "secondaryDomainSlugs": ["electronics-and-electrical-engineering"],
+      "difficulty": "advanced",
+      "estimatedMinutes": 25,
+      "aliases": [
+        {
+          "alias": "Offset Narrowband Reactive Jam",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "Synchronized RF Collision / Reactive Jamming (`RollJam` Narrowband Notch Timing)",
+        "summary": "Reactive narrowband jammers corrupt only trailing CRC/preamble bits at high efficiency cleanly defeating naive wide-band RF alarms.",
+        "bodyMarkdown": "Unlike noisy power-hungry barrage jammers tripping RSSI detectors cleanly, reactive/selective RF attacks transmit brief microsecond bursts solely after decoding packet preambles—flipping trailing CRC checksums (`zero packet reception`) or jamming target frequencies narrowly off-center while capturing uncorrupted adjacent modulation sidebands (`RollJam`) unless systems enforce cryptographically unpredictable FHSS channels and strict SNR/CRC anomaly logging.",
+        "learningObjectives": [
+          "Describe reactive preamble-triggered jamming efficiency vs continuous barrage interference.",
+          "Design FHSS + randomized slot jitter + silent-jam detection heartbeats on safety/alarm radios."
+        ],
+        "sections": [
+          {
+            "id": "sec-alarmhb",
+            "heading": "Supervisory Heartbeat Hygiene",
+            "bodyMarkdown": "Critical physical alarms monitor active encrypted polling intervals (`cellular backup failover`) rather than waiting passively for dead air.",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Reactive narrowband jammers corrupt only trailing CRC/preamble bits at high efficiency cleanly defeating naive wide-band RF alarms.\n\n**Key engineering focus areas for Synchronized RF Collision / Reactive Jamming (`RollJam` Narrowband Notch Timing):**\n- Describe reactive preamble-triggered jamming efficiency vs continuous barrage interference.\n- Design FHSS + randomized slot jitter + silent-jam detection heartbeats on safety/alarm radios.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:RF:SUB-RF-IOT-THREAD-BR",
+      "slug": "ieee-802-15-4-phy-mac-security-pan-id-conflicts-and-replay",
+      "name": "IEEE 802.15.4 MAC Security (`Auxiliary Security Header`, `Frame Counter` Persistence)",
+      "parentSlug": "lpwan-and-mesh-radio-security-lorawan-zigbee-and-uwb",
+      "shortDescription": "Nonce uniqueness `(ExtendedAddress || FrameCounter || SecurityLevel)` inside 802.15.4 AES-CCM* framing and flash frame-counter exhaustion traps.",
+      "secondaryDomainSlugs": [
+        "cryptography-and-post-quantum-cryptography",
+        "iot-and-embedded-systems-security"
+      ],
+      "difficulty": "advanced",
+      "estimatedMinutes": 25,
+      "aliases": [
+        {
+          "alias": "802.15.4 AES-CCM* Security",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "IEEE 802.15.4 MAC Security (`Auxiliary Security Header`, `Frame Counter` Persistence)",
+        "summary": "IEEE 802.15.4 AES-CCM* security collapses completely if power-cycled sleepy nodes reset 32-bit `FrameCounter` values back into nonce reuse.",
+        "bodyMarkdown": "Foundation protocol `IEEE 802.15.4` (`Thread`, `Zigbee`, `6LoWPAN`) constructs 13-byte AES-CCM* nonces directly from Source Extended Address + `32-bit Frame Counter` + Security Level. Because writing flash per transmission wears out EEPROM quickly, firmware checkpoints block counters safely (`e.g. jump +1024 on reboot`) and triggers automated `key rotation` cleanly long ahead of `2^32` counter wraparound.",
+        "learningObjectives": [
+          "Trace IEEE 802.15.4 AES-CCM* 13-byte nonce construction and verify `Frame Counter` non-reuse invariants.",
+          "Design wear-friendly block-checkpointing (`NVM increment jumps`) preserving anti-replay across power drops cleanly."
+        ],
+        "sections": [
+          {
+            "id": "sec-panid",
+            "heading": "PAN ID Hijack Resilience",
+            "bodyMarkdown": "Explicit authenticated Beacon/MLE parent authentication blocks unauthenticated `PAN ID` conflict spoofing disruptions in 802.15.4 meshes.",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "IEEE 802.15.4 AES-CCM* security collapses completely if power-cycled sleepy nodes reset 32-bit `FrameCounter` values back into nonce reuse.\n\n**Key engineering focus areas for IEEE 802.15.4 MAC Security (`Auxiliary Security Header`, `Frame Counter` Persistence):**\n- Trace IEEE 802.15.4 AES-CCM* 13-byte nonce construction and verify `Frame Counter` non-reuse invariants.\n- Design wear-friendly block-checkpointing (`NVM increment jumps`) preserving anti-replay across power drops cleanly.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:RF:RF-POLICY-REGULATORY",
+      "slug": "rf-spectrum-regulations-ism-bands-and-faraday-testing-compliance",
+      "name": "RF Regulatory Hygiene (`FCC`/`ETSI`, `ISM` Bands, & Faraday Cage Containment)",
+      "parentSlug": null,
+      "shortDescription": "Operating radio test rigs strictly within unlicensed `ISM` bounds or shielded `Faraday` chambers, duty-cycle caps, and SAR/EMC limits.",
+      "secondaryDomainSlugs": [
+        "governance-risk-and-compliance",
+        "electronics-and-electrical-engineering"
+      ],
+      "difficulty": "beginner",
+      "estimatedMinutes": 20,
+      "aliases": [
+        {
+          "alias": "RF Lab Compliance & Faraday Hygiene",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "RF Regulatory Hygiene (`FCC`/`ETSI`, `ISM` Bands, & Faraday Cage Containment)",
+        "summary": "Authorized wireless testing protects civil aviation, emergency dispatch, and public carriers by strictly isolating active SDR transmissions inside shielded RF enclosures.",
+        "bodyMarkdown": "Every wireless laboratory operates under statutory radio spectrum regulations (`FCC Part 15`, `ETSI EN 300 328`): transmitting outside licensed allocations risks severe operational disruption to emergency responders and GNSS receivers. Valid testing isolates active transmitters strictly inside `>= 80 dB` attenuated `RF Faraday boxes` or coax attenuator cables ahead of live antennas.",
+        "learningObjectives": [
+          "Configure wired SMA coax attenuators and RF shielding bags safely during SDR protocol playback verification.",
+          "Explain strict prohibitions against wide-band active RF transmission in public cellular, GNSS, or aviation spectrum."
+        ],
+        "sections": [
+          {
+            "id": "sec-coax",
+            "heading": "Cabled Testbeds Over Airwaves",
+            "bodyMarkdown": "Conducting SDR protocol validation over shielded coax + inline `30 dB` attenuators prevents unintended external interference completely.",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Authorized wireless testing protects civil aviation, emergency dispatch, and public carriers by strictly isolating active SDR transmissions inside shielded RF enclosures.\n\n**Key engineering focus areas for RF Regulatory Hygiene (`FCC`/`ETSI`, `ISM` Bands, & Faraday Cage Containment):**\n- Configure wired SMA coax attenuators and RF shielding bags safely during SDR protocol playback verification.\n- Explain strict prohibitions against wide-band active RF transmission in public cellular, GNSS, or aviation spectrum.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:RF:SUB-RF-WIFI-OWE-PMF",
+      "slug": "wi-fi-enhanced-open-owe-rfc-8110-and-public-hotspot-privacy",
+      "name": "Wi-Fi Enhanced Open (`OWE` `RFC 8110`) Unauthenticated Airspace Confidentiality",
+      "parentSlug": "wi-fi-ieee-802-11-security-wpa2-pmkid-wpa3-sae-and-8021x",
+      "shortDescription": "Negotiating automatic ephemeral Diffie-Hellman encryption across public guest Wi-Fi hotspots without needing shared venue passwords.",
+      "secondaryDomainSlugs": ["cryptography-and-post-quantum-cryptography"],
+      "difficulty": "beginner",
+      "estimatedMinutes": 20,
+      "aliases": [
+        {
+          "alias": "Wi-Fi Enhanced Open (OWE)",
+          "aliasType": "acronym"
+        }
+      ],
+      "revision": {
+        "title": "Wi-Fi Enhanced Open (`OWE` `RFC 8110`) Unauthenticated Airspace Confidentiality",
+        "summary": "OWE eliminates passive wireless sniffing across open guest networks via ephemeral ECDH air-interface encryption while preserving zero-password captive usability.",
+        "bodyMarkdown": "Classic open guest Wi-Fi broadcasts every unencrypted DNS query and HTTP packet across surrounding blocks. Opportunistic Wireless Encryption (`OWE`, `RFC 8110`) completes an unauthenticated Curve25519 Diffie-Hellman key agreement transparently upon association, wrapping individual client links cleanly against passive eavesdroppers without UX friction (`while still requiring HTTPS/VPNs against active Rogue APs`).",
+        "learningObjectives": [
+          "Explain what passive eavesdropping risks `OWE` mitigates cleanly versus active Rogue AP risks requiring TLS/VPN.",
+          "Configure guest Wi-Fi controllers to enable `OWE` transition/pure profiles safely."
+        ],
+        "sections": [
+          {
+            "id": "sec-owetrans",
+            "heading": "Transition Mode SSIDs",
+            "bodyMarkdown": "OWE transition beacons advertise paired open and encrypted BSSIDs transparently so modern clients upgrade automatically.",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "OWE eliminates passive wireless sniffing across open guest networks via ephemeral ECDH air-interface encryption while preserving zero-password captive usability.\n\n**Key engineering focus areas for Wi-Fi Enhanced Open (`OWE` `RFC 8110`) Unauthenticated Airspace Confidentiality:**\n- Explain what passive eavesdropping risks `OWE` mitigates cleanly versus active Rogue AP risks requiring TLS/VPN.\n- Configure guest Wi-Fi controllers to enable `OWE` transition/pure profiles safely.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:RF:SUB-RF-WIFI-80211AX-BE",
+      "slug": "wi-fi-6e-7-6ghz-mandatory-wpa3-and-multi-link-operation-mlo",
+      "name": "Wi-Fi 6E & Wi-Fi 7 (`6 GHz` Mandatory `WPA3`/`PMF` & `MLO` Multi-Link Keys)",
+      "parentSlug": "wi-fi-ieee-802-11-security-wpa2-pmkid-wpa3-sae-and-8021x",
+      "shortDescription": "Banning legacy WEP/WPA2 ciphers across the `6 GHz` spectrum (`WPA3-only`) alongside synchronizing link keys cleanly across `Wi-Fi 7` Multi-Link Operations.",
+      "secondaryDomainSlugs": ["networking-and-network-security"],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 25,
+      "aliases": [
+        {
+          "alias": "Wi-Fi 6E/7 Security",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "Wi-Fi 6E & Wi-Fi 7 (`6 GHz` Mandatory `WPA3`/`PMF` & `MLO` Multi-Link Keys)",
+        "summary": "Clean-slate `6 GHz` spectrum mandates `WPA3`, `OWE`, and `802.11w PMF`, while Wi-Fi 7 MLO bonds simultaneous bands cleanly using unified MLD key hierarchies.",
+        "bodyMarkdown": "Because the greenfield `6 GHz` spectrum mandates zero backward compatibility with legacy devices, Wi-Fi Alliance certification forbids WEP, TKIP, and WPA2 completely on `6 GHz` (`mandating WPA3-Personal/Enterprise or OWE + 802.11w PMF!`). Furthermore, Wi-Fi 7 (`802.11be`) Multi-Link Operation (`MLO`) derives unified pairwise keys bound to MLD MAC addresses (`avoiding frame-number collisions across simultaneous 5/6GHz links`).",
+        "learningObjectives": [
+          "Verify mandatory `6 GHz` security baselines preventing mixed-mode WPA2 downgrade attacks cleanly.",
+          "Explain unified MLD key derivation preserving AES-GCMP nonce uniqueness across aggregated Wi-Fi 7 radios."
+        ],
+        "sections": [
+          {
+            "id": "sec-gcmp256",
+            "heading": "GCMP-256 & BIP-GMAC-256",
+            "bodyMarkdown": "Wi-Fi 6E/7 deployments adopt hardware-accelerated `GCMP-256` + `HMAC-SHA384` `192-bit` enterprise suites neatly for post-quantum margin readiness.",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Clean-slate `6 GHz` spectrum mandates `WPA3`, `OWE`, and `802.11w PMF`, while Wi-Fi 7 MLO bonds simultaneous bands cleanly using unified MLD key hierarchies.\n\n**Key engineering focus areas for Wi-Fi 6E & Wi-Fi 7 (`6 GHz` Mandatory `WPA3`/`PMF` & `MLO` Multi-Link Keys):**\n- Verify mandatory `6 GHz` security baselines preventing mixed-mode WPA2 downgrade attacks cleanly.\n- Explain unified MLD key derivation preserving AES-GCMP nonce uniqueness across aggregated Wi-Fi 7 radios.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:RF:SUB-RF-WIFI-FT-ROAM",
+      "slug": "80211r-fast-bss-transition-and-key-caching-security",
+      "name": "WLAN Roaming Security (`802.11r` Fast BSS Transition & `OKC` Key Caching)",
+      "parentSlug": "wi-fi-ieee-802-11-security-wpa2-pmkid-wpa3-sae-and-8021x",
+      "shortDescription": "Pre-distributing `PMK-R1` roaming keys safely across enterprise APs (`R0KH -> R1KH`), preventing `FT` handshake key-reinstall pitfalls cleanly.",
+      "secondaryDomainSlugs": ["networking-and-network-security"],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 25,
+      "aliases": [
+        {
+          "alias": "802.11r Roaming Security",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "WLAN Roaming Security (`802.11r` Fast BSS Transition & `OKC` Key Caching)",
+        "summary": "`802.11r` slashes Voice/ZTNA roaming latencies under 20ms using authenticated `R0KH/R1KH` controller key distribution without triggering full RADIUS EAP rounds per AP.",
+        "bodyMarkdown": "Mobile VoIP and campus headsets fail cleanly if switching access points triggers slow `500ms` full `802.1X EAP-TLS` round-trips! `IEEE 802.11r` Fast Transition caches hierarchical keys (`PMK-R0` -> AP-scoped `PMK-R1`) across authenticated AP controllers over encrypted `CAPWAP`/IPsec control planes while keeping patched `FT` state machines immune to historic reinstallation nonces.",
+        "learningObjectives": [
+          "Trace `PMK-R0` vs per-AP `PMK-R1` key isolation minimizing lateral blast radius cleanly if a single branch AP gets physically stolen.",
+          "Configure authenticated management-plane tunnels guarding controller-to-AP `R0KH-R1KH` distribution."
+        ],
+        "sections": [
+          {
+            "id": "sec-pmkr1",
+            "heading": "Per-AP Isolation",
+            "bodyMarkdown": "Compromising one physical corridor AP's `PMK-R1` key never exposes neighbor APs or the parent `R0KH` master secret.",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "`802.11r` slashes Voice/ZTNA roaming latencies under 20ms using authenticated `R0KH/R1KH` controller key distribution without triggering full RADIUS EAP rounds per AP.\n\n**Key engineering focus areas for WLAN Roaming Security (`802.11r` Fast BSS Transition & `OKC` Key Caching):**\n- Trace `PMK-R0` vs per-AP `PMK-R1` key isolation minimizing lateral blast radius cleanly if a single branch AP gets physically stolen.\n- Configure authenticated management-plane tunnels guarding controller-to-AP `R0KH-R1KH` distribution.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:RF:SUB-RF-BLE-TRACKING-RPA",
+      "slug": "ble-resolvable-private-addresses-rpa-and-unwanted-tracker-alerts",
+      "name": "BLE Address Randomization (`RPA` / `IRK`) & Unwanted Location Tracker Standards",
+      "parentSlug": "bluetooth-and-ble-security-le-secure-connections-pairing-and-gatt",
+      "shortDescription": "Rotating periodic cryptographic 48-bit MAC addresses via `Identity Resolving Keys (IRK)` plus cross-vendor IETF `DULT` unwanted physical tracker detection.",
+      "secondaryDomainSlugs": ["mobile-security", "governance-risk-and-compliance"],
+      "difficulty": "beginner",
+      "estimatedMinutes": 20,
+      "aliases": [
+        {
+          "alias": "BLE Privacy & DULT Trackers",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "BLE Address Randomization (`RPA` / `IRK`) & Unwanted Location Tracker Standards",
+        "summary": "Resolvable Private Addresses rotate BLE MACs every ~15 minutes to halt retail tracking while cross-OS `DULT` standards detect unauthorized roaming luggage tags.",
+        "bodyMarkdown": "Devices transmitting static BLE MAC addresses or persistent payload IDs get physically tracked globally by storefront beacons! Compliant BLE stacks rotate `Resolvable Private Addresses (RPA)` computed via AES-ECB against an authenticated peer-shared **`Identity Resolving Key (IRK)`** cleanly (and synchronize rotation strictly with advertising payload resets!). Meanwhile, the joint Apple/Google **`DULT`** specification notifies nearby travelers across iOS and Android whenever an unrecognized tag follows cleanly.",
+        "learningObjectives": [
+          "Audit custom BLE peripherals to confirm advertising payload fields (`manufacturer bytes`, UUID counters) never leak static identity past rotated MACs.",
+          "Explain how `DULT` cross-platform standards balance Find-My crowdsourced privacy with anti-stalking safety alerts."
+        ],
+        "sections": [
+          {
+            "id": "sec-irksync",
+            "heading": "Payload Sync Hygiene",
+            "bodyMarkdown": "Rotating BLE MAC addresses while emitting an unchanging battery percentage or monotonic counter still correlates tracks cleanly unless payload changes align synchronously!",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Resolvable Private Addresses rotate BLE MACs every ~15 minutes to halt retail tracking while cross-OS `DULT` standards detect unauthorized roaming luggage tags.\n\n**Key engineering focus areas for BLE Address Randomization (`RPA` / `IRK`) & Unwanted Location Tracker Standards:**\n- Audit custom BLE peripherals to confirm advertising payload fields (`manufacturer bytes`, UUID counters) never leak static identity past rotated MACs.\n- Explain how `DULT` cross-platform standards balance Find-My crowdsourced privacy with anti-stalking safety alerts.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:RF:SUB-RF-BLE-MESH-PROV",
+      "slug": "bluetooth-mesh-security-network-application-key-separation",
+      "name": "Bluetooth Mesh Security: Separation of `NetKey` vs `AppKey` & Replay Protection",
+      "parentSlug": "bluetooth-and-ble-security-le-secure-connections-pairing-and-gatt",
+      "shortDescription": "Protecting multi-vendor commercial lighting meshes cleanly (`NetKey` relay encryption vs endpoint `AppKey` confidentiality + IV Index anti-replay).",
+      "secondaryDomainSlugs": [
+        "iot-and-embedded-systems-security",
+        "cryptography-and-post-quantum-cryptography"
+      ],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 25,
+      "aliases": [
+        {
+          "alias": "Bluetooth Mesh Keys",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "Bluetooth Mesh Security: Separation of `NetKey` vs `AppKey` & Replay Protection",
+        "summary": "Bluetooth Mesh splits network-layer relay keys cleanly away from application payload keys so dumb relay switches never read or forge smart door-lock commands.",
+        "bodyMarkdown": "In large commercial Bluetooth Mesh deployments (`lighting + access + HVAC`), **mandatory `AES-CCM` encryption** protects every packet cleanly using distinct two-tier keys: **`NetKey`** authenticates/obfuscates relay hop headers (`TTL`/`SRC`/`DST`), whereas separate **`AppKey`s** isolate end-to-end payload decryption cleanly by subsystem (`lightbulbs relay lock packets natively without reading them!`), bounded by `48-bit` `IV Index + Sequence Number` replay lists and Key Refresh blacklisting (`Trashcan attack` mitigation).",
+        "learningObjectives": [
+          "Prevent Bluetooth Mesh `Trashcan Attacks` cleanly by executing `Key Refresh Procedures` immediately whenever any node gets decommissioned or discarded.",
+          "Partition distinct `AppKey` zones separating facility lighting switches safely away from access-control endpoints."
+        ],
+        "sections": [
+          {
+            "id": "sec-trashcan",
+            "heading": "Node Decommissioning",
+            "bodyMarkdown": "Discarding broken facility bulbs holding fleet `NetKey` flash requires prompt Key Refresh cycling to revoke old flash extracts.",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Bluetooth Mesh splits network-layer relay keys cleanly away from application payload keys so dumb relay switches never read or forge smart door-lock commands.\n\n**Key engineering focus areas for Bluetooth Mesh Security: Separation of `NetKey` vs `AppKey` & Replay Protection:**\n- Prevent Bluetooth Mesh `Trashcan Attacks` cleanly by executing `Key Refresh Procedures` immediately whenever any node gets decommissioned or discarded.\n- Partition distinct `AppKey` zones separating facility lighting switches safely away from access-control endpoints.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:RF:SUB-RF-5G-SLICE-SBA",
+      "slug": "5g-service-based-architecture-sba-oauth2-and-network-slicing",
+      "name": "5G Core (`SBA` OAuth 2.0 / `mTLS`) & Enterprise Private Network Slicing Isolation",
+      "parentSlug": "cellular-network-security-4g-lte-imsi-catchers-and-5g-suci",
+      "shortDescription": "Securing HTTP/2 JSON microservices inside 5G Standalone cores (`NRF`/`AUSF`/`UDM`), zero-trust slice separation (`URLLC`/`eMBB`), and `SEPP` IPX peering.",
+      "secondaryDomainSlugs": ["cloud-and-container-security", "networking-and-network-security"],
+      "difficulty": "advanced",
+      "estimatedMinutes": 30,
+      "aliases": [
+        {
+          "alias": "5G SBA & Network Slicing",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "5G Core (`SBA` OAuth 2.0 / `mTLS`) & Enterprise Private Network Slicing Isolation",
+        "summary": "5G Standalone migrates monolithic binary SS7 telco links onto cloud-native HTTP/2 JSON cores relying strictly on mutual TLS, `NRF` OAuth 2.0 tokens, and cross-slice firewalling.",
+        "bodyMarkdown": "3GPP 5G Core (`5GC`) replaces brittle SS7/Diameter interfaces with cloud-native `Service-Based Architecture (SBA)` HTTP/2 JSON APIs orchestrated via the `Network Repository Function (NRF)` using mutual TLS + `OAuth 2.0` tokens (`mandatory in production vs lab HTTP cleartext!`). Operators running industrial `URLLC` slices alongside public `eMBB` phones isolate slice-IDs (`S-NSSAI`), separate User Plane (`UPF`) routes cleanly, and guard international roaming cleanly via `SEPP` N32-f JSON signing.",
+        "learningObjectives": [
+          "Audit 5GC SBA microservice links verifying strict `TLS` + `NRF OAuth 2.0` (`never trust plain TCP/HTTP inside telco Kubernetes planes!`).",
+          "Enforce slice isolation (`VLAN`/`VRF`/UPF firewalling + Slice Quota bounds) stopping compromised public consumers crossing into OT `URLLC` slices cleanly."
+        ],
+        "sections": [
+          {
+            "id": "sec-ss7",
+            "heading": "Inter-Gen Roaming Exposure",
+            "bodyMarkdown": "Carriers supporting hybrid 4G/3G fallback MUST maintain strict `Diameter/SS7` signaling firewalls blocking rogue external location tracking (`MAP/ATI`)!",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "5G Standalone migrates monolithic binary SS7 telco links onto cloud-native HTTP/2 JSON cores relying strictly on mutual TLS, `NRF` OAuth 2.0 tokens, and cross-slice firewalling.\n\n**Key engineering focus areas for 5G Core (`SBA` OAuth 2.0 / `mTLS`) & Enterprise Private Network Slicing Isolation:**\n- Audit 5GC SBA microservice links verifying strict `TLS` + `NRF OAuth 2.0` (`never trust plain TCP/HTTP inside telco Kubernetes planes!`).\n- Enforce slice isolation (`VLAN`/`VRF`/UPF firewalling + Slice Quota bounds) stopping compromised public consumers crossing into OT `URLLC` slices cleanly.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:RF:SUB-RF-5G-PRIV-MAC",
+      "slug": "private-5g-cbrs-deployments-enterprise-sims-and-mec-edge",
+      "name": "Private 5G (`CBRS`) & Multi-Access Edge Computing (`MEC`) Enterprise Security",
+      "parentSlug": "cellular-network-security-4g-lte-imsi-catchers-and-5g-suci",
+      "shortDescription": "Securing private enterprise cellular (`CBRS` US `3.5GHz`) in factories/ports via local SIM PKI ownership, IMEI/MAC allowlists, and `MEC` container confinement.",
+      "secondaryDomainSlugs": ["industrial-and-ot-security", "cloud-and-container-security"],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 25,
+      "aliases": [
+        {
+          "alias": "Private 5G CBRS Security",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "Private 5G (`CBRS`) & Multi-Access Edge Computing (`MEC`) Enterprise Security",
+        "summary": "Private 5G/CBRS gives factories exclusive SIM root-key control (`Ki`/`OPc`) alongside `5G SUCI` encryption and local `UPF` breakouts cleanly off the public internet.",
+        "bodyMarkdown": "Replacing congested industrial Wi-Fi inside ports and mines with **`Private 5G` (`CBRS Band 48` / private licensed spectrum)** hands the enterprise complete control over its **SIM Provisioning Root (`Ki`/`OPc` inside local HSS/UDM)** and keeps plant data 100% on-premises via local `UPF`/`MEC`! Operations enforce strict `IMEI-to-IMSI` binding (`blocking stolen SIMs moved into unauthorized laptops`), mandatory `2G/3G` radio disablement, and hardened `SAS` CBRS TLS links.",
+        "learningObjectives": [
+          "Configure local `Private 5G` SIM custody, `SUCI` encryption keys, and local `UPF -> OT VLAN` segmentation cleanly.",
+          "Explain `IMEI` hardware pairing + private APNs limiting lateral impact if a factory tablet/SIM is lost physically."
+        ],
+        "sections": [
+          {
+            "id": "sec-cbrs",
+            "heading": "SAS Spectrum Security",
+            "bodyMarkdown": "Authenticate `CBRS` Citizen Broadband Radio Service Device (`CBSD`) <-> Spectrum Access System (`SAS`) registration cleanly via mutual X.509 certificates.",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Private 5G/CBRS gives factories exclusive SIM root-key control (`Ki`/`OPc`) alongside `5G SUCI` encryption and local `UPF` breakouts cleanly off the public internet.\n\n**Key engineering focus areas for Private 5G (`CBRS`) & Multi-Access Edge Computing (`MEC`) Enterprise Security:**\n- Configure local `Private 5G` SIM custody, `SUCI` encryption keys, and local `UPF -> OT VLAN` segmentation cleanly.\n- Explain `IMEI` hardware pairing + private APNs limiting lateral impact if a factory tablet/SIM is lost physically.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:RF:SUB-RF-NFC-EMV-CARD",
+      "slug": "nfc-iso-14443-hce-host-card-emulation-and-tap-to-pay-limits",
+      "name": "NFC `ISO 14443` / `FeliCa`, Host Card Emulation (`HCE`), & Tokenized Tap-to-Pay",
+      "parentSlug": "rfid-and-nfc-security-em4100-mifare-classic-desfire-and-relay",
+      "shortDescription": "Comparing hardware Secure-Element tap payments vs tokenized cloud `HCE` limited-use keys (`Android HCE`) and preventing unauthenticated `NDEF` URL phishing tags.",
+      "secondaryDomainSlugs": ["mobile-security", "emerging-technology-and-specialised-security"],
+      "difficulty": "beginner",
+      "estimatedMinutes": 25,
+      "aliases": [
+        {
+          "alias": "NFC HCE & Tap-to-Pay Security",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "NFC `ISO 14443` / `FeliCa`, Host Card Emulation (`HCE`), & Tokenized Tap-to-Pay",
+        "summary": "Cloud-tokenized `Host Card Emulation` limits stolen payment credentials with single-use `LUK` keys while OS prompts guard phones against rogue physical `NDEF` URI stickers.",
+        "bodyMarkdown": "`ISO 14443` (`NFC Type A/B`) operates within centimeters via `13.56 MHz` inductive coupling—enabling both hardware `Secure Element (SE)` wallets AND OS software **`Host Card Emulation (HCE)`** (`issuing short-lived Limited-Use Keys LUK bound per transaction!`). Physically, smart-poster attackers paste rogue writable **`NDEF` URI tags** straight atop legitimate transit/EV payment plaques (`requiring lock-bits set Permanently Read-Only on deployed tags + OS URL confirmation dialogs!`).",
+        "learningObjectives": [
+          "Contrast static PAN risks vs tokenized Device PAN (`DPAN`) + dynamic cryptograms in Apple/Google Tap-to-Pay.",
+          "Set permanent hardware read-only NDEF lock flags (`Wait-check lock bytes`) on public commercial NFC tags before physical installation."
+        ],
+        "sections": [
+          {
+            "id": "sec-ndef",
+            "heading": "NFC NDEF Lock Hygiene",
+            "bodyMarkdown": "Leaving public venue `NTAG213/215` menu/Wi-Fi/payment stickers unlocked lets passersby overwrite redirect targets effortlessly with a smartphone app!",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Cloud-tokenized `Host Card Emulation` limits stolen payment credentials with single-use `LUK` keys while OS prompts guard phones against rogue physical `NDEF` URI stickers.\n\n**Key engineering focus areas for NFC `ISO 14443` / `FeliCa`, Host Card Emulation (`HCE`), & Tokenized Tap-to-Pay:**\n- Contrast static PAN risks vs tokenized Device PAN (`DPAN`) + dynamic cryptograms in Apple/Google Tap-to-Pay.\n- Set permanent hardware read-only NDEF lock flags (`Wait-check lock bytes`) on public commercial NFC tags before physical installation.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:RF:SUB-RF-GNSS-OSNMA",
+      "slug": "galileo-osnma-navigation-authentication-and-chimera-gps",
+      "name": "Cryptographic GNSS Auth: `Galileo OSNMA` (`TESLA`) & GPS `Chimera` Signals",
+      "parentSlug": "gnss-gps-galileo-spoofing-jamming-and-osnma-authentication",
+      "shortDescription": "Verifying satellite ephemeris integrity cleanly via time-delayed `TESLA` key disclosure (`Galileo OSNMA`) and watermarked spreading codes (`Chimera`) against SDR spoofers.",
+      "secondaryDomainSlugs": ["cryptography-and-post-quantum-cryptography", "automotive-security"],
+      "difficulty": "advanced",
+      "estimatedMinutes": 25,
+      "aliases": [
+        {
+          "alias": "Galileo OSNMA & GPS Chimera",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "Cryptographic GNSS Auth: `Galileo OSNMA` (`TESLA`) & GPS `Chimera` Signals",
+        "summary": "`Galileo OSNMA` pairs ECDSA root keys with delayed `TESLA` MAC keys cleanly inside existing civil navigation bits so ordinary single-antenna receivers catch forged orbits immediately.",
+        "bodyMarkdown": "Retrofitting cryptography onto narrow `50-bps` civil satellite navigation frames required extreme bit efficiency! **`Galileo OSNMA`** delivers operational asymmetric-like security via symmetric **`TESLA` Hash-Chain Key Disclosure**: satellites attach tiny truncated MAC tags atop navigation words *now*, revealing the corresponding preimage key strictly *subframes later* (synchronized cleanly against a local trusted loose clock preventing retroactive spoofing—and complemented by USAF **`Chimera`** puncturing unforgeable cryptographic watermarks directly into GPS `L1C` chips!).",
+        "learningObjectives": [
+          "Trace `TESLA` delayed key disclosure + ECDSA root chain validation in operational `Galileo OSNMA` receivers cleanly.",
+          "Explain why accurate local holdover time (`loose time sync`) IS mandatory so spoofers cannot pre-compute delayed TESLA replays cleanly!"
+        ],
+        "sections": [
+          {
+            "id": "sec-hold",
+            "heading": "Holdover Clock Sanity",
+            "bodyMarkdown": "Without a trusted local clock tolerance (`< ~30s`), an attacker could play recorded historical Galileo streams seamlessly—pair OSNMA with stable local TCXO/OCXO/CSAC holdover!",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "`Galileo OSNMA` pairs ECDSA root keys with delayed `TESLA` MAC keys cleanly inside existing civil navigation bits so ordinary single-antenna receivers catch forged orbits immediately.\n\n**Key engineering focus areas for Cryptographic GNSS Auth: `Galileo OSNMA` (`TESLA`) & GPS `Chimera` Signals:**\n- Trace `TESLA` delayed key disclosure + ECDSA root chain validation in operational `Galileo OSNMA` receivers cleanly.\n- Explain why accurate local holdover time (`loose time sync`) IS mandatory so spoofers cannot pre-compute delayed TESLA replays cleanly!",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:RF:SUB-RF-WISUN-SUB1-IP",
+      "slug": "smart-utility-rf-meshes-wi-sun-fan-and-ieee-802-1x-eap-tls",
+      "name": "Utility Field Area Networks (`Wi-SUN FAN`): `802.1X` Mutual PKI Across Sub-GHz Meshes",
+      "parentSlug": "lpwan-and-mesh-radio-security-lorawan-zigbee-and-uwb",
+      "shortDescription": "How smart-city streetlights and electric meters implement enterprise `EAP-TLS` + `IEEE 802.11i` 4-way keys cleanly over Sub-1GHz `802.15.4g` FHSS meshes.",
+      "secondaryDomainSlugs": ["industrial-and-ot-security", "identity-and-access-security"],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 25,
+      "aliases": [
+        {
+          "alias": "Wi-SUN FAN Security",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "Utility Field Area Networks (`Wi-SUN FAN`): `802.1X` Mutual PKI Across Sub-GHz Meshes",
+        "summary": "Unlike naive static-PSK utility radios, `Wi-SUN FAN` combines channel-hopping Sub-GHz PHY with `IEEE 802.1X EAP-TLS` X.509 device certs and automatic key rotation.",
+        "bodyMarkdown": "Smart electric meters and grid reclosers spanning cities cannot rely on manually rotated PSKs! **`Wi-SUN Field Area Network (FAN)`** builds full IPv6 mesh routing atop `IEEE 802.15.4g` Frequency Hopping (`anti-jamming!`) secured cleanly via factory `IDevID` certificates authenticating over **`EAP-TLS`** -> deriving transient `PMK/PTK/GTK` link keys via 4-way handshakes natively across multi-hop Sub-GHz relays.",
+        "learningObjectives": [
+          "Compare pre-shared secret vulnerabilities across legacy AMR utility meters cleanly against `Wi-SUN FAN` X.509 `EAP-TLS` onboarding.",
+          "Explain multi-hop `GTK` (Group Temporal Key) rotation cleanly isolating compromised field meters."
+        ],
+        "sections": [
+          {
+            "id": "sec-wisungtk",
+            "heading": "Revoking Compromised Street Nodes",
+            "bodyMarkdown": "Rotating `GTK`s selectively past compromised certificates disconnects stolen field pole nodes automatically without touching healthy neighbors.",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Unlike naive static-PSK utility radios, `Wi-SUN FAN` combines channel-hopping Sub-GHz PHY with `IEEE 802.1X EAP-TLS` X.509 device certs and automatic key rotation.\n\n**Key engineering focus areas for Utility Field Area Networks (`Wi-SUN FAN`): `802.1X` Mutual PKI Across Sub-GHz Meshes:**\n- Compare pre-shared secret vulnerabilities across legacy AMR utility meters cleanly against `Wi-SUN FAN` X.509 `EAP-TLS` onboarding.\n- Explain multi-hop `GTK` (Group Temporal Key) rotation cleanly isolating compromised field meters.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:RF:SUB-RF-UHF-EPC-GEN2",
+      "slug": "uhf-rfid-supply-chain-tags-epc-gen2v2-privacy-and-kill-commands",
+      "name": "Logistics UHF RFID (`EPC Gen2v2`, `860–960 MHz`): Range Skimming & Cryptographic Tags",
+      "parentSlug": "rfid-and-nfc-security-em4100-mifare-classic-desfire-and-relay",
+      "shortDescription": "Reading retail/warehouse UHF backscatter inventory tags cleanly past 5–10m ranges, weak 16/32-bit `Kill` passwords, and Gen2v2 AES Untraceable Privacy.",
+      "secondaryDomainSlugs": ["iot-and-embedded-systems-security"],
+      "difficulty": "beginner",
+      "estimatedMinutes": 20,
+      "aliases": [
+        {
+          "alias": "UHF EPC Gen2v2 Security",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "Logistics UHF RFID (`EPC Gen2v2`, `860–960 MHz`): Range Skimming & Cryptographic Tags",
+        "summary": "Passive UHF backscatter RFID tags respond up to 10 meters away—requiring `EPC Gen2v2` AES Untraceable hiding or checkout `KILL` commands to safeguard consumer and cargo privacy.",
+        "bodyMarkdown": "Unlike centimeter-range 13.56MHz NFC badges, **`UHF EPC Gen2`** retail/inventory backscatter tags answer unauthenticated directional antennas 10+ meters away (`exposing luggage/retail SKU serials passively` cleanly unless mitigated)! Older Gen2 `32-bit Access/Kill` PINs broadcast cleartext masked merely with predictable `16-bit RN16` XORs over short air links; modern **`Gen2v2`** introduces `AES` `Authenticate` and `Untraceable` short-range shielding.",
+        "learningObjectives": [
+          "Distinguish near-field inductive `13.56MHz` NFC (`centimeters`) cleanly from far-field UHF backscatter `900MHz` (`meters`).",
+          "Enforce `Gen2v2` authenticated cryptographic tags on asset-tracking security applications cleanly vs passive unauthenticated retail SKUs."
+        ],
+        "sections": [
+          {
+            "id": "sec-farfield",
+            "heading": "RFID Shielding Reality",
+            "bodyMarkdown": "Conductive metallic sleeves block both near-field magnetic (`low/high frequency`) and far-field UHF RF energy efficiently across transit wallets.",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Passive UHF backscatter RFID tags respond up to 10 meters away—requiring `EPC Gen2v2` AES Untraceable hiding or checkout `KILL` commands to safeguard consumer and cargo privacy.\n\n**Key engineering focus areas for Logistics UHF RFID (`EPC Gen2v2`, `860–960 MHz`): Range Skimming & Cryptographic Tags:**\n- Distinguish near-field inductive `13.56MHz` NFC (`centimeters`) cleanly from far-field UHF backscatter `900MHz` (`meters`).\n- Enforce `Gen2v2` authenticated cryptographic tags on asset-tracking security applications cleanly vs passive unauthenticated retail SKUs.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:RF:SUB-RF-GNURADIO-DSP",
+      "slug": "gnu-radio-flowgraphs-clock-recovery-and-rf-protocol-auditing",
+      "name": "Analyzing Signals in `GNU Radio`: Filtering, `Polyphase Clock Sync`, & Bit Slicing",
+      "parentSlug": "rf-spectrum-modulation-and-software-defined-radio-fundamentals",
+      "shortDescription": "Constructing real-time DSP signal processing pipelines cleanly (`Low-Pass Filter`, `Quadrature Demod`, `Symbol Sync`, `Binary Slicer`) for custom RF security audits.",
+      "secondaryDomainSlugs": [
+        "electronics-and-electrical-engineering",
+        "programming-and-software-engineering"
+      ],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 30,
+      "aliases": [
+        {
+          "alias": "GNU Radio DSP Pipelines",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "Analyzing Signals in `GNU Radio`: Filtering, `Polyphase Clock Sync`, & Bit Slicing",
+        "summary": "`GNU Radio` bridges raw wideband `I/Q` captures smoothly straight into Python/Wireshark packet dissectors via modular filtering, demodulation, and Mueller-Muller clock recovery.",
+        "bodyMarkdown": "Rather than manually counting pixels across static graphs, `GNU Radio Companion` builds reusable DSP demodulation chains cleanly: **`Frequency Xlating FIR Filter`** shifts an offset signal cleanly back to DC baseband while rejecting wideband noise, **`Quadrature Demod`** (for FSK/GFSK) or **`Complex to Mag`** (for OOK/ASK) converts waveforms into real slices, **`Symbol Sync`** (`Gardner` / `Mueller & Müller`) locks exact bit clocks smoothly, and **`ZMQ`/`UDP` sinks** pipe decoded frames straight into custom Python Wireshark dissectors!",
+        "learningObjectives": [
+          "Build a functional `OOK` / `2-FSK` offline `.iq`/`.cf32` GNU Radio Companion flowgraph decoding real ISM sensor telemetry cleanly.",
+          "Eliminate adjacent channel saturation cleanly via proper `Decimation` + `Xlating FIR` channel isolation."
+        ],
+        "sections": [
+          {
+            "id": "sec-simrf",
+            "heading": "Offline Recorded Replay Labs",
+            "bodyMarkdown": "Developing GNU Radio flowgraphs strictly against pre-recorded `.cf32`/SigMF files avoids hardware/legal RF issues completely during training.",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "`GNU Radio` bridges raw wideband `I/Q` captures smoothly straight into Python/Wireshark packet dissectors via modular filtering, demodulation, and Mueller-Muller clock recovery.\n\n**Key engineering focus areas for Analyzing Signals in `GNU Radio`: Filtering, `Polyphase Clock Sync`, & Bit Slicing:**\n- Build a functional `OOK` / `2-FSK` offline `.iq`/`.cf32` GNU Radio Companion flowgraph decoding real ISM sensor telemetry cleanly.\n- Eliminate adjacent channel saturation cleanly via proper `Decimation` + `Xlating FIR` channel isolation.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:RF:SUB-RF-WIFI-CONTAIN-LEGAL",
+      "slug": "enterprise-wlan-wips-architecture-rogue-ap-location-and-compliance",
+      "name": "Enterprise `WIPS` Triangulation, Wired/Wireless Correlation, & Active-Defense Risks",
+      "parentSlug": "wireless-intrusion-detection-wids-rf-fingerprinting-and-enterprise-wlan",
+      "shortDescription": "Validating rogue AP wire connections via CDP/LLDP/MAC-table correlation cleanly rather than breaking neighboring tenant networks via reckless active deauth floods.",
+      "secondaryDomainSlugs": [
+        "defensive-security-and-blue-teaming",
+        "governance-risk-and-compliance"
+      ],
+      "difficulty": "beginner",
+      "estimatedMinutes": 20,
+      "aliases": [
+        {
+          "alias": "WIPS Rogue AP Correlation",
+          "aliasType": "acronym"
+        }
+      ],
+      "revision": {
+        "title": "Enterprise `WIPS` Triangulation, Wired/Wireless Correlation, & Active-Defense Risks",
+        "summary": "Reliable rogue AP response matches detected BSSIDs cleanly against corporate switch ARP/CAM tables (`shutting down the internal switch port!`) instead of illegal off-property RF containment.",
+        "bodyMarkdown": "In dense multi-tenant office towers, neighboring floors broadcast dozens of innocent third-party SSIDs daily! Recklessly enabling automated active `WIPS` RF deauthentication breaks adjacent business Wi-Fi violating regulatory communications acts cleanly (`FCC enforcement penalties!`). Best practice uses `WIDS` sensors ONLY to detect Evil Twins impersonating corporate SSIDs and correlate BSSID MAC offsets (`+1/-1`!) against internal **Switch CAM/LLDP tables** cleanly—admin-disabling the unauthorized wall jack immediately!",
+        "learningObjectives": [
+          "Correlate rogue Wi-Fi BSSIDs cleanly against wired switch CAM/MAC offsets (`identifying employee unauthorized travel routers plugged into wall jacks!`).",
+          "Separate safe internal port shutdown + `802.1X NAC` enforcement cleanly away from risky broadcast RF deauthentication suppression."
+        ],
+        "sections": [
+          {
+            "id": "sec-roguejack",
+            "heading": "Switch Port Access Hygiene",
+            "bodyMarkdown": "Enforcing wired `IEEE 802.1X` across every wall RJ45 drops unauthorized plugged hobby APs automatically at Link Layer before RF risk starts.",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Reliable rogue AP response matches detected BSSIDs cleanly against corporate switch ARP/CAM tables (`shutting down the internal switch port!`) instead of illegal off-property RF containment.\n\n**Key engineering focus areas for Enterprise `WIPS` Triangulation, Wired/Wireless Correlation, & Active-Defense Risks:**\n- Correlate rogue Wi-Fi BSSIDs cleanly against wired switch CAM/MAC offsets (`identifying employee unauthorized travel routers plugged into wall jacks!`).\n- Separate safe internal port shutdown + `802.1X NAC` enforcement cleanly away from risky broadcast RF deauthentication suppression.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:RF:SUB-RF-SAT-GNSS-DECEPT",
+      "slug": "rf-meaconing-vs-generative-spoofing-and-signal-authentication",
+      "name": "RF `Meaconing` (Delayed Rebroadcast) vs Generative Signal Spoofing Physics",
+      "parentSlug": "gnss-gps-galileo-spoofing-jamming-and-osnma-authentication",
+      "shortDescription": "Why delaying/amplifying authentic encrypted RF beacons (`Meaconing`) bypasses basic cryptographic message auth cleanly unless paired cleanly with tight directional/time checks.",
+      "secondaryDomainSlugs": ["cryptography-and-post-quantum-cryptography"],
+      "difficulty": "advanced",
+      "estimatedMinutes": 25,
+      "aliases": [
+        {
+          "alias": "RF Meaconing Physics",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "RF `Meaconing` (Delayed Rebroadcast) vs Generative Signal Spoofing Physics",
+        "summary": "Even cryptographically authenticated signals fall to delayed repeaters (`Meaconing`) capturing/delaying authentic frames unless tight local clocks or bidirectional UWB round-trip checks apply.",
+        "bodyMarkdown": "Whereas **Generative Spoofing** synthesizes fabricated radio packets from scratch (`stopped cleanly by OSNMA / HMAC signatures`), **`Meaconing`** merely receives authentic encrypted satellite/beacon signals cleanly, buffers/delays them by microseconds-to-seconds, and rebroadcasts identical valid signatures strongly into victim antennas—shifting computed GNSS time/position cleanly backward smoothly without ever cracking a single crypto key! Combating Meaconing requires tight atomic/local holdover clock thresholds + multi-antenna Angle-of-Arrival (`CRPA`) + bidirectional ranging.",
+        "learningObjectives": [
+          "Distinguish cryptographic fabrication (`Generative Spoofing`) cleanly from key-less replay (`Meaconing`) across GNSS and transponder systems.",
+          "Combine `OSNMA` authenticity with strict monotonic local clock drift thresholds catching delayed Meaconing cleanly."
+        ],
+        "sections": [
+          {
+            "id": "sec-clockjmp",
+            "heading": "Clamping Sudden Clock Steps",
+            "bodyMarkdown": "NTP/PTP timing appliances enforce strict bounded slewing limits + multi-constellation sanity so spoofed GNSS timestamps never step datacenter clocks instantaneously!",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Even cryptographically authenticated signals fall to delayed repeaters (`Meaconing`) capturing/delaying authentic frames unless tight local clocks or bidirectional UWB round-trip checks apply.\n\n**Key engineering focus areas for RF `Meaconing` (Delayed Rebroadcast) vs Generative Signal Spoofing Physics:**\n- Distinguish cryptographic fabrication (`Generative Spoofing`) cleanly from key-less replay (`Meaconing`) across GNSS and transponder systems.\n- Combine `OSNMA` authenticity with strict monotonic local clock drift thresholds catching delayed Meaconing cleanly.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:RF:SUB-RF-TEMPEST-EMF",
+      "slug": "unintended-rf-emanations-hdmi-usb-and-tempest-eavesdropping",
+      "name": "Unintended Digital Radiations (`HDMI`/`DisplayPort`/`USB` Harmonics) & Cable Hygiene",
+      "parentSlug": "rf-spectrum-modulation-and-software-defined-radio-fundamentals",
+      "shortDescription": "Why digital video transitions broadcast wideband square-wave harmonics (`deep-TEMPEST` screen reconstruction over meters) cleanly reduced by shielded fiber/cables and dark modes.",
+      "secondaryDomainSlugs": [
+        "electronics-and-electrical-engineering",
+        "hardware-and-silicon-security"
+      ],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 25,
+      "aliases": [
+        {
+          "alias": "TEMPEST Digital Video Emissions",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "Unintended Digital Radiations (`HDMI`/`DisplayPort`/`USB` Harmonics) & Cable Hygiene",
+        "summary": "High-contrast TMDS pixel transitions on unshielded video monitors radiate clean AM/RF harmonics reconstructible remotely via SDR unless enclosed inside shielded fiber/EMC conduits.",
+        "bodyMarkdown": "Modern LCD/LED displays drive unencrypted fast pixel clock differentials across `HDMI`/`eDP` cables whose crisp black-on-white pixel edges emit strong multi-hundred-MHz electromagnetic harmonics (`modern Deep-TEMPEST CNNs reconstruct blurry text cleanly even past walls via affordable USRP SDRs!`). High-sensitivity environments switch monitors onto certified shielded `DisplayPort` / optical fiber cables, enforce `Red/Black` TEMPEST physical spacing, and apply low-contrast/wide-font security masks.",
+        "learningObjectives": [
+          "Explain why crisp alternating horizontal scanlines emit periodic harmonics cleanly captured by directional SDR Yagi antennas.",
+          "Apply certified `Shielded Fiber Display` runs and facility standoff perimeter distances cleanly for confidential operations."
+        ],
+        "sections": [
+          {
+            "id": "sec-audio-em",
+            "heading": "Keyboard & Smartcard Sidebands",
+            "bodyMarkdown": "Shielding high-security terminals applies across BOTH display cables AND smartcard/USB keyboard conduits consistently.",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "High-contrast TMDS pixel transitions on unshielded video monitors radiate clean AM/RF harmonics reconstructible remotely via SDR unless enclosed inside shielded fiber/EMC conduits.\n\n**Key engineering focus areas for Unintended Digital Radiations (`HDMI`/`DisplayPort`/`USB` Harmonics) & Cable Hygiene:**\n- Explain why crisp alternating horizontal scanlines emit periodic harmonics cleanly captured by directional SDR Yagi antennas.\n- Apply certified `Shielded Fiber Display` runs and facility standoff perimeter distances cleanly for confidential operations.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:RF:SUB-RF-ZIGBEE-MATTER-MIGR",
+      "slug": "ble-dir-finding-aoa-proximity-spoofing-and-channel-sounding",
+      "name": "Bluetooth Channel Sounding (`CS` / `6.0` Phase-Based Ranging) vs `RSSI` Spoofing",
+      "parentSlug": "bluetooth-and-ble-security-le-secure-connections-pairing-and-gatt",
+      "shortDescription": "Why legacy `RSSI` (`received power dBm`) BLE proximity smart locks got tricked trivially (`simply crank antenna power!`), cured cleanly via `Bluetooth 6.0` Phase + RTT Channel Sounding.",
+      "secondaryDomainSlugs": ["automotive-security", "iot-and-embedded-systems-security"],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 25,
+      "aliases": [
+        {
+          "alias": "Bluetooth Channel Sounding (6.0)",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "Bluetooth Channel Sounding (`CS` / `6.0` Phase-Based Ranging) vs `RSSI` Spoofing",
+        "summary": "`Bluetooth 6.0 Channel Sounding` replaces trivially spoofable RSSI proximity (`-60 dBm` unlocks!) with cryptographically protected Phase-Based Ranging (`PBR`) + Round-Trip Time (`RTT`).",
+        "bodyMarkdown": "Years of smart locks and laptops relied dangerously on **`BLE RSSI`** (`Signal Strength`) to infer proximity cleanly—an inherently broken signal easily faked from blocks away simply using directional Yagi antennas, power amplifiers, or two-node relays! **`Bluetooth Core 6.0 Channel Sounding`** authenticates deterministic multi-tone **Phase-Based Ranging (`PBR`)** cross-checked strictly against cryptographic **Round-Trip Timing (`RTT`)** using secure CS randomizations (`sub-meter relay-resistant proximity without requiring a separate UWB chip!`).",
+        "learningObjectives": [
+          "Prove why raw `BLE RSSI` proximity checks offer zero security assurance cleanly against cheap amplifiers or directional antennas.",
+          "Explain how `Phase-Based Ranging + RTT` cross-verification prevents relay phase wrapping inside `Bluetooth 6.0 Channel Sounding` cleanly."
+        ],
+        "sections": [
+          {
+            "id": "sec-pbr",
+            "heading": "Why PBR Needs RTT Cross-Check",
+            "bodyMarkdown": "Pure phase measurements wrap modulo wavelength (`~12.5cm` at 2.4GHz); pairing `PBR` precision with `RTT` coarse flight time closes phase-wrapping relay tricks cleanly.",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "`Bluetooth 6.0 Channel Sounding` replaces trivially spoofable RSSI proximity (`-60 dBm` unlocks!) with cryptographically protected Phase-Based Ranging (`PBR`) + Round-Trip Time (`RTT`).\n\n**Key engineering focus areas for Bluetooth Channel Sounding (`CS` / `6.0` Phase-Based Ranging) vs `RSSI` Spoofing:**\n- Prove why raw `BLE RSSI` proximity checks offer zero security assurance cleanly against cheap amplifiers or directional antennas.\n- Explain how `Phase-Based Ranging + RTT` cross-verification prevents relay phase wrapping inside `Bluetooth 6.0 Channel Sounding` cleanly.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:RF:SUB-RF-ANTENNA-DIRECTION",
+      "slug": "rf-fox-hunting-tdoa-rssi-direction-finding-for-defenders",
+      "name": "Defensive Transmitter Localization (`TDoA`, `Yagi` Fox-Hunting, & Rogue Bug Sweeps)",
+      "parentSlug": "wireless-intrusion-detection-wids-rf-fingerprinting-and-enterprise-wlan",
+      "shortDescription": "Physically locating rogue hidden wireless APs, GPS jammers, and illicit cellular repeaters cleanly via directional Yagi nulling, spectrum waterfalls, and TDoA sensors.",
+      "secondaryDomainSlugs": ["defensive-security-and-blue-teaming"],
+      "difficulty": "beginner",
+      "estimatedMinutes": 20,
+      "aliases": [
+        {
+          "alias": "RF Fox-Hunting & TDoA Sweeps",
+          "aliasType": "common_term"
+        }
+      ],
+      "revision": {
+        "title": "Defensive Transmitter Localization (`TDoA`, `Yagi` Fox-Hunting, & Rogue Bug Sweeps)",
+        "summary": "Facility response teams track physical rogue transmitters rapidly via multi-node `TDoA` hyperbolas or handheld directional Yagi/attenuator walk-sweeps (`TSCM` hygiene).",
+        "bodyMarkdown": "When facility monitoring detects unauthorized Bluetooth/Wi-Fi rogue access points, contraband devices, or local GNSS interference, physical sweep teams resolve location fast cleanly: networked stationary sensors compute **Time-Difference-of-Arrival (`TDoA`)** hyperbolic intersections automatically across floors, while on-foot technicians walk with handheld **`Directional Yagi/Log-Periodic Antennas` + step attenuators** (`preventing receiver near-field overload right next to the hidden ceiling tile device!`).",
+        "learningObjectives": [
+          "Apply progressive RF step attenuation cleanly during on-foot rogue device fox-hunts when RSSI pegs near the source.",
+          "Explain multipath reflection traps inside steel-framed office corridors when interpreting directional bearings cleanly."
+        ],
+        "sections": [
+          {
+            "id": "sec-nearfield",
+            "heading": "Near-Field Saturation Prevention",
+            "bodyMarkdown": "Adding external `20–40 dB` SMA attenuators as technicians close within meters restores directional needle sharpness immediately cleanly.",
+            "order": 0
+          },
+          {
+            "id": "engineering-practice",
+            "heading": "Applied Engineering & Verification Practice",
+            "bodyMarkdown": "Facility response teams track physical rogue transmitters rapidly via multi-node `TDoA` hyperbolas or handheld directional Yagi/attenuator walk-sweeps (`TSCM` hygiene).\n\n**Key engineering focus areas for Defensive Transmitter Localization (`TDoA`, `Yagi` Fox-Hunting, & Rogue Bug Sweeps):**\n- Apply progressive RF step attenuation cleanly during on-foot rogue device fox-hunts when RSSI pegs near the source.\n- Explain multipath reflection traps inside steel-framed office corridors when interpreting directional bearings cleanly.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.3 specialized domain dataset v1.0.0."
+      }
+    }
+  ]
+}

@@ -1,0 +1,2548 @@
+{
+  "domainSlug": "operating-systems-internals",
+  "wave": "m12.2",
+  "concepts": [
+    {
+      "canonicalId": "CNX:OS:KERNEL-ARCH",
+      "slug": "os-kernel-architecture-and-privilege-boundaries",
+      "name": "OS Kernel Architecture and Privilege Boundaries",
+      "parentSlug": null,
+      "shortDescription": "Separation between privileged supervisor kernel execution and unprivileged user space across monolithic, microkernel, and hybrid OS designs.",
+      "secondaryDomainSlugs": ["computer-science-fundamentals", "computer-architecture"],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 45,
+      "aliases": [{ "alias": "Kernel Space vs User Space", "aliasType": "common_term" }],
+      "revision": {
+        "title": "OS Kernel Architecture and Privilege Boundaries",
+        "summary": "Kernel architectures mediate hardware access, memory isolation, and process scheduling across hardware privilege boundaries.",
+        "bodyMarkdown": "Operating system kernels run in privileged CPU supervisor modes (`ring 0` on x86_64, `EL1` on ARM64) so unprivileged user programs (`ring 3` / `EL0`) cannot arbitrarily read physical RAM or reprogram DMA devices.\n\nMonolithic kernels (Linux) execute drivers, VFS, and networking stacks inside one address space for low latency, whereas microkernels minimize the trusted computing base (TCB) via IPC servers and hybrid kernels (Windows NT) combine modular executive subsystems with kernel-mode drivers.",
+        "learningObjectives": [
+          "Contrast monolithic, microkernel, and hybrid kernel attack surfaces.",
+          "Explain how user-kernel transition gates enforce memory and instruction isolation."
+        ],
+        "sections": [
+          {
+            "id": "tcb-tradeoffs",
+            "heading": "Trusted Computing Base Trade-Offs",
+            "bodyMarkdown": "Every driver loaded into kernel mode shares full supervisor authority. Isolating parsers or drivers with eBPF verifiers or user-space FUSE/UMDF reduces local privilege escalation blast radius.",
+            "order": 0
+          },
+          {
+            "id": "user-kernel-isolation",
+            "heading": "Hardware Mitigations Across the Boundary",
+            "bodyMarkdown": "Modern CPUs enforce SMEP, SMAP, and KPTI so kernel mode cannot inadvertently execute user-space shellcode or dereference arbitrary user pointers without `copy_from_user` wrappers.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:OS:LINUX-KERNEL-MODS",
+      "slug": "linux-kernel-modules-and-lkms",
+      "name": "Loadable Kernel Modules (LKMs) and Signing",
+      "parentSlug": "os-kernel-architecture-and-privilege-boundaries",
+      "shortDescription": "Dynamic loading, symbol verification, and cryptographic signature enforcement for Linux kernel drivers.",
+      "secondaryDomainSlugs": ["malware-analysis-and-reverse-engineering"],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 35,
+      "aliases": [{ "alias": "LKM", "aliasType": "acronym" }],
+      "revision": {
+        "title": "Loadable Kernel Modules (LKMs) and Signing",
+        "summary": "LKMs extend running Linux kernels dynamically; cryptographic module signing and Lockdown prevent unsigned ring-0 rootkits.",
+        "bodyMarkdown": "Linux allows loading `.ko` kernel objects dynamically via `finit_module` when the caller holds `CAP_SYS_MODULE`. Because kernel modules execute directly inside supervisor memory, unsigned modules represent a premier kernel-level persistence vector.\n\nEnabling `CONFIG_MODULE_SIG_FORCE` alongside Linux Kernel Lockdown (`integrity` or `confidentiality`) ensures only distributions or MOK-signed modules load even if root is compromised.",
+        "learningObjectives": [
+          "Audit loaded kernel modules and verify cryptographic signature enforcement.",
+          "Assess kernel Lockdown modes against unsigned LKM rootkits and `/dev/mem` writes."
+        ],
+        "sections": [
+          {
+            "id": "signing-verification",
+            "heading": "Module Signing and Lockdown Modes",
+            "bodyMarkdown": "Signed `.ko` modules append PKCS#7 signatures verified against kernel-embedded X.509 certificates during `load_module()`.",
+            "order": 0
+          },
+          {
+            "id": "detection-signals",
+            "heading": "Defensive Auditing",
+            "bodyMarkdown": "Monitor `taint` flags in `/proc/sys/kernel/tainted` (`OE`/`FOE` out-of-tree unsigned flags) and discrepancies between `/sys/module` and `lsmod`.",
+            "order": 1
+          }
+        ],
+        "examples": [
+          {
+            "title": "Inspect kernel taint and module signing",
+            "description": "Check runtime taint mask and loaded modules.",
+            "code": "cat /proc/sys/kernel/tainted\nlsmod | head -n 15",
+            "language": "bash"
+          }
+        ],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:OS:SMEP-SMAP-KPTI",
+      "slug": "kernel-hardening-smep-smap-and-kaslr",
+      "name": "Kernel Hardening: SMEP, SMAP, and KASLR",
+      "parentSlug": "os-kernel-architecture-and-privilege-boundaries",
+      "shortDescription": "Hardware and memory randomization defenses mitigating kernel code reuse, ret2usr exploits, and Meltdown side-channels.",
+      "secondaryDomainSlugs": ["exploit-development", "vulnerability-research"],
+      "difficulty": "advanced",
+      "estimatedMinutes": 40,
+      "aliases": [
+        { "alias": "KASLR", "aliasType": "acronym" },
+        { "alias": "SMEP and SMAP", "aliasType": "common_term" }
+      ],
+      "revision": {
+        "title": "Kernel Hardening: SMEP, SMAP, and KASLR",
+        "summary": "SMEP, SMAP, KASLR, and CFI raise exploitation barriers against ring-0 memory corruption bugs.",
+        "bodyMarkdown": "Supervisor Mode Execution Prevention (SMEP) raises a hardware page fault if kernel mode fetches instructions from user-mapped pages, blocking trivial `ret2usr` shellcode. Supervisor Mode Access Prevention (SMAP) further forbids direct kernel reads/writes into user virtual memory unless explicitly toggled via `stac`/`clac`.\n\nKernel ASLR (KASLR) randomizes kernel text and module base addresses per boot, forcing attackers to locate info-leak primitives prior to ROP chain construction.",
+        "learningObjectives": [
+          "Explain how SMEP and SMAP block classic user-space payload redirection in kernel exploits.",
+          "Describe information-disclosure classes that undermine KASLR."
+        ],
+        "sections": [
+          {
+            "id": "hardware-enforcements",
+            "heading": "Control Register Flags CR4.SMEP and CR4.SMAP",
+            "bodyMarkdown": "CPU control registers `CR4` bits 20 and 21 enforce execution and access boundaries at TLB walk time without kernel software overhead.",
+            "order": 0
+          },
+          {
+            "id": "kaslr-leaks",
+            "heading": "KASLR Entropy and Pointer Sanitization",
+            "bodyMarkdown": "Linux enforces `%p` pointer hashing and `dmesg_restrict=1` + `kptr_restrict=2` to deny unprivileged kernel address leaks.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:OS:WINDOWS-NT-ARCH",
+      "slug": "windows-nt-kernel-and-executive-internals",
+      "name": "Windows NT Kernel and Executive Internals",
+      "parentSlug": "os-kernel-architecture-and-privilege-boundaries",
+      "shortDescription": "Core Windows OS subsystems including the HAL, Object Manager, I/O Manager, Registry, and User/Kernel Native API.",
+      "secondaryDomainSlugs": [
+        "defensive-security-and-blue-teaming",
+        "offensive-security-and-red-teaming"
+      ],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 45,
+      "aliases": [{ "alias": "Windows Internals", "aliasType": "common_term" }],
+      "revision": {
+        "title": "Windows NT Kernel and Executive Internals",
+        "summary": "Windows NT layers user-mode subsystem DLLs over ntdll.dll syscalls and the ntoskrnl.exe Executive and Object Manager.",
+        "bodyMarkdown": "Windows applications rarely invoke kernel syscalls directly; calls flow from `kernel32.dll` / `advapi32.dll` through `ntdll.dll` (`Nt*`/`Zw*` stubs) into `ntoskrnl.exe` via the System Service Dispatch Table (SSDT).\n\nInside `ntoskrnl.exe`, the Object Manager provides unified handle-based access control, reference counting, and hierarchical namespaces (`\\Registry`, `\\Device`, `\\BaseNamedObjects`) checked by the Security Reference Monitor (SRM).",
+        "learningObjectives": [
+          "Trace a Windows Win32 API call down through ntdll.dll syscalls into the NT Executive.",
+          "Explain the Security Reference Monitor role in handle ACL checks."
+        ],
+        "sections": [
+          {
+            "id": "syscall-chain",
+            "heading": "Win32 -> ntdll -> SSDT Syscall Path",
+            "bodyMarkdown": "EDR telemetry monitors user-mode API hooks inside `ntdll.dll` and kernel callbacks (`PsSetCreateProcessNotifyRoutine`, ETW-TI); offensive tools sometimes employ direct/indirect syscall stubs to bypass user-mode hooks.",
+            "order": 0
+          },
+          {
+            "id": "object-manager",
+            "heading": "Object Manager Handles and Access Masks",
+            "bodyMarkdown": "Every process, thread, file, mutex, and token is an Object Manager resource secured by a Security Descriptor containing Owner, DACL, and SACL.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:OS:LINUX-ISOLATION",
+      "slug": "linux-namespaces-and-cgroups",
+      "name": "Linux Namespaces and Control Groups (cgroups)",
+      "parentSlug": null,
+      "shortDescription": "Kernel primitives providing isolated process trees, network stacks, mount views, UIDs, and strict CPU/memory quotas.",
+      "secondaryDomainSlugs": ["cloud-and-container-security"],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 45,
+      "aliases": [
+        { "alias": "cgroups v2", "aliasType": "common_term" },
+        { "alias": "Linux Namespaces", "aliasType": "common_term" }
+      ],
+      "revision": {
+        "title": "Linux Namespaces and Control Groups (cgroups)",
+        "summary": "Namespaces partition kernel global resource visibility while cgroups v2 meter and limit CPU, memory, and I/O consumption.",
+        "bodyMarkdown": "Containers are not virtual machines; they are ordinary Linux processes confined using **namespaces** (`pid`, `net`, `mnt`, `ipc`, `uts`, `user`, `cgroup`, `time`) and throttled with **cgroups**.\n\nCrucially, `user` namespaces decouple unprivileged host UIDs from UID 0 inside a container namespace, mitigating impact if container runtime or filesystem controls falter—provided kernel userns unprivileged attack surface is carefully audited.",
+        "learningObjectives": [
+          "Enumerate the eight Linux namespace types and what global resources each isolates.",
+          "Explain how cgroups v2 mitigate fork bombs and memory exhaustion across workloads."
+        ],
+        "sections": [
+          {
+            "id": "namespace-types",
+            "heading": "Namespace Isolation Matrix",
+            "bodyMarkdown": "Each namespace creates a scoped kernel view: `pid` resets PID 1 inside containers; `net` allocates virtual interfaces and routing tables; `mnt` controls rootfs mount visibility via `pivot_root`.",
+            "order": 0
+          },
+          {
+            "id": "cgroup-limits",
+            "heading": "Resource Metering With cgroups v2",
+            "bodyMarkdown": "Unified hierarchy cgroups v2 control `pids.max`, `memory.max`, and `cpu.max` consistently without v1 controller drift.",
+            "order": 1
+          }
+        ],
+        "examples": [
+          {
+            "title": "Inspect active namespaces on a Linux process",
+            "description": "List namespace inode links from procfs.",
+            "code": "ls -l /proc/self/ns",
+            "language": "bash"
+          }
+        ],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:OS:USER-NAMESPACES",
+      "slug": "user-namespaces-and-uid-mapping",
+      "name": "User Namespaces and Sub-UID Mapping",
+      "parentSlug": "linux-namespaces-and-cgroups",
+      "shortDescription": "Isolation technique mapping unprivileged host user IDs cleanly to container UID 0 for rootless execution.",
+      "secondaryDomainSlugs": ["cloud-and-container-security"],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 30,
+      "aliases": [{ "alias": "Rootless Isolation", "aliasType": "common_term" }],
+      "revision": {
+        "title": "User Namespaces and Sub-UID Mapping",
+        "summary": "User namespaces assign namespace-scoped capabilities over owned resources without holding real UID 0 on the host kernel.",
+        "bodyMarkdown": "Mapping container UID 0 to an unprivileged host UID (`100000`) via `/etc/subuid` ensures that even if a process escapes a filesystem mount, the host kernel sees only UID `100000` permissions on host files and signals.",
+        "learningObjectives": [
+          "Configure and verify host-to-namespace UID/GID mappings in `/proc/pid/uid_map`.",
+          "Understand capabilities scoping relative to a process's user namespace."
+        ],
+        "sections": [
+          {
+            "id": "uid-map",
+            "heading": "UID Mapping Invariants",
+            "bodyMarkdown": "`/proc/<pid>/uid_map` lines declare `<ns_uid> <host_uid> <count>`; writes outside owner permissions require `newuidmap` `CAP_SETUID` setuid helpers.",
+            "order": 0
+          },
+          {
+            "id": "kernel-risks",
+            "heading": "Kernel Attack Surface Caution",
+            "bodyMarkdown": "Because unprivileged `CLONE_NEWUSER` exposes `CAP_NET_ADMIN` inside the new netns (e.g., `nf_tables`), hardened servers selectively govern unprivileged userns creation via AppArmor profiles.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:OS:SECCOMP-BPF",
+      "slug": "seccomp-bpf-system-call-filtering",
+      "name": "seccomp-bpf System Call Filtering",
+      "parentSlug": "linux-namespaces-and-cgroups",
+      "shortDescription": "Kernel cBPF syscall allowlist filters inspecting syscall numbers and scalar arguments to reduce kernel attack surface.",
+      "secondaryDomainSlugs": ["cloud-and-container-security", "application-security-engineering"],
+      "difficulty": "advanced",
+      "estimatedMinutes": 35,
+      "aliases": [{ "alias": "seccomp", "aliasType": "acronym" }],
+      "revision": {
+        "title": "seccomp-bpf System Call Filtering",
+        "summary": "seccomp-bpf attaches immutable cBPF filter programs onto threads via prctl/seccomp syscalls, blocking unused syscalls like kexec_load or io_uring.",
+        "bodyMarkdown": "A compromised process that can invoke any of ~350+ Linux syscalls exposes a vast kernel attack surface. `seccomp-bpf` denies high-risk syscalls (`ptrace`, `bpf`, `userfaultfd`, `keyctl`, `unshare`) by default allowlisting only what the workload requires.\n\nFilters validate register arguments (`seccomp_data`) directly in kernel space prior to syscall dispatch, avoiding user-space ptrace races—though pointers themselves are never dereferenced safely due to TOCTOU.",
+        "learningObjectives": [
+          "Explain why seccomp inspects syscall numbers and scalar registers rather than pointed-to buffers.",
+          "Apply default-deny seccomp profiles alongside `NO_NEW_PRIVS`."
+        ],
+        "sections": [
+          {
+            "id": "no-new-privs",
+            "heading": "Mandatory NO_NEW_PRIVS Prerequisite",
+            "bodyMarkdown": "Unprivileged processes must set `PR_SET_NO_NEW_PRIVS` before installing filters so they cannot later exploit setuid binaries expecting unfiltered error behavior.",
+            "order": 0
+          },
+          {
+            "id": "architecture-checks",
+            "heading": "Validating ABI Architecture",
+            "bodyMarkdown": "BPF filters must always check `seccomp_data.arch` first cleanly to prevent x86 32-bit compatibility (`int 0x80`) or x32 ABI syscall number confusion.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:OS:LINUX-MAC",
+      "slug": "mandatory-access-control-selinux-and-apparmor",
+      "name": "Mandatory Access Control: SELinux and AppArmor",
+      "parentSlug": null,
+      "shortDescription": "Kernel Linux Security Module (LSM) confinement frameworks enforcing centrally managed security policies over processes, even root.",
+      "secondaryDomainSlugs": ["defensive-security-and-blue-teaming"],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 45,
+      "aliases": [
+        { "alias": "MAC", "aliasType": "acronym" },
+        { "alias": "LSM", "aliasType": "acronym" }
+      ],
+      "revision": {
+        "title": "Mandatory Access Control: SELinux and AppArmor",
+        "summary": "Unlike Discretionary Access Control (chmod/chown), LSM-based Mandatory Access Control blocks unauthorized actions even by uid 0 processes.",
+        "bodyMarkdown": "In Discretionary Access Control (DAC), process owners—and especially root—can bypass normal permissions. Linux Security Modules (LSMs) add non-bypassable policy hooks after DAC checks succeed.\n\n**SELinux** attaches persistent security context labels (`user:role:type:level`) to every file, socket, and process (`Type Enforcement`), while **AppArmor** confines named executable paths using readable capability/file profile specifications.",
+        "learningObjectives": [
+          "Contrast Type Enforcement labeling (SELinux) with path-based profiles (AppArmor).",
+          "Inspect AVC denials cleanly without reflexively toggling Enforcing to Disabled."
+        ],
+        "sections": [
+          {
+            "id": "selinux-te",
+            "heading": "SELinux Labels and Domain Transitions",
+            "bodyMarkdown": "For `nginx` running under `httpd_t` to read `/srv/web`, that file must carry `httpd_sys_content_t`; access to `/etc/shadow` (`shadow_t`) stays denied unconditionally even if compromised as root.",
+            "order": 0
+          },
+          {
+            "id": "apparmor-profiles",
+            "heading": "AppArmor Profile Confinement",
+            "bodyMarkdown": "AppArmor enforces file glob permissions, network capabilities, and mount constraints cleanly across Ubuntu/Debian and container runtimes.",
+            "order": 1
+          }
+        ],
+        "examples": [
+          {
+            "title": "Check SELinux or AppArmor enforcement state",
+            "description": "Inspect live LSM state on Linux systems.",
+            "code": "getenforce 2>/dev/null || aa-status 2>/dev/null",
+            "language": "bash"
+          }
+        ],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:OS:LINUX-CAPS",
+      "slug": "linux-capabilities-and-ambient-privileges",
+      "name": "Linux Capabilities and Privilege Drop",
+      "parentSlug": "mandatory-access-control-selinux-and-apparmor",
+      "shortDescription": "Partitioning POSIX root powers into ~40 discrete capability bits across effective, permitted, inheritable, bounding, and ambient sets.",
+      "secondaryDomainSlugs": ["cloud-and-container-security"],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 35,
+      "aliases": [{ "alias": "POSIX Capabilities", "aliasType": "common_term" }],
+      "revision": {
+        "title": "Linux Capabilities and Privilege Drop",
+        "summary": "Capabilities replace full root privileges with discrete permissions such as CAP_NET_BIND_SERVICE without risking unrestricted CAP_SYS_ADMIN.",
+        "bodyMarkdown": "Instead of assigning an entire binary setuid root just to bind TCP port 443, Linux divides root authority into discrete bits (`CAP_NET_BIND_SERVICE`, `CAP_CHOWN`, `CAP_NET_RAW`, `CAP_SYS_PTRACE`, `CAP_SYS_ADMIN`).\n\nAlways drop unused capabilities from the **bounding set** (`CapabilityBoundingSet=`) and treat high-impact capabilities like `CAP_SYS_ADMIN` or `CAP_DAC_OVERRIDE` as near-equivalent to full root compromise.",
+        "learningObjectives": [
+          "Audit file capabilities using `getcap` and systemd capability directives.",
+          "Explain why `CAP_SYS_ADMIN` or writable mounts with `CAP_DAC_READ_SEARCH` neutralize isolation."
+        ],
+        "sections": [
+          {
+            "id": "cap-sets",
+            "heading": "The Five Thread Capability Masks",
+            "bodyMarkdown": "Effective, Permitted, Inheritable, Bounding, and Ambient sets compute transitions strictly at `execve()` boundaries.",
+            "order": 0
+          },
+          {
+            "id": "root-equiv",
+            "heading": "Root-Equivalent Capabilities",
+            "bodyMarkdown": "`CAP_SYS_ADMIN`, `CAP_SYS_MODULE`, `CAP_BPF`, and `CAP_SYS_RAWIO` permit host kernel compromise if granted carelessly inside containers.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:OS:SELINUX-TE",
+      "slug": "selinux-type-enforcement-and-mcs",
+      "name": "SELinux Type Enforcement and Multi-Category Security",
+      "parentSlug": "mandatory-access-control-selinux-and-apparmor",
+      "shortDescription": "Label-based Type Enforcement rules and sVirt MCS category isolation for containers and virtual machines.",
+      "secondaryDomainSlugs": ["cloud-and-container-security"],
+      "difficulty": "advanced",
+      "estimatedMinutes": 35,
+      "aliases": [{ "alias": "sVirt MCS", "aliasType": "common_term" }],
+      "revision": {
+        "title": "SELinux Type Enforcement and Multi-Category Security",
+        "summary": "sVirt pairs unique SELinux MCS category pairs (`c123,c456`) with every container/VM so sibling guests cannot cross-read host volumes.",
+        "bodyMarkdown": "Even when two containers share the `container_t` domain, Multi-Category Security (MCS) assigns each instance a distinct random category pair (`s0:c102,c519`). Any volume bind-mounted without explicit `:Z` relabeling or matching categories remains unreadable to other containers.",
+        "learningObjectives": [
+          "Interpret SELinux security contexts (`user:role:type:mcs`) cleanly.",
+          "Understand how sVirt MCS confines compromised multi-tenant container volumes."
+        ],
+        "sections": [
+          {
+            "id": "type-enforcement",
+            "heading": "Allow Rules in Type Enforcement",
+            "bodyMarkdown": "Every SELinux check matches `allow <source_type> <target_type>:<class> { <permissions> };` compiled into binary policy inside the kernel.",
+            "order": 0
+          },
+          {
+            "id": "mcs-categories",
+            "heading": "MCS Lateral-Movement Isolation",
+            "bodyMarkdown": "Because identical category sets are required for writes/reads when MCS constraints apply, sibling breakout between containers fails at VFS open hooks.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:OS:WIN-AUTH-TOKEN",
+      "slug": "windows-access-tokens-and-lsass",
+      "name": "Windows Access Tokens, Privileges, and LSASS",
+      "parentSlug": null,
+      "shortDescription": "Windows security principal tokens (SIDs, privileges, integrity levels), primary vs impersonation tokens, and LSASS credential storage boundaries.",
+      "secondaryDomainSlugs": [
+        "identity-and-access-security",
+        "offensive-security-and-red-teaming",
+        "defensive-security-and-blue-teaming"
+      ],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 45,
+      "aliases": [
+        { "alias": "LSASS", "aliasType": "acronym" },
+        { "alias": "Windows Security Token", "aliasType": "common_term" }
+      ],
+      "revision": {
+        "title": "Windows Access Tokens, Privileges, and LSASS",
+        "summary": "Windows access tokens authorize every thread/process operation using SIDs, token privileges, and Mandatory Integrity Control while LSASS protects active secrets.",
+        "bodyMarkdown": "When a user authenticates interactively or over SMB/WinRM, `lsass.exe` (Local Security Authority Subsystem Service) creates an **access token** bound to the session containing User SID, Group SIDs, Privileges (`SeDebugPrivilege`, `SeImpersonatePrivilege`), and an Integrity Level (`Medium`, `High`, `System`).\n\nBecause LSASS caches Kerberos TGTs/keys and NTLM hashes in memory for Single Sign-On, protecting LSASS via RunAsPPL (`Protected Process Light`) and Credential Guard (VBS hardware isolation) is a top Windows hardening control.",
+        "learningObjectives": [
+          "Distinguish Primary tokens, Impersonation tokens, and Mandatory Integrity Levels (UAC).",
+          "Assess LSASS protection controls (RunAsPPL, Credential Guard, WDigest removal)."
+        ],
+        "sections": [
+          {
+            "id": "token-anatomy",
+            "heading": "Token Anatomy and Risky Privileges",
+            "bodyMarkdown": "`SeImpersonatePrivilege` (often held by IIS/SQL service accounts) enables Potato-style named-pipe impersonation to SYSTEM; `SeDebugPrivilege` permits arbitrary process memory attachment.",
+            "order": 0
+          },
+          {
+            "id": "lsass-hardening",
+            "heading": "Credential Guard and RunAsPPL",
+            "bodyMarkdown": "Virtualization-Based Security (VBS) moves NT hashes and Kerberos secrets into an isolated hypervisor trustlet (`LsaIso.exe`) unreachable even from standard ring-0 kernel drivers.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:OS:WIN-UAC",
+      "slug": "windows-uac-and-mandatory-integrity-control",
+      "name": "Windows UAC and Mandatory Integrity Control",
+      "parentSlug": "windows-access-tokens-and-lsass",
+      "shortDescription": "Split-token elevation architecture and Integrity Level (Low/Medium/High/System) write guards mitigating unprompted privilege execution.",
+      "secondaryDomainSlugs": ["defensive-security-and-blue-teaming"],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 30,
+      "aliases": [
+        { "alias": "UAC", "aliasType": "acronym" },
+        { "alias": "MIC", "aliasType": "acronym" }
+      ],
+      "revision": {
+        "title": "Windows UAC and Mandatory Integrity Control",
+        "summary": "UAC logs administrators on with dual filtered Medium-integrity and elevated High-integrity tokens separated by UIPI.",
+        "bodyMarkdown": "Even when logged in as a member of `Administrators`, User Account Control creates a filtered `Medium` integrity token with administrative SIDs set to `Deny-Only` and dangerous privileges stripped. Standard elevation prompts consent before switching to the linked `High` integrity token; however, Microsoft treats standard split-token UAC without Secure Desktop credential prompts as convenience rather than a hard security boundary.",
+        "learningObjectives": [
+          "Explain how `No-Write-Up` MIC policies stop Low-integrity browsers modifying Medium user files.",
+          "Configure `EnableLUA` and Prompt-for-Credentials correctly for real privilege separation."
+        ],
+        "sections": [
+          {
+            "id": "mic-levels",
+            "heading": "Integrity Levels and UIPI",
+            "bodyMarkdown": "User Interface Privilege Isolation blocks lower-integrity processes from sending synthetic `WM_KEYDOWN`/`PostMessage` window messages to elevated processes.",
+            "order": 0
+          },
+          {
+            "id": "uac-limits",
+            "heading": "Why Auto-Elevate Bypasses Exist",
+            "bodyMarkdown": "Microsoft only treats separate standard-user + dedicated-admin accounts (or UAC set to Always Notify with password prompt) as true security boundaries.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:OS:WIN-CRED-GUARD",
+      "slug": "windows-vbs-and-credential-guard",
+      "name": "Virtualization-Based Security (VBS) and Credential Guard",
+      "parentSlug": "windows-access-tokens-and-lsass",
+      "shortDescription": "Hyper-V VTL1 isolated memory enclaves shielding NTLM derived secrets and Kerberos TGTs against kernel compromise.",
+      "secondaryDomainSlugs": [
+        "cloud-and-container-security",
+        "defensive-security-and-blue-teaming"
+      ],
+      "difficulty": "advanced",
+      "estimatedMinutes": 35,
+      "aliases": [
+        { "alias": "Credential Guard", "aliasType": "common_term" },
+        { "alias": "VBS", "aliasType": "acronym" }
+      ],
+      "revision": {
+        "title": "Virtualization-Based Security (VBS) and Credential Guard",
+        "summary": "VBS enforces Virtual Trust Level 1 hardware isolation via Second Level Address Translation (EPT/NPT), keeping secrets outside VTL0 kernel reach.",
+        "bodyMarkdown": "Under VBS, Windows runs the regular OS inside Virtual Trust Level 0 (VTL0) while running `SecureKernel` and `LsaIso.exe` inside hypervisor-enforced VTL1. Even if an attacker compromises a ring-0 Windows driver in VTL0, EPT memory permissions block reading VTL1 pages storing Kerberos TGT keys and NTLM secrets.",
+        "learningObjectives": [
+          "Contrast VTL0 ring-0 access against hypervisor-protected VTL1 enclaves.",
+          "Identify legacy protocols (NTLMv1, WDigest plaintext, unconstrained delegation) incompatible with Credential Guard."
+        ],
+        "sections": [
+          {
+            "id": "slat-enclave",
+            "heading": "Hypervisor EPT/NPT Enforcement",
+            "bodyMarkdown": "Hyper-V enforces physical page ownership between VTL0 and VTL1 cleanly inside hardware MMU shadow/nested page tables.",
+            "order": 0
+          },
+          {
+            "id": "deployment-reqs",
+            "heading": "TPM + Secure Boot Prerequisites",
+            "bodyMarkdown": "Credential Guard requires UEFI Secure Boot, IOMMU DMA protection, and SLAT hardware virtualization.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:OS:MEMORY-INTERNALS",
+      "slug": "os-virtual-address-spaces-and-mmapped-files",
+      "name": "OS Address Spaces, Memory Mapping, and Copy-on-Write",
+      "parentSlug": null,
+      "shortDescription": "Kernel page-cache sharing, mmap/VirtualAlloc protections (W^X), ASLR layout, and Copy-on-Write (CoW) fork efficiency.",
+      "secondaryDomainSlugs": ["computer-science-fundamentals", "exploit-development"],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 45,
+      "aliases": [
+        { "alias": "Copy-on-Write", "aliasType": "common_term" },
+        { "alias": "mmap", "aliasType": "common_term" }
+      ],
+      "revision": {
+        "title": "OS Address Spaces, Memory Mapping, and Copy-on-Write",
+        "summary": "Modern OS virtual memory managers implement shared clean page caches, lazy Copy-on-Write duplication, and strict W^X page permissions.",
+        "bodyMarkdown": "Rather than copying parent RAM eagerly on `fork()`, Unix kernels mark writable private mappings read-only with a Copy-on-Write (CoW) flag so pages are shared until either process writes—triggering a controlled minor page fault.\n\nFrom a security perspective, enforcing **Write XOR Execute (W^X)** across `mmap` / `mprotect` (`PROT_EXEC` vs `PROT_WRITE`) and restricting `/proc/<pid>/mem` prevents trivial runtime code injection and CoW race bugs.",
+        "learningObjectives": [
+          "Explain lazy physical allocation, demand paging, and Copy-on-Write semantics.",
+          "Enforce W^X page permissions cleanly across dynamic memory mappings."
+        ],
+        "sections": [
+          {
+            "id": "wx-protections",
+            "heading": "Write XOR Execute and ASLR Segments",
+            "bodyMarkdown": "Text/code pages hold `R-X` (`PAGE_EXECUTE_READ`), stack and heap pages hold `RW-` (`NX`/`DEP`), and ASLR shifts stack, heap, mmap base, and PIE binaries independently.",
+            "order": 0
+          },
+          {
+            "id": "cow-races",
+            "heading": "Copy-on-Write Concurrency Lessons",
+            "bodyMarkdown": "Historical kernel flaws like Dirty COW (`CVE-2016-5195`) arose from page-table write-fault retry races against `MAP_PRIVATE` read-only file mappings.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:OS:ELF-PE-FORMATS",
+      "slug": "executable-binary-formats-elf-and-pe",
+      "name": "Executable Formats and Dynamic Linking: ELF and PE",
+      "parentSlug": "os-virtual-address-spaces-and-mmapped-files",
+      "shortDescription": "Binary section layouts (.text, .data, .rodata, IAT/GOT/PLT), dynamic loader relocation, and RPATH/DLL search hijacking.",
+      "secondaryDomainSlugs": ["malware-analysis-and-reverse-engineering", "exploit-development"],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 45,
+      "aliases": [
+        { "alias": "ELF and PE", "aliasType": "common_term" },
+        { "alias": "GOT and PLT", "aliasType": "common_term" }
+      ],
+      "revision": {
+        "title": "Executable Formats and Dynamic Linking: ELF and PE",
+        "summary": "Linux ELF and Windows PE binaries map segments into virtual memory, resolve imports through PLT/GOT or IAT tables, and depend on loader search hardening.",
+        "bodyMarkdown": "Dynamic loaders (`ld-linux.so`, Windows PE loader) map program headers (`PT_LOAD`) into memory and resolve shared library symbols prior to calling `main()`. Security flags like **Full RELRO (`-Wl,-z,relro,-z,now`)** resolve Global Offset Table entries at startup and mark `.got` read-only, closing GOT overwrite targets.\n\nMisconfigured relative `RPATH` entries on Linux or unsafe `LoadLibrary` current-directory fallback on Windows invite shared-library and DLL search-order hijacking.",
+        "learningObjectives": [
+          "Compare ELF program segments/GOT/PLT against Windows PE sections/IAT.",
+          "Harden binaries with PIE, NX, Stack Canaries, and Full RELRO."
+        ],
+        "sections": [
+          {
+            "id": "relro-mitigation",
+            "heading": "RELRO and ASLR/PIE Linking",
+            "bodyMarkdown": "Partial RELRO still leaves `.got.plt` writable for lazy binding; Full RELRO + PIE ensures every code address is randomized and dispatch tables are immutable after init.",
+            "order": 0
+          },
+          {
+            "id": "loader-hijack",
+            "heading": "LD_PRELOAD and DLL Search Order Attacks",
+            "bodyMarkdown": "Secure execution ignores `LD_PRELOAD`/`LD_LIBRARY_PATH` on setuid/file-cap binaries (`AT_SECURE=1`), while Windows applications should call `SetDefaultDllDirectories`.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:OS:SYSTEMD-SERVICES",
+      "slug": "linux-systemd-and-service-sandboxing",
+      "name": "Linux systemd Architecture and Service Sandboxing",
+      "parentSlug": null,
+      "shortDescription": "Service manager unit lifecycle, cgroups assignment, DynamicUser, ProtectSystem, and systemd-analyze security scoring.",
+      "secondaryDomainSlugs": ["defensive-security-and-blue-teaming"],
+      "difficulty": "beginner",
+      "estimatedMinutes": 35,
+      "aliases": [{ "alias": "systemd Sandboxing", "aliasType": "common_term" }],
+      "revision": {
+        "title": "Linux systemd Architecture and Service Sandboxing",
+        "summary": "systemd manages Linux boot services as PID 1 and provides rich declarative sandboxing directives per unit file.",
+        "bodyMarkdown": "Rather than spawning daemons with unrestricted root privileges, modern `.service` units combine `DynamicUser=yes`, `ProtectSystem=strict`, `ProtectHome=yes`, `PrivateTmp=yes`, `NoNewPrivileges=yes`, and `SystemCallFilter=@system-service` cleanly.\n\nAdministrators can score every running daemon continuously using `systemd-analyze security`.",
+        "learningObjectives": [
+          "Apply filesystem, capability, and syscall sandboxing directives in systemd units.",
+          "Audit weak daemon configurations using `systemd-analyze security`."
+        ],
+        "sections": [
+          {
+            "id": "unit-directives",
+            "heading": "High-Leverage Sandboxing Directives",
+            "bodyMarkdown": "`ProtectSystem=strict` mounts the entire VFS hierarchy read-only except explicit `ReadWritePaths=`, neutralizing web-shell persistence outside designated cache/state directories.",
+            "order": 0
+          },
+          {
+            "id": "timer-persistence",
+            "heading": "Auditing Systemd Persistence",
+            "bodyMarkdown": "Review `/etc/systemd/system`, `~/.config/systemd/user`, and systemd generators routinely during host compromise triage.",
+            "order": 1
+          }
+        ],
+        "examples": [
+          {
+            "title": "Score running systemd unit isolation",
+            "description": "Inspect exposure scores across local services.",
+            "code": "systemd-analyze security",
+            "language": "bash"
+          }
+        ],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:OS:OS-AUDITING",
+      "slug": "os-security-auditing-auditd-ebpf-etw",
+      "name": "OS Telemetry Subsystems: auditd, eBPF, and Windows ETW",
+      "parentSlug": null,
+      "shortDescription": "Kernel event-tracing frameworks providing non-bypassable execution, file, socket, and syscall telemetry.",
+      "secondaryDomainSlugs": [
+        "defensive-security-and-blue-teaming",
+        "digital-forensics-and-incident-response"
+      ],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 40,
+      "aliases": [
+        { "alias": "eBPF", "aliasType": "acronym" },
+        { "alias": "ETW", "aliasType": "acronym" },
+        { "alias": "Linux auditd", "aliasType": "common_term" }
+      ],
+      "revision": {
+        "title": "OS Telemetry Subsystems: auditd, eBPF, and Windows ETW",
+        "summary": "Kernel telemetry subsystems trace execve chains, file accesses, privilege calls, and socket metadata efficiently at kernel boundaries.",
+        "bodyMarkdown": "User-space shell history (`.bash_history`) is trivially bypassed via `execve` APIs or `unset HISTFILE`. Defensive visibility depends on kernel telemetry:\n- **Linux Audit (`auditd`)** captures syscall rules (`-a always,exit -F arch=b64 -S execve`),\n- **eBPF tracepoints / LSM hooks** stream zero-copy ring-buffer telemetry safely verified by the kernel verifier,\n- **Windows ETW & Sysmon** record signed kernel process, image-load, DNS, and AMSI script events.",
+        "learningObjectives": [
+          "Compare Linux `auditd`, eBPF ring-buffer tracing, and Windows ETW/Sysmon overhead.",
+          "Prevent user-mode tampering such as ETW patching or immutable audit log loss."
+        ],
+        "sections": [
+          {
+            "id": "ebpf-verifier",
+            "heading": "Safe Kernel Observability With eBPF",
+            "bodyMarkdown": "The Linux eBPF verifier statically proves bounded loops, valid pointer dereferences, and termination before attaching bytecode to kprobes or LSM hooks.",
+            "order": 0
+          },
+          {
+            "id": "audit-immutability",
+            "heading": "Tamper-Resistant Configuration",
+            "bodyMarkdown": "Adding `-e 2` at the end of `/etc/audit/rules.d/` locks `auditd` configuration until reboot.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:OS:IPC-MECHANISMS",
+      "slug": "inter-process-communication-ipc-security",
+      "name": "Inter-Process Communication (IPC) Security",
+      "parentSlug": null,
+      "shortDescription": "Trust boundaries across Unix domain sockets, named pipes, shared memory (/dev/shm), D-Bus, and Windows ALPC/COM.",
+      "secondaryDomainSlugs": [
+        "application-security-engineering",
+        "offensive-security-and-red-teaming"
+      ],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 40,
+      "aliases": [{ "alias": "IPC", "aliasType": "acronym" }],
+      "revision": {
+        "title": "Inter-Process Communication (IPC) Security",
+        "summary": "Local IPC endpoints expose privileged daemon APIs that require peer credential verification (`SO_PEERCRED`) and strict filesystem/ACL permissions.",
+        "bodyMarkdown": "Privileged system services frequently communicate with desktop or container clients over Unix domain sockets, D-Bus, Windows Named Pipes, or POSIX shared memory. Assuming \"local means trusted\" enables standard users to escalate privileges through exposed IPC sockets (e.g., unprotected Docker socket `/var/run/docker.sock`).\n\nServers must enforce kernel-verified peer identities (`SO_PEERCRED` / `ImpersonateNamedPipeClient` only with explicit authorization checks) rather than trusting client-claimed UIDs inside message payloads.",
+        "learningObjectives": [
+          "Authenticate Unix domain socket clients robustly via `SO_PEERCRED`.",
+          "Audit Windows Named Pipe DACLs and Linux abstract socket namespace risks."
+        ],
+        "sections": [
+          {
+            "id": "abstract-sockets",
+            "heading": "Pathname vs Abstract Unix Sockets",
+            "bodyMarkdown": "Pathname sockets (`/run/app.sock`) respect directory DACLs and SELinux contexts; Linux abstract sockets (`\\0name`) bypass filesystem permissions entirely unless guarded via `SO_PEERCRED` and netns isolation.",
+            "order": 0
+          },
+          {
+            "id": "shared-memory",
+            "heading": "Double-Fetch Bugs in Shared Memory",
+            "bodyMarkdown": "Never validate a header in shared memory (`shm_open`/mapped sections) and re-read it later—copy untrusted inputs once into private buffers.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:OS:BOOT-SECURE",
+      "slug": "measured-boot-tpm-and-full-disk-encryption",
+      "name": "Secure Boot, Measured Boot (TPM 2.0), and Disk Encryption",
+      "parentSlug": null,
+      "shortDescription": "UEFI cryptographic verification chains, TPM PCR attestation, LUKS2/dm-verity, and Windows BitLocker protection against offline tampering.",
+      "secondaryDomainSlugs": [
+        "hardware-and-silicon-security",
+        "cryptography-and-post-quantum-cryptography"
+      ],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 45,
+      "aliases": [
+        { "alias": "UEFI Secure Boot", "aliasType": "common_term" },
+        { "alias": "TPM Measured Boot", "aliasType": "common_term" }
+      ],
+      "revision": {
+        "title": "Secure Boot, Measured Boot (TPM 2.0), and Disk Encryption",
+        "summary": "Secure Boot enforces signed boot binaries while Measured Boot hashes every boot stage into TPM PCR registers before unsealing disk encryption keys.",
+        "bodyMarkdown": "**UEFI Secure Boot** blocks unsigned bootloaders (`shim`, GRUB, kernel) via Platform Key (`PK`), KEK, `db`, and `dbx` revocation lists. **Measured Boot** extends SHA-256 measurements of firmware, EFI drivers, kernel images, and initramfs into append-only TPM 2.0 Platform Configuration Registers (`PCR[0..15]`).\n\nIf an attacker modifies kernel command lines or dual-boots an evil-maid image, PCR digests diverge cleanly and TPM disk-key unsealing (BitLocker / `systemd-cryptenroll` LUKS2) refuses release.",
+        "learningObjectives": [
+          "Distinguish Secure Boot enforcement from TPM PCR Measured Boot sealing.",
+          "Protect BitLocker and LUKS2 keys against cold-boot, SPI-sniffing, and initramfs tampering."
+        ],
+        "sections": [
+          {
+            "id": "signed-uki",
+            "heading": "Unified Kernel Images (UKIs) and dm-verity",
+            "bodyMarkdown": "Unsigned initramfs files break Secure Boot chains unless packed into signed Unified Kernel Images or authenticated via `dm-verity` Merkle trees.",
+            "order": 0
+          },
+          {
+            "id": "pin-protection",
+            "heading": "TPM-Only vs TPM+PIN Boot Risks",
+            "bodyMarkdown": "Auto-unlock BitLocker without a PIN permits physical bus-sniffing on discrete SPI/LPC TPMs unless soldered/fTPM or pre-boot PIN/keyfile is required.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:OS:FILESYSTEM-INTERNALS",
+      "slug": "linux-vfs-bind-mounts-and-capabilities",
+      "name": "VFS, Mount Propagation, and Symlink Security",
+      "parentSlug": null,
+      "shortDescription": "Virtual File System abstractions, mount options (nosuid, noexec, nodev), protected_symlinks, and bind-mount confinement pitfalls.",
+      "secondaryDomainSlugs": ["computer-science-fundamentals", "cloud-and-container-security"],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 35,
+      "aliases": [{ "alias": "Mount Hardening", "aliasType": "common_term" }],
+      "revision": {
+        "title": "VFS, Mount Propagation, and Symlink Security",
+        "summary": "Harden mount points with nosuid/nodev/noexec and atomic `*at()` directory file-descriptor resolution to eliminate path traversal and symlink races.",
+        "bodyMarkdown": "Linux VFS unifies ext4, xfs, overlayfs, and procfs behind standard inode/dentry trees. Mounting temporary or user-writable partitions (`/tmp`, `/var/tmp`, `/dev/shm`) with `nosuid,nodev,noexec` eliminates trivial staged binary execution.\n\nAlways enable `fs.protected_symlinks=1`, `fs.protected_hardlinks=1`, and use `openat2(RESOLVE_NO_SYMLINKS)` in runtime daemons unpacking untrusted archives.",
+        "learningObjectives": [
+          "Configure `nosuid`, `nodev`, and `noexec` across writable partitions safely.",
+          "Prevent directory traversal and symlink-following escapes during archive/container unpacks."
+        ],
+        "sections": [
+          {
+            "id": "mount-flags",
+            "heading": "Kernel Mount Flags",
+            "bodyMarkdown": "`nodev` blocks device special nodes, `nosuid` neutralizes setuid/file-cap binaries, and `noexec` prevents direct `execve` mapping (`PT_EXEC`).",
+            "order": 0
+          },
+          {
+            "id": "procfs-leaks",
+            "heading": "Hardening /proc Visibility",
+            "bodyMarkdown": "Mounting `/proc` with `hidepid=2` stops unprivileged users from enumerating sibling users' process command lines.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:OS:SIGNALS-CORE",
+      "slug": "posix-signals-ptrace-and-coredumps",
+      "name": "POSIX Signals, ptrace Restrictions, and Core Dumps",
+      "parentSlug": null,
+      "shortDescription": "Process debugging boundaries via Yama ptrace_scope, suid_dumpable, and sensitive heap protection against credential extraction.",
+      "secondaryDomainSlugs": [
+        "offensive-security-and-red-teaming",
+        "digital-forensics-and-incident-response"
+      ],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 30,
+      "aliases": [{ "alias": "Yama LSM", "aliasType": "common_term" }],
+      "revision": {
+        "title": "POSIX Signals, ptrace Restrictions, and Core Dumps",
+        "summary": "Without Yama ptrace restrictions and suid_dumpable=0, compromised sibling user processes can read secrets directly from peer processes' memory.",
+        "bodyMarkdown": "On permissive Unix defaults, any process running under user UID `U` can `ptrace(PTRACE_ATTACH)` onto SSH agents or password managers running under the same UID `U`.\n\nEnabling **`kernel.yama.ptrace_scope = 1`** (restricting ptrace exclusively to direct descendants unless `CAP_SYS_PTRACE` is held) and **`fs.suid_dumpable = 0`** protects active session secrets.",
+        "learningObjectives": [
+          "Configure Yama `ptrace_scope` levels (0..3) and understand process injection implications.",
+          "Prevent plaintext credential leaks in core dumps via `suid_dumpable` and `RLIMIT_CORE`."
+        ],
+        "sections": [
+          {
+            "id": "yama-levels",
+            "heading": "Yama ptrace_scope Levels",
+            "bodyMarkdown": "Level `1` limits debugging to child processes unless authorized explicitly via `PR_SET_PTRACER`; level `2` limits `ptrace` to `CAP_SYS_PTRACE` administrators.",
+            "order": 0
+          },
+          {
+            "id": "dumpable-flag",
+            "heading": "Process Dumpable Attributes",
+            "bodyMarkdown": "Sensitive daemons call `prctl(PR_SET_DUMPABLE, 0)` on startup so neither peer `ptrace` nor core-dump handlers expose decrypted keys.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:OS:SCHED-CPU",
+      "slug": "cpu-scheduling-and-hardware-side-channels",
+      "name": "OS Scheduling and Speculative Side-Channel Mitigations",
+      "parentSlug": null,
+      "shortDescription": "Kernel scheduler isolation against Spectre/Meltdown, Simultaneous Multithreading (SMT) cache timing leaks, and CPU mitigations.",
+      "secondaryDomainSlugs": ["computer-architecture", "cloud-and-container-security"],
+      "difficulty": "advanced",
+      "estimatedMinutes": 40,
+      "aliases": [{ "alias": "Core Scheduling", "aliasType": "common_term" }],
+      "revision": {
+        "title": "OS Scheduling and Speculative Side-Channel Mitigations",
+        "summary": "Transient execution attacks exploit speculative branch prediction and shared SMT execution units across tenants.",
+        "bodyMarkdown": "Because hyper-threaded sibling hardware threads share L1 caches and branch predictors, co-located untrusted containers on cloud hosts can leak cryptographic keys through Flush+Reload or Spectre-v2 BTB poisoning.\n\nLinux **Core Scheduling (`PR_SCHED_CORE`)** ensures threads from distinct trust groups never co-execute simultaneously on sibling SMT threads of the same physical core.",
+        "learningObjectives": [
+          "Explain how shared SMT resources expose cross-tenant timing side-channels.",
+          "Evaluate kernel mitigations (`retpoline`, IBPB, Core Scheduling, KPTI) via `/sys/devices/system/cpu/vulnerabilities`."
+        ],
+        "sections": [
+          {
+            "id": "transient-classes",
+            "heading": "Spectre vs Meltdown Mitigations",
+            "bodyMarkdown": "Meltdown bypassed ring-0/3 page permissions speculatively (solved in software via KPTI and newer hardware fixes); Spectre tricks branch predictors inside the same privilege level (requiring Retpoline/IBRS/Core Scheduling).",
+            "order": 0
+          },
+          {
+            "id": "audit-sysfs",
+            "heading": "Auditing CPU Mitigation State",
+            "bodyMarkdown": "Check `/sys/devices/system/cpu/vulnerabilities/*` across bare-metal nodes before co-locating sensitive tenants.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:OS:VIRTUALIZATION-KVM",
+      "slug": "hardware-virtualization-kvm-and-hypervisors",
+      "name": "Hardware Virtualization, KVM, and Hypervisor Isolation",
+      "parentSlug": null,
+      "shortDescription": "Type-1/Type-2 hypervisors, Intel VT-x/AMD-V VMX root operation, QEMU device emulation attack surface, and microVMs (Firecracker).",
+      "secondaryDomainSlugs": ["cloud-and-container-security", "computer-architecture"],
+      "difficulty": "advanced",
+      "estimatedMinutes": 45,
+      "aliases": [
+        { "alias": "KVM", "aliasType": "acronym" },
+        { "alias": "MicroVM Isolation", "aliasType": "common_term" }
+      ],
+      "revision": {
+        "title": "Hardware Virtualization, KVM, and Hypervisor Isolation",
+        "summary": "Hardware virtualization runs guest kernels inside VMX non-root rings while confining untrusted virtual device I/O in isolated VMM user-space processes.",
+        "bodyMarkdown": "Multi-tenant cloud workloads rely on **KVM + hardware extensions (`VT-x`/`AMD-V`) + IOMMU (`VT-d`)** so untrusted guest kernels cannot share host kernel structures as containers do.\n\nMost hypervisor escapes target complex emulated PCI/USB/graphics devices in VMM processes (`QEMU`), motivating minimal Rust microVMs (**Firecracker**) exposing only `virtio-net`, `virtio-block`, serial console, and vsock behind strict `jailer` seccomp/cgroup barriers.",
+        "learningObjectives": [
+          "Compare VM hardware boundary isolation against Linux container kernel sharing.",
+          "Explain why minimal virtio VMMs (Firecracker) drastically outperform legacy QEMU device lists in TCB safety."
+        ],
+        "sections": [
+          {
+            "id": "vmexit-model",
+            "heading": "VMX Root/Non-Root and EPT Transitions",
+            "bodyMarkdown": "Privileged guest I/O operations trap (`VMEXIT`) into KVM and hand off virtio ring descriptors safely without sharing guest syscall tables.",
+            "order": 0
+          },
+          {
+            "id": "iommu-vfio",
+            "heading": "DMA Isolation via IOMMU",
+            "bodyMarkdown": "Without VT-d/AMD-Vi page remapping, passthrough PCI devices could issue arbitrary DMA reads across host memory.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:OS:DEVICE-DRIVERS",
+      "slug": "device-drivers-ioctl-and-dma-safety",
+      "name": "Device Drivers, IOCTL Handlers, and DMA Security",
+      "parentSlug": "hardware-virtualization-kvm-and-hypervisors",
+      "shortDescription": "Kernel driver attack surfaces including unchecked ioctl lengths, BYOVD driver abuse, and PCIe DMA protection.",
+      "secondaryDomainSlugs": ["vulnerability-research", "offensive-security-and-red-teaming"],
+      "difficulty": "advanced",
+      "estimatedMinutes": 40,
+      "aliases": [{ "alias": "BYOVD", "aliasType": "acronym" }],
+      "revision": {
+        "title": "Device Drivers, IOCTL Handlers, and DMA Security",
+        "summary": "Insecure IOCTL dispatchers and signed-but-flawed third-party drivers (`BYOVD`) grant attackers direct ring-0 physical memory primitives.",
+        "bodyMarkdown": "**Bring Your Own Vulnerable Driver (BYOVD)** attacks drop legitimately signed third-party hardware drivers onto compromised Windows endpoints, then invoke weak `IOCTL` handlers permitting arbitrary `MmMapIoSpace` physical memory writes to blind EDR processes.\n\nDefenders enforce Windows Vulnerable Driver Blocklists (HVCI) alongside IOMMU Kernel DMA Protection against rogue Thunderbolt/M.2 peripherals.",
+        "learningObjectives": [
+          "Identify BYOVD abuse mechanics exploiting signed kernel drivers.",
+          "Verify Windows HVCI Vulnerable Driver Blocklist and Kernel DMA Protection controls."
+        ],
+        "sections": [
+          {
+            "id": "ioctl-bugs",
+            "heading": "IOCTL Input Validation Pitfalls",
+            "bodyMarkdown": "`METHOD_NEITHER` Windows IOCTLs supply raw user pointers without I/O Manager buffering, exposing drivers directly to double-fetch and probing crashes.",
+            "order": 0
+          },
+          {
+            "id": "driver-blocklist",
+            "heading": "Microsoft Recommended Driver Block Rules",
+            "bodyMarkdown": "Deploy WDAC / HVCI policies continuously blocking known RW-primitive hardware utility drivers.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:OS:REGISTRY-WIN",
+      "slug": "windows-registry-hives-and-permissions",
+      "name": "Windows Registry Hives, ACLs, and Persistence Keys",
+      "parentSlug": "windows-nt-kernel-and-executive-internals",
+      "shortDescription": "Kernel-backed hierarchical configuration stores (HKLM, HKCU, SAM, SECURITY) and ACL/autorun auditing.",
+      "secondaryDomainSlugs": [
+        "digital-forensics-and-incident-response",
+        "defensive-security-and-blue-teaming"
+      ],
+      "difficulty": "beginner",
+      "estimatedMinutes": 35,
+      "aliases": [{ "alias": "Windows Registry", "aliasType": "common_term" }],
+      "revision": {
+        "title": "Windows Registry Hives, ACLs, and Persistence Keys",
+        "summary": "The Windows Registry stores hardware, service, policy, and user settings inside backed hive files guarded by Kernel Security Descriptors.",
+        "bodyMarkdown": "`HKLM\\SYSTEM`, `SAM`, `SECURITY`, and `SOFTWARE` are backed on disk (`%SystemRoot%\\System32\\config\\`), remaining locked exclusively by the SYSTEM kernel hive manager while booted. Misconfigured service registry subkey ACLs allow non-admins to rewrite `ImagePath` for SYSTEM privilege escalation (`T1574.011`).",
+        "learningObjectives": [
+          "Audit service subkey permissions (`HKLM\\SYSTEM\\CurrentControlSet\\Services\\*`) cleanly.",
+          "Recognize locked hive acquisition mechanics (`Volume Shadow Copy` vs live handle bypasses)."
+        ],
+        "sections": [
+          {
+            "id": "service-hijack",
+            "heading": "Weak Service Registry Permissions",
+            "bodyMarkdown": "If non-admin accounts hold `KEY_SET_VALUE` over any auto-start service key, they can execute arbitrary commands as SYSTEM on next start.",
+            "order": 0
+          },
+          {
+            "id": "run-keys",
+            "heading": "Common Forensics & Autorun Locations",
+            "bodyMarkdown": "`Run`, `RunOnce`, `AppInit_DLLs`, and IFEO debugger values are routinely inspected by SOC/DFIR triage.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:OS:ENV-PROC-ISOLATION",
+      "slug": "linux-procfs-and-sysfs-hardening",
+      "name": "Linux procfs, sysfs, and Sysctl Hardening",
+      "parentSlug": "linux-vfs-bind-mounts-and-capabilities",
+      "shortDescription": "Kernel-exposed pseudo-filesystems (`/proc`, `/sys`), dynamic runtime tuning via `sysctl`, and minimizing container/host secret exposure.",
+      "secondaryDomainSlugs": [
+        "defensive-security-and-blue-teaming",
+        "cloud-and-container-security"
+      ],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 30,
+      "aliases": [{ "alias": "sysctl Hardening", "aliasType": "common_term" }],
+      "revision": {
+        "title": "Linux procfs, sysfs, and Sysctl Hardening",
+        "summary": "`/proc` and `/sys` expose kernel parameters and process metadata; containers must mask sensitive paths like `/proc/kcore` and `/sys/firmware`.",
+        "bodyMarkdown": "Mounting writable `/proc/sysrq-trigger`, `/proc/kcore`, or `/sys/fs/cgroup` inside an otherwise unprivileged container enables host manipulation or information leaks. Production runtimes apply masked/read-only path lists alongside baseline kernel sysctls (`kernel.kptr_restrict=2`, `kernel.dmesg_restrict=1`, `net.ipv4.conf.all.rp_filter=1`).",
+        "learningObjectives": [
+          "Distinguish read-only masked `/proc` subpaths vs dangerous writable kernel interfaces.",
+          "Configure standard `sysctl` kernel hardening baselines."
+        ],
+        "sections": [
+          {
+            "id": "masked-paths",
+            "heading": "Container Masked Paths",
+            "bodyMarkdown": "OCI runtimes mask `/proc/kcore`, `/proc/keys`, `/proc/timer_list`, and `/sys/firmware` cleanly so containerized workloads cannot query kernel pointers or ACPI tables.",
+            "order": 0
+          },
+          {
+            "id": "kernel-sysctl",
+            "heading": "Core Defensive Sysctls",
+            "bodyMarkdown": "Enforce `kptr_restrict`, `dmesg_restrict`, `unprivileged_bpf_disabled`, and `protected_fifos` persistently via `/etc/sysctl.d/`.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:OS:MACOS-SANDBOX",
+      "slug": "macos-darwin-xnu-sip-and-tcc",
+      "name": "macOS XNU Kernel, SIP, and TCC Privacy Controls",
+      "parentSlug": "os-kernel-architecture-and-privilege-boundaries",
+      "shortDescription": "Darwin XNU hybrid Mach+BSD architecture, System Integrity Protection (`rootless`), Endpoint Security framework, and TCC user consent.",
+      "secondaryDomainSlugs": ["defensive-security-and-blue-teaming"],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 40,
+      "aliases": [{ "alias": "macOS SIP and TCC", "aliasType": "common_term" }],
+      "revision": {
+        "title": "macOS XNU Kernel, SIP, and TCC Privacy Controls",
+        "summary": "macOS combines System Integrity Protection (SIP), Signed System Volume seals, and Transparency, Consent, and Control (TCC) to lock even root out of OS files and private data.",
+        "bodyMarkdown": "**XNU** unites the Mach microkernel IPC layer with a BSD layer and I/O Kit. **SIP** protects OS binaries, `/System`, and debugging hooks via immutable cryptographic attributes even against root `uid=0`, while **TCC** guards Camera, Microphone, Keystrokes, and `Full Disk Access` per code-signed bundle entitlement.",
+        "learningObjectives": [
+          "Describe what SIP protects vs user-managed directories like `~/Library/LaunchAgents`.",
+          "Audit TCC permissions and Hardened Runtime entitlements against DYLD injection."
+        ],
+        "sections": [
+          {
+            "id": "sip-ssv",
+            "heading": "SIP and Signed System Volume",
+            "bodyMarkdown": "macOS seals the entire immutable root system volume under a cryptographic APFS Merkle tree verified cleanly by the kernel.",
+            "order": 0
+          },
+          {
+            "id": "tcc-hardened-runtime",
+            "heading": "Hardened Runtime and DYLD Controls",
+            "bodyMarkdown": "Apps lacking Hardened Runtime or signed with `com.apple.security.cs.allow-dyld-environment-variables` can inherit TCC grants if abused by unprivileged `DYLD_INSERT_LIBRARIES` callers.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:OS:PAM-NSS",
+      "slug": "linux-pam-and-nss-authentication-stack",
+      "name": "Linux PAM and Name Service Switch (NSS)",
+      "parentSlug": null,
+      "shortDescription": "Pluggable Authentication Modules (auth, account, password, session stacks) and NSS identity resolution pipelines.",
+      "secondaryDomainSlugs": ["identity-and-access-security"],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 35,
+      "aliases": [
+        { "alias": "PAM", "aliasType": "acronym" },
+        { "alias": "NSS", "aliasType": "acronym" }
+      ],
+      "revision": {
+        "title": "Linux PAM and Name Service Switch (NSS)",
+        "summary": "PAM decouples login applications (`sshd`, `sudo`, `login`) from authentication plugins across ordered `required`, `requisite`, `sufficient`, and `optional` chains.",
+        "bodyMarkdown": "Linux utilities call `libpam` rather than hardcoding `/etc/shadow` parsing. Rules in `/etc/pam.d/` sequence modules across four stages (`auth`, `account`, `password`, `session`), controlling lockout policies (`pam_faillock`), MFA (`pam_oath`), and resource limits (`pam_limits`).\n\nImproper `sufficient` / control-flag ordering or rogue malicious `.so` entries inside `/etc/pam.d` compromise every interactive login cleanly.",
+        "learningObjectives": [
+          "Trace PAM control-flag evaluation across `auth`, `account`, `password`, and `session` stacks.",
+          "Protect `/etc/pam.d/` and `/etc/nsswitch.conf` against shared-library persistence."
+        ],
+        "sections": [
+          {
+            "id": "control-flags",
+            "heading": "Required vs Requisite vs Sufficient",
+            "bodyMarkdown": "`sufficient` exits immediately upon success only if no preceding `required` module failed—misplacing `sufficient` above deny rules silently weakens MFA or account locks.",
+            "order": 0
+          },
+          {
+            "id": "nss-lookup",
+            "heading": "NSS Resolution Order",
+            "bodyMarkdown": "`/etc/nsswitch.conf` orders `files`, `systemd`, `ldap`, or `sss` providers during `getpwnam` and hostname lookups.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:OS:SUDO-PRIVS",
+      "slug": "sudoers-and-privilege-escalation-hygiene",
+      "name": "Sudo Architecture and Sudoers Policy Hardening",
+      "parentSlug": "linux-pam-and-nss-authentication-stack",
+      "shortDescription": "Policy parsing in `/etc/sudoers`, environment scrubbing (`env_reset`), `NOEXEC`, and GTFOBins/shell-escape pitfalls.",
+      "secondaryDomainSlugs": [
+        "offensive-security-and-red-teaming",
+        "defensive-security-and-blue-teaming"
+      ],
+      "difficulty": "beginner",
+      "estimatedMinutes": 30,
+      "aliases": [{ "alias": "sudoers Hardening", "aliasType": "common_term" }],
+      "revision": {
+        "title": "Sudo Architecture and Sudoers Policy Hardening",
+        "summary": "Safe `sudo` policies avoid wildcards, validate explicit binary paths, scrub environment variables (`env_reset`), and avoid interactive editors/pagers.",
+        "bodyMarkdown": "Permitting `NOPASSWD` sudo access to programs capable of spawning subshells or invoking arbitrary file writes (`less`, `vim`, `find -exec`, `tar --checkpoint-action`, unpinned interpreters) grants unrestricted root execution (`GTFOBins`). Always edit policies via `visudo` and enforce `Defaults env_reset, use_pty`.",
+        "learningObjectives": [
+          "Audit `/etc/sudoers` entries cleanly for wildcard and shell-escape vulnerabilities.",
+          "Understand why `use_pty` blocks background TIOCSTI terminal injection."
+        ],
+        "sections": [
+          {
+            "id": "gtfo-escapes",
+            "heading": "Eliminating Interactive Command Escapes",
+            "bodyMarkdown": "Replace broad utility grants with small dedicated wrapper scripts pinning absolute arguments cleanly.",
+            "order": 0
+          },
+          {
+            "id": "env-reset",
+            "heading": "Environment Variable Sanitization",
+            "bodyMarkdown": "`env_reset` deletes dangerous `PYTHONPATH`, `PERL5LIB`, and `BASH_ENV` variables prior to execution.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:OS:STORAGE-FDE",
+      "slug": "luks2-dm-crypt-and-bitlocker-architecture",
+      "name": "LUKS2, dm-crypt, and BitLocker Volume Encryption",
+      "parentSlug": "measured-boot-tpm-and-full-disk-encryption",
+      "shortDescription": "AES-XTS sector encryption architecture, Argon2id key slots, authenticated integrity modes, and key management.",
+      "secondaryDomainSlugs": ["cryptography-and-post-quantum-cryptography"],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 35,
+      "aliases": [{ "alias": "Full Disk Encryption", "aliasType": "common_term" }],
+      "revision": {
+        "title": "LUKS2, dm-crypt, and BitLocker Volume Encryption",
+        "summary": "Block-level full-disk encryption protects data at rest using unique volume master keys protected across Argon2id passphrases or TPM key slots.",
+        "bodyMarkdown": "Both Linux `dm-crypt`/LUKS2 and Windows BitLocker encrypt physical blocks with **AES-XTS**, utilizing sector-number tweaks so identical plaintext blocks in different sectors produce distinct ciphertext. Note that standard AES-XTS guarantees confidentiality against offline reads—not ciphertext tampering detection unless paired with authenticated `dm-integrity` + `AEAD`.",
+        "learningObjectives": [
+          "Explain LUKS2 key slots decoupling passphrases from the persistent AES-XTS volume key.",
+          "Understand why FDE protects sleeping/powered-off devices but stays transparent to live OS malware."
+        ],
+        "sections": [
+          {
+            "id": "argon2id-kdf",
+            "heading": "Memory-Hard Passphrase Stretching",
+            "bodyMarkdown": "LUKS2 adopts Argon2id by default to make offline GPU dictionary attacks on stolen laptops orders of magnitude slower.",
+            "order": 0
+          },
+          {
+            "id": "xts-tweak",
+            "heading": "Limitations Without Authentication",
+            "bodyMarkdown": "Full-disk XTS does not stop targeted offline ciphertext flipping unless paired with `dm-verity` or `AEAD` authenticated storage.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:OS:EBPF-HOOKS",
+      "slug": "ebpf-security-and-lsm-hooks",
+      "name": "eBPF Verifier Guarantees and KRSI LSM Enforcement",
+      "parentSlug": "os-security-auditing-auditd-ebpf-etw",
+      "shortDescription": "Programmable in-kernel security sensors and policy enforcement via BPF_PROG_TYPE_LSM without fragile kernel module crashes.",
+      "secondaryDomainSlugs": [
+        "defensive-security-and-blue-teaming",
+        "cloud-and-container-security"
+      ],
+      "difficulty": "advanced",
+      "estimatedMinutes": 40,
+      "aliases": [{ "alias": "KRSI", "aliasType": "acronym" }],
+      "revision": {
+        "title": "eBPF Verifier Guarantees and KRSI LSM Enforcement",
+        "summary": "BPF LSM enables programmable synchronous security blocking hooks alongside non-blocking Tetragon/Cilium runtime telemetry.",
+        "bodyMarkdown": "Unlike third-party `.ko` kernel drivers that can panic production kernels via null-pointer dereferences, eBPF programs pass a static DAG verifier proving finite runtime and bounds-safe memory access.\n\nCombining **eBPF LSM (`BPF_PROG_TYPE_LSM`)** with CO-RE (`Compile Once – Run Everywhere`) BTF metadata empowers cloud EDR tools to block unauthorized privilege escalations inline cleanly.",
+        "learningObjectives": [
+          "Distinguish async kprobe/tracepoint telemetry vs synchronous BPF LSM blocking hooks.",
+          "Appreciate CO-RE BTF portability across kernel versions and why unprivileged eBPF is disabled by default."
+        ],
+        "sections": [
+          {
+            "id": "bpf-security-risk",
+            "heading": "Controlling `CAP_BPF` Privileges",
+            "bodyMarkdown": "Granting `CAP_BPF` alongside `CAP_PERFMON` exposes raw kernel memory read primitives; keep `kernel.unprivileged_bpf_disabled=1`.",
+            "order": 0
+          },
+          {
+            "id": "ringbuf-perf",
+            "heading": "Lockless Ring Buffers",
+            "bodyMarkdown": "`BPF_MAP_TYPE_RINGBUF` streams ordered syscall and file-open alerts efficiently into user-space collectors without lock contention.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:OS:SYSCALL-TRACE",
+      "slug": "ptrace-seccomp-and-ebpf-syscall-monitoring",
+      "name": "Tracing Process Syscalls With strace and tracepoints",
+      "parentSlug": "os-security-auditing-auditd-ebpf-etw",
+      "shortDescription": "Comparing user-space ptrace debugging (`strace`) vs zero-stop kernel tracepoint inspection during behavioral malware/runtime analysis.",
+      "secondaryDomainSlugs": ["malware-analysis-and-reverse-engineering"],
+      "difficulty": "beginner",
+      "estimatedMinutes": 25,
+      "aliases": [{ "alias": "strace Tracing", "aliasType": "common_term" }],
+      "revision": {
+        "title": "Tracing Process Syscalls With strace and tracepoints",
+        "summary": "`strace` pauses every syscall twice via ptrace context switches (useful for diagnostics), whereas kernel tracepoints stream events asynchronously with minimal latency impact.",
+        "bodyMarkdown": "While `strace -f -e trace=%file,%network` rapidly diagnoses dynamic library paths, missing configs, and socket calls during sandboxing or forensics, its ptrace pause-on-every-syscall design slows heavy applications and detects trivially via `TracerPid` checks in `/proc/self/status`—whereas kernel tracepoints stay transparent to debugged processes.",
+        "learningObjectives": [
+          "Filter `strace` cleanly across process children and syscall categories.",
+          "Explain why production monitoring prefers tracepoints/auditd over ptrace."
+        ],
+        "sections": [
+          {
+            "id": "ptrace-overhead",
+            "heading": "Why Anti-Debug Detects ptrace",
+            "bodyMarkdown": "Only one debugger may attach via `ptrace` at a time and `/proc/self/status` increments `TracerPid` synchronously.",
+            "order": 0
+          },
+          {
+            "id": "tracepoint-safety",
+            "heading": "Production Tracepoint Efficiency",
+            "bodyMarkdown": "`sys_enter_*` and `sys_exit_*` tracepoints impose tiny per-call overhead without pausing target threads.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:OS:WIN-SAM-ACTIVE",
+      "slug": "windows-dpapi-and-credential-stores",
+      "name": "Windows DPAPI and Credential Vault Architecture",
+      "parentSlug": "windows-access-tokens-and-lsass",
+      "shortDescription": "Data Protection API symmetric key hierarchy derived from user logon secrets or machine keys, plus browser/credential vault impacts.",
+      "secondaryDomainSlugs": [
+        "offensive-security-and-red-teaming",
+        "cryptography-and-post-quantum-cryptography"
+      ],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 35,
+      "aliases": [{ "alias": "DPAPI", "aliasType": "acronym" }],
+      "revision": {
+        "title": "Windows DPAPI and Credential Vault Architecture",
+        "summary": "DPAPI encrypts per-user browser cookies, SSH/VPN profiles, and Credential Manager blobs under master keys stored in `%APPDATA%\\Microsoft\\Protect`.",
+        "bodyMarkdown": "Applications invoking `CryptProtectData` leverage DPAPI Master Keys encrypted under the user's logon password hash (or domain AD DPAPI Backup Key) without storing raw hardcoded AES keys. Consequently, local code execution under the user session—or Active Directory domain backup key extraction—allows decryption of DPAPI secrets cleanly.",
+        "learningObjectives": [
+          "Trace the DPAPI master key derivation and Active Directory backup-key trust path.",
+          "Understand why Chromium/Edge app-bound encryption adds elevated service isolation on top of standard user DPAPI."
+        ],
+        "sections": [
+          {
+            "id": "user-vs-machine",
+            "heading": "User Scope vs LocalMachine Scope",
+            "bodyMarkdown": "`CRYPTPROTECT_LOCAL_MACHINE` encrypts secrets readable by ANY local user unless entropy or service isolation is layered.",
+            "order": 0
+          },
+          {
+            "id": "ad-backup-key",
+            "heading": "Domain Controller DPAPI Backup Key",
+            "bodyMarkdown": "Domain-joined machines encrypt a copy of every user's DPAPI Master Key under the DC's domain-wide RSA backup key for password-reset recovery.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:OS:KPTI-MELTDOWN",
+      "slug": "kernel-page-table-isolation-kpti",
+      "name": "Kernel Page Table Isolation (KPTI)",
+      "parentSlug": "kernel-hardening-smep-smap-and-kaslr",
+      "shortDescription": "Separating user-mode and kernel-mode CR3 page tables to mitigate speculative Meltdown kernel memory reads.",
+      "secondaryDomainSlugs": ["computer-architecture"],
+      "difficulty": "advanced",
+      "estimatedMinutes": 35,
+      "aliases": [{ "alias": "KPTI", "aliasType": "acronym" }],
+      "revision": {
+        "title": "Kernel Page Table Isolation (KPTI)",
+        "summary": "KPTI unmaps kernel virtual pages from user-mode page tables so out-of-order CPU speculation cannot probe kernel RAM.",
+        "bodyMarkdown": "Before Meltdown (`CVE-2017-5754`), Linux and Windows kept kernel pages mapped in every process page table guarded solely by supervisor `U/S` bits. KPTI gives each process dual PGD/CR3 shadows cleanly switching on syscall transitions using PCID TLB tagging to reduce flush overhead.",
+        "learningObjectives": [
+          "Explain why unmapping kernel pages from user CR3 stops speculative kernel-cache extraction.",
+          "Describe PCID TLB performance mitigation across frequent syscall transitions."
+        ],
+        "sections": [
+          {
+            "id": "dual-pgd",
+            "heading": "Dual CR3 PGD Architecture",
+            "bodyMarkdown": "Only a tiny trampoline table (`entry_SYSCALL_64`, IDT, GDT) remains mapped during user-space execution.",
+            "order": 0
+          },
+          {
+            "id": "pcid-opt",
+            "heading": "PCID Hardware Tagging",
+            "bodyMarkdown": "Process-Context Identifiers retain user TLB entries across fast kernel switches without global TLB shoots.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:OS:KERNEL-LOCKDOWN",
+      "slug": "linux-kernel-lockdown-and-integrity-mode",
+      "name": "Linux Kernel Lockdown LSM",
+      "parentSlug": "os-kernel-architecture-and-privilege-boundaries",
+      "shortDescription": "Closing root-to-kernel transition gates (`/dev/mem`, unsigned `kexec`, hibernation, debugfs) to preserve Secure Boot chain integrity.",
+      "secondaryDomainSlugs": ["defensive-security-and-blue-teaming"],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 30,
+      "aliases": [{ "alias": "Kernel Lockdown", "aliasType": "common_term" }],
+      "revision": {
+        "title": "Linux Kernel Lockdown LSM",
+        "summary": "Lockdown removes traditional pathways that allow compromised root accounts to patch live running Linux kernel memory.",
+        "bodyMarkdown": "Without Kernel Lockdown, a compromised `uid=0` process can write to `/dev/mem`, load unauthenticated `kexec` kernels, or alter ACPI tables via sysfs—breaking Secure Boot guarantees. `integrity` blocks unsigned kernel modifications, while `confidentiality` also strips kprobes/tracepoints leaking kernel secrets.",
+        "learningObjectives": [
+          "Compare Lockdown `integrity` vs `confidentiality` restriction policies.",
+          "Audit boot command lines and `/sys/kernel/security/lockdown` across hardened Linux hosts."
+        ],
+        "sections": [
+          {
+            "id": "root-boundary",
+            "heading": "Separating Root User Space From Kernel Ring 0",
+            "bodyMarkdown": "Disabling `/dev/kmem`, raw MSR writes, and unauthenticated hibernation closes classic ring-3-to-ring-0 escalation primitives.",
+            "order": 0
+          },
+          {
+            "id": "compat-effects",
+            "heading": "Operational Trade-Offs",
+            "bodyMarkdown": "`confidentiality` disables certain eBPF kprobes reading raw kernel memory, affecting observability tools unless carefully scoped.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:OS:PID-MNT-NET-NS",
+      "slug": "pid-mount-and-network-namespace-mechanics",
+      "name": "PID, Mount, and Network Namespace Mechanics",
+      "parentSlug": "linux-namespaces-and-cgroups",
+      "shortDescription": "Per-namespace PID trees (`PID 1` zombie reaping), `pivot_root` filesystem isolation, and `veth` virtual ethernet network bridges.",
+      "secondaryDomainSlugs": ["cloud-and-container-security", "networking-and-network-security"],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 35,
+      "aliases": [{ "alias": "Container Namespaces", "aliasType": "common_term" }],
+      "revision": {
+        "title": "PID, Mount, and Network Namespace Mechanics",
+        "summary": "PID, Mount, and Network namespaces construct isolated process tables, VFS roots via pivot_root, and private virtual NIC routing topologies per container.",
+        "bodyMarkdown": "Entering a PID namespace requires PID 1 signal forwarding and orphan reaping (why `tini` avoids zombie buildup). Meanwhile, `mnt` namespaces combine `MS_PRIVATE` propagation and `pivot_root`—never legacy `chroot`, which breaks out cleanly on `fchdir`!",
+        "learningObjectives": [
+          "Explain why `pivot_root` + private mount propagation supersedes `chroot` for container security.",
+          "Trace `veth` pair packet routing across network namespaces."
+        ],
+        "sections": [
+          {
+            "id": "chroot-vs-pivot",
+            "heading": "Why Legacy chroot Is Not a Sandbox",
+            "bodyMarkdown": "Open file descriptors to root directories remain traversable via `chroot` inside privilege escalation chains; `pivot_root` unmounts the old root completely.",
+            "order": 0
+          },
+          {
+            "id": "mount-prop",
+            "heading": "Mount Propagation Hazards",
+            "bodyMarkdown": "`MS_SHARED` mounts risk leaking container bind mounts back onto the host VFS tree inadvertently.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:OS:CGROUP-V2-QUOTAS",
+      "slug": "cgroups-v2-resource-limits-and-oom",
+      "name": "cgroups v2 Resource Quotas and OOM Isolation",
+      "parentSlug": "linux-namespaces-and-cgroups",
+      "shortDescription": "Unified cgroup hierarchy enforcing strict `pids.max`, `memory.max`, CPU CFS bandwidth, and isolated OOM-killer behavior.",
+      "secondaryDomainSlugs": ["cloud-and-container-security"],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 30,
+      "aliases": [{ "alias": "cgroup Quotas", "aliasType": "common_term" }],
+      "revision": {
+        "title": "cgroups v2 Resource Quotas and OOM Isolation",
+        "summary": "Strict cgroup limits stop noisy-neighbor DoS, fork bombs (`pids.max`), and kernel page-cache exhaustion from crashing co-located host daemons.",
+        "bodyMarkdown": "Without `pids.max` caps, an unprivileged container executing `:(){ :|:& };:` exhausts global host PID table limits cleanly. Setting `memory.max` + `memory.oom.group=1` kills an entire offending cgroup cleanly without disrupting neighboring services.",
+        "learningObjectives": [
+          "Apply `pids.max`, `memory.max`, and `cpu.max` consistently under cgroups v2.",
+          "Configure OOM group termination to clean up leaked sibling worker processes."
+        ],
+        "sections": [
+          {
+            "id": "pid-caps",
+            "heading": "Neutralizing Fork Bombs",
+            "bodyMarkdown": "Cap per-container process/thread slots cleanly via `pids.max` before spawning untrusted workloads.",
+            "order": 0
+          },
+          {
+            "id": "memory-swap",
+            "heading": "Bounding Swap and Page Cache",
+            "bodyMarkdown": "In Linux cgroups v2, file page cache charges directly to creating cgroups (`memory.current`), accounting memory usage honestly.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:OS:APPARMOR-PROFILES",
+      "slug": "apparmor-path-confinement-and-profiles",
+      "name": "AppArmor Path Confinement and Profiles",
+      "parentSlug": "mandatory-access-control-selinux-and-apparmor",
+      "shortDescription": "Designing complain/enforce AppArmor profiles restricting file read/write globs, network sockets, ptrace, and signal transitions.",
+      "secondaryDomainSlugs": ["defensive-security-and-blue-teaming"],
+      "difficulty": "beginner",
+      "estimatedMinutes": 30,
+      "aliases": [{ "alias": "AppArmor", "aliasType": "common_term" }],
+      "revision": {
+        "title": "AppArmor Path Confinement and Profiles",
+        "summary": "AppArmor enforces kernel-level file-path, capability, and socket allowlists per binary executable using human-readable policy profiles.",
+        "bodyMarkdown": "Whereas SELinux labels every inode on disk, AppArmor binds rules cleanly to binary paths (`/usr/sbin/nginx`) inside `/etc/apparmor.d/`. New custom services can start in `complain` mode logging audit violations cleanly before flipping to `enforce` mode via `aa-enforce`.",
+        "learningObjectives": [
+          "Write minimal file, network, and capability AppArmor allowances for a network service.",
+          "Transition profiles safely from `complain` audit mode to `enforce` production mode."
+        ],
+        "sections": [
+          {
+            "id": "execution-modes",
+            "heading": "Ix, Px, and Ux Subprocess Transitions",
+            "bodyMarkdown": "Use `Px` (clean-environment profile switch) when invoking helpers rather than `ux` (unconfined), which strips confinement cleanly across child shells.",
+            "order": 0
+          },
+          {
+            "id": "deny-rules",
+            "heading": "Explicit Path Denials",
+            "bodyMarkdown": "AppArmor supports explicit `deny` overrides shielding `~/.ssh/`, `/etc/shadow`, and proc secrets even beneath broader read globs.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:OS:LANDLOCK-LSM",
+      "slug": "landlock-unprivileged-sandboxing",
+      "name": "Landlock Unprivileged Application Sandboxing",
+      "parentSlug": "mandatory-access-control-selinux-and-apparmor",
+      "shortDescription": "Self-sandboxing Linux LSM API allowing applications cleanly to drop filesystem and TCP port access without root privileges.",
+      "secondaryDomainSlugs": ["application-security-engineering"],
+      "difficulty": "advanced",
+      "estimatedMinutes": 30,
+      "aliases": [{ "alias": "Landlock LSM", "aliasType": "common_term" }],
+      "revision": {
+        "title": "Landlock Unprivileged Application Sandboxing",
+        "summary": "Landlock empowers any unprivileged process—parsers, build steps, web workers—to lock down its own future filesystem and socket access irreducibly.",
+        "bodyMarkdown": "Unlike SELinux or AppArmor which require root admins to deploy system-wide profiles, **Landlock (`landlock_create_ruleset`, `landlock_restrict_self`)** acts like OpenBSD `unveil` inside Linux: an image parser opens an input descriptor, strips read/write access from the rest of `/`, and processes untrusted bytes safely.",
+        "learningObjectives": [
+          "Explain how unprivileged self-sandboxing complements root-configured SELinux/seccomp.",
+          "Apply stackable immutable Landlock rulesets prior to processing untrusted inputs."
+        ],
+        "sections": [
+          {
+            "id": "abi-stacking",
+            "heading": "Irreversible Stackable Rulesets",
+            "bodyMarkdown": "Once a process installs a Landlock ruleset, neither it nor forked child processes can widen permitted paths or TCP connect ports.",
+            "order": 0
+          },
+          {
+            "id": "seccomp-pairing",
+            "heading": "Combining Seccomp + Landlock",
+            "bodyMarkdown": "Seccomp filters syscalls by number; Landlock filters *which specific file paths and TCP ports* allowed syscalls may open.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:OS:ASLR-ENTROPY",
+      "slug": "user-space-aslr-and-pie-randomization",
+      "name": "User-Space ASLR, PIE, and Address Space Entropy",
+      "parentSlug": "os-virtual-address-spaces-and-mmapped-files",
+      "shortDescription": "Randomizing base offsets of executable text (`.text` via PIE), shared libraries, stack, and heap (`randomize_va_space=2`) cleanly against code-reuse attacks.",
+      "secondaryDomainSlugs": ["exploit-development"],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 30,
+      "aliases": [{ "alias": "ASLR", "aliasType": "acronym" }],
+      "revision": {
+        "title": "User-Space ASLR, PIE, and Address Space Entropy",
+        "summary": "Full ASLR requires both OS kernel support (`randomize_va_space=2`) AND binaries compiled cleanly with `-fPIE -pie`.",
+        "bodyMarkdown": "Setting Linux `kernel.randomize_va_space = 2` still leaves non-PIE binaries pinned cleanly at fixed `0x400000` addresses, providing trivial deterministic ROP gadgets! True ASLR needs Position-Independent Executables (PIE) alongside 64-bit address entropy (`vm.mmap_rnd_bits`) resisting brute force.",
+        "learningObjectives": [
+          "Explain why non-PIE binaries defeat system-wide ASLR defenses.",
+          "Verify PIE compilation (`ET_DYN` in ELF header) and 64-bit `mmap_rnd_bits` settings."
+        ],
+        "sections": [
+          {
+            "id": "pie-elf",
+            "heading": "ET_EXEC vs ET_DYN PIE Binaries",
+            "bodyMarkdown": "Check `readelf -h <bin>`—only `DYN (Position-Independent Executable file)` randomizes the main binary base at `execve`.",
+            "order": 0
+          },
+          {
+            "id": "fork-entropy",
+            "heading": "Static Pre-Fork Entropy Collapse",
+            "bodyMarkdown": "Worker pools created by `fork()` (rather than `execve`) inherit identical parent ASLR memory maps unless workers re-exec cleanly.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:OS:ALLOCATOR-HARDENING",
+      "slug": "heap-allocator-hardening-and-safe-linking",
+      "name": "System Heap Allocator Security and Safe-Linking",
+      "parentSlug": "os-virtual-address-spaces-and-mmapped-files",
+      "shortDescription": "Mitigating glibc ptmalloc tcache poisoning (`safe-linking` pointer mangling) and hardened slab/quarantine allocators (`scudo`, `jemalloc`).",
+      "secondaryDomainSlugs": ["exploit-development", "vulnerability-research"],
+      "difficulty": "advanced",
+      "estimatedMinutes": 40,
+      "aliases": [{ "alias": "Heap Hardening", "aliasType": "common_term" }],
+      "revision": {
+        "title": "System Heap Allocator Security and Safe-Linking",
+        "summary": "Modern system allocators add pointer mangling, chunk header isolation, randomization, and quarantine buffers to frustrate heap exploitation.",
+        "bodyMarkdown": "Fast user-space allocators (`ptmalloc2` tcache) store freelist pointers inline next to freed application chunks, making UAF and heap-overflow writes trivial targets. Modern defenses apply ASLR-XOR **Safe-Linking**, remove legacy `malloc_hook` globals, enforce out-of-band metadata (`jemalloc`, PartitionAlloc, Scudo), and guard-page allocations.",
+        "learningObjectives": [
+          "Describe how glibc Safe-Linking masks inline tcache next pointers using chunk ASLR bits.",
+          "Compare in-band chunk metadata vs out-of-band hardened allocators (Scudo/PartitionAlloc)."
+        ],
+        "sections": [
+          {
+            "id": "safe-linking",
+            "heading": "Pointer Masking With `(pos >> 12) ^ ptr`",
+            "bodyMarkdown": "Because freed chunk addresses hold ASLR randomness above bit 12, XORing forward pointers stops blind partial pointer overwrites without an info leak.",
+            "order": 0
+          },
+          {
+            "id": "out-of-band",
+            "heading": "Out-of-Band Metadata Isolation",
+            "bodyMarkdown": "Storing chunk sizes and freelist links outside heap payload slabs prevents linear heap overflows from corrupting allocator invariants directly.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:OS:DLL-HIJACKING",
+      "slug": "dll-search-order-and-rpath-hijacking",
+      "name": "DLL Search-Order and Linux RPATH/RUNPATH Hijacking",
+      "parentSlug": "executable-binary-formats-elf-and-pe",
+      "shortDescription": "Dynamic linker library resolution hijacks via writable search folders, phantom DLLs, and safe `LOAD_LIBRARY_SEARCH_SYSTEM32` hardening.",
+      "secondaryDomainSlugs": [
+        "offensive-security-and-red-teaming",
+        "defensive-security-and-blue-teaming"
+      ],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 35,
+      "aliases": [{ "alias": "DLL Hijacking", "aliasType": "common_term" }],
+      "revision": {
+        "title": "DLL Search-Order and Linux RPATH/RUNPATH Hijacking",
+        "summary": "Applications relying on ambient search folders (`CWD`, unverified `PATH`, relative `RPATH`) execute attacker-planted shared libraries cleanly at startup.",
+        "bodyMarkdown": "Windows searches executable directories, System32, Windows folders, and `PATH`/`CWD` cleanly in sequence unless pinned via **KnownDLLs**, application manifests, or `SetDefaultDllDirectories(LOAD_LIBRARY_SEARCH_SYSTEM32)`. On Linux, absolute/relative writable `DT_RPATH` directories in privileged ELF headers let local attackers inject malicious `.so` code directly.",
+        "learningObjectives": [
+          "Differentiate `DT_RPATH` vs `DT_RUNPATH` precedence against `LD_LIBRARY_PATH`.",
+          "Eliminate CWD/phantom DLL hijacking in Windows installers and service binaries."
+        ],
+        "sections": [
+          {
+            "id": "phantom-dll",
+            "heading": "Phantom and Missing Optional DLLs",
+            "bodyMarkdown": "Inspect processes cleanly in Process Monitor (`NAME NOT FOUND` on `.dll` writes inside user-writable `PATH` folders) to locate latent persistence/hijack points.",
+            "order": 0
+          },
+          {
+            "id": "safe-dll-load",
+            "heading": "Hardened Dynamic Loading APIs",
+            "bodyMarkdown": "Compile Linux binaries without relative `$ORIGIN`/tmp rpaths (`--enable-new-dtags`) and call explicit absolute paths on Windows.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:OS:NT-SYSCALLS-ETW",
+      "slug": "windows-etw-amsi-and-kernel-callbacks",
+      "name": "Windows ETW, AMSI, and Kernel Security Callbacks",
+      "parentSlug": "windows-nt-kernel-and-executive-internals",
+      "shortDescription": "Kernel notify routines (`PsSetCreateProcessNotifyRoutine`), ETW Threat Intelligence (`ETW-TI`), and Antimalware Scan Interface (AMSI).",
+      "secondaryDomainSlugs": [
+        "defensive-security-and-blue-teaming",
+        "malware-analysis-and-reverse-engineering"
+      ],
+      "difficulty": "advanced",
+      "estimatedMinutes": 40,
+      "aliases": [{ "alias": "AMSI and ETW-TI", "aliasType": "common_term" }],
+      "revision": {
+        "title": "Windows ETW, AMSI, and Kernel Security Callbacks",
+        "summary": "Windows defensive agents rely on kernel notify callbacks, ETW-TI kernel telemetry, and user-mode AMSI script-content scanning to detect fileless attacks.",
+        "bodyMarkdown": "PowerShell/VBScript/.NET assemblies execute in memory without dropping binaries to disk. **AMSI** streams deobfuscated script text directly to Defender/EDR engines pre-execution, while **ETW Threat Intelligence (`Microsoft-Windows-Threat-Intelligence`)** logs kernel cross-process memory allocation and thread injection events unreachable from user-mode tampering.",
+        "learningObjectives": [
+          "Compare tamperable user-mode AMSI/ETW providers cleanly against kernel-mode ETW-TI callbacks.",
+          "List primary kernel callbacks used by Windows EDR drivers (process, thread, image load, registry)."
+        ],
+        "sections": [
+          {
+            "id": "amsi-fileless",
+            "heading": "AMSI Visibility Over Deobfuscated Scripts",
+            "bodyMarkdown": "Even heavily base64-encoded PowerShell payloads eventually decode into plaintext AST commands right when `AmsiScanBuffer` inspects them.",
+            "order": 0
+          },
+          {
+            "id": "etw-ti",
+            "heading": "Why Kernel ETW-TI Matters",
+            "bodyMarkdown": "Because user-mode `ntdll!EtwEventWrite` patching can blind standard process telemetry, Protected Process Light (ELAM) sensors ingest `ETW-TI` directly from `ntoskrnl.exe`.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:OS:WIN-TOKEN-PRIVS",
+      "slug": "windows-token-privileges-and-impersonation",
+      "name": "Windows Token Impersonation and Privileged Service Accounts",
+      "parentSlug": "windows-access-tokens-and-lsass",
+      "shortDescription": "Impersonation levels (`Anonymous`, `Identification`, `Impersonation`, `Delegation`), `SeImpersonatePrivilege`, and `SeBackupPrivilege` risk.",
+      "secondaryDomainSlugs": ["offensive-security-and-red-teaming"],
+      "difficulty": "advanced",
+      "estimatedMinutes": 35,
+      "aliases": [{ "alias": "Token Impersonation", "aliasType": "common_term" }],
+      "revision": {
+        "title": "Windows Token Impersonation and Privileged Service Accounts",
+        "summary": "Windows server threads impersonate client security contexts over named pipes and COM—turning excessive token privileges into local SYSTEM escalation vectors.",
+        "bodyMarkdown": "Web pools and SQL daemons run under `NETWORK SERVICE` or `LOCAL SERVICE` holding `SeImpersonatePrivilege` cleanly to act on authenticated client handles. However, if compromised, forcing a SYSTEM service to connect to a local rogue named pipe allows impersonation escalation unless pipe coercion is blocked or service accounts drop unnecessary privileges.",
+        "learningObjectives": [
+          "Identify high-risk Windows privileges (`SeImpersonate`, `SeAssignPrimaryToken`, `SeDebug`, `SeBackup`, `SeRestore`, `SeLoadDriver`).",
+          "Harden custom Windows services via Virtual Accounts and explicit restricted service SIDs."
+        ],
+        "sections": [
+          {
+            "id": "impersonation-levels",
+            "heading": "Security Impersonation Levels",
+            "bodyMarkdown": "`SecurityIdentification` inspects caller SIDs safely without allowing thread impersonation; only `SecurityImpersonation`/`Delegation` execute as the caller.",
+            "order": 0
+          },
+          {
+            "id": "service-hardening",
+            "heading": "Least-Privilege Windows Service Config",
+            "bodyMarkdown": "Configure `sc privs` and restricted `SERVICE_SID_TYPE` so daemons drop unnecessary powerful privileges natively.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:OS:WIN-SERVICES-SCHTASKS",
+      "slug": "windows-services-scheduled-tasks-and-wmi",
+      "name": "Windows Services, Scheduled Tasks, and WMI Internals",
+      "parentSlug": "windows-nt-kernel-and-executive-internals",
+      "shortDescription": "SCM service execution (`services.exe`), SDDL access descriptors, Task Scheduler XML definitions, and permanent WMI Event Subscriptions.",
+      "secondaryDomainSlugs": [
+        "offensive-security-and-red-teaming",
+        "digital-forensics-and-incident-response"
+      ],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 35,
+      "aliases": [{ "alias": "Windows Persistence Internals", "aliasType": "common_term" }],
+      "revision": {
+        "title": "Windows Services, Scheduled Tasks, and WMI Internals",
+        "summary": "SCM services, Task Scheduler jobs, and WMI repository filters represent core enterprise administration mechanisms routinely audited for misconfigurations and persistence.",
+        "bodyMarkdown": "Misconfigured Windows service paths (`C:\\Program Files\\My App\\svc.exe` unquoted paths), writable binary ACLs, or permissive SCM service descriptors allow local privilege escalation. Meanwhile, **WMI Permanent Event Consumers** (`__EventFilter`, `CommandLineEventConsumer`) persist invisibly inside `OBJECTS.DATA`.",
+        "learningObjectives": [
+          "Detect unquoted service paths, weak binary ACLs, and writable service registry keys.",
+          "Inspect WMI `root\\subscription` namespaces cleanly during threat hunting."
+        ],
+        "sections": [
+          {
+            "id": "service-sd",
+            "heading": "Auditing SDDL Service Descriptors",
+            "bodyMarkdown": "Verify `sc sdshow <service>` ensures non-admins lack `DC` (Change Config) or `WD`/`WO` rights.",
+            "order": 0
+          },
+          {
+            "id": "wmi-consumers",
+            "heading": "WMI Event Consumer Hunting",
+            "bodyMarkdown": "Query `Get-CimInstance -Namespace root\\subscription -ClassName __EventConsumer` during baseline integrity checks.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:OS:TPM-ATTESTATION",
+      "slug": "tpm-2-0-hierarchy-pcrs-and-remote-attestation",
+      "name": "TPM 2.0 Key Hierarchies, PCRs, and Remote Attestation",
+      "parentSlug": "measured-boot-tpm-and-full-disk-encryption",
+      "shortDescription": "Hardware Root of Trust (`EK`, `SRK`, `AIK`), SHA-256 PCR extend algebra, and cryptographically signed Quotes proving clean boot state.",
+      "secondaryDomainSlugs": [
+        "hardware-and-silicon-security",
+        "cryptography-and-post-quantum-cryptography"
+      ],
+      "difficulty": "advanced",
+      "estimatedMinutes": 40,
+      "aliases": [{ "alias": "TPM 2.0 Attestation", "aliasType": "common_term" }],
+      "revision": {
+        "title": "TPM 2.0 Key Hierarchies, PCRs, and Remote Attestation",
+        "summary": "A TPM 2.0 signs boot measurement PCR quotes with hardware-bound private keys (`AK`) non-extractable from silicon, proving OS/firmware integrity remotely.",
+        "bodyMarkdown": "Platform Configuration Registers cannot be arbitrarily written cleanly once booted—only **extended** (`PCR_new = SHA256(PCR_old || measurement)`). By sending a cryptographic nonce (`TPM2_Quote`) signed by an Endorsement-certified Attestation Key, endpoints verify measured boot identity cleanly to conditional-access brokers before receiving VPN or secret tokens.",
+        "learningObjectives": [
+          "Explain the one-way `PCR_new = Hash(PCR_old || measurement)` extend property.",
+          "Trace Remote Attestation challenge-nonce validation stopping replay attacks."
+        ],
+        "sections": [
+          {
+            "id": "ek-ak-chain",
+            "heading": "Endorsement Key (EK) vs Attestation Key (AK)",
+            "bodyMarkdown": "Factory-fused EK certificates bind hardware identity to manufacturer CA trust without exposing EK directly across every privacy-sensitive attestation quote.",
+            "order": 0
+          },
+          {
+            "id": "pcr-brittleness",
+            "heading": "Handling UEFI Firmware Updates Safely",
+            "bodyMarkdown": "Authorize sealed BitLocker/LUKS against PCR7 (Secure Boot policy authorities) + PCR11/14 rather than brittle raw kernel hash chains alone when feasible.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:OS:DM-VERITY",
+      "slug": "dm-verity-and-immutable-root-filesystems",
+      "name": "dm-verity and Read-Only Merkle-Tree Filesystems",
+      "parentSlug": "measured-boot-tpm-and-full-disk-encryption",
+      "shortDescription": "Transparent Linux kernel block-level Merkle tree hash verification (`dm-verity`) ensuring immutable root images on servers and ChromeOS/Android.",
+      "secondaryDomainSlugs": ["iot-and-embedded-systems-security", "mobile-security"],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 30,
+      "aliases": [{ "alias": "dm-verity", "aliasType": "common_term" }],
+      "revision": {
+        "title": "dm-verity and Read-Only Merkle-Tree Filesystems",
+        "summary": "Unlike full-disk encryption (confidentiality), dm-verity cryptographically authenticates every read 4KB filesystem block against a signed root Merkle hash.",
+        "bodyMarkdown": "Encryption without integrity checks lets evil-maid attackers flip ciphertext blocks reliably. **`dm-verity`** backs Android Verified Boot, ChromeOS, and hardened Kubernetes appliances cleanly: reading any tampered sector causes an immediate I/O verification failure before corrupt rootkit code ever executes.",
+        "learningObjectives": [
+          "Explain why `dm-crypt` privacy requires `dm-verity` or `dm-integrity` to prevent block tampering.",
+          "Understand Merkle-tree block verification latency and signed root-hash anchoring."
+        ],
+        "sections": [
+          {
+            "id": "merkle-read",
+            "heading": "Zero-Trust Block Verification on Read",
+            "bodyMarkdown": "Only blocks actively paged in are verified lazily along their Merkle sibling branch back to the Secure-Boot-signed root hash.",
+            "order": 0
+          },
+          {
+            "id": "immutable-os",
+            "heading": "Immutable Appliance Architecture",
+            "bodyMarkdown": "Combine signed read-only `/usr` rootfs via `dm-verity` with overlay `/var` state partitions.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:OS:NAMED-PIPES-ACL",
+      "slug": "windows-named-pipes-and-rpc-security",
+      "name": "Windows Named Pipes, ALPC, and MSRPC Hardening",
+      "parentSlug": "inter-process-communication-ipc-security",
+      "shortDescription": "Auditing Windows `\\pipe\\*` security descriptors, SMB named-pipe relay risks, and `RpcServerRegisterIfEx` callback security.",
+      "secondaryDomainSlugs": ["offensive-security-and-red-teaming"],
+      "difficulty": "advanced",
+      "estimatedMinutes": 35,
+      "aliases": [{ "alias": "MSRPC Security", "aliasType": "common_term" }],
+      "revision": {
+        "title": "Windows Named Pipes, ALPC, and MSRPC Hardening",
+        "summary": "Named pipes act as primary Windows IPC/SMB endpoints; weak DACLs or missing RpcSecurityCallbacks let local or domain clients spoof calls or trigger coercion.",
+        "bodyMarkdown": "Custom Windows daemons exposing `\\Device\\NamedPipe\\MySvc` with permissive `Everyone: Read/Write` DACLs or trusting client-provided paths invite arbitrary write/execution bugs. Always bind strict `SECURITY_ATTRIBUTES`, verify `RpcImpersonateClient` failures, and enforce SMB signing against cross-host relay coercion.",
+        "learningObjectives": [
+          "Inspect named-pipe SDDL ACLs cleanly using AccessChk or PowerShell.",
+          "Configure MSRPC explicit security callbacks rejecting unauthenticated `ncacn_ip_tcp`/`ncacn_np` clients."
+        ],
+        "sections": [
+          {
+            "id": "smb-pipes",
+            "heading": "Remote Reachability Over IPC$",
+            "bodyMarkdown": "Even when listening locally, named pipes expose remote endpoints over SMB port 445 (`\\\\host\\pipe\\name`) unless `PIPE_REJECT_REMOTE_CLIENTS` is enforced cleanly.",
+            "order": 0
+          },
+          {
+            "id": "alpc-ports",
+            "heading": "Local ALPC Port Isolation",
+            "bodyMarkdown": "Asynchronous Local Procedure Call (ALPC) handles high-throughput OS subsystem IPC strictly local to the host kernel.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:OS:TMP-TOCTOU-OS",
+      "slug": "temp-files-umask-and-atomic-file-descriptors",
+      "name": "Temporary Files, `umask`, and Open-At Directory Safety",
+      "parentSlug": "linux-vfs-bind-mounts-and-capabilities",
+      "shortDescription": "Eliminating `/tmp` predictable filename symlinks, `O_TMPFILE`/`mkstemp`, restrictive default `umask`, and `openat()` directory-fd traversal safety.",
+      "secondaryDomainSlugs": ["application-security-engineering", "computer-science-fundamentals"],
+      "difficulty": "beginner",
+      "estimatedMinutes": 25,
+      "aliases": [{ "alias": "Temp File Safety", "aliasType": "common_term" }],
+      "revision": {
+        "title": "Temporary Files, `umask`, and Open-At Directory Safety",
+        "summary": "Shared world-writable directories (`/tmp`) invite symlink race attacks unless apps use private subdirectories or `O_CREAT | O_EXCL` (`mkstemp`).",
+        "bodyMarkdown": "Checking if `/tmp/report.out` exists (`stat`) before creating it (`open`) creates a textbook TOCTOU window cleanly exploitable by pre-planting a symlink to `/etc/cron.d/pwn`! Enforce sticky bit (`+t`, mode `1777`), set `fs.protected_symlinks=1`, use `PrivateTmp=yes`, and invoke `mkstemp`/`O_TMPFILE`.",
+        "learningObjectives": [
+          "Explain why sticky bit (`1777`) alone does not cure predictable filename races in root services.",
+          "Use `mkstemp`, `O_CREAT | O_EXCL | O_NOFOLLOW`, or `PrivateTmp=yes` safely."
+        ],
+        "sections": [
+          {
+            "id": "sticky-bit",
+            "heading": "Sticky Bit and Kernel Symlink Protection",
+            "bodyMarkdown": "Kernel `fs.protected_symlinks=1` stops root services following symlinks owned by unprivileged users inside world-writable sticky directories.",
+            "order": 0
+          },
+          {
+            "id": "umask-baseline",
+            "heading": "Restrictive Umask (`0027` / `0077`)",
+            "bodyMarkdown": "Default `umask 0022` creates configs/artifacts world-readable (`0644`); security-sensitive services enforce `0077` or `0027` natively.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:OS:QEMU-VMM-ATTACK",
+      "slug": "vmm-device-emulation-and-vm-escapes",
+      "name": "Hypervisor Device Emulation and VM Escape Surfaces",
+      "parentSlug": "hardware-virtualization-kvm-and-hypervisors",
+      "shortDescription": "Analyzing emulated PCI/IDE/USB/virtio ring-buffer bugs (`VENOM`-style DMA escapes) and minimizing VMM TCB cleanly.",
+      "secondaryDomainSlugs": ["vulnerability-research", "cloud-and-container-security"],
+      "difficulty": "advanced",
+      "estimatedMinutes": 35,
+      "aliases": [{ "alias": "VM Escape", "aliasType": "common_term" }],
+      "revision": {
+        "title": "Hypervisor Device Emulation and VM Escape Surfaces",
+        "summary": "Virtual Machine Monitors (VMMs) like QEMU emulate complex legacy hardware where guest-controlled MMIO/virtio descriptors reach host user-space parsers.",
+        "bodyMarkdown": "Compromising a guest OS normally stays contained inside VMX non-root isolation—until malformed virtio ring indices, legacy floppy controllers (CVE-2015-3456 VENOM), or 3D GPU paravirtual shaders corrupt the host VMM process. Sandbox QEMU cleanly behind seccomp, dedicated UIDs, zero legacy hardware (`-nodefaults`), and chroot/jailer boundaries.",
+        "learningObjectives": [
+          "Audit guest-to-host virtio shared descriptor double-fetch hazards cleanly.",
+          "Strip unnecessary emulated sound/USB/graphics hardware on cloud hypervisors."
+        ],
+        "sections": [
+          {
+            "id": "virtio-double-fetch",
+            "heading": "Virtqueue Shared Ring Double-Fetches",
+            "bodyMarkdown": "Malicious guest kernels can mutate shared virtio ring descriptors concurrently from another vCPU while the host VMM validates buffer lengths.",
+            "order": 0
+          },
+          {
+            "id": "jailer-isolation",
+            "heading": "Sandboxing VMM Host Processes",
+            "bodyMarkdown": "Running each microVM VMM cleanly inside isolated chroot/cgroup/seccomp jails turns a VMM bug into a confined fallback barrier rather than host root compromise.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:OS:SSH-HARDENING",
+      "slug": "openssh-daemon-and-key-hardening",
+      "name": "OpenSSH Architecture, Sandboxing, and Key Hardening",
+      "parentSlug": "linux-pam-and-nss-authentication-stack",
+      "shortDescription": "OpenSSH privilege separation (`sshd`), Ed25519/FIDO2 security keys (`sk-ssh-ed25519`), `AuthorizedKeysCommand`, and SSH CA certificates.",
+      "secondaryDomainSlugs": ["identity-and-access-security", "networking-and-network-security"],
+      "difficulty": "beginner",
+      "estimatedMinutes": 35,
+      "aliases": [{ "alias": "SSH Hardening", "aliasType": "common_term" }],
+      "revision": {
+        "title": "OpenSSH Architecture, Sandboxing, and Key Hardening",
+        "summary": "Modern OpenSSH employs privilege-separated seccomp sandboxes, hardware FIDO2 keys, short-lived SSH CA certificates, and disabled password logins.",
+        "bodyMarkdown": "Disable password/keyboard-interactive root logins (`PermitRootLogin no`, `PasswordAuthentication no`), deprecate legacy RSA-SHA1/DSA keys in favor of **Ed25519** or hardware **FIDO2 (`ed25519-sk`)** keys, beware `AllowAgentForwarding yes` on untrusted jump boxes (since root on jump hosts can query forwarded `$SSH_AUTH_SOCK`!), and issue ephemeral SSH Certificates via internal SSH CAs cleanly.",
+        "learningObjectives": [
+          "Explain why SSH Agent Forwarding exposes local signing keys on compromised intermediate servers (prefer `ProxyJump -J`).",
+          "Replace static long-lived `authorized_keys` lists cleanly with short-TTL SSH CA host/user certificates."
+        ],
+        "sections": [
+          {
+            "id": "proxyjump-vs-agent",
+            "heading": "ProxyJump (`-J`) Over Agent Forwarding",
+            "bodyMarkdown": "`ssh -J bastion target` establishes end-to-end TCP forwarding directly from your laptop to the target without exposing `SSH_AUTH_SOCK` on the bastion.",
+            "order": 0
+          },
+          {
+            "id": "ssh-certs",
+            "heading": "Ephemeral SSH User & Host Certificates",
+            "bodyMarkdown": "Signed OpenSSH user certificates expire in hours automatically without requiring key distribution/revocation churn across thousands of VMs.",
+            "order": 1
+          }
+        ],
+        "examples": [
+          {
+            "title": "Inspect hardened sshd effective config",
+            "description": "Verify runtime OpenSSH directives cleanly.",
+            "code": "sshd -T | grep -E 'passwordauthentication|permitrootlogin|allowagentforwarding'",
+            "language": "bash"
+          }
+        ],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:OS:SECCOMP-NOTIFY",
+      "slug": "seccomp-user-notify-and-bpf-filters",
+      "name": "Designing Safe Seccomp Allowlist Profiles",
+      "parentSlug": "seccomp-bpf-system-call-filtering",
+      "shortDescription": "Generating minimal syscall allowlists from tracing, blocking high-risk namespaces (`unshare`, `clone`, `io_uring`, `userfaultfd`), and return `EPERM` vs `SIGSYS` tradeoffs.",
+      "secondaryDomainSlugs": ["cloud-and-container-security"],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 30,
+      "aliases": [{ "alias": "Syscall Allowlisting", "aliasType": "common_term" }],
+      "revision": {
+        "title": "Designing Safe Seccomp Allowlist Profiles",
+        "summary": "Safe seccomp filters block dangerous kernel attack-surface syscalls like io_uring, bpf, userfaultfd, and mount while returning deterministic EPERM errors cleanly.",
+        "bodyMarkdown": "Docker and containerd's default seccomp JSON profile eliminates ~44+ high-risk kernel syscalls cleanly without breaking standard glibc binaries. High-assurance sandboxes take the stronger **allowlist** stance (`SCMP_ACT_ERRNO(EPERM)`), denying `io_uring_setup` (frequent Linux privilege escalation target), `userfaultfd`, and `ptrace`.",
+        "learningObjectives": [
+          "Contrast default-deny syscall allowlists vs broad blocklists in container security.",
+          "Handle seccomp `ERRNO(EPERM)` failures cleanly in libc wrappers without unexpected `SIGSYS` crashes."
+        ],
+        "sections": [
+          {
+            "id": "high-risk-syscalls",
+            "heading": "Top Kernel Escalation Syscalls to Strip",
+            "bodyMarkdown": "Disabling `io_uring_setup`, `keyctl`, `add_key`, `unshare`, `perf_event_open`, and `kexec_load` removes high-severity kernel CVE attack paths proactively.",
+            "order": 0
+          },
+          {
+            "id": "err-vs-kill",
+            "heading": "EPERM vs KILL_PROCESS",
+            "bodyMarkdown": "Returning `EPERM` keeps libc graceful feature fallbacks (`statx` -> `fstatat`) working safely rather than aborting normal startup cleanly.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:OS:AUDITD-RULES",
+      "slug": "linux-auditd-rulesets-and-execve-logging",
+      "name": "Linux auditd Rulesets and Full Execve Command Logging",
+      "parentSlug": "os-security-auditing-auditd-ebpf-etw",
+      "shortDescription": "Writing structured syscall audit rules tracking `execve`, `setuid` changes, identity file writes (`/etc/passwd`, `/etc/sudoers`), and immutable lock mode.",
+      "secondaryDomainSlugs": ["defensive-security-and-blue-teaming"],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 30,
+      "aliases": [{ "alias": "auditd Rules", "aliasType": "common_term" }],
+      "revision": {
+        "title": "Linux auditd Rulesets and Full Execve Command Logging",
+        "summary": "auditd reconstructs command lines, parent PIDs, UID/AUId attribution, and working directories cleanly via kernel `EXECVE`/`SYSCALL` log records.",
+        "bodyMarkdown": "Look especially for **`auid` (Audit Login UID)**: even after a user runs `sudo` or `su` (`uid=0`), `auid` stays locked cleanly to the original authenticated session user (`1000`), giving responders reliable attribution unless cleared maliciously (which Locking `-e 2` + strict `CAP_AUDIT_CONTROL` boundaries stop).",
+        "learningObjectives": [
+          "Write low-overhead `auditd` rules monitoring `/etc/shadow`, `/etc/sudoers`, `init_module`, and `execve`.",
+          "Explain how `auid` retains original user identity across `sudo` privilege escalation."
+        ],
+        "sections": [
+          {
+            "id": "auid-attribution",
+            "heading": "Understanding AUID vs EUID vs UID",
+            "bodyMarkdown": "`uid=0` alone only tells you *how* commands ran; `auid=1004` proves *whose* SSH login initiated the session cleanly.",
+            "order": 0
+          },
+          {
+            "id": "noise-filtering",
+            "heading": "Preventing Audit Queue Drops",
+            "bodyMarkdown": "Filter noisy background health checks cleanly with `-F auid!=unset` and tune backlog buffers (`-b 8192`) cleanly.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:OS:SYSCTL-NET",
+      "slug": "linux-kernel-network-sysctl-hardening",
+      "name": "Linux Kernel Network Stack (`sysctl`) Hardening",
+      "parentSlug": "linux-procfs-and-sysfs-hardening",
+      "shortDescription": "Kernel IP spoofing guards (`rp_filter`), ICMP redirect suppression, SYN cookies (`tcp_syncookies`), and BPF JIT hardening.",
+      "secondaryDomainSlugs": [
+        "networking-and-network-security",
+        "defensive-security-and-blue-teaming"
+      ],
+      "difficulty": "beginner",
+      "estimatedMinutes": 25,
+      "aliases": [{ "alias": "Network sysctls", "aliasType": "common_term" }],
+      "revision": {
+        "title": "Linux Kernel Network Stack (`sysctl`) Hardening",
+        "summary": "Network sysctls harden hosts against IP source spoofing, malicious ICMP route redirects, source routing, and unauthenticated SYN queue exhaustion.",
+        "bodyMarkdown": "Standard Linux server baselines disable ICMP redirects (`accept_redirects = 0`), disable IP source routing (`accept_source_route = 0`), enable TCP SYN cookies (`net.ipv4.tcp_syncookies = 1`), enable reverse-path filtering (`rp_filter = 1` where routing is symmetric), and harden JIT spray via `net.core.bpf_jit_harden = 2`.",
+        "learningObjectives": [
+          "Explain the interaction between asymmetric multi-homed routing and strict `rp_filter=1`.",
+          "Apply standard CIS/NIST Linux kernel network sysctls consistently."
+        ],
+        "sections": [
+          {
+            "id": "rp-filter",
+            "heading": "Strict vs Loose Reverse-Path Filtering",
+            "bodyMarkdown": "Strict (`1`) drops packets arriving on interfaces different from return-route interfaces; asymmetric routers use loose (`2`).",
+            "order": 0
+          },
+          {
+            "id": "icmp-redirects",
+            "heading": "Rejecting ICMP Route Redirects",
+            "bodyMarkdown": "Disabling `accept_redirects` and `send_redirects` removes trivial Layer-2/3 MitM routing table manipulation vectors.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:OS:SYSMON-CFG",
+      "slug": "windows-sysmon-telemetry-and-event-ids",
+      "name": "Windows Sysmon Architecture and Key Security Event IDs",
+      "parentSlug": "os-security-auditing-auditd-ebpf-etw",
+      "shortDescription": "System Monitor kernel minifilter/ETW driver logging process hashes (EID 1), network sockets (EID 3), CreateRemoteThread (EID 8), LSASS access (EID 10), and WMI (19-21).",
+      "secondaryDomainSlugs": [
+        "defensive-security-and-blue-teaming",
+        "digital-forensics-and-incident-response"
+      ],
+      "difficulty": "beginner",
+      "estimatedMinutes": 35,
+      "aliases": [{ "alias": "Sysmon", "aliasType": "common_term" }],
+      "revision": {
+        "title": "Windows Sysmon Architecture and Key Security Event IDs",
+        "summary": "Sysmon augments sparse Windows Security logs (`4688`) with file hashes, parent command lines, DLL loads, DNS queries, and ProcessAccess detection.",
+        "bodyMarkdown": "Stock Windows logging records process creation without parent command lines cleanly unless configured carefully, and completely misses outbound DNS/socket mapping per PID. Sysmon provides essential blue-team correlation via Event ID 1 (ProcessCreate), 3 (NetworkConnect), 7 (ImageLoad), 8 (CreateRemoteThread), 10 (ProcessAccess `lsass.exe`), 11 (FileCreate), and 22 (DNSQuery).",
+        "learningObjectives": [
+          "Correlate Sysmon Event IDs 1, 3, 8, 10, 11, and 22 during intrusion reconstruction.",
+          "Maintain curated SwiftOnSecurity/modular Sysmon exclusion baselines minimizing noise safely."
+        ],
+        "sections": [
+          {
+            "id": "eid-10-lsass",
+            "heading": "Detecting LSASS Dumping via Event ID 10",
+            "bodyMarkdown": "High-access masks (`0x1010`, `0x1410`, `0x1FFFFF`) targeting `lsass.exe` from non-EDR binaries signal credential dumping tools cleanly.",
+            "order": 0
+          },
+          {
+            "id": "hashing-config",
+            "heading": "Dual SHA-256 + Imphash Logging",
+            "bodyMarkdown": "Capturing SHA-256 and PE import hashes enables threat hunting even when malware dynamically changes single padding bytes.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:OS:UNIX-DOMAIN-SOCKETS",
+      "slug": "unix-domain-sockets-and-so-peercred",
+      "name": "Unix Domain Sockets, `SO_PEERCRED`, and SCM_RIGHTS",
+      "parentSlug": "inter-process-communication-ipc-security",
+      "shortDescription": "Checking peer PID/UID/GID via kernel `SO_PEERCRED`, passing file descriptors safely (`SCM_RIGHTS`), and preventing `/var/run/docker.sock` escapes.",
+      "secondaryDomainSlugs": ["application-security-engineering"],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 30,
+      "aliases": [{ "alias": "Unix Sockets", "aliasType": "common_term" }],
+      "revision": {
+        "title": "Unix Domain Sockets, `SO_PEERCRED`, and SCM_RIGHTS",
+        "summary": "Linux kernel enforces socket peer credential queries (`SO_PEERCRED`) unforgeably—protecting local daemon sockets beyond simple filesystem bits.",
+        "bodyMarkdown": "Privileged system daemons (`systemd`, `dockerd`, `dbus-daemon`) listen on `/run/*.sock`. While `0660 root:docker` grants full API access to the group—effectively granting `uid=0` host equivalent powers cleanly—fine-grained servers check `getsockopt(fd, SOL_SOCKET, SO_PEERCRED, ...)` to inspect client `uid` and authorize commands strictly per peer.",
+        "learningObjectives": [
+          "Explain why membership in groups owning `/var/run/docker.sock` equates cleanly to full host root.",
+          "Implement unforgeable `SO_PEERCRED` verification on custom local Unix socket daemons."
+        ],
+        "sections": [
+          {
+            "id": "peercred-kernel",
+            "heading": "Kernel-Verified Credentials",
+            "bodyMarkdown": "The kernel freezes connecting process `pid`, `uid`, and `gid` atomically at `connect()` time so callers cannot race identity checks.",
+            "order": 0
+          },
+          {
+            "id": "fd-passing",
+            "heading": "Privilege Broker via `SCM_RIGHTS`",
+            "bodyMarkdown": "A tiny privileged parent can open a protected resource (`bind(443)`) and hand solely that file descriptor over `SCM_RIGHTS` to an unprivileged sandboxed worker.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:OS:KERNEL-LIVEPATCH-EBPF",
+      "slug": "systemd-socket-activation-and-privilege-separation",
+      "name": "Privilege Separation and systemd Socket Activation",
+      "parentSlug": "linux-systemd-and-service-sandboxing",
+      "shortDescription": "Opening privileged ports cleanly inside PID 1 and passing ready file descriptors to unprivileged non-root `DynamicUser` worker daemons.",
+      "secondaryDomainSlugs": ["application-security-engineering"],
+      "difficulty": "beginner",
+      "estimatedMinutes": 25,
+      "aliases": [{ "alias": "Socket Activation", "aliasType": "common_term" }],
+      "revision": {
+        "title": "Privilege Separation and systemd Socket Activation",
+        "summary": "Socket activation lets systemd bind TCP ports `< 1024` as PID 1 and spawn the actual application cleanly as an unprivileged zero-capability user.",
+        "bodyMarkdown": "Historically, web servers needed root at startup simply to `bind()` TCP port `80`/`443` cleanly. Using `.socket` units or `AmbientCapabilities=CAP_NET_BIND_SERVICE` eliminates running parser initialization logic as `uid=0` cleanly.",
+        "learningObjectives": [
+          "Replace root daemon startup cleanly using systemd `.socket` file-descriptor activation.",
+          "Verify non-root worker ownership and minimal effective capabilities with `ps` and `grep Cap /proc/<pid>/status`."
+        ],
+        "sections": [
+          {
+            "id": "listen-fds",
+            "heading": "LISTEN_FDS Contract",
+            "bodyMarkdown": "PID 1 hands bound file descriptors cleanly starting at FD `3` (`SD_LISTEN_FDS_START`) without exposing root shells or extra caps.",
+            "order": 0
+          },
+          {
+            "id": "dynamic-user",
+            "heading": "Ephemeral `DynamicUser=yes` Sandboxes",
+            "bodyMarkdown": "systemd synthesizes a transient isolated UID/GID per unit automatically cleanly paired with `StateDirectory=` ownership.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:OS:LINUX-SWAP-COLD-BOOT",
+      "slug": "swap-hibernation-and-encrypted-tmpfs",
+      "name": "Swap Space, Hibernation, and Plaintext Memory Leakage",
+      "parentSlug": "luks2-dm-crypt-and-bitlocker-architecture",
+      "shortDescription": "Preventing sensitive RAM keys from spilling cleanly unencrypted to disk swap partitions or `suspend-to-disk` hibernation images.",
+      "secondaryDomainSlugs": ["digital-forensics-and-incident-response"],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 25,
+      "aliases": [{ "alias": "Encrypted Swap", "aliasType": "common_term" }],
+      "revision": {
+        "title": "Swap Space, Hibernation, and Plaintext Memory Leakage",
+        "summary": "Unencrypted swap partitions leak decrypted secrets, SSH keys, and TLS session buffers persistently onto disk even when sensitive apps avoid temp files.",
+        "bodyMarkdown": "Under memory pressure, OS virtual memory managers page inactive heap buffers cleanly out to swap/pagefile (`pagefile.sys`). Servers and laptops must either back swap cleanly inside encrypted LUKS/dm-crypt volumes (ephemeral random key on every boot when hibernation is unused) or call `mlock()`/`VirtualLock` on tiny key buffers.",
+        "learningObjectives": [
+          "Configure ephemeral random-key swap encryption or encrypted LUKS swap partitions.",
+          "Explain why system hibernation exposes Kernel Lockdown integrity hazards unless keys seal via TPM."
+        ],
+        "sections": [
+          {
+            "id": "ephemeral-swap",
+            "heading": "Random Boot-Time Swap Encryption",
+            "bodyMarkdown": "Crypttab `/dev/urandom` swap discards stale paged secrets instantly across reboots with zero persistent password recovery vector.",
+            "order": 0
+          },
+          {
+            "id": "pagefile-forensics",
+            "heading": "Windows `ClearPageFileAtShutdown`",
+            "bodyMarkdown": "DFIR tools extract passwords and strings directly from unencrypted `pagefile.sys` and `hiberfil.sys` images on stolen workstations.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:OS:MACOS-ENDPOINT-SEC",
+      "slug": "macos-endpoint-security-and-gatekeeper",
+      "name": "macOS Gatekeeper, Notarization, and EndpointSecurity Framework",
+      "parentSlug": "macos-darwin-xnu-sip-and-tcc",
+      "shortDescription": "Quarantine attribute evaluation (`com.apple.quarantine`), Apple Notary Service malware scans, and replacing deprecated KEXTs with ESF.",
+      "secondaryDomainSlugs": ["defensive-security-and-blue-teaming"],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 35,
+      "aliases": [{ "alias": "Apple Gatekeeper", "aliasType": "common_term" }],
+      "revision": {
+        "title": "macOS Gatekeeper, Notarization, and EndpointSecurity Framework",
+        "summary": "macOS guards downloaded binaries with Quarantine Gatekeeper checks and transitions security telemetry from kernel KEXTs onto signed user-space EndpointSecurity clients.",
+        "bodyMarkdown": "Browsers attach `com.apple.quarantine` extended attributes onto downloaded archives/apps. Upon launch, Gatekeeper enforces Developer ID signing + Apple Notarization + XProtect checks cleanly unless bypassed via `curl` CLI drops cleanly (which lack quarantine flags!). Modern macOS EDR hooks run out-of-kernel cleanly using `EndpointSecurity.framework`.",
+        "learningObjectives": [
+          "Explain the difference between browser-downloaded quarantine verification and raw `curl` binary execution.",
+          "Describe why macOS deprecated third-party KEXTs in favor of `EndpointSecurity`."
+        ],
+        "sections": [
+          {
+            "id": "quarantine-xattr",
+            "heading": "Extended Attribute Quarantine Caveats",
+            "bodyMarkdown": "Command-line downloads and script interpreters skip Safari/Chrome quarantine tagging—reinforcing why behavioral EndpointSecurity EDR remains mandatory.",
+            "order": 0
+          },
+          {
+            "id": "esf-auth-notify",
+            "heading": "AUTH vs NOTIFY ESF Events",
+            "bodyMarkdown": "EndpointSecurity `ES_EVENT_TYPE_AUTH_*` callbacks allow user-space EDR agents safely to block process spawns (`execve`) deterministically without kernel panics.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:OS:UEFI-SECURE-BOOT-KEYS",
+      "slug": "uefi-secure-boot-pk-kek-db-and-dbx",
+      "name": "UEFI Key Databases: PK, KEK, db, and dbx Revocation",
+      "parentSlug": "measured-boot-tpm-and-full-disk-encryption",
+      "shortDescription": "Hierarchical UEFI NVRAM trust chain (`Platform Key -> Key Exchange Key -> db allowlist -> dbx blocklist`), `shim` signing, and BlackLotus/BootHole lessons.",
+      "secondaryDomainSlugs": ["hardware-and-silicon-security"],
+      "difficulty": "advanced",
+      "estimatedMinutes": 35,
+      "aliases": [{ "alias": "UEFI dbx", "aliasType": "common_term" }],
+      "revision": {
+        "title": "UEFI Key Databases: PK, KEK, db, and dbx Revocation",
+        "summary": "UEFI Secure Boot validates EFI executables against allowed `db` certificates and forbids vulnerable signed bootloaders via `dbx` SHA-256 revocations.",
+        "bodyMarkdown": "Even signed bootloaders have had critical parsing bugs (`BootHole` GRUB `grub.cfg` heap overflow, `BlackLotus` BCD/bootmgfw rollbacks). Simply patching your bootloader fails if attackers bring an older signed EFI binary on USB unless **`dbx` NVRAM revocation lists** (`fwupdmgr`) are updated promptly.",
+        "learningObjectives": [
+          "Trace signing authority delegation across PK, KEK, `db`, and Linux `MOK` lists.",
+          "Explain why stale UEFI `dbx` databases allow bring-your-own-signed-vulnerable-bootloader rollbacks."
+        ],
+        "sections": [
+          {
+            "id": "mok-shim",
+            "heading": "First-Stage Shim & MOK Management",
+            "bodyMarkdown": "Distros ship Microsoft-signed `shim.efi` validating distro keys + optional user-enrolled Machine Owner Keys cleanly.",
+            "order": 0
+          },
+          {
+            "id": "dbx-updates",
+            "heading": "Keeping `dbx` Synchronized With `fwupd`",
+            "bodyMarkdown": "Deploy OS firmware updates syncing `dbx` revocations regularly—taking care to inspect BitLocker/recovery keys first before changing boot states.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:OS:USER-SUDO-POLKIT",
+      "slug": "polkit-privilege-broker-and-authorization",
+      "name": "Polkit Privilege Broker Architecture",
+      "parentSlug": "sudoers-and-privilege-escalation-hygiene",
+      "shortDescription": "System-wide non-root D-Bus/desktop privilege broker evaluating `.policy` actions and JavaScript rules cleanly instead of running entire GUIs as root.",
+      "secondaryDomainSlugs": ["identity-and-access-security"],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 30,
+      "aliases": [{ "alias": "Polkit", "aliasType": "common_term" }],
+      "revision": {
+        "title": "Polkit Privilege Broker Architecture",
+        "summary": "Polkit authenticates unprivileged processes safely over D-Bus via granular action IDs, separating graphical clients cleanly from privileged mechanisms.",
+        "bodyMarkdown": "Modern Linux desktops avoid `gksudo` running entire GUI toolkits (X11/GTK themes) as root! Instead, UI components request scoped D-Bus methods guarded cleanly by `polkitd`. Historical bugs like `PwnKit` (`CVE-2021-4034`) inside `pkexec` demonstrated why setuid helpers inspecting `argc == 0` require minimal C surface and memory-safe rewrites (`polkit`/`sudo-rs`).",
+        "learningObjectives": [
+          "Distinguish fine-grained Polkit D-Bus mechanisms from risky monolithic root GUI launches.",
+          "Audit custom `/etc/polkit-1/rules.d/` JavaScript rules preventing unauthorized local silent elevation."
+        ],
+        "sections": [
+          {
+            "id": "pkexec-lessons",
+            "heading": "Setuid `argc == 0` Bounds Validation",
+            "bodyMarkdown": "CVE-2021-4034 PwnKit abused unvalidated `argv[1]` access when invoked via `execve(..., [NULL], ...)`.",
+            "order": 0
+          },
+          {
+            "id": "rules-audit",
+            "heading": "Auditing Active Local Session Rules",
+            "bodyMarkdown": "Verify custom rules check `subject.active && subject.local` appropriately rather than authorizing background headless connections.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:OS:SPECTRE-V2-BTB",
+      "slug": "spectre-bti-retpoline-and-ibpb",
+      "name": "Spectre-v2 Branch Target Injection, Retpoline, and IBPB",
+      "parentSlug": "cpu-scheduling-and-hardware-side-channels",
+      "shortDescription": "Mitigating indirect branch predictor poisoning across VM/process context switches using Retpoline thunks, IBRS, eIBRS, and IBPB.",
+      "secondaryDomainSlugs": ["computer-architecture"],
+      "difficulty": "advanced",
+      "estimatedMinutes": 35,
+      "aliases": [{ "alias": "Retpoline", "aliasType": "common_term" }],
+      "revision": {
+        "title": "Spectre-v2 Branch Target Injection, Retpoline, and IBPB",
+        "summary": "Spectre-v2 poisons shared indirect branch predictors (BTB) so speculative execution inside kernels or sibling processes transiently evaluates wrong gadget targets.",
+        "bodyMarkdown": "Indirect jumps/calls (`call *%rax`, C++ vtables) consult the CPU Branch Target Buffer. **Retpoline** converts indirect calls into infinite-loop capture `ret` gadgets exploiting Return Stack Buffers safely on older microarchitectures, while newer CPUs provide Enhanced IBRS (`eIBRS`) + `IBPB` barriers across trust switches.",
+        "learningObjectives": [
+          "Explain how Retpoline prevents speculative indirect branch target hijacks cleanly.",
+          "Identify when `IBPB` predictor flushes are triggered across context switches."
+        ],
+        "sections": [
+          {
+            "id": "retpoline-loop",
+            "heading": "How Retpoline Captures Speculation",
+            "bodyMarkdown": "Software pushes the target onto the stack and executes `ret`; while the real target settles, the CPU speculates harmlessly into an inline `pause; lfence` loop.",
+            "order": 0
+          },
+          {
+            "id": "btb-shared",
+            "heading": "Process/VM Context Barrier Flushes",
+            "bodyMarkdown": "Indirect Branch Predictor Barriers (`IBPB`) flush poisoned history across VM exits and distinct sandboxed user processes.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:OS:IO-URING-RISK",
+      "slug": "linux-io-uring-and-kernel-attack-surface",
+      "name": "Linux `io_uring` Asynchronous I/O and Kernel Attack Surface",
+      "parentSlug": "os-security-auditing-auditd-ebpf-etw",
+      "shortDescription": "High-performance submission/completion ring buffers bypassing traditional seccomp per-syscall boundaries—creating both performance gains and LSM audit gaps.",
+      "secondaryDomainSlugs": ["cloud-and-container-security", "vulnerability-research"],
+      "difficulty": "advanced",
+      "estimatedMinutes": 35,
+      "aliases": [{ "alias": "io_uring Security", "aliasType": "common_term" }],
+      "revision": {
+        "title": "Linux `io_uring` Asynchronous I/O and Kernel Attack Surface",
+        "summary": "Because `io_uring` batches openat/connect/read operations inside shared ring buffers (`io_uring_enter`), naive seccomp filters targeting `openat` fail unless `io_uring` is gated!",
+        "bodyMarkdown": "Introduced for zero-copy high-throughput NVMe/socket I/O, `io_uring` exposed numerous kernel memory-corruption CVEs and allowed sandboxed apps whose seccomp blocked raw `openat()`/`connect()` cleanly to invoke equivalent ops internally via submission queues unless `io_uring_setup` itself is filtered (`kernel.io_uring_disabled`).",
+        "learningObjectives": [
+          "Understand how `io_uring` ring queues bypass naïve `seccomp` syscall-number blocks targeting individual sockets/files.",
+          "Control `kernel.io_uring_disabled` and seccomp container defaults safely."
+        ],
+        "sections": [
+          {
+            "id": "seccomp-bypass",
+            "heading": "Why Seccomp Must Block io_uring When Sandboxing",
+            "bodyMarkdown": "Seccomp only observes `io_uring_setup` and `io_uring_enter`, never individual async opcode payloads placed inside mmap'd ring memory.",
+            "order": 0
+          },
+          {
+            "id": "edr-visibility",
+            "heading": "Observing Async Kernel Ops",
+            "bodyMarkdown": "eBPF LSM/VFS hooks remain effective even for `io_uring` because VFS/socket security checks still run inside the kernel.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:OS:WIN-BITLOCKER-RECOV",
+      "slug": "bitlocker-architecture-and-tpm-pin-protections",
+      "name": "Windows BitLocker Architecture, Protectors, and Hardware Keys",
+      "parentSlug": "luks2-dm-crypt-and-bitlocker-architecture",
+      "shortDescription": "VMK/FVEK separation, TPM-only vs TPM+PIN key protectors, Active Directory recovery key backup, and SPI bus sniffing risks.",
+      "secondaryDomainSlugs": ["hardware-and-silicon-security"],
+      "difficulty": "intermediate",
+      "estimatedMinutes": 30,
+      "aliases": [{ "alias": "BitLocker Protectors", "aliasType": "common_term" }],
+      "revision": {
+        "title": "Windows BitLocker Architecture, Protectors, and Hardware Keys",
+        "summary": "BitLocker separates the Full Volume Encryption Key (FVEK) under a Volume Master Key (VMK) wrapped cleanly by TPM PCRs, recovery passwords, or PINs.",
+        "bodyMarkdown": "On laptops using TPM-only auto-unlock (zero pre-boot PIN), physically opening the chassis and logic-analyzing unencrypted discrete SPI/LPC bus wires as the firmware unseals the VMK during boot captures the BitLocker key cleanly! Requiring pre-boot PIN (`TPM + PIN`), fTPM CPU-integrated silicon, or Bus encryption mitigates physical sniffing cleanly.",
+        "learningObjectives": [
+          "Distinguish FVEK, VMK, and BitLocker Key Protectors cleanly.",
+          "Protect discrete-TPM endpoints against cold boot and SPI/LPC bus interposers via TPM+PIN and DMA locks."
+        ],
+        "sections": [
+          {
+            "id": "spi-sniffing",
+            "heading": "Physical Discrete-TPM Bus Sniffing Risk",
+            "bodyMarkdown": "Communication between CPU and discrete TPM 2.0 chips travels unencrypted unless session parameter encryption (`TPM2_StartAuthSession`) or integrated fTPM is used.",
+            "order": 0
+          },
+          {
+            "id": "ad-escrow",
+            "heading": "Safeguarding Escrowed Recovery Keys",
+            "bodyMarkdown": "48-digit BitLocker recovery keys stored in Entra ID / Active Directory must obey strict helpdesk RBAC audits.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:OS:SHM-MMAP-TOCTOU",
+      "slug": "posix-shared-memory-dev-shm-and-double-fetch",
+      "name": "POSIX Shared Memory (`/dev/shm`) and Double-Fetch Hazards",
+      "parentSlug": "inter-process-communication-ipc-security",
+      "shortDescription": "High-speed `shm_open`/memfd shared regions, permissions on `/dev/shm`, memfd sealing (`F_SEAL_WRITE`), and avoiding double-fetch races.",
+      "secondaryDomainSlugs": ["application-security-engineering", "vulnerability-research"],
+      "difficulty": "advanced",
+      "estimatedMinutes": 30,
+      "aliases": [{ "alias": "Shared Memory Security", "aliasType": "common_term" }],
+      "revision": {
+        "title": "POSIX Shared Memory (`/dev/shm`) and Double-Fetch Hazards",
+        "summary": "Shared memory allows one untrusted peer to overwrite header bytes asynchronously *after* validation unless payloads are copied into private buffers or sealed with `memfd`.",
+        "bodyMarkdown": "When two processes share an `mmap` buffer over `/dev/shm`, a malicious sender can validate a benign length field first, trigger check pass, and flip the shared length field immediately in a parallel thread before `memcpy()` copies bytes (**Time-of-Check-to-Time-of-Use double-fetch**). Read untrusted fields **once into local stack/registers** or seal buffers cleanly with `memfd_create` + `F_SEAL_SHRINK | F_SEAL_GROW | F_SEAL_WRITE`!",
+        "learningObjectives": [
+          "Prevent double-fetch TOCTOU bugs cleanly via single-read local copies or Linux memfd seals.",
+          "Mount `/dev/shm` safely (`nosuid,nodev,noexec`) on production Linux hosts."
+        ],
+        "sections": [
+          {
+            "id": "memfd-seals",
+            "heading": "Immutable IPC Buffers With memfd Sealing",
+            "bodyMarkdown": "`fcntl(fd, F_ADD_SEALS, F_SEAL_WRITE | F_SEAL_SHRINK)` guarantees pages cannot change after passing via `SCM_RIGHTS`.",
+            "order": 0
+          },
+          {
+            "id": "noexec-shm",
+            "heading": "Hardening `/dev/shm` Mounts",
+            "bodyMarkdown": "Appending `noexec,nosuid,nodev` blocks running staged ELF malware scripts directly out of RAM tempfs mounts cleanly.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:OS:CIFS-SMB-FILES",
+      "slug": "filesystem-acls-posix-vs-ntfs",
+      "name": "Filesystem Permissions: POSIX Mode Bits vs NTFS ACLs",
+      "parentSlug": "linux-vfs-bind-mounts-and-capabilities",
+      "shortDescription": "Comparing Unix RWX/setuid/sticky semantics cleanly against Windows NTFS Inheritance, Deny ACE precedence, and `icacls` auditing.",
+      "secondaryDomainSlugs": ["identity-and-access-security"],
+      "difficulty": "beginner",
+      "estimatedMinutes": 35,
+      "aliases": [{ "alias": "NTFS ACLs", "aliasType": "common_term" }],
+      "revision": {
+        "title": "Filesystem Permissions: POSIX Mode Bits vs NTFS ACLs",
+        "summary": "Linux POSIX mode bits (`u/g/o`) plus extended `setfacl` contrast cleanly against NTFS Security Descriptors using ordered explicit/inherited Allow & Deny ACEs.",
+        "bodyMarkdown": "Windows NTFS evaluates Access Control Entries (**ACEs**) in canonical order: explicit `Deny` entries first, explicit `Allow` second, then inherited Deny and inherited Allow entries. Crucially, `Authenticated Users: Modify` or writable ProgramData folders let standard users plant Trojan binaries alongside Windows scheduled tasks or services cleanly.",
+        "learningObjectives": [
+          "Predict Windows NTFS access outcomes across explicit vs inherited Deny and Allow ACEs.",
+          "Audit writable binary paths cleanly across both POSIX (`find -perm`) and Windows (`icacls`)."
+        ],
+        "sections": [
+          {
+            "id": "ace-order",
+            "heading": "Canonical NTFS ACE Precedence",
+            "bodyMarkdown": "Explicit Deny overrides all Allow permissions—except notice an explicit Allow still wins over an *inherited* Deny unless ordered explicitly!",
+            "order": 0
+          },
+          {
+            "id": "setuid-audit",
+            "heading": "Auditing POSIX Setuid & Write Permissions",
+            "bodyMarkdown": "Regularly scan `find / -xdev -perm /6000` cleanly to verify no unintended `suid`/`sgid` executables sit on hosts.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    },
+    {
+      "canonicalId": "CNX:OS:WIN-KERNEL-PATCHGUARD",
+      "slug": "windows-kernel-patch-protection-kpp-and-dse",
+      "name": "Windows Kernel Patch Protection (PatchGuard) and DSE",
+      "parentSlug": "os-kernel-architecture-and-privilege-boundaries",
+      "shortDescription": "64-bit Windows `PatchGuard` blocking unauthorized SSDT/IDT/kernel-struct patching alongside Driver Signature Enforcement (DSE).",
+      "secondaryDomainSlugs": ["malware-analysis-and-reverse-engineering"],
+      "difficulty": "advanced",
+      "estimatedMinutes": 35,
+      "aliases": [
+        { "alias": "PatchGuard", "aliasType": "common_term" },
+        { "alias": "DSE", "aliasType": "acronym" }
+      ],
+      "revision": {
+        "title": "Windows Kernel Patch Protection (PatchGuard) and DSE",
+        "summary": "Kernel Patch Protection (KPP) bug-checks any unapproved ring-0 SSDT/IDT kernel patching on x64 Windows, pushing legitimate security tools toward documented callbacks.",
+        "bodyMarkdown": "Before 64-bit PatchGuard, both antivirus software and kernel rootkits hooked SSDT syscall tables directly, causing widespread instability and rootkit stealth. Today **Driver Signature Enforcement (DSE)** forces EV/WHQL kernel signatures while KPP halts unauthorized kernel code hooks (`CRITICAL_STRUCTURE_CORRUPTION`), motivating legitimate callback APIs—and pushing attackers toward BYOVD signed drivers.",
+        "learningObjectives": [
+          "Explain why x64 Windows enforces Kernel Patch Protection against SSDT hooks.",
+          "Connect Driver Signature Enforcement limits to modern BYOVD kernel threats."
+        ],
+        "sections": [
+          {
+            "id": "kpp-scope",
+            "heading": "Protected Structures Under KPP",
+            "bodyMarkdown": "KPP checks SSDT, GDT, IDT, `ntoskrnl.exe` code pages, and critical kernel variables asynchronously via obfuscated timer checks.",
+            "order": 0
+          },
+          {
+            "id": "hvci-dse",
+            "heading": "Hypervisor Code Integrity (HVCI)",
+            "bodyMarkdown": "HVCI validates every kernel page's cryptographic signature cleanly inside VBS VTL1 so even physical/BYOVD ring-0 bugs cannot allocate unsigned `RWX` kernel memory cleanly.",
+            "order": 1
+          }
+        ],
+        "examples": [],
+        "changeSummary": "M12.2 expansion dataset v1.0.0."
+      }
+    }
+  ]
+}
